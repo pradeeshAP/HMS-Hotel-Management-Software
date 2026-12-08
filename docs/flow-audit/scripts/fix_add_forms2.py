@@ -53,7 +53,7 @@ FORMS = [
         dict(label="Guest in this room", ph="Leave empty if it is the main guest"),
     ]),
     ("reservation/rs-10-payments-and-deposits/index.html", "Record payment", "rs10-record", "Record payment", "A payment received against a booking. Card numbers are never stored.", "Save payment", [
-        dict(label="Booking number", req=1, ph="FK-10006"),
+        dict(label="Booking number", req=1, ph="FK10006"),
         dict(label="Kind", req=1, type="select", options=["Advance", "Deposit", "Balance"]),
         dict(label="Mode", req=1, type="select", options=["Cash", "Credit / debit card", "UPI", "Payment link", "Bank transfer", "Cheque"], hint="Payment modes of RSS-23."),
         dict(label="Amount (₹)", req=1, type="number", ph="0"),
@@ -79,7 +79,7 @@ FORMS = [
         dict(label="When a rate already exists", type="select", options=EXISTS),
     ]),
     ("reservation/rs-25-room-allocation/index.html", "Swap rooms", "rs25-swap", "Swap rooms", "Exchange rooms between the ticked booking and another arrival.", "Confirm swap", [
-        dict(label="Swap with booking", req=1, ph="FK-10006"),
+        dict(label="Swap with booking", req=1, ph="FK10006"),
         dict(label="Reason", req=1, type="select", options=["Guest asked for another room", "Room problem", "Re-planning allocations", "Other"]),
     ]),
     ("setup/rss-02-hotel-details/index.html", "Upload a rate sheet", "rss02-upload-rates", "Upload a rate sheet", "One Excel or CSV file with the rate of each room type and meal plan.", "Check and upload", [

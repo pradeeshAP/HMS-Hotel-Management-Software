@@ -73,7 +73,7 @@ Templates: Item found; Ready to collect; Courier options & payment link; Shipped
 - LFS-02 `#added` – Keys & key cards (Valuable, 90 days, Valuables safe, Destroy).
 - LFS-03 `#added` – Bulky items cage (Shelf).
 - LFS-04 `#added` – Hand to embassy / consulate (Passport / ID, GM).
-- LFS-05 / LFS-06 `#saved`; LFS-06 `#preview` – WhatsApp ‘Item found’ for LF-2026-0107 (Mr Sanjay Joseph, room 411, FK-10018) and tag LF-2026-0113.
+- LFS-05 / LFS-06 `#saved`; LFS-06 `#preview` – WhatsApp ‘Item found’ for LF-2026-0107 (Mr Sanjay Joseph, room 411, FK10018) and tag LF-2026-0113.
 
 ## Audit log (LFS-X01)
 

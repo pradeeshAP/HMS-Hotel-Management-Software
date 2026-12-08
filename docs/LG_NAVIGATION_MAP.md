@@ -753,10 +753,10 @@
 | Edit K. Ramachandran (Kochi Audit & Associates) | button | `/user-and-access-management/lg-03-user-form/u-ext-k-ramachandran.html` |
 | Unlock / reset password / reset PIN K. Ramachandran (Kochi Audit & Ass | pop-up / tab / after-state | `#r-ext-k-ramachandran` |
 | Deactivate K. Ramachandran (Kochi Audit & Associates) | pop-up / tab / after-state | `#cf-ext-k-ramachandran` |
-| Vinod Shenoy (Zeno PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
-| Edit Vinod Shenoy (Zeno PMS support) | button | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
-| Unlock / reset password / reset PIN Vinod Shenoy (Zeno PMS support) | pop-up / tab / after-state | `#r-ext-vinod-shenoy` |
-| Deactivate Vinod Shenoy (Zeno PMS support) | pop-up / tab / after-state | `#cf-ext-vinod-shenoy` |
+| Vinod Shenoy (Aviv PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
+| Edit Vinod Shenoy (Aviv PMS support) | button | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
+| Unlock / reset password / reset PIN Vinod Shenoy (Aviv PMS support) | pop-up / tab / after-state | `#r-ext-vinod-shenoy` |
+| Deactivate Vinod Shenoy (Aviv PMS support) | pop-up / tab / after-state | `#cf-ext-vinod-shenoy` |
 | Channel manager interface | link | `/user-and-access-management/lg-03-user-form/u-svc-channel-manager.html` |
 | Edit Channel manager interface | button | `/user-and-access-management/lg-03-user-form/u-svc-channel-manager.html` |
 | Deactivate Channel manager interface | pop-up / tab / after-state | `#cf-svc-channel-manager` |
@@ -1145,7 +1145,7 @@
 | Bibin Menon | link | `/user-and-access-management/lg-03-user-form/u-emp-4906.html` |
 | Sruthi Antony | link | `/user-and-access-management/lg-03-user-form/u-emp-4907.html` |
 | Lakshmi Rahman | link | `/user-and-access-management/lg-03-user-form/u-emp-4908.html` |
-| Vinod Shenoy (Zeno PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
+| Vinod Shenoy (Aviv PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
 | Reservation Agent | link | `/user-and-access-management/lg-05-permission-matrix/r-reservation-agent.html` |
 | Permissions | button | `/user-and-access-management/lg-05-permission-matrix/r-reservation-agent.html` |
 | Users | pop-up / tab / after-state | `#ru-reservation-agent` |
@@ -1584,7 +1584,7 @@
 | Basheer M | link | `/user-and-access-management/lg-03-user-form/u-emp-1967.html` |
 | Mr. K. Raghavan | link | `/user-and-access-management/lg-03-user-form/u-own-u10.html` |
 | K. Ramachandran (Kochi Audit & Associates) | link | `/user-and-access-management/lg-03-user-form/u-ext-k-ramachandran.html` |
-| Vinod Shenoy (Zeno PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
+| Vinod Shenoy (Aviv PMS support) | link | `/user-and-access-management/lg-03-user-form/u-ext-vinod-shenoy.html` |
 | Sign-off report | button | `/user-and-access-management/lg-o02-access-review-sign-off/` |
 | Dismiss | close / back | `#main` |
 | (form) | submit | `/user-and-access-management/lg-10-access-review/#done` |

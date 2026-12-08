@@ -1,0 +1,50 @@
+/* SD-23 Stage – Step wizard layout (Sample Designs). Project fonts only. */
+.sd-23 { --sd-fh: 42px; --sd-fr: 12px; --sd-line: transparent; --sd-field: #f1f4f2; --sd-gap: 14px; }
+.sd-23 .st { display: grid; grid-template-columns: 250px minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #e3e8e5; box-shadow: none; }
+.sd-23 .st-rail { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 14px; color: #fff;
+  background: radial-gradient(120% 60% at 0% 0%, rgb(var(--gold-rgb, 200 169 106) / .28), transparent 60%), linear-gradient(170deg, var(--em-600), var(--em-800) 70%, var(--deep, var(--deep))); }
+.sd-23 .st-brand { display: flex; align-items: center; gap: 8px; padding: 0 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sd-gold); }
+.sd-23 .st-s { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 16px; cursor: pointer; transition: background 180ms ease-out; }
+.sd-23 .st-s:hover { background: rgb(255 255 255 / .08); }
+.sd-23 .st-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / .4); font-size: 13px; font-weight: 700; }
+.sd-23 .st-s b { display: block; font-size: 14px; font-weight: 600; }
+.sd-23 .st-s em { font-style: normal; font-size: 11.5px; opacity: .65; }
+.sd-23 .st-sum { margin-top: auto; padding: 14px; border-radius: 18px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); }
+.sd-23 .st-sum small { display: block; font-size: 11px; opacity: .65; }
+.sd-23 .st-sum b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--sd-gold); font-variant-numeric: tabular-nums; }
+.sd-23 .st-sum span { display: block; margin-bottom: 8px; font-size: 11.5px; opacity: .7; }
+.sd-23 .st-sum .sd-ready { background: rgb(255 255 255 / .14); color: #fff; }
+.sd-23 .st-main { min-width: 0; display: grid; padding: 22px 28px 20px; }
+.sd-23 .st-p { flex-direction: column; }
+.sd-23 .st-body { flex: 1; display: flex; flex-direction: column; }
+.sd-23 .st-body > .st-two { flex: 1; }
+.sd-23 .st-p { display: none; animation: sd23 320ms ease-out; }
+@keyframes sd23 { from { opacity: 0; transform: translateX(14px); } }
+.sd-23 .st-p header { margin-bottom: 16px; }
+.sd-23 .st-p small { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sd-accent); }
+.sd-23 .st-p h2 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.sd-23 .st-segs { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 16px; }
+.sd-23 .st-line { margin-bottom: 10px; color: var(--sd-muted); font-size: 13px; }
+.sd-23 .sd-l { font-size: 11.5px; font-weight: 600; color: var(--sd-muted); }
+.sd-23 :is(input, select, textarea):focus { background-color: #fff; border-color: var(--sd-accent); }
+.sd-23 .st-two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: stretch; }
+.sd-23 .st-two .sd-f--notes { height: 100%; } .sd-23 .st-two textarea { flex: 1; }
+.sd-23 .sd-rooms--tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+.sd-23 .sd-rooms--tiles .sd-room { grid-template-columns: auto 1fr auto; gap: 4px 12px; padding: 16px 18px; border-radius: 18px; background: #f1f4f2; border-color: transparent; }
+.sd-23 .sd-room__left { grid-column: 2; } .sd-23 .sd-room__price { grid-column: 3; grid-row: 1 / span 2; font-family: var(--font-display); font-size: 21px; color: var(--sd-accent-dk); }
+.sd-23 .sd-room:has(input:checked) { background: #fff; border-color: var(--sd-accent); }
+.sd-23 .st-nav { display: flex; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #edf0ee; }
+.sd-23 .st-sp { flex: 1; }
+.sd-23 .sd-btn { height: 44px; border-radius: 999px; padding: 0 22px; }
+.sd-23:has(#d23-tab1:checked) .st-p1 { display: flex; }
+.sd-23:has(#d23-tab1:checked) .st-s1 { background: rgb(255 255 255 / .16); box-shadow: 0 0 0 1px rgb(255 255 255 / .22) inset; }
+.sd-23:has(#d23-tab2:checked) .st-p2 { display: flex; }
+.sd-23:has(#d23-tab2:checked) .st-s2 { background: rgb(255 255 255 / .16); box-shadow: 0 0 0 1px rgb(255 255 255 / .22) inset; }
+.sd-23:has(#d23-tab3:checked) .st-p3 { display: flex; }
+.sd-23:has(#d23-tab3:checked) .st-s3 { background: rgb(255 255 255 / .16); box-shadow: 0 0 0 1px rgb(255 255 255 / .22) inset; }
+.sd-23:has(#d23-tab4:checked) .st-p4 { display: flex; }
+.sd-23:has(#d23-tab4:checked) .st-s4 { background: rgb(255 255 255 / .16); box-shadow: 0 0 0 1px rgb(255 255 255 / .22) inset; }
+.sd-23:has(#d23-tab1:checked) .st-s1 .st-n { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }
+.sd-23:has(#d23-tab2:checked) .st-s2 .st-n { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }
+.sd-23:has(#d23-tab3:checked) .st-s3 .st-n { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }
+.sd-23:has(#d23-tab4:checked) .st-s4 .st-n { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }

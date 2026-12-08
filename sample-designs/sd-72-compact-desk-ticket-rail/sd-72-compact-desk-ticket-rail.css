@@ -1,0 +1,39 @@
+/* SD-72 Ticket Rail – Compact desk layout (Sample Designs). Project fonts only. */
+.sd-72 { --sd-ink: var(--deep); --sd-ink-2: var(--deep); --sd-muted: #697386; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-accent: var(--deep, var(--deep)); --sd-accent-dk: var(--deep, var(--deep)); --sd-bg: transparent; --sd-surface: transparent; --sd-on: #fff; --sd-field: transparent; --sd-fh: 34px; --sd-gap: 10px; --sd-fr: 12px; --pf-bg: #fff; --pf-sh: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); color: var(--deep);  }
+.sd-72 .sd-btn { border-radius: 14px; height: 42px; padding: 0 20px; background: #fff; border: 0; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); transition: transform 160ms, box-shadow 160ms; }
+.sd-72 .sd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 8%, transparent), 0 0 0 0 transparent; }
+.sd-72 .sd-btn--primary { background: linear-gradient(135deg, var(--deep, var(--deep)), color-mix(in srgb, var(--deep, var(--deep)) 62%, var(--deep))); color: #fff; box-shadow: 0 0 0 0 transparent, inset 0 1px 0 rgb(255 255 255 / .25); }
+.sd-72 .sd-ready { background: #fff; border: 0; color: #697386; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); }
+.sd-72 :is(input, select, textarea) { color: var(--deep); } 
+.sd-72 .sd-seg__opts span { height: 36px; border: 0; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-72 .sd-seg__opts input:checked + span { background: linear-gradient(135deg, var(--deep, var(--deep)), color-mix(in srgb, var(--deep, var(--deep)) 62%, var(--deep))); color: #fff; font-weight: 700; box-shadow: 0 0 0 0 transparent; }
+.sd-72 .sd-room { border: 0; border-radius: 16px; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-72 .sd-room:has(input:checked) { background: #fff; border: 0; box-shadow: 0 0 0 2px var(--deep, var(--deep)); } .sd-72 .sd-room__left b { color: var(--deep); }
+.sd-72 .sd-roomtools .sd-btn { height: 34px; padding: 0 12px; color: var(--deep, var(--deep)); box-shadow: none; background: transparent; }
+.sd-72 :is(input:not(.sd-r), select, textarea) { border: 0; background-color: var(--pf-bg); border-radius: 12px; box-shadow: var(--pf-sh); height: max(var(--sd-fh), 48px); padding: 19px 12px 4px; }
+.sd-72 :is(input:not(.sd-r), select, textarea):hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sd-accent) 35%, transparent); }
+.sd-72 :is(input:not(.sd-r), select, textarea):focus { box-shadow: 0 0 0 1.5px var(--sd-accent), 0 0 0 6px rgb(var(--gold-rgb, 200 169 106) / .28); }
+.sd-72 textarea { height: auto; padding-top: 24px; }
+.sd-72 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+.sd-72 .sd-f:not(.sd-seg) > .sd-l { position: absolute; left: 13px; top: 15px; z-index: 1; font-size: 13px; font-weight: 500; color: var(--sd-muted); pointer-events: none; transition: all 160ms ease-out; }
+.sd-72 .sd-f--notes > .sd-l { top: 14px; }
+.sd-72 .sd-f:is(:focus-within, :has(select), :has(input[type=date]), :has(input[type=number]), :has(input:not(:placeholder-shown)), :has(textarea:not(:placeholder-shown))) > .sd-l { top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sd-accent); }
+
+.sd-72 .rl { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 6px; } .sd-72 .rl-track { display: none; }
+.sd-72 .rl-s { position: relative; display: grid; justify-items: start; gap: 2px; padding: 14px 16px; border-radius: 18px; background: var(--pf-bg); box-shadow: var(--pf-sh); cursor: pointer; transition: transform 160ms, box-shadow 160ms; } .sd-72 .rl-s:hover { transform: translateY(-2px); }
+.sd-72 .rl-s i { position: absolute; right: 14px; top: 14px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--sd-line); transition: all 160ms; } .sd-72 .rl-s b { letter-spacing: .08em; font-size: 15px; } .sd-72 .rl-s span { font-size: 11.5px; color: var(--sd-muted); } .sd-72 .rl-s em { font-style: normal; font-size: 11.5px; color: var(--sd-muted); } .sd-72 .rl-s em.is-low { color: #b7791f; } .sd-72 .rl-s strong { margin-top: 6px; font-family: var(--font-display); font-size: 19px; font-variant-numeric: tabular-nums; }
+.sd-72 .rl-s:has(input:checked) { box-shadow: 0 0 0 2px var(--sd-accent); } .sd-72 .rl-s:has(input:checked) i { border-color: var(--sd-accent); background: var(--sd-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sd-accent) 22%, transparent); } .sd-72 .rl-s:has(input:checked) b { color: var(--sd-accent); }
+
+.sd-72 .tr { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.sd-72 .tk { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 12px; min-height: 560px; padding: 20px; border: 1.5px dashed var(--sd-ink); border-radius: 18px; }
+.sd-72 .tk > small { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-72 .tk-d { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-block: 1px solid var(--sd-line); } .sd-72 .tk-d small { display: block; font-size: 10.5px; color: var(--sd-muted); } .sd-72 .tk-d b { font-family: var(--font-display); font-size: 28px; font-weight: 600; } .sd-72 .tk-d i { color: var(--sd-muted); }
+.sd-72 .tk dl { margin: 0; display: grid; gap: 8px; } .sd-72 .tk dl div, .sd-72 .tk-l div, .sd-72 .tk-t { display: flex; justify-content: space-between; font-size: 13px; } .sd-72 .tk dt, .sd-72 .tk-l span { color: var(--sd-muted); } .sd-72 .tk dd { margin: 0; font-weight: 600; }
+.sd-72 .tk-l { display: grid; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--sd-line); } .sd-72 .tk-t { margin-top: auto; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--sd-line); } .sd-72 .tk-t b { font-family: var(--font-display); font-size: 30px; font-weight: 600; } .sd-72 .tk-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .sd-72 .tk-act .sd-actions { flex: 1; flex-wrap: nowrap; }
+.sd-72 .tr-g { padding: 10px 0 16px; border-bottom: 1px solid var(--sd-line); } .sd-72 .tr-g:last-child { border: 0; } .sd-72 .tr-g h2 { margin-bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-72 .tr-fu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .sd-72 .tr-fu .sd-f--notes { height: 100%; } .sd-72 .tr-fu textarea { height: 100%; min-height: 70px; }
+/* premium layer */
+.sd-72 .tk { border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-72 section.tr-g { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-72 { position: relative; padding: 22px; border-radius: 34px; background: radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, var(--deep) 8%, transparent), transparent 62%), radial-gradient(700px 400px at 0% 100%, rgb(200 169 106 / .14), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--em-600) 4%, #fff), color-mix(in srgb, var(--em-600) 8%, #fff)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); }
+.sd-72 h1, .sd-72 h2 { letter-spacing: -.02em; }
+.sd-72 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

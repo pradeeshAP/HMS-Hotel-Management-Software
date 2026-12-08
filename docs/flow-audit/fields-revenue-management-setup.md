@@ -17,8 +17,8 @@ Table columns: Segment group; Mapped RSS segments; Room nights (30 days); Status
 - **Government** [checkbox] = Government → receivables-payables-and-banking:8, analytics-and-reports:3, front-desk:3, integrations:3, reservation:3, revenue-management:3
 - **Long stay** [checkbox] = Long stay → analytics-and-reports:3, revenue-management:3, setup:3, reservation:2, front-desk-setup:1
 - **Complimentary** [checkbox] = Complimentary → restaurant-pos:13, front-desk:10, general-ledger:9, analytics-and-reports:7, user-and-access-management:7, laundry:6
-- **Zeno mobile app** [checkbox] = Zeno mobile app → reservation:11, front-desk:8, setup:5, analytics-and-reports:1, revenue-management:1, system-and-audit:1
-- **Zeno website** [checkbox] = Zeno website → reservation:11, integrations:6, setup:6, analytics-and-reports:2, front-desk:2, revenue-management:1
+- **Aviv mobile app** [checkbox] = Aviv mobile app → reservation:11, front-desk:8, setup:5, analytics-and-reports:1, revenue-management:1, system-and-audit:1
+- **Aviv website** [checkbox] = Aviv website → reservation:11, integrations:6, setup:6, analytics-and-reports:2, front-desk:2, revenue-management:1
 - **Booking.com** [checkbox] = Booking.com → reservation:13, front-desk:11, receivables-payables-and-banking:8, general-ledger:7, setup:6, mis-and-budgeting:4
 - **Agoda** [checkbox] = Agoda → reservation:13, setup:6, dashboards-and-approvals:5, revenue-management:5, front-desk:3, analytics-and-reports:2
 - **Expedia** [checkbox] = Expedia → reservation:13, front-desk:10, setup:6, revenue-management:4, analytics-and-reports:1, housekeeping:1

@@ -1,0 +1,32 @@
+/* SD-51 Aurora – Hero header layout (Sample Designs). Project fonts only. */
+.sd-51 { --sd-fh: 54px; --sd-fr: 14px; --sd-line: #e0e4e2; }
+.sd-51 .au-hero { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; min-height: 260px; padding: 40px 44px 100px; border-radius: 30px; color: #fff; background: var(--deep, var(--deep)); }
+.sd-51 .au-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .85; }
+.sd-51 .au-blob1 { width: 520px; height: 420px; left: -100px; top: -160px; background: var(--em-600); animation: sd51 14s ease-in-out infinite alternate; }
+.sd-51 .au-blob2 { width: 460px; height: 380px; right: -60px; top: -60px; background: rgb(var(--gold-rgb, 200 169 106) / .7); animation: sd51 18s ease-in-out infinite alternate-reverse; }
+@keyframes sd51 { to { transform: translate(80px, 40px) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .sd-51 .au-blob { animation: none; } }
+.sd-51 .au-txt, .sd-51 .au-kpi { position: relative; }
+.sd-51 .au-txt small { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+.sd-51 .au-txt h2 { max-width: 16ch; margin: 8px 0; font-family: var(--font-display); font-size: 38px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.sd-51 .au-txt p { opacity: .8; }
+.sd-51 .au-kpi { display: grid; grid-template-columns: repeat(4, auto); gap: 10px; }
+.sd-51 .au-kpi div { padding: 14px 18px; border-radius: 18px; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .22); backdrop-filter: blur(10px); }
+.sd-51 .au-kpi small { font-size: 11px; opacity: .75; }
+.sd-51 .au-kpi b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sd-51 .au-card { position: relative; margin: -70px 28px 0; padding: 12px 34px 28px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px #eef0ef; }
+.sd-51 .au-s { padding: 24px 0; border-bottom: 1px solid #f0f2f1; }
+.sd-51 .au-eb { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sd-accent); }
+.sd-51 .au-two { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.sd-51 .sd-grid { gap: 16px; }
+.sd-51 .sd-f:not(.sd-seg) > .sd-l { position: absolute; left: 15px; top: 17px; z-index: 1; font-weight: 500; font-size: 14px; color: var(--sd-muted); pointer-events: none; transition: all 180ms ease-out; }
+.sd-51 :is(input:not(.sd-r), select) { padding: 20px 14px 0; }
+.sd-51 textarea { padding-top: 28px; min-height: 160px; }
+.sd-51 .sd-f:is(:focus-within, :has(input:not(:placeholder-shown)), :has(select), :has(input[type="date"]), :has(input[type="number"]), :has(textarea:not(:placeholder-shown))) > .sd-l { top: 8px; font-size: 11px; font-weight: 600; color: var(--sd-accent); }
+.sd-51 .sd-room { padding: 16px 18px; border-radius: 16px; }
+.sd-51 .sd-room__name { display: inline; margin-left: 8px; }
+.sd-51 .sd-room__price { font-family: var(--font-display); font-size: 18px; }
+.sd-51 .au-end { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; }
+.sd-51 .sd-btn { height: 48px; border-radius: 14px; }
+.sd-51 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

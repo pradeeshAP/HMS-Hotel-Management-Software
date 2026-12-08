@@ -67,7 +67,7 @@
 - 2026-11-02 BQ-P04 Save stays on the event with a toast linking the advance ledger (FD-35) – the ledger page has no row for banquet advances yet.
 - 2026-11-02 Infosys (Bengaluru, GSTIN 29…) is billed with IGST 18 % – place of supply Karnataka for an out-of-state registered company.
 - 2026-11-02 nav.js: group labels of Engineering, Restaurant and Kitchen corrected (were “Lost & Found”), duplicate LF line removed.
-- 2026-11-02 Phone and tablet: pages carry `responsive.css` (docs/RESPONSIVE.md); BQ-only rules are in `css/zeno/banquets.css` inside max-width queries; wide tables and the diary scroll inside their card.
+- 2026-11-02 Phone and tablet: pages carry `responsive.css` (docs/RESPONSIVE.md); BQ-only rules are in `css/aviv/banquets.css` inside max-width queries; wide tables and the diary scroll inside their card.
 
 - 2026-11-02 Venue diary: one cell per venue and day with the four sessions stacked inside (B / L / H / D), so event names stay readable on a laptop; on tablet and phone the diary scrolls sideways with the venue column fixed.
 - 2026-11-02 Event booking header: on phones the editable fields and contacts fold behind “Edit event details and contacts” (laptop unchanged).

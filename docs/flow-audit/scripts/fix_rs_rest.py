@@ -114,7 +114,7 @@ if not has(s, "rs11-info"):
         "<dt>Meals</dt><dd>Breakfast 06:30–10:30 · lunch 12:30–15:00 · dinner 19:00–23:00 · Travancore Restaurant</dd>"
         "<dt>Children and extra beds</dt><dd>Children 11 and under stay free with existing beds (max 2). Extra bed ₹1,500 / night.</dd>"
         "<dt>At the hotel</dt><dd>Free Wi-Fi · free parking, EV charging on request · non-smoking rooms, smoking in designated areas · pets not allowed</dd>"
-        '<dt>Check in online</dt><dd>Save time with online check-in, the link comes with the pre-arrival message. Privacy notice: zenokochi.example/privacy</dd></dl>'
+        '<dt>Check in online</dt><dd>Save time with online check-in, the link comes with the pre-arrival message. Privacy notice: avivkochi.example/privacy</dd></dl>'
     )
     s, n = re.subn(r'(<p class="field__hint">Free cancellation[^<]*</p>\s*</div>)', lambda m: m.group(1)[:m.group(1).rfind("</div>")] + INFO + "</div>", s)
     # inclusions and add-ons line next to the rooms
@@ -190,7 +190,7 @@ if not has(s, "rs02-more"):
 F = R + "rs-23-channel-booking-queue/index.html"
 s = rd(F)
 if not has(s, "rs23-coll"):
-    NOTE = '<p class="field__hint" data-flow="rs23-coll">Who collects the payment comes from Sources, Segments &amp; Channels (RSS-15): the OTA collects prepaid and virtual-card bookings; the hotel collects Zeno app and website bookings.</p>'
+    NOTE = '<p class="field__hint" data-flow="rs23-coll">Who collects the payment comes from Sources, Segments &amp; Channels (RSS-15): the OTA collects prepaid and virtual-card bookings; the hotel collects Aviv app and website bookings.</p>'
     s, n = re.subn(r'(</caption><thead><tr><th scope="col">Channel</th><th scope="col">Rate rule</th>)', lambda m: m.group(1), s)
     i = s.find("Channel manager rate and the rate on each channel")
     j = s.rfind("<table", 0, i)

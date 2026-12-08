@@ -2,7 +2,7 @@
 /**
  * Rate engine (pure functions). Prices are integer paise per room per night.
  *
- * Only BASE rate plans (BAR-CP in the Zeno Kochi setup) store prices per date (rateCalendar cells: rate1 = single, rate2 = double).
+ * Only BASE rate plans (BAR-CP in the Aviv Kochi setup) store prices per date (rateCalendar cells: rate1 = single, rate2 = double).
  * Every other plan is DERIVED: its base plan's rate, adjusted for the meal-plan difference (per person) and then by a % or ₹ amount.
  * A stored cell for a derived plan is a manual override and wins over the derivation. This is the logic behind RSS-X01 "Rate derivation engine".
  */

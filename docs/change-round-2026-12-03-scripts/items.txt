@@ -1,0 +1,419 @@
+No. | Module | Points
+1 | General, Setup & Access Control | 6
+2 | Reputation Management | 11
+3 | Housekeeping – Laundry | 14
+4 | Housekeeping – Linen / Housekeeping Inventory | 5
+5 | Housekeeping – Minibar | 14
+6 | Housekeeping – Lost & Found | 8
+7 | Housekeeping – Dashboard, Status & Reports | 11
+8 | Engineering & Maintenance | 11
+9 | F&B – Restaurant / POS | 18
+10 | Banquets | 11
+11 | Kitchen | 4
+12 | Purchase / Materials Management | 18
+13 | Finance | 12
+14 | HR | 3
+15 | Management, Dashboards & Owner App | 23
+16 | Sales | 4
+17 | Reservation | 67
+18 | Revenue Management | 27
+19 | Channel Manager / Channel Booking Queue | 5
+20 | Front Desk – Home, Guest Relations & Cashier | 15
+21 | Front Desk – Reports | 20
+ | Total | 307
+Ref | Requirement | Status
+Menu structure & general
+1 | Move Purchase, HR and Finance out of Back Office into the main menu. | Open
+2 | Move Admin, Super Admin and all setup/management items into one menu. | No need editing
+3 | Reduce the table row size, commonly for all pages. | No need editing
+Setup items carried over from the previous meeting document
+4 | Previous doc point 50: add Rule-based increment. Must be available in Setup. | No need editing
+5 | Previous doc point 107: Escalation level and rules. Must be available in Setup. | No need editing
+Approval, roles & permissions
+6 | Flow: Create User → Assign Role → Configure Module Permissions → Define Access Rights → Configure Approval Workflow → Set Escalation Policy → User access based on assigned permissions. Requirements: role-based access control (RBAC); view, create, edit, delete and approval permissions per module; restrict access by job responsibility, regardless of designation; define approval levels and escalation policies during setup; configurable roles and permissions per user; even GMs can only access and perform actions permitted by their assigned rights. | No need editing
+Ref | Requirement | Status
+Replies, dashboard & inbox
+7 | Replies: only the GM, Front Office Manager, Operations Manager or department heads can send a reply. | Open
+8 | Reputation dashboard: redesign the scrren to give a premium and model look no need old and basic design. | Open
+9 | Review inbox: remove "My review" if there is no clarification for it. | Later
+Reports
+10 | Monthly Reputation, Department Score, Reply Performance and Survey & NPS reports: make more illustrative (graphs and analytics). | Open
+11 | Owner Pack report: make more illustrative (graphs, analytics) with more detail (summary of everything). | Open
+12 | Competitive report and Owner Pack report: not required, remove. | Open
+Surveys & cases
+13 | Survey Builder: survey questions will be created later, depending on the hotel. | Open
+14 | Survey Builder design: not required here, move to Setup. Only the Survey Inbox stays; everything else moves to Setup. | Open
+15 | Surveys: all replied surveys to be shown here; user can open, read and reply. | Open
+16 | Cases: a case can be created from Front Office on any review and tagged to the concerned department. Remove the Create Case option inside Cases. | Open
+17 | Remove Shift Handover from Reputation Management. | Open
+Ref | Requirement | Status
+Guest laundry
+18 | Guest Laundry → New Order: the guest can take a photo from the app. This cannot be instant because laundry is collected from rooms and taken away, so this functionality should be in the mobile app (guest laundry). | Open
+19 | Status flow should be only: Laundry Received → Mark Ready → Mark Delivered. | Open
+20 | Remove "Production" completely. | Open
+21 | Guest laundry (once complete): associate it with laundry → bill to the guest → Guest Folio → Delivered. Once ready, the information goes to the associate in charge of laundry, who collects it, bills the guest (posted to the guest folio) and delivers it. | Open
+22 | Guest Laundry, Production and Delivery: combine into one simple process. | Open
+Machines & headings
+23 | Machines & Run Log: remove; not required in property management (will come under Assets, to be discussed later). | Open
+24 | Club House Linen, Vendor Laundry and Uniform into one heading, renamed "Laundry Management". | Open
+Laundry Management
+25 | Daily register of everything sent to the main laundry or to an outsourced laundry. | Open
+26 | Uniforms can also be sent through the same window. Anything can be sent, and returns can be partial or full. If something is not returned, that order cannot be closed. Multiple orders can be created (e.g. separate orders for Guest, Hotel unit and Staff unit); these three options must be available. | Open
+Laundry setup
+27 | Laundry Vendor & Rate Card: staff uniform and hotel cost price can be set up; needed when laundry is given outside (mention the rate); cost price e.g. inside laundry Rs.40, outside Rs.100; mention where it is done; item and price list needs an option to add cost price, Custom price field. | Open
+Laundry reports
+28 | Need more report details. | Open
+29 | Staff Uniform Washing Cost report: cost is booked entirely under HR, so a report of staff uniform machine/washing cost is needed. | Open
+30 | House Linen Process report: multiple departments; department-wise cost; plus a report of total laundry cost in the hotel by head (house linen, staff, guest, production, front office, washing cost, etc.) with a sorting option. | Open
+31 | Shift Handover: remove from Laundry. | Open
+Ref | Requirement | Status
+32 | Remove Linen from here and add it under Management (Assets – general heading, then individual departments). It should also be available to Housekeeping under its Asset section, showing cumulative stock (to be discussed in detail later). | Open
+33 | Rename Linen to "Housekeeping Inventory"; access only for Front Desk. | Open
+34 | Linen Inventory & Circulation Flow: Purchase → Central Store → Housekeeping (HK) Store → Issue to Rooms → Used Linen → Laundry → Clean Linen Received → HK Store → Reissue to Rooms. | Open
+ | Anoop Sir's explanation (to Pradeesh): the stock number is mainly for circulation. Example: hotel has 200, purchases 300 more = 500; with 100 rooms, ~100 is in rooms, ~100 in laundry (fewer if the hotel is not full) and the remainder sits in the HK/pantry store (unissued asset). Items move daily: used linen goes to laundry, clean linen returns to store and is reissued to rooms. Whatever is in store stays there; whatever is issued to operations moves out of it. | 
+35 | Pantry: nothing needs to be stocked into the pantry; pantries are common (one or two per floor) and there is no strict issue limit. Do not segregate pantries; treat all as a single Stock. Whatever goes to laundry each day should be reflected in Stock. | Open
+36 | Uniform Room: will confirm later whether it is needed. | Open
+Ref | Requirement | Status
+Dashboard & status
+37 | Minibar dashboard: remove grace period. If a guest delays payment, Front Office has to pass an allowance. | Open
+38 | Posting Queue: remove Dispute. | Open
+39 | Minibar Status: add a room search option; locking/removing the minibar needs a remove option. | Open
+Front office integration
+40 | Minibar billing option needed in Front Office. | Open
+41 | Front Desk / Departure / Checkout: add minibar details; in Post Charge (folio) add Minibar, with a Minibar option in the Post Charge screen. | Open
+Removals & store
+42 | Posting Queue and Replenishment: remove, not required. | Open
+43 | Minibar Store & Cart Stock: remove Cart A & B from the table. | Open
+44 | Expiry: not practically possible; will plan later. | Open
+45 | Locked & Alcohol-free Rooms: not needed; client will be updated later on its purpose. | Open
+46 | Minibar Stock: keep as of now. | Open
+47 | Remove Shift Handover from Minibar. | Open
+Reports & expiry write-off
+48 | Late Charge and Recovery report: not required. | Open
+49 | Minibar Cost % report: remove. | Open
+50 | Expiry write-off section required: a separate window to write off identified expired items (by expiry date), sent for approval by Housekeeper and GM; once approved, items are discarded and reduced from stock. | Open
+Ref | Requirement | Status
+51 | Lost & Found also needed in Front Office, if a customer and guest reports a lost item they will tell a lost item description so I will be map into lost and found. And if item description matches it should show in the required screen. | Open
+52 | Remove Linked Stay in Found Item entry. | Open
+53 | Disposal Request: ask for the finder option in a dropdown based on method. Normal rule: if no one claims a lost item within 3 months, it is given to the finder. | Open
+54 | Valuables Safe Log: not required. Only storage is needed, with an option to record where it is stored. | Open
+55 | Lost reports and Match Rate report: not required. | Open
+56 | Safe Access Log report: not required. | Open
+57 | Remove Shift Handover from Lost & Found. | Open
+58 | Guest Relations – Lost & Found: follow the same as Housekeeping and add an option to record a guest complaint. | Open
+Ref | Requirement | Status
+59 | Housekeeping dashboard: change "Generate Task Sheet" to "Room Service Allocation". | Open
+60 | Room Status Board: give full forms for OC, VC etc. (three-letter form such as VAC Dirty / VAC Clean). | Done
+61 | Out of Order: orders can also be created from Front Office; add to the Front Desk menu. | Open
+62 | Guest Service Request: needed in Front Office also.front office excute create guest service request on that screen | Open
+63 | Public Area Inspection: also show under Inspection. | Open
+64 | Rename Planning to "Housekeeping Planning". | Open
+65 | Room Status report: show by floor, all in full form. | Open
+66 | Staffing Forecast report: make it look more premium and more modern , and the report should be fully interactive. | Open
+67 | DND and Refund Service report: guest name can be added. | Open
+68 | Key Control Log: remove the report | Open
+69 | Room History report: filter by one or multiple rooms; select a date or date range (e.g. 30 days); show daily who cleaned, who inspected and who released the room; maintain date-wise room activity history; allow tracking earlier activity (e.g. who cleaned a room three days ago). | Open
+Ref | Requirement | Status
+70 | Add option for HLP cost in the HLP menu. | Open
+71 | Utility Meter: add water  ,electricity , gas  meters. If anything available add that meter also. | Open
+72 | Requests and complaints go to Housekeeping and F&B. | Open
+73 | My Jobs to be shown in the technician's lobby. | Open
+74 | Guest Room PM Plan: add finished date, planning start and end date, and status. | Open
+75 | Add Asset: category should include all categories; location – if it is a room, show the room number; replace file upload with image upload for the asset; Print QR not required. | Open
+76 | Statutory Compliance register: add option for adding MC and contractor. | Open
+77 | AMC: add option. | Open
+78 | New section for External Work Order (repairs given to an outside company): company name, logo, all details and their acknowledgement. | Open
+79 | Reports: remove Technician Productivity. | Open
+80 | Assets (Finance): need license option and expiry date; shown to the GM, with an expiry alert to the GM 30 days before expiry. | Open
+Ref | Requirement | Status
+Dashboard & outlets
+81 | POS Home dashboard: show only sales, revenue, yesterday and today details, and outlet-wise data. | Open
+82 | Table layout: redesign with status flow Free → Occupied → Dirty; add outlet selection (clicking an outlet opens its table layout, showing only that outlet's tables, with Add Table); rename the "Table" menu to "Outlet"; show full restaurant names; clicking an outlet opens the layout as a popup, and Guest Type needs an additional option; the outlet dashboard combines Bill, Order, Room Service and Takeaway. Room Service should be separate, with its own New Order and a Menu option. | Open
+83 | From a table: options for New Order (then view/add order) and Settlement. Orders go to the Orders page. | Open
+Orders, KOT & billing
+84 | Complimentary order: KOT is non-chargeable; description required; KOT shows "Complimentary / Non-chargeable"; description must state who authorized it and the reason. | Open
+85 | KOT on screen: check whether KOT can be shown on a screen (client wants to plan this). | Open
+86 | Table-to-table booking goes to the dashboard; remove from the menu. | Open
+87 | Takeaway: set up delivery partners in Setup, with a dropdown to select the partner; items – show fastest-moving items and also the full menu. | Open
+88 | Room Service: settle only after delivery and signature; separate New Order flow; add Menu option. | Open
+89 | Open Checks: add outlet name and outlet filters. | Open
+90 | KOT list: remove the Items column, or make items a "View" option. | Open
+91 | Day Close: outlet-wise. | Open
+92 | Menu order (horizontal menu under Restaurant): move Kitchen to last and Banquet to the middle. | Open
+Reports
+93 | Voids and Cancellations → rename to Cancelled Order Report (notes mention a conflict "below" that is not captured in the source). | Open
+94 | Add Complimentary Bill Report. | Open
+95 | Add Discount Report. | Open
+96 | Room Postings Report → rename to Settlement Summary; add option for MOD of settlements. | Open
+97 | "Not Billed KOT" report → rename to KOT Report. | Open
+98 | Remove Steward Performance Report and GST Outlet Sales Register. | Open
+Ref | Requirement | Status
+Dashboard & enquiry
+99 | Dashboard: attractive design showing today's functions, this week's functions, month's overall sales summary and FY sales; add total revenue, Business on Books (BOB), enquiries and expiries, and upcoming functions for the next 5–7 days shown daily. | Open
+100 | Enquiry entry: remove Room; add multiple-banquet option, timing option and buffet rate per person; remove budget per person; add "Others" customization; show total cost with 18% GST; replace alternate date with from and to date; arrival date should also have a time; name the rate "Buffet per head" or "Meal charges per head"; add package options (2+2, 1+1, 3+3 etc.) each with a price per person; additional costs can be added manually. | Open
+101 | Convert → Event Booking: more form options (venue dropdown), then booking confirmation, then send confirmation. | Open
+102 | Venue Diary: redesign with calendar date selection; show AM and PM functions, and clicking one opens a popup with function details; add search-by-availability. | Open
+Event booking & billing
+103 | Event Booking → Booking Details: Function Prospects (FP) includes the menu, with Save and Send (after creation show View / Edit / Send); FP should also hold event date and basic details, advance received, balance and bank details; Banquet KOT sent to the kitchen; Event-Day Sheet goes inside the FP, not separate; add a billing option and a Settlement button that opens the billing page; City Ledger needed for settling the balance. | Open
+104 | Billing: show the proforma invoice. | Open
+Reports
+105 | Add Enquiry Report. | Open
+106 | Sales Executive Performance → rename to Productivity Report. | Open
+107 | Events This Week / BEO Status → rename to Business on the Books. | Open
+108 | Venue Utilization → rename to Occupancy Percentage. | Open
+109 | Remove Covers and Average Spend. | Open
+Ref | Requirement | Status
+110 | Remove Expo/Pass Display, All-day Count and Recall. Pass and Pass Supply are also removed. | Open
+111 | Station Display: keep. It shows on a TV in the morning with all KOTs for that kitchen. | Open
+112 | Banquet Production List: data comes from the Function Prospects menu. If it is not fed from FP, the page is not needed. | Open
+113 | Shift Handover: add the assigned person. | Open
+Ref | Requirement | Status
+Vendors
+114 | Purchase setup → Add Vendor → Save Vendor: requires two-tier approval (GM and Finance); it can be saved only once approved. | Open
+115 | Move Vendor Masters from Setup to under Purchase. | Open
+116 | Vendor Masters → Add Vendor: list category and items; maintain item categories and names; support multiple vendors (A, B, C…); enter vendor-wise rates per item; compare prices item by item; select different vendors for different items based on price; allow editing quotation rates; any rate change must be submitted for approval. | Open
+117 | Purchase Setup – Purchase Rules: not required. | Open
+Structure, requisition & PO
+118 | Rename Purchase & Store to "Materials Management". | Open
+119 | Purchase Order required; Finance and GM will approve. | Open
+120 | Rename Purchase Requisition to "Material Requisition"; add "Required by" and which store (General Store or Food Store – normally two stores). | Open
+121 | Approvals: only Finance and the GM see this approval. Once Finance approves, the final approval goes to the General Manager. | Open
+122 | Quotations: option to attach a PDF, and it should be recorded. | Open
+123 | PO is created based on requisitions. Requisitions can be raised for items not in the list, and for a location with no stock, direct service, etc. | Open
+124 | Approvals: reason required for both approval and rejection. | Open
+125 | Service Billing: not required. | Open
+126 | Anoop Sir demonstrated on his laptop (Material Management section); screenshots to be sent to Pradeesh. Purchase Manager creates the Purchase Order. | Later
+127 | Store: Pradeesh will review the screen and discuss in the next meeting. | Later
+128 | Only Finance and the GM see the approval lists. | Open
+Process flows
+129 | Purchase Req → Purchase Order → Purchase Receiving → Issue. | Open
+130 | Material Requisition → Check Store Availability. If stock available: Store → Direct Issue to Department. If not: Purchase Order → Purchase Receiving → Update Store Stock → Issue to Department. Materials Manager must support both direct store issue and purchase-based requisition fulfilment. | Open
+131 | Store Setup & Purchase Flow: Store Setup → Create Item Categories → Add Items → Create Purchase Order → Purchase Receiving → Update Store Stock → Stock Value Calculation → Issue Items against Material Requisition. Requirements: Store Setup directly on the main screen; add and manage items in the store; initial purchases establish opening stock; subsequent POs automatically increase stock quantity and value; keep updated stock balances after every purchase and issue. | Open
+Ref | Requirement | Status
+Structure & dashboard
+132 | Back Office items – Cost Control, Finance, General Ledger, Management Analytics & Reporting, MIS & Budgeting – all come under Finance. | Open
+133 | Finance Dashboard: P&L option needed (show Yearly, Daily and Today P&L, based on daily P&L). | Open
+134 | Budget Versions: create and manage budgets; structure and headings follow the client's Excel template (Anoop Sir to share format); support Excel upload or manual entry; budget must be approved before becoming active; auto-distribute monthly budget across days of the month; compare actual income and expenses against approved budget; show daily, MTD and YTD comparisons; apply monthly and daily allocation for annual expenses such as AMC. | Later
+City Ledger
+135 | City Ledger: option to create an advance and a particular room ledger so the advance is in place when the guest checks in. If Finance forgets, they can create it; only Finance can record advance payments. Add receipt in every ledger; create a particular room ledger. | Open
+136 | City Ledger tracks unpaid amounts or credit transactions. It must not be created against an already existing account/ledger; maintain separately under the guest or company name; track outstanding amounts and subsequent settlements. | Open
+137 | City Ledger: functionality will be different (to be clarified). | Later
+Other finance items
+138 | Remove the Tally option. | Open
+139 | GST Outward: club under Finance; include payments in a day. (Client will send finance details to Pradesh later )(this part inside the bracket will be done late.) | Open
+140 | Petty cash and aging: keep as they are. | Open
+141 | Rename "Payment" to "Payable". | Open
+142 | Shift Handover: only one for the entire Finance. | Open
+143 | General Ledger – Export to External Package: remove the Tally option. Anoop Sir will share reports and research further. | Open
+Ref | Requirement | Status
+144 | Anoop Sir gave Zimya login: review everything and implement from there (copy the entire thing). | Open
+145 | Option to create and issue an offer letter / appointment letter (format to be in Setup). | Open
+146 | Duty Roster: create then publish; roster can be created by the HOD or others based on their rights; connect with the punching machine. | Open
+Ref | Requirement | Status
+GM Desk & dashboards
+147 | GM Desk (only for the GM): rename to GM Table or GM Desk; all dashboards visible here. | Open
+148 | Dashboard should show everything happening in the hotel (all activities, all hotels, all things). No reports needed here. | Open
+149 | Club My Dashboard and GM Dashboard. Priorities: F&B sales, pickup report, cash/finance, then Housekeeping and Engineering. | Open
+150 | Same priorities restated: F&B sales, pickup report, cash/finance, then Housekeeping and Engineering. | Open
+151 | Rename/remove the separate GM Dashboard concept; retain the common Management Dashboard. | Open
+152 | GM, Housekeeping Executive and other managers access the dashboard based on their roles. | Open
+153 | Each user sees only the data permitted for their role. | Open
+154 | Approval Pending shows only approvals assigned to the logged-in user. | Open
+155 | No separate GM Dashboard at this stage; rename GM Dashboard to "Manager Dashboard". | Open
+Not required
+156 | KPI Scorecards: not required. | Open
+157 | Delegation: not required. | Open
+158 | Briefing: not required. | Open
+159 | Approval Report: not required. | Open
+160 | Analysis – Ad-hoc Analysis: not required. | Open
+Analytics & reports
+161 | Flash Report: move to Front Office Reports. | Open
+162 | Guest and Manager Report: move to Front Office Reports. | Open
+163 | Entire analytical detail will be in Finance. | Open
+Owner app & group
+164 | Provide everything in the Owner app (mobile) also. | Open
+165 | Revenue → Flash Report: purpose is correct but needs modification. | Open
+166 | Alerts: not required. | Open
+167 | Owner Pack: not required. | Open
+168 | Portfolio view: dropdown for hotels if there are multiple hotels. | Open
+169 | Group Report: add Portfolio Performance Report. | Open
+Ref | Requirement | Status
+170 | Potential Visit (planned) report: show the company name. | Open
+171 | Account Production after Visits report: show sales person name and number. | Open
+172 | One shift handover for the whole Reservation, including Sales and Revenue Management. | Open
+173 | Change the module name to "Sales & Reservation" or "Sales". | Open
+Ref | Requirement | Status
+Dashboard & general
+174 | New Reservation – foreign national check-in: option to take a live photo. | Done
+175 | DSR created price: no GM approval needed. | Open
+176 | Generate Daily DSR → email to GM/designated reporting person → access from Reservations/Reports → view daily reports. Auto-email DSR to the configured GM/reporting person; no need to store or display DSR on the dashboard; GM and authorized users can view daily reports in Reservations/Reports; team can view reports they generated each day. | Open
+177 | One shift handover is enough for the entire Reservation. | Open
+178 | Dashboard: rename "Rooms left tonight" to "Rooms to sell"; "Occupancy tonight" to "Today's occupancy"; "Pick-up today" to "Today's Pickup"; "Cancellation today" to "Today's Cancellation". Reservation number: auto-generated, no hyphen, 6–7 digits plus 3 alphabets. | Open
+179 | Modify Reservation: clicking Modify should open the reservation screen with the details. | Open
+180 | Dashboard: change colours to be more attractive. | Open
+181 | Dashboard Quick Links: change "Companies" to "Corporates & TA". | Later
+182 | Room Calendar: remove the Assign option from the Guest and Booking popup; open booking needs no edit option. | Open
+183 | Approvals: add a View option. | Open
+184 | Reservation ID (e.g. FK-100): no hyphen; 6–7 digits plus 3 alphabets. | Done
+New reservation
+185 | Address: Address Line 1, 2 and 3 needed. Rooms (e.g. Room 1 and 2 – Pool Deluxe Room): add option to add rooms. | Done
+186 | Source & Arrangement: remove the Package option. | Open
+187 | Source & Arrangement → Package: remove. | Open
+188 | Add Room option → Price Calculator: remove. | Done
+189 | Front Desk / Front Office only can edit rooms. | Open
+190 | Reservation Setup: option to define how many rooms can be treated as a group. | Open
+191 | If a guest books 2 or more number of rooms, they should be two separate entries in the list under his name. | Open
+192 | Room allocation flow: Reservation Created → Assign Room (e.g. 105) → Check-in on 28th → Block Room for 2 nights (28th–30th) → prevent other reservations/allocations in the period → Room available after check-out. | Open
+193 | Once a room is assigned and checked in, the system must automatically block it for the entire stay to prevent double allocation. | Open
+194 | Advance payment mode dropdown: add "Payment upon arrival". | Open
+195 | Rate should change automatically according to the agent's rate (contract/advance mode picked up automatically) instead of manual change. Need custom rate field also | Open
+196 | When a corporate rate plan is selected, instead of rate per night, provide an option to select the travel agent/corporate so the rate is picked up automatically. Need custom rate field also | Open
+197 | Guest Request: allow two or more requests. | Open
+198 | Room number can be added at reservation time or later, on arrival. | Open
+Expected arrivals
+199 | Expected Arrivals: remove the "Allocated" option under the Room No. heading; only Front Office can allocate rooms. | Open
+200 | Printing GRCs should print all GRCs of that arrival date. | Open
+201 | GRC format is incorrect; should follow the client-shared format (already shared with Pradeesh). | Later
+202 | Remove the Allocate Room option. | Open
+203 | Arrival screen print: too many headings; remove Balance, Status, Special Request and Room No. | Open
+204 | Print output should be horizontal (landscape). | Open
+205 | Export only PDF and Excel; Word format not needed. | Open
+Availability chart & room calendar
+206 | Availability Chart: show available rooms. | Open
+207 | Do not show overbooking and waiting list. | Done
+208 | Example: 22 occupied and 90 remaining; if 98 are booked, available should show -98. That is all that is required. | Later
+209 | Room Calendar: occupied shown in red, allocated in green. | Open
+210 | Move Room Calendar from Reservation to Front Desk. | Open
+211 | Reservation Details: Check-in (Front Desk) option not needed, but in frontdesk which click the checkin on individual guest it opens offcanvas in that I need edit checkin button so when I click that butoon it should button should open checkin screen | Open
+Enquiry
+212 | Enquiry List: converted enquiries move to Booking and should not show in the enquiry list. | done
+213 | Give an option to close an enquiry. | Open
+214 | Enquiry Entry: Quote Format should be in Setup. Terms & conditions and sending format to be prepared from setup. | Open
+Group booking & waitlist
+215 | New Group: per-guest field should be editable. E.g. room rate incl. breakfast Rs.7,500 + manually added meal selling price Rs.1,500 = final selling price Rs.9,000. | Open
+216 | Meal Element Plan should remain predefined and unchanged. | Open
+217 | Allow manual meal price addition for selling purposes. | Open
+218 | Additional selling price must not be deducted from or modify the existing Meal Element Plan. | Open
+219 | Maintain separate values for Meal Element Cost/Value and Meal Selling Price. | Open
+220 | After creating a group booking, send to Revenue Management; once approved, the booking can be completed. | Open
+221 | Waitlist: allow overbooking-style option (e.g. book 10 rooms even if no rooms are available); to be configured in Setup. | Open
+Guest profile & pick-up
+222 | Guest Profile – Stay History:  ATM card number cannot be saved. | Open
+223 | Pick-Up Performance: in table preview do not show "+" symbol; show "-" for negative values, in red. | Open
+Corporate / agent account
+224 | Parent Account: not required. | Open
+225 | Commission Payout: add "Non-commissionable rate" option. | Open
+226 | Valid From / To: not typeable; pick from calendar. | Open
+227 | Provide an option to enter rates directly instead of upload. | Open
+228 | Bank account for commission (monthly needs). | Open
+Reservation reports
+229 | Arrival List report: more details – rate, check-in, check-out (important), room type, source, segment, agent, status and meal plan. | Open
+230 | Booking Pace vs Last Year: show last year's data. | Open
+231 | Bookings by Source: everything in the filter should appear in the report. | Open
+232 | Company / Agent Report: add number of room nights and average rate. | Open
+233 | Tentative / Auto Release report: add check-in and check-out details; filter fields should appear in the report. | Open
+234 | Payment report: add check-in, check-out and guest details; filter fields should appear in the report. | Open
+235 | Refund report: add check-in, check-out and guest details; filter fields should appear in the report. | Open
+236 | Waitlist report: add check-in, check-out and guest details; filter fields should appear in the report. | Open
+237 | Group Block & Pick: check-in/out dates, cut-off date, total amount, total booking value, number of rooms (all required). | Open
+238 | Anoop Sir will share report details; work based on that. | Later
+239 | VIP & Special Request report: not required. | Open
+240 | Channel Booking report: include all channel performance, total rooms produced and total amount. | Open
+Ref | Requirement | Status
+Dashboard & analysis
+241 | Move Channel Queue from Reservation to Revenue Management. | Open
+242 | Revenue Dashboard: mention yesterday's date; "vs Budget" as % value; remove Forecast Month End and add Year to Date (YTD); Occupied → green, Not Occupied → red. | Open
+243 | Business on the Books – by date, next 30 days: remove Revenue; use ARR from the table (commonly used). | Open
+244 | Rename Pick Up & Pace to "Pickup Pace". | Open
+245 | Pace by segment and channel: do not show rows with no data; same for all other fields. | Open
+246 | Forecast (next 12 months): remove Budget Occupancy from the table; add same date last year plus competitor trend (check feasibility, then implement). | Open
+247 | Demand Calendar: show Available; maintain uniformity. | Open
+Rate grid & channel queue setup
+248 | Channel Queue & Rate Plan Setup Flow: Base Room Rate Setup → Create Room Type/Rate Plan → Configure Single & Double Occupancy Rates → Set Automatic Price Adjustments → Generate Final Rates → Sync with Channel Manager. Channel Queue is a separate section accessible to all authorized users; support blocking room sales based on Channel Manager integration; configure base rates per property/room category; auto-calculate rates by occupancy and room type; allow fixed additional charges for single/double occupancy and suites. Create a new Channel Manager option in Revenue Management only to push rates (like a rate grid). | Later
+249 | Rate Grid (Daily Rate): maintain one base price per room type (1 adult, 1 night). | Open
+250 | Configure automatic price increments for double occupancy and additional guests. | Open
+251 | Any base-rate change should automatically update all related rate plans per configured rules. Example: Base Rs.6,400 → Double Occupancy Rs.6,900 (+Rs.500). | Open
+252 | Automatically populate the adjusted rate when selecting a rate plan during reservation. | Open
+253 | Exclude Group Bookings and Contract Rates from automatic rate adjustments. | Open
+Restrictions & overbooking
+254 | Remove close/open channel. | Open
+255 | Restrictions apply only to bookings created within our system. | Open
+256 | Restrictions should not automatically apply to external bookings unless Channel Manager integration supports them. | Open
+257 | Channel Manager integration must support connectivity with external booking platforms. If direct integration is unavailable, consider a White-Label Channel Manager solution. | Open
+Competitor rates & recommendations
+258 | Competitor Rates: option to edit rates manually if AI is not working. | Open
+259 | Suggestion normally comes lower than the closest competitor, minus some rupees configurable in Setup. Stats should show who is lowest across all OTAs, dynamically (based on internet search), not static. | Open
+260 | Parity: should be in Channel Manager. | Open
+261 | Group Request awaiting approval: screen to view the entire request. | Open
+262 | Rename Recommendation to "Groups & Recommendations". | Open
+263 | F&B and banquet spend per room field: keep as is; Pradeesh will check and clarify later. | Later
+Reports
+264 | Pick Up Report: show room bookings picked up on the selected date; stay-month-wise data (Oct, Nov, Dec…); include only months with pickup, hide zero-pickup months; include future-month bookings (e.g. March) if picked up on the selected date; extend dynamically based on stay dates. | Open
+265 | Rate Change History report: show the immediate past rate. | Open
+266 | Top Accounts Production report: rename to "Productivity Report". | Open
+267 | Denials & Regrets report: remove (Group Evaluation report is enough). | Open
+Ref | Requirement | Status
+268 | Purpose: distribute hotel rates and inventory to all connected OTAs (Booking.com, Agoda, MakeMyTrip etc.). Rate & availability sync: PMS → Channel Manager → OTAs; three inventory options – automatic real-time sync, stop automatic updates, manual availability control (set rooms to sell); allow restricted inventory (e.g. 55 rooms, 50 available, 25 sent to OTAs). OTA booking flow: OTA → Channel Manager → PMS → Reservations (auto-create booking). Cancellation flow: OTA → Channel Manager → PMS → auto-update reservation and availability. Rate update flow: PMS → Channel Manager → all OTAs. Two-way integration: PMS → CM (rates, availability); CM → PMS (new bookings, modifications, cancellations). Client will check the Channel Manager demo. | Open
+269 | Channel Manager rate should look like the Rate Grid. | Open
+270 | Availability flows automatically from Reservations to the Channel Manager (e.g. 50 rooms, 1 booked manually → 49 shown), with an option to edit then push; otherwise auto-push. | Later
+271 | Sync option required: periodic rate sync to push to OTAs, and a sync option whenever a rate is changed. | Open
+272 | Setup – Channel Mapping: needs to be changed entirely. | Later
+Ref | Requirement | Status
+Front desk home
+273 | Form III: once data is submitted to the government, mark as Submitted (within 24 hours). The 24-hour deadline applies: show a red alert if not submitted within 6 hours of check-in. Same for departures: the departure update must be uploaded within 24 hours after departure, so add an option to record it. | Open
+274 | Night Audit: show "5 checks remaining" message (give information). | Open
+275 | Departure Due Out: show guests not checked out after 12:00 PM. | Open
+276 | Allocation: add a Check-in option like Arrivals. | Open
+277 | Room Board: clicking opens the Guest and Booking popup here also. | Open
+278 | One shift handover for the whole Front Desk. | Open
+Guest relations
+279 | Pre-arrival call: arrivals-based pre-arrival list; add notes, open the booking, add requests; update status to Pre-arrival done. | Open
+280 | Travel Desk: only airport transfer etc. required. Create new booking (airport pickup, guest name); for in-house guests; can be for future bookings that is created, which go to Reservations. | Open
+281 | Guest Communication: option to check the arrival list; mark pre-arrival call done; written requests assigned to Housekeeping, Front Office or F&B. Done a day before arrival to check special requests and offer assistance. | Open
+Cashier & billing
+282 | Cashier Shift – Shift Activity: nothing can be added here (no payments); auto-based on payments collected in Front Office. | Open
+283 | Cashier Shift: add petty cash payment option; print voucher (signed and kept with the cash); at close, show the amount separately as petty cash voucher. | Open
+284 | Advance Deposit: option for future bookings also; remove Refund option. | Open
+285 | Night Audit Console: checklist required (Anoop Sir to provide); build on that. | Later
+286 | Night Audit: report generated at 3 AM (done by ~2:58 AM). System date changes only after night audit; if not done by 11:00 AM, it still shows the previous day. | Open
+287 | Business Report: show Night Audit history. | Open
+Ref | Requirement | Status
+288 | Front Office report: make Arrival, Departure and In-house lists separate; In-house report only for the exact day. | Open
+289 | Room Status report: add check-in/out dates, number of people, adults, meal plan, room type; status not required. | Open
+290 | Cashier Shift report: include all options in the user dropdown. | Open
+291 | Allowance and Voids report: folio name is enough; number not required. | Open
+292 | High Balance report: show check-in and check-out dates. | Open
+293 | Advanced Received report: also required. | Open
+294 | Logbook / Handover → Guest Service report: guest name, room number and date required. | Open
+295 | Concierge & Transport: date and time should be separate. | Open
+296 | Loyalty Enrollment and Stays report: show check-in/out dates, total days, total points, what is credited. | Open
+297 | Room Move and Upgrade report: guest number not required; check-out date required; rename "When" to "Moved Date". | Open
+298 | Request and Complaint with SLA report: room number only and date required. | Open
+299 | Form III report: check-in/out dates; "Due By" in proper date format. | Open
+300 | Police / Guest Register: check-in/out dates in proper format. | Open
+301 | Credit Transaction Register: check-in/out dates required. | Open
+302 | No Show and Cancellation: add check-in/out dates and payment status; separate No Show from Cancellation (cancellation already in Reservation, so not needed here). | Open
+303 | Flash report: Anoop Sir to share; work based on that. | Later
+304 | Night Audit report: Anoop Sir to share; work based on that. | Later
+305 | Night Audit / Manager's report summarises last night, MTD and YTD. | Open
+306 | Complimentary and House Use Room report: check-out date, guest name, who approved etc. (create a complimentary room in the backend). | Open
+307 | Occupancy Performance report: give total revenue. | Open
+Ref | Item | Owner / Waiting on
+32 | Linen/stock under Assets – to be discussed in detail later | Discussion pending
+36 | Uniform Room – need to be confirmed | Client to confirm
+44 | Minibar expiry – to be planned later | Planning pending
+45 | Locked & Alcohol-free Rooms – purpose to be explained | Team to update client
+93 | Conflict referenced in the notes for Cancelled Order Report is not captured | Clarify with client
+126 | Material Management screenshots to be sent to Pradeesh | Anoop Sir
+127 | Store screen review and discussion | Pradeesh – next meeting
+134 | Budget format (Excel template) | Anoop Sir
+139 | Finance / GST Outward details | Client to send to Pradesh
+143 | General Ledger reports | Anoop Sir
+201 | GRC format (client-shared sample) | Already with Pradeesh
+214 | Quote format, terms and conditions | Anoop Sir
+238 | Reservation report details | Anoop Sir
+263 | F&B and banquet spend per room field | Pradeesh to clarify
+268 | Channel Manager demo | Client to review
+285 | Night Audit checklist | Anoop Sir
+303 | Flash report format | Anoop Sir
+304 | Night Audit report format | Anoop Sir

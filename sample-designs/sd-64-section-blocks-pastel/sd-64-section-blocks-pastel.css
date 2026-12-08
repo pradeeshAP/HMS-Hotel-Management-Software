@@ -1,0 +1,35 @@
+/* SD-64 Pastel – Section blocks layout (Sample Designs). Project fonts only. */
+.sd-64 { --sd-fh: 40px; --sd-fr: 999px; --sd-line: transparent; --sd-field: #fff; --sd-gap: 12px; }
+.sd-64 .ps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.sd-64 .ps-12 { grid-column: span 12; } .sd-64 .ps-7 { grid-column: span 7; }
+.sd-64 .ps-5 { grid-column: span 5; display: flex; flex-direction: column; gap: 14px; }
+.sd-64 .bk { position: relative; overflow: hidden; padding: 18px 22px 22px; border-radius: 28px; }
+.sd-64 .bk--guest { background: color-mix(in srgb, var(--em-600) 11%, #fff); }
+.sd-64 .bk--stay { background: rgb(var(--gold-rgb, 200 169 106) / .18); }
+.sd-64 .bk--avail { background: color-mix(in srgb, var(--em-600) 9%, #fff); }
+.sd-64 .bk--follow { background: color-mix(in srgb, var(--br-600) 12%, #fff); }
+.sd-64 .bk--notes { flex: 1; display: flex; flex-direction: column; background: color-mix(in srgb, var(--em-600) 9%, #fff); }
+.sd-64 .bk--notes .bk-b, .sd-64 .bk--notes .sd-f { flex: 1; } .sd-64 .bk--notes textarea { flex: 1; min-height: 60px; border-radius: 18px; }
+.sd-64 .ps-h { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.sd-64 .ps-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--sd-ink); color: #fff; }
+.sd-64 .ps-h h2 { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.sd-64 .ps-h p { font-size: 12px; color: var(--sd-muted); }
+.sd-64 .ps-wm { position: absolute; right: -6px; top: -18px; opacity: .07; pointer-events: none; }
+.sd-64 .sd-l { padding-left: 14px; font-size: 11.5px; font-weight: 600; color: var(--sd-ink-2); }
+.sd-64 :is(input:not(.sd-r), select) { padding-left: 14px; box-shadow: none; }
+.sd-64 :is(input, select, textarea):focus { box-shadow: 0 0 0 3px rgb(var(--gold-rgb, 200 169 106) / .55); }
+.sd-64 select { background-position: right 14px center; }
+.sd-64 .sd-rooms { flex: 1; grid-auto-rows: 1fr; gap: 8px; }
+.sd-64 .bk--avail { display: flex; flex-direction: column; } .sd-64 .bk--avail .bk-b { flex: 1; display: flex; flex-direction: column; }
+.sd-64 .sd-room { padding: 11px 16px; gap: 12px; border-radius: 20px; background: #fff; border-color: transparent; }
+.sd-64 .sd-room__price { font-family: var(--font-display); font-size: 17px; }
+.sd-64 .sd-room:has(input:checked) { background: var(--sd-ink); color: #fff; box-shadow: none; }
+.sd-64 .sd-room:has(input:checked) :is(.sd-room__name, .sd-room__left) { color: rgb(255 255 255 / .7); } .sd-64 .sd-room:has(input:checked) .sd-room__left b { color: #fff; }
+.sd-64 .sd-room:has(input:checked) .sd-room__dot { border-color: var(--sd-gold); } .sd-64 .sd-room:has(input:checked) .sd-room__dot::after { background: var(--sd-gold); }
+.sd-64 .ps-bar { grid-column: span 12; display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 24px; border-radius: 999px; color: #fff; background: linear-gradient(120deg, var(--deep, var(--deep)), var(--em-800)); box-shadow: none; }
+.sd-64 .ps-bar small { display: block; font-size: 11px; opacity: .65; }
+.sd-64 .ps-bar b { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--sd-gold); font-variant-numeric: tabular-nums; }
+.sd-64 .ps-sp { flex: 1; }
+.sd-64 .ps-bar .sd-ready { background: rgb(255 255 255 / .12); color: #fff; }
+.sd-64 .ps-bar .sd-btn { height: 42px; border-radius: 999px; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); color: #fff; }
+.sd-64 .ps-bar .sd-btn--primary { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }

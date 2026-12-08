@@ -367,65 +367,65 @@
 | Failed 1 MB-03-3 | pop-up / tab / after-state | `#mb-03-3` |
 | Disputed 1 MB-03-4 | pop-up / tab / after-state | `#mb-03-4` |
 | Post now | pop-up / tab / after-state | `#posted-sel` |
-| FK-10048 | link | `/front-desk/fd-08-guest-folio/#FK-10048` |
+| FK10048 | link | `/front-desk/fd-08-guest-folio/#FK10048` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022009` |
-| FK-10027 | link | `/front-desk/fd-08-guest-folio/#FK-10027` |
+| FK10027 | link | `/front-desk/fd-08-guest-folio/#FK10027` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022005` |
-| FK-10106 | link | `/front-desk/fd-08-guest-folio/#FK-10106` |
+| FK10106 | link | `/front-desk/fd-08-guest-folio/#FK10106` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022006` |
-| FK-10200 | link | `/front-desk/fd-08-guest-folio/#FK-10200` |
+| FK10200 | link | `/front-desk/fd-08-guest-folio/#FK10200` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022007` |
-| FK-10170 | link | `/front-desk/fd-08-guest-folio/#FK-10170` |
+| FK10170 | link | `/front-desk/fd-08-guest-folio/#FK10170` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022008` |
-| FK-10108 | link | `/front-desk/fd-08-guest-folio/#FK-10108` |
+| FK10108 | link | `/front-desk/fd-08-guest-folio/#FK10108` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022010` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261022010` |
-| FK-10103 | link | `/front-desk/fd-08-guest-folio/#FK-10103` |
+| FK10103 | link | `/front-desk/fd-08-guest-folio/#FK10103` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261018004` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261018004` |
-| FK-10061 | link | `/front-desk/fd-08-guest-folio/#FK-10061` |
+| FK10061 | link | `/front-desk/fd-08-guest-folio/#FK10061` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261019006` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261019006` |
-| FK-10118 | link | `/front-desk/fd-08-guest-folio/#FK-10118` |
+| FK10118 | link | `/front-desk/fd-08-guest-folio/#FK10118` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261019007` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261019007` |
-| FK-10161 | link | `/front-desk/fd-08-guest-folio/#FK-10161` |
+| FK10161 | link | `/front-desk/fd-08-guest-folio/#FK10161` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261020003` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261020003` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261020005` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261020005` |
-| FK-10033 | link | `/front-desk/fd-08-guest-folio/#FK-10033` |
+| FK10033 | link | `/front-desk/fd-08-guest-folio/#FK10033` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261020006` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261020006` |
-| FK-10031 | link | `/front-desk/fd-08-guest-folio/#FK-10031` |
+| FK10031 | link | `/front-desk/fd-08-guest-folio/#FK10031` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261021002` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261021002` |
-| FK-10097 | link | `/front-desk/fd-08-guest-folio/#FK-10097` |
+| FK10097 | link | `/front-desk/fd-08-guest-folio/#FK10097` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261021003` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261021003` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261021004` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261021004` |
-| FK-10082 | link | `/front-desk/fd-08-guest-folio/#FK-10082` |
+| FK10082 | link | `/front-desk/fd-08-guest-folio/#FK10082` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261021006` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261021006` |
-| FK-10104 | link | `/front-desk/fd-08-guest-folio/#FK-10104` |
+| FK10104 | link | `/front-desk/fd-08-guest-folio/#FK10104` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022002` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261022002` |
-| FK-10102 | link | `/front-desk/fd-08-guest-folio/#FK-10102` |
+| FK10102 | link | `/front-desk/fd-08-guest-folio/#FK10102` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022003` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261022003` |
-| FK-10142 | link | `/front-desk/fd-08-guest-folio/#FK-10142` |
+| FK10142 | link | `/front-desk/fd-08-guest-folio/#FK10142` |
 | Dispute | pop-up / tab / after-state | `#mb-p02-l20261022004` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261022004` |
-| FK-10001 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10001 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261020008` |
-| FK-10155 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10155 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261020009` |
-| FK-10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Late charge | pop-up / tab / after-state | `#mb-p03-l20261021009` |
-| FK-10050 | link | `/front-desk/fd-08-guest-folio/#FK-10050` |
+| FK10050 | link | `/front-desk/fd-08-guest-folio/#FK10050` |
 | Voucher | button | `/minibar/mb-o01-minibar-voucher/#l20261021005` |
-| FK-10058 | link | `/front-desk/fd-08-guest-folio/#FK-10058` |
+| FK10058 | link | `/front-desk/fd-08-guest-folio/#FK10058` |
 | Resolve | pop-up / tab / after-state | `#mb-p02-l20261022001` |
 | Close without saving | close / back | `#main` |
 | ← Back | close / back | `#main` |

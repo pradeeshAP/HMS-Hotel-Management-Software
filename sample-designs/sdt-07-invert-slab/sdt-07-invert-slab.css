@@ -1,0 +1,13 @@
+/* SDT-07 Invert Slab – Pills & Segments (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-07 .tx__bar { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; padding: 5px; isolation: isolate; border: 1px solid rgb(var(--tx-gold-rgb) / .55);
+  border-radius: 999px; background: #fff; }
+.sdt-07 .tx__tab { justify-content: center; height: 46px; padding: 0 14px; color: #26292e; font-size: 14px; }
+.sdt-07 .tx__tab .tx__n { background: none; box-shadow: inset 0 0 0 1px currentColor; color: inherit; }
+.sdt-07 .tx__tab:hover { color: #000; }
+.sdt-07 .tx__bar::after { content: ""; position: absolute; z-index: 2; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / var(--n)); border-radius: 999px; background: #fff;
+  mix-blend-mode: difference; pointer-events: none; transform: translateX(calc(var(--i) * 100%)); transition: transform 520ms cubic-bezier(.65, 0, .35, 1); }
+.sdt-07 .tx--n11 .tx__bar { grid-template-columns: repeat(11, 192px); overflow-x: auto; scrollbar-width: none; border-radius: 18px; }
+.sdt-07 .tx--n11 .tx__bar::-webkit-scrollbar { display: none; }
+.sdt-07 .tx--n11 .tx__bar::after { width: 192px; border-radius: 14px; }
+.sdt-07 .tx--n11 .tx__ic { display: none; }
+.sdt-07 .tx--n11 .tx__tab { font-size: 13px; }

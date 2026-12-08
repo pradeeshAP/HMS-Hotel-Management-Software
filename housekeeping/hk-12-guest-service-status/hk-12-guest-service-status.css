@@ -1,6 +1,6 @@
 /* hk-12-guest-service-status.css: Guest Service Status – hero (shared .hkh), flag views (shared .hv), flag table with
    coloured flag tags, welfare-check follow-up, after-state; HK-P12 entry, clear-flag and welfare-check pop-ups.
-   Shared patterns (.hkh, .hv, .pm, .pr) are in css/zeno/housekeeping.css. */
+   Shared patterns (.hkh, .hv, .pm, .pr) are in css/aviv/housekeeping.css. */
 .gsw {
   display: grid;
   gap: 16px;
@@ -199,3 +199,6 @@ body:has(#welfare-208:target) .tt-room::after { content: "208"; }
 body:has(.pm[id^="flag-saved"]:target) #t-flag-saved { display: flex; animation: av-rise 320ms var(--ease); }
 body:has(.pm[id^="cleared"]:target) #t-cleared { display: flex; animation: av-rise 320ms var(--ease); }
 body:has(.pm[id^="welfare"]:target) #t-welfare { display: flex; animation: av-rise 320ms var(--ease); }
+
+/* 2026-11-24 Guest Service Request (client notes 93-100) */
+.gsr-steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; }

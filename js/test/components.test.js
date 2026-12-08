@@ -287,7 +287,7 @@ describe("components – dialog and toast", () => {
   });
   test("toast announces politely, errors assertively, Undo runs its action", async () => {
     let undone = false;
-    const t = toast({ message: "Cancelled FK-10234", action: { label: "Undo", onClick: () => { undone = true; } } });
+    const t = toast({ message: "Cancelled FK10234", action: { label: "Undo", onClick: () => { undone = true; } } });
     expect(t.el.getAttribute("role")).toBe("status");
     /** @type {HTMLElement} */ (t.el.querySelector(".toast__action")).click();
     await wait(10);
@@ -517,7 +517,7 @@ describe("components – calendar grid", () => {
 describe("services – notifications", () => {
   test("list newest first; unread count; approvals and arrivals come from the real data; mark one / all read", async () => {
     _setDelayScale(0);
-    store._useKeyForTests("zenopms.test2");
+    store._useKeyForTests("avivpms.test2");
     store._dropForTests();
     const list = await notifications.listNotifications();
     expect(list).toHaveLength(5);
@@ -533,7 +533,7 @@ describe("services – notifications", () => {
     expect((await notifications.navCounts()).unread).toBe(0);
     await expect(() => notifications.markNotificationRead("nope")).rejects("NOT_FOUND");
     store._dropForTests();
-    store._useKeyForTests("zenopms.v1");
+    store._useKeyForTests("avivpms.v1");
     _setDelayScale(1);
   });
 });

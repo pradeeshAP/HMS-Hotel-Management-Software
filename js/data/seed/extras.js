@@ -16,7 +16,7 @@ import { at, pad, fyShort } from "./helpers.js";
  */
 export function buildExtras(src) {
   const { today, masters: M, bookings: B, guests } = src;
-  const rng = createRandom("zeno-extras-v1");
+  const rng = createRandom("aviv-extras-v1");
   const reservations = B.reservations;
   const fy = fyShort(today);
   const guestById = new Map(guests.map((g) => [g.id, g]));
@@ -64,7 +64,7 @@ export function buildExtras(src) {
   // quote messages for quoted / converted enquiries
   /** @type {any[]} */ const enquiryMessages = [];
   enquiries.filter((e) => e.status !== "open").forEach((e, i) => {
-    enquiryMessages.push({ id: `MSG-E${pad(i + 1, 4)}`, enquiryId: e.id, guestId: e.guestId, templateId: i % 2 ? "mt-quote-e" : "mt-quote-w", channel: i % 2 ? "email" : "whatsapp", to: i % 2 ? e.email : e.phone, ...(i % 2 ? { subject: "Your quote from The Zeno Kochi" } : {}), preview: `Quote ${formatMoney(e.quotedAmount ?? 0)} for ${e.from} to ${e.to}`, status: rng.pick(["delivered", "read", "sent"]), at: at(e.createdAt.slice(0, 10), 15, 30) });
+    enquiryMessages.push({ id: `MSG-E${pad(i + 1, 4)}`, enquiryId: e.id, guestId: e.guestId, templateId: i % 2 ? "mt-quote-e" : "mt-quote-w", channel: i % 2 ? "email" : "whatsapp", to: i % 2 ? e.email : e.phone, ...(i % 2 ? { subject: "Your quote from The Aviv Kochi" } : {}), preview: `Quote ${formatMoney(e.quotedAmount ?? 0)} for ${e.from} to ${e.to}`, status: rng.pick(["delivered", "read", "sent"]), at: at(e.createdAt.slice(0, 10), 15, 30) });
   });
 
   /* ───────── waitlist for the sold-out suites ───────── */
@@ -180,7 +180,7 @@ export function buildExtras(src) {
   /* ───────── number series (next numbers continue the seeded documents) ───────── */
   const maxNum = (/** @type {any[]} */ rows, /** @type {RegExp} */ re) => rows.reduce((m, r) => { const x = re.exec(String(r.number ?? r.id)); return x ? Math.max(m, Number(x[1])) : m; }, 0);
   const numberSeries = [
-    { id: "ns-booking", code: "BOOKING", name: "Booking number", prefix: "FK-", includeYear: "none", padding: 5, next: maxNum(reservations, /^FK-(\d+)$/) + 1, resetPolicy: "never" },
+    { id: "ns-booking", code: "BOOKING", name: "Booking number", prefix: "FK", includeYear: "none", padding: 5, next: maxNum(reservations, /^FK(\d+)$/) + 1, resetPolicy: "never" },
     { id: "ns-enquiry", code: "ENQUIRY", name: "Enquiry number", prefix: "EQ-", includeYear: "financial", padding: 4, next: n + 1, resetPolicy: "financial-year", lastResetOn: `${Number(today.slice(5, 7)) >= 4 ? today.slice(0, 4) : Number(today.slice(0, 4)) - 1}-04-01` },
     { id: "ns-receipt", code: "RECEIPT", name: "Receipt number", prefix: "RC-", includeYear: "financial", padding: 5, next: B.payments.length + 1, resetPolicy: "financial-year" },
     { id: "ns-group", code: "GROUP", name: "Group number", prefix: "GRP-", includeYear: "none", padding: 4, next: 3, resetPolicy: "never" },

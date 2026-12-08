@@ -1,0 +1,11 @@
+/* SDT-38 Status Dots – Data Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-38 .tx__bar { flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--tx-line); border-radius: 11px; background: #fafafb; }
+.sdt-38 .tx__ic { display: none; }
+.sdt-38 .tx__tab { height: 32px; padding: 0 11px; border-radius: 8px; font-size: 12.5px; color: var(--tx-ink-2); }
+.sdt-38 .tx__tab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c4c9d0; flex: none; }
+.sdt-38 .tx__tab:has(.tx__n:not(:empty))::before { background: #d69e2e; }
+.sdt-38 .tx__tab .tx__n { height: 18px; min-width: 18px; padding: 0 5px; border-radius: 5px; background: #eceef1; font-size: 10.5px; }
+.sdt-38 .tx__tab:hover { background: #f0f1f4; }
+.sdt-38 .tx__r:checked + .tx__tab { background: #fff; color: var(--tx-ink); box-shadow: 0 0 0 1px #dfe2e7; }
+.sdt-38 .tx__r:checked + .tx__tab::before { background: #2f855a; box-shadow: 0 0 0 3px rgb(47 133 90 / .18); }
+.sdt-38 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-ink); color: #fff; }

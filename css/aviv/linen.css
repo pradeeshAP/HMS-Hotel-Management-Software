@@ -7,7 +7,7 @@
   left: 0;
 }
 
-/* status colours: colour + icon + label (uses the .pill.hk-pill look of zeno.css) */
+/* status colours: colour + icon + label (uses the .pill.hk-pill look of aviv.css) */
 .ls--draft { --hk: #718096; }
 .ls--pend { --hk: #b7791f; }
 .ls--ok { --hk: #2f855a; }

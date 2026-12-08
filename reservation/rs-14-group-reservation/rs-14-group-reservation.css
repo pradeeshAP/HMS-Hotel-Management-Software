@@ -41,3 +41,77 @@
 .rs14-enq > span { flex: 1 1 auto; min-width: 0; }
 .rs14-enq > svg { flex: none; color: var(--em-600); }
 @media (max-width: 760px) { .rs14-enq { flex-wrap: wrap; } .rs14-enq .btn { flex: 1 1 100%; justify-content: center; } }
+
+
+/* 2026-11-11 · RS-14b New group: sections like the booking screen, jump bar on top */
+.rs14-new { display: grid; gap: 14px; }
+.rs14-new > .card { margin: 0; scroll-margin-top: 78px; }
+.rs14-sub { margin: -4px 0 12px; }
+.rs14-jump { display: flex; gap: 4px; padding: 4px; overflow-x: auto; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); scrollbar-width: none; }
+.rs14-jump a { flex: none; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 8px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rs14-jump a:hover, .rs14-jump a:focus-visible { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--em-800, var(--ink)); }
+.rs14-new .s-scroll { max-width: 100%; }
+
+.rs14-new .s-grid2 > .field.rs14-addons { flex: 1 1 100% !important; }
+
+/* 2026-11-14: meal plans ticked per night */
+.rs14-ticks { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs14-tick { position: relative; display: inline-flex; }
+.rs14-tick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.rs14-tick span { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.rs14-tick span::before { content: ""; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line-strong); background: var(--surface); }
+.rs14-tick input:checked + span { border-color: var(--em-600); background: color-mix(in srgb, var(--em-600) 10%, var(--surface)); color: var(--em-700, var(--em-600)); }
+.rs14-tick input:checked + span::before { background: var(--em-600) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; border-color: var(--em-600); }
+.rs14-tick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rs14-nmp { margin-top: 14px; display: grid; gap: 8px; }
+.rs14-mp { min-width: 74px; }
+
+
+/* ── 2026-11-16 · RS-14b New group: live prices, custom nights, total pricing, content-width fields ── */
+/* fields keep a sensible minimum width and then share the row, so no row ends with a blank gap (user 2026-11-16) */
+html body .rs14-new .s-grid2:not(#z) > .field:not(#z) { flex: 1 1 300px; width: auto; min-width: 0; max-width: 100%; }
+html body .rs14-new .s-grid2:not(#z) > .field[data-fw="x"]:not(#z) { flex: 1 1 128px; width: auto; }
+html body .rs14-new .s-grid2:not(#z) > .field[data-fw="s"]:not(#z) { flex: 1 1 210px; width: auto; }
+html body .rs14-new .s-grid2:not(#z) > .field[data-fw="m"]:not(#z) { flex: 1 1 300px; width: auto; }
+html body .rs14-new .s-grid2:not(#z) > .field:has(textarea):not(#z),
+html body .rs14-new .s-grid2:not(#z) > .field.field--wide:not(#z),
+html body .rs14-new .s-grid2:not(#z) > .field.rs14-addons:not(#z) { flex: 1 1 100%; width: auto; }
+html body .rs14-new .s-grid2:not(#z) > .field:has(input[type="file"]):not(#z) { flex: 1 1 380px; width: auto; }
+.rs14-new .field__hint { max-width: 46ch; }
+.rs14-new .rs14-addons .field__hint, .rs14-new .rs14-sub, .rs14-new .rs14-nmp > .field__hint, .rs14-new #g-rooms > .field__hint { max-width: none; }
+@media (max-width: 760px) {
+  html body .rs14-new .s-grid2:not(#z) > .field:not(#z) { flex: 1 1 100%; width: auto; }
+  html body .rs14-new .s-grid2:not(#z) > .field[data-fw="x"]:not(#z), html body .rs14-new .s-grid2:not(#z) > .field[data-fw="s"]:not(#z) { flex: 1 1 130px; }
+}
+
+/* rooms: custom switch and the night-by-night grid */
+.rs14-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.rs14-custom .field__hint { margin: 0; flex: 1 1 320px; }
+.rs14-custom-grid { display: none; gap: 8px; margin-top: 14px; }
+#g-rooms:has(#g-custom:checked) .rs14-custom-grid { display: grid; }
+#g-rooms:has(#g-custom:checked) .rt-rooms { background: var(--surface-2); color: var(--ink-3); cursor: not-allowed; }
+.rs14-rt .rt-occ { min-width: 96px; }
+.rs14-rt td, .rs14-nr td, .rs14-mp td, .rs14-ex td, .rs14-sum td, .rs14-tax td { vertical-align: middle; }
+.rs14-new .rs14-tot > td { background: var(--surface-2); }
+.rs14-mp .mp-def { min-width: 78px; }
+
+/* total pricing */
+.rs14-sum .sm-det { max-width: 46ch; color: var(--ink-2); }
+.rs14-sum__h { margin: 16px 0 6px; }
+.rs14-adv { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--em-600) 7%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600) 28%, var(--line)); }
+.rs14-adv b { font-size: 16px; color: var(--em-800, var(--ink)); }
+.rs14-strong { font-weight: 700; }
+.rs14-from05 { margin: 0 0 14px; }
+.rs14-rt .rg-in { width: 88px; }
+.rs14-rt .rt-occ { min-width: 88px; }
+.rs14-rt td:first-child { white-space: nowrap; }
+
+/* 2026-11-16 D: the jump bar and the advance strip fill their row */
+.rs14-jump a { flex: 1 1 auto; justify-content: center; }
+.rs14-adv { justify-content: space-between; }
+
+/* 2026-11-24 revenue approval (client notes 69-71) */
+.rs14-appr__steps { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: st; }
+.rs14-appr__steps li { counter-increment: st; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--mist, #E7E3DA); font-size: 13px; }
+.rs14-appr__steps li::before { content: counter(st) ". "; }
+.rs14-appr__steps li.is-now { border-color: var(--em-600); color: var(--em-600); font-weight: 600; }

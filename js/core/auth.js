@@ -4,8 +4,8 @@
  * Signing in itself is done by the auth service (js/services/mock/auth.js); this file only holds what the pages need to know.
  */
 
-const SESSION_KEY = "zenopms.session";
-const TRUSTED_KEY = "zenopms.trusted";
+const SESSION_KEY = "avivpms.session";
+const TRUSTED_KEY = "avivpms.trusted";
 
 /**
  * @typedef {Object} SessionUser

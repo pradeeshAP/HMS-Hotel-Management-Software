@@ -54,7 +54,7 @@ Below reorder: Bed sheet king, Pillow case, Bath towel.
 - AI-20261022-03 07:40 → Pantry – floor 5 (suites): Slippers × 8, Shaving kit × 6, Comb × 6
 - AI-20261022-04 08:05 → Saritha K · section S7 trolley: Shampoo 30 ml × 16, Body wash 30 ml × 16, Soap 40 g × 18, Water bottle 500 ml × 24
 - AI-20261022-05 08:30 → Room 504 · Dr Claire Dubois · allergy-free: Shower cap × 2, Facial tissue box × 1
-- AI-20261022-06 09:10 → Room 314 · arrival FK-10146 · allergy-free: Shower cap × 2, Facial tissue box × 1
+- AI-20261022-06 09:10 → Room 314 · arrival FK10146 · allergy-free: Shower cap × 2, Facial tissue box × 1
 - AI-20261022-07 09:20 → Room 106 · Ms Pooja Naidu · preference: Water bottle 500 ml × 2, Tea / coffee sachets × 2
 - AI-20261022-08 09:35 → Pantry – floor 3: Water bottle 500 ml × 36, Toilet roll × 24, Garbage bags × 40
 - After-state AI-20261022-09 room 512 (VIP 2) from HK-23.

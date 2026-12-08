@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
-   ZENO · ATELIER — Reservation module
+   AVIV · ATELIER — Reservation module
    Each screen has its own stat treatment: dashboard strip, booking header,
    payment ledger tiles, approval cards, guest profile.
    ═══════════════════════════════════════════════════════════════════════════════ */
@@ -451,82 +451,6 @@
 }
 
 /* ───────── RS-18 Guest profile ───────── */
-.gp-list {
-  display: grid;
-  gap: 0;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), var(--sh-1);
-  overflow: hidden;
-}
-
-.gp-row {
-  display: grid;
-  grid-template-columns: 34px minmax(150px, 1.3fr) minmax(120px, 1fr) minmax(110px, 0.9fr) minmax(160px, 1.3fr) 54px 60px 90px 24px;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 18px;
-  border-bottom: 1px solid var(--line-2);
-  color: var(--ink);
-  font-size: 13px;
-  transition: background var(--t-fast);
-}
-
-.gp-row:last-child {
-  border-bottom: 0;
-}
-
-a.gp-row:hover {
-  background: var(--surface-2);
-  color: var(--ink);
-}
-
-.gp-row--head {
-  padding-block: 9px;
-  background: var(--surface-2);
-  box-shadow: inset 0 -1px 0 var(--line-strong);
-  color: var(--ink-3);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.gp-row__n {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.gp-row__name {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-
-.gp-row__name small {
-  color: var(--ink-3);
-  font-size: 11.5px;
-}
-
-.gp-row__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.gp-row__c,
-.gp-row__mail {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--ink-2);
-}
-
-.gp-row__go {
-  color: var(--ink-4);
-}
-
 .gp-none {
   padding: 24px;
   color: var(--ink-3);
@@ -1099,7 +1023,7 @@ a.gp-row:hover {
   box-shadow: inset 0 0 0 2px var(--br-500);
 }
 
-/* ───────── RS-19, RS-23 ───────── */
+/* ───────── SL-01, RS-23 ───────── */
 .rs23-ch:has(.pill--tentative,
 .pill--cancelled) {
   background: var(--warn-bg);
@@ -1147,14 +1071,6 @@ a.gp-row:hover {
   .rs01-grid,
   .gp-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .gp-row {
-    grid-template-columns: 34px minmax(140px, 1.2fr) minmax(110px, 1fr) minmax(110px, 1fr) 54px 24px;
-  }
-  .gp-row > :nth-child(5),
-  .gp-row > :nth-child(7),
-  .gp-row > :nth-child(8) {
-    display: none;
   }
   .rep-row {
     grid-template-columns: 38px minmax(0, 1fr) auto;

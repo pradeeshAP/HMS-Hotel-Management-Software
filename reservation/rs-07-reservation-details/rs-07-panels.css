@@ -1,0 +1,448 @@
+/* RS-07 Reservation Details – History (RS-07-9) and Linked (RS-07-10) panels.
+   Own file, so it does not touch rs-07-premium.css. Brand colours come from theme variables only. */
+
+/* ───────── shared: panel box + header ───────── */
+.rdx .rdx-panel:is([data-code="RS-07-9"], [data-code="RS-07-10"]) .rdx-pbox {
+  container-type: inline-size;
+  padding: 18px 20px 20px;
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.1), transparent 70%),
+    var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--sh-1);
+}
+
+.rdx .rdx-panel:is([data-code="RS-07-9"], [data-code="RS-07-10"]) .rdx-phead {
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.rdx .rdp-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--em-600), var(--em-800));
+  color: var(--br-300);
+  box-shadow: 0 8px 16px -10px var(--em-800), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.rdx .rdx-panel:is([data-code="RS-07-9"], [data-code="RS-07-10"]) .rdx-phead__t {
+  flex: 1 1 0%;
+  min-width: 160px;
+}
+
+.rdx .rdx-panel:is([data-code="RS-07-9"], [data-code="RS-07-10"]) .rdx-phead__t h3 {
+  font-size: 18px;
+}
+
+/* ───────── History: activity feed ───────── */
+.rdx .rdx-pbox .rdh-feed {
+  position: static;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rdx .rdx-pbox .rdh-feed::before {
+  display: none;
+}
+
+.rdx .rdx-pbox .rdh-ev {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 84px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 11px 16px 11px 11px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+
+.rdx .rdx-pbox .rdh-ev::before,
+.rdx .rdx-pbox .rdh-ev::after {
+  display: none;
+}
+
+.rdx .rdx-pbox .rdh-ev + .rdh-ev::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 31px;
+  top: -13px;
+  width: 0;
+  height: 14px;
+  border-left: 2px dotted var(--line-strong);
+  background: none;
+  box-shadow: none;
+}
+
+.rdx .rdx-pbox .rdh-ev:hover {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-2);
+  transform: translateY(-1px);
+}
+
+.rdx .rdx-pbox .rdh-ic {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--em-600);
+}
+
+.rdx .rdx-pbox .rdh-ev--create .rdh-ic {
+  background: var(--ok-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 30%, transparent);
+  color: var(--ok);
+}
+
+.rdx .rdx-pbox .rdh-ev--status .rdh-ic {
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--info) 30%, transparent);
+  color: var(--info);
+}
+
+/* the text block dissolves into the grid: title | change + actor | time */
+.rdx .rdx-pbox .rdh-ev .notif__text {
+  display: contents;
+}
+
+.rdx .rdx-pbox .rdh-ev .notif__text > strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rdx .rdx-pbox .rdh-d {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.rdx .rdx-pbox .rdh-chip {
+  display: inline-block;
+  height: 24px;
+  line-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.rdx .rdx-pbox .rdh-chip::first-letter {
+  text-transform: uppercase;
+}
+
+.rdx .rdx-pbox .rdh-chip--none {
+  min-width: 24px;
+  text-align: center;
+  padding: 0 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-4);
+}
+
+.rdx .rdx-pbox :is(.rdh-chip--confirmed, .rdh-chip--guaranteed) {
+  background: var(--ok-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 30%, transparent);
+  color: var(--ok);
+}
+
+.rdx .rdx-pbox .rdh-chip--checked-in {
+  background: var(--info-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--info) 30%, transparent);
+  color: var(--info);
+}
+
+.rdx .rdx-pbox .rdh-chip--tentative {
+  background: var(--warn-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 30%, transparent);
+  color: var(--warn);
+}
+
+.rdx .rdx-pbox :is(.rdh-chip--cancelled, .rdh-chip--no-show) {
+  background: var(--bad-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 30%, transparent);
+  color: var(--bad);
+}
+
+.rdx .rdx-pbox .rdh-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px 3px 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rdx .rdx-pbox .rdh-av {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, hsl(var(--h, 150) 36% 44%), hsl(var(--h, 150) 40% 30%));
+  color: #fff;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rdx .rdx-pbox .rdh-av--sys {
+  background: var(--sunken);
+  color: var(--ink-3);
+}
+
+.rdx .rdx-pbox .rdh-ev .notif__time {
+  display: inline-flex;
+  margin: 0;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ink-4);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.rdx .rdx-pbox .rdh-ev .notif__time b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.rdx .rdx-pbox .rdh-ev .notif__time i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* narrow panel: two lines per event */
+@container (max-width: 700px) {
+  .rdx .rdx-pbox .rdh-ev {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-areas: "ic t tm" "ic d by";
+    gap: 6px 12px;
+    align-items: center;
+  }
+
+  .rdx .rdx-pbox .rdh-ev .rdh-ic {
+    grid-area: ic;
+    align-self: center;
+  }
+
+  .rdx .rdx-pbox .rdh-ev .notif__text > strong {
+    grid-area: t;
+  }
+
+  .rdx .rdx-pbox .rdh-ev .rdh-d {
+    grid-area: d;
+  }
+
+  .rdx .rdx-pbox .rdh-ev .rdh-by {
+    grid-area: by;
+    justify-self: end;
+  }
+
+  .rdx .rdx-pbox .rdh-ev .notif__time {
+    grid-area: tm;
+    justify-self: end;
+  }
+}
+
+@container (max-width: 440px) {
+  .rdx .rdx-pbox .rdh-ev {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas: "ic t" "ic tm" "d d" "by by";
+  }
+
+  .rdx .rdx-pbox .rdh-ev .notif__time,
+  .rdx .rdx-pbox .rdh-ev .rdh-by {
+    justify-self: start;
+  }
+}
+
+/* ───────── Linked: three cards ───────── */
+.rdx .rdx-pbox .rdl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.rdx .rdx-pbox .rdl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+
+.rdx .rdx-pbox .rdl-card:not(.rdl-card--empty):hover {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--sh-2);
+  transform: translateY(-2px);
+}
+
+.rdx .rdx-pbox .rdl-card dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rdx .rdx-pbox .rdl-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--em-600) 11%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600) 24%, transparent);
+  color: var(--em-600);
+}
+
+.rdx .rdx-pbox .rdl-card dd {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rdx .rdx-pbox .rdl-card dd a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--em-700);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.rdx .rdx-pbox .rdl-card dd a::after {
+  content: "→";
+  color: var(--br-600);
+  transition: transform var(--t-fast);
+}
+
+.rdx .rdx-pbox .rdl-card dd a:hover {
+  text-decoration: underline;
+}
+
+.rdx .rdx-pbox .rdl-card dd a:hover::after {
+  transform: translateX(3px);
+}
+
+.rdx .rdx-pbox .rdl-card--empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 16px;
+}
+
+.rdx .rdx-pbox .rdl-card--empty .rdl-ic {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-4);
+}
+
+.rdx .rdx-pbox .rdl-card--empty dd {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rdx .rdx-pbox .rdl-meta {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.rdx .rdx-pbox .rdl-hint {
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@container (max-width: 700px) {
+  .rdx .rdx-pbox .rdl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rdx .rdx-pbox .rdl-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rdx .rdx-pbox .rdl-card dt {
+    flex: 0 0 170px;
+  }
+
+  .rdx .rdx-pbox .rdl-card dd {
+    flex: 1 1 auto;
+  }
+}
+
+@container (max-width: 460px) {
+  .rdx .rdx-pbox .rdl-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .rdx .rdx-pbox .rdl-card dt {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdx .rdx-pbox .rdh-ev,
+  .rdx .rdx-pbox .rdl-card,
+  .rdx .rdx-pbox .rdl-card dd a::after {
+    transition: none;
+  }
+}

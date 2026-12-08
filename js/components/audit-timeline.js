@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * History tab: who changed what and when, as a timeline with old → new chips. Used by every record's History tab.
- *   const { items } = await audit.listAudit({ entity: "reservations", entityId: "FK-10234" });
+ *   const { items } = await audit.listAudit({ entity: "reservations", entityId: "FK10234" });
  *   el.append(auditTimeline(items, userNames));
  */
 import { h } from "../core/dom.js";

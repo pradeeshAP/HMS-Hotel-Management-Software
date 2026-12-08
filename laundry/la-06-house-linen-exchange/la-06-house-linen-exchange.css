@@ -91,3 +91,5 @@ body:has(#saved-09:target) #t-saved {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.lm-tabs{margin-bottom:12px}

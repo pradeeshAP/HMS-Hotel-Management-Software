@@ -1,7 +1,7 @@
 # Change round 2026-11-04 – hand-off for the next Claude Code session
 
 > **Start here.** Read this file, then `CLAUDE.md`, then see **section 3a (still open)**. Sections 1–3 say what is finished.
-> Project: Zeno PMS (The Zeno Kochi), plain HTML + CSS (no JS in new screens), pages edited by hand, one folder per screen. Demo business date is **Thu 22 Oct 2026** (the user's sample PDFs show 02 Nov 2026 – keep the project's date).
+> Project: Aviv PMS (The Aviv Kochi), plain HTML + CSS (no JS in new screens), pages edited by hand, one folder per screen. Demo business date is **Thu 22 Oct 2026** (the user's sample PDFs show 02 Nov 2026 – keep the project's date).
 
 ## 0. What the user asked for (their words, grouped)
 1. New **Room Allocation** screen (pre-arrival allocation) modelled on their Innkey screenshot: filters (Agent/Corporate, Room type, Nights, Guest class, Room allocation, Allocation remarks, Guest preferences, Last room no.), columns (Booking no, Guest, Room type, Room no, FO status, ETA, Departure, Tariff, Adult, Child, Rate plan, Repeat guest, Guest class, Agent/Corporate …), bottom buttons (Allocate, Un-allocate, Swap, Reservation, Guest Profile, Advance, Reg. Card, Check-in), search box. Add any missing fields.
@@ -23,7 +23,7 @@
 | 1 | "Open · Counter 1" link removed from the top bar on **all 1,702 pages**; "+ New" button and its pop-up removed on the **25 Reservation Setup pages** (`setup/`). Only "+ New" was removed on setup (⌘ is the search shortcut hint – left alone). | `tools/remove-topbar-items.py` (re-runnable) |
 | 2 | **CM-06 Home launcher** (later replaced by a full-page hotel scene, see BUILD_LOG "Home launcher scene") rebuilt as a figure-free welcome page: gold/green hero with greeting, 6 sections of module tiles (no counts), no "recently used", no support card. | `common/cm-06-home-launcher/` (page + CSS `hm-*`) |
 | 3 | **Start-page option** (Welcome / Blank / Reservation dashboard / Last screen) in **RSS-02 → Operations tab** (card RSS-02-92). | `setup/rss-02-hotel-details/` |
-| 4 | **RSS-02 new tab "Rates & distribution"** (10th tab): rate grid (occupancies, meal plans, extra bed, child rule, weekend uplift, rounding, season factors Summer/Monsoon/Winter/High peak, rack grid 4 types × 4 plans × SGL/DBL/TPL) and **Channel manager** card (provider, property ID, sync mode, switches, channel table incl. Booking.com, Expedia, MMT/Goibibo, Agoda, Cleartrip, Zeno web/app, corporate booking page). | RSS-02 |
+| 4 | **RSS-02 new tab "Rates & distribution"** (10th tab): rate grid (occupancies, meal plans, extra bed, child rule, weekend uplift, rounding, season factors Summer/Monsoon/Winter/High peak, rack grid 4 types × 4 plans × SGL/DBL/TPL) and **Channel manager** card (provider, property ID, sync mode, switches, channel table incl. Booking.com, Expedia, MMT/Goibibo, Agoda, Cleartrip, Aviv web/app, corporate booking page). | RSS-02 |
 | 5 | **Sidebar**: new items *Expected Arrivals* (RS-26), *Room Allocation* (RS-25) after "Reservations", *Pick-up Performance* (RS-27) before "Reports" – on every page. | `tools/add-reservation-nav.py` (idempotent) |
 | 6 | **RS-25 Room Allocation** (new): list with the Innkey columns plus Arrival, Nights, Meal, Preferences, Allocation remarks, Last room, Advance, Source, Allocated by; filters work with CSS `:has()`; column switches; bottom action bar (enabled when a row is ticked); sheets: Allocate (room tiles by type, same-type vs upgrade), Swap, Un-allocate, Auto-allocate, Export (with filters). | `reservation/rs-25-room-allocation/` |
 | 7 | **RS-26 Expected Arrivals** (new): any date range, 21 bookings over 22–25 Oct, filters (day, status, room type, agent, class, allocation, meal, source), summary by room type/status, Print and Export pop-ups with filters. | `reservation/rs-26-expected-arrivals/` |
@@ -42,7 +42,7 @@ Helper scripts used this round are copied to `docs/change-round-2026-11-04-scrip
 - After adding/editing a listing table run `python tools/add-table-sort.py <page> [--refresh]` then `python tools/add-mobile-cards.py <page> [--refresh]`. Summary/total tables get `data-nosort`.
 - `field__suffix` has **no CSS** (a "%" after an input wraps below) – put the unit in the label instead.
 - New pages were cloned from the RS-24 shell (sidebar + top bar + help box) – new pages already link `responsive.css` and the theme scripts. Run `python tools/add-theme.py` and `python tools/add-responsive.py` anyway after adding pages.
-- Preview server: `.claude/launch.json` config `zeno-static-2` (port 5510) was used because 5501 was busy.
+- Preview server: `.claude/launch.json` config `aviv-static-2` (port 5510) was used because 5501 was busy.
 - Rate model used for all new grids: `rack(type, plan, occ) = (BAR_CP_single − 799) + 1500·(occ−1) + meal_pp(plan)·occ` with meal_pp EP 0 / CP 799 / MAP 1,899 / AP 2,849; BAR_CP_single GDLX 7,999 · PDLX 8,499 · DLXS 15,999 · PRMS 24,000; seasons Summer ×0.90 (1 Apr–30 Jun), Monsoon ×0.80 (1 Jul–30 Sep), Winter ×1.00 (1 Oct–20 Dec, 11 Jan–31 Mar), High peak ×1.35 (21 Dec–10 Jan). Account rate = rack × season × (1 − account discount %). This rack grid is a bit above the older "BAR ₹8,799 for 2 guests" figure on RS-05 – harmless demo data, but unify if the user complains.
 
 ## 3. Finished in the second session (same day)

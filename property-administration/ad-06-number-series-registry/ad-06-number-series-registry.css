@@ -2,6 +2,19 @@
 .ad-ed {
   display: none;
   gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: start;
+}
+
+.ad-ed > .ow-req__p,
+.ad-ed > .ad-ed__fmt {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.ad-ed__fmt {
+  font-size: 12.5px;
+  color: var(--ink-3, #6b7280);
 }
 
 #ad-ed:has(#e-s01:target) .ad-ed[data-s="s01"] {

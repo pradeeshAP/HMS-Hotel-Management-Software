@@ -1,18 +1,18 @@
 # Reservation Setup: where each field must have its place. Format: see tools/flow-verify.py
 # ---- RSS-02 Hotel Details
-RSS-02 | Hotel name | rs-11, fd-o01, fd-o02, fd-o03, fd-o05, fd-o16, ad-02 | t | The Zeno Kochi
+RSS-02 | Hotel name | rs-11, fd-o01, fd-o02, fd-o03, fd-o05, fd-o16, ad-02 | t | The Aviv Kochi
 RSS-02 | Street address | rs-11, fd-o01, fd-o02, fd-o03, fd-o05 | t | Bristow Road
 RSS-02 | GSTIN | fd-o02, fd-o03, fd-o04, txs-01, ad-02 | t | 32AACCE1226H1Z9
-RSS-02 | Hotel phone / email | rs-11, fd-o03, fd-o02 | t | \+91[ -]?\d|zenokochi\.example
-RSS-02 | Website | rs-11 | t | zenokochi\.example
+RSS-02 | Hotel phone / email | rs-11, fd-o03, fd-o02 | t | \+91[ -]?\d|avivkochi\.example
+RSS-02 | Website | rs-11 | t | avivkochi\.example
 RSS-02 | Legal entity / invoice legal name | fd-o03, txs-01, ad-02 | t | legal (entity|name)|Private Limited|Pvt\.? Ltd|Hotels? .*Ltd
 RSS-02 | Property code | ad-02 | t | property code
 RSS-02 | Total rooms | rs-01, fd-32, hk-01, rv-01 | t | \b92\b
 RSS-02 | Official classification | ad-02, rs-11 | t | classification|5 star|five.star
 RSS-02 | Owner / owning entity | ows-01, ad-02 | t | owner|owning
-RSS-02 | Accept Zeno Club members | rs-05, fd-31, rs-18 | t | Zeno Club
-RSS-02 | Nearest airport | rs-11, fd-30 | t | Cochin International|COK\b
-RSS-02 | Transfer time | fd-30, rs-11 | t | transfer time|\d+ ?min
+RSS-02 | Accept Aviv Club members | rs-05, fd-31, rs-18 | t | Aviv Club
+RSS-02 | Nearest airport | rs-11 | t | Cochin International|COK\b
+RSS-02 | Transfer time | rs-11 | t | transfer time|\d+ ?min
 RSS-02 | Arrival directions | rs-11, fd-o10 | t | direction|how to reach
 RSS-02 | Check-in time | rs-11, fd-03, fd-o01, rs-05 | t | 15:00|3:00 ?pm
 RSS-02 | Check-out time | rs-11, fd-14, fd-o01 | t | 12:00|12 noon
@@ -36,36 +36,36 @@ RSS-02 | Accessibility | rs-05, rs-18, rs-09 | t | accessib
 RSS-02 | Privacy notice | fd-o01, rs-18, rs-11 | t | privacy
 RSS-02 | Retention policy | sy-03 | t | retention
 RSS-02 | Start page option | cm-06, cm-07 | t | start page|welcome|default scene
-RSS-02 | Rate grid | rs-05, rss-08, rs-19 | t | single|SGL
+RSS-02 | Rate grid | rs-05, rss-08, sl-01 | t | single|SGL
 RSS-02 | Channel manager provider | in-0, rss-16, rs-23 | t | channel manager
 RSS-02 | Departments / outlets | rts-0, fds-08, rss-17 | t | Travancore Restaurant
 RSS-02 | Hotel contacts | fds-21, cm-04 | t | contact
 RSS-02 | Billing address | fd-o03, fd-o02 | t | Bristow Road
 RSS-02 | Tax rate changes use date of | rss-06 | t | date of the stay|stay night|effective
 # ---- RSS-03 Room Types
-RSS-03 | Room type code and name | rs-04, rs-05, rs-06, rs-07, rs-09, rs-11, rs-14, rs-17, rs-25, rs-26, rs-21, fd-02, fd-06, fd-07, hk-02, hk-03, rv-06 | t | GDLX|Garden Deluxe
+RSS-03 | Room type code and name | rs-04, rs-05, rs-06, rs-07, rs-09, rs-11, rs-14, rs-17, fd-40, rs-26, rs-21, fd-02, fd-06, fd-07, hk-02, hk-03, rv-06 | t | GDLX|Garden Deluxe
 RSS-03 | Base occupancy | rs-05, rss-08 | t | base occupancy|for 2 guests|double|DBL
 RSS-03 | Maximum occupancy | rs-05, rs-08, fd-03, fd-04 | t | max(imum)? (\d )?(occupancy|guests|adults)|up to \d (guests|adults)
 RSS-03 | Max adults / max children | rs-05 | t | max(imum)? (adults|children)|up to \d (adults|children)
-RSS-03 | Bed configuration | rs-05, rs-09, rs-25, fd-03 | t | \bking\b
+RSS-03 | Bed configuration | rs-05, rs-09, fd-40, fd-03 | t | \bking\b
 RSS-03 | Extra bed allowed | rs-05, rs-08, fd-03, hk-03 | t | extra bed
 RSS-03 | Views / features | rs-05, rs-09, fd-06 | t | garden view|pool view|\bview\b
 RSS-03 | Accessible type | rs-05, rs-09 | t | accessib
 RSS-03 | Connecting possible | rs-05, rs-09, fd-09 | t | connecting|adjoin
 RSS-03 | Minimum guests | rs-05 | t | minimum guests|at least 1 (guest|adult)
 # ---- RSS-04 Rooms
-RSS-04 | Room number | rs-09, rs-17, rs-25, fd-06, fd-03, fd-07, hk-02, hk-03, la-02, mb-02, ln-0, mt-02, rt-0 | t | \b[1-5]\d\d\b
-RSS-04 | Floor | rs-09, rs-25, fd-06, hk-02, hk-05 | fct | floor
-RSS-04 | View | rs-09, rs-25, fd-06, hk-03 | t | \bview\b|garden|pool
-RSS-04 | Bed | rs-09, rs-25, fd-06, hk-03 | t | \bbed\b|king|twin
+RSS-04 | Room number | rs-09, rs-17, fd-40, fd-06, fd-03, fd-07, hk-02, hk-03, la-02, mb-02, ln-0, mt-02, rt-0 | t | \b[1-5]\d\d\b
+RSS-04 | Floor | rs-09, fd-40, fd-06, hk-02, hk-05 | fct | floor
+RSS-04 | View | rs-09, fd-40, fd-06, hk-03 | t | \bview\b|garden|pool
+RSS-04 | Bed | rs-09, fd-40, fd-06, hk-03 | t | \bbed\b|king|twin
 RSS-04 | Connecting room | rs-09, fd-06, fd-09, hk-03 | t | connecting
 RSS-04 | Door lock ID | fd-03, fds-15, hk-03 | t | LK-\d|lock id|door lock
 RSS-04 | Readiness | hk-03, rs-09, fd-06 | t | readiness|inspection|ready
-RSS-04 | Features | rs-09, fd-06, hk-03, rs-25 | t | balcony|bathtub|feature|\bview\b
+RSS-04 | Features | rs-09, fd-06, hk-03, fd-40 | t | balcony|bathtub|feature|\bview\b
 RSS-04 | Default housekeeping state | hk-02, fds-02, hks-02 | t | clean|dirty|inspected
 RSS-04 | Out-of-order room + reason | rs-09, rs-17, fd-06, fd-32, hk-11, rs-21, mt-0 | t | out of order|OOO
 # ---- RSS-05 Meal Plans
-RSS-05 | Meal plan code and name | rs-04, rs-05, rs-07, rs-08, rs-14, rs-11, rs-25, rs-26, fd-02, fd-03, fd-07, fd-08, rv-06, rs-21 | t | \bCP\b|\bMAP\b
+RSS-05 | Meal plan code and name | rs-04, rs-05, rs-07, rs-08, rs-14, rs-11, fd-40, rs-26, fd-02, fd-03, fd-07, fd-08, rv-06, rs-21 | t | \bCP\b|\bMAP\b
 RSS-05 | Breakfast / lunch / dinner included | rs-05, rs-11, rt-0 | t | breakfast
 RSS-05 | Meal values (breakfast price) | rs-05, fds-08 | t | 799|meal value|BF\b
 RSS-05 | Kitchen counts by meal plan | rt-01, kt-0, fd-22 | t | breakfast count|meal plan|covers|\bcp\b
@@ -79,7 +79,7 @@ RSS-06 | Effective date | txs-0 | t | effective
 RSS-06 | Price basis (exclusive / inclusive) | rs-05, rs-04, rss-07, fd-o02 | t | exclusive|inclusive|plus GST|\+ ?GST|before GST|incl
 RSS-06 | Jurisdiction | rs-05, fd-o03, txs-0 | t | Kerala \(32\)|place of supply|32 ?[-–]
 # ---- RSS-07 Rate Plans
-RSS-07 | Rate plan code | rs-04, rs-05, rs-06, rs-07, rs-08, rs-11, rs-14, rs-19, rs-21, rs-23, rs-25, rs-26, fd-02, fd-03, fd-04, fd-07, rv-06, rss-08, rss-10, rss-16, rvs-0 | t | BAR-CP|BAR\b
+RSS-07 | Rate plan code | rs-04, rs-05, rs-06, rs-07, rs-08, rs-11, rs-14, sl-01, rs-21, rs-23, fd-40, rs-26, fd-02, fd-03, fd-04, fd-07, rv-06, rss-08, rss-10, rss-16, rvs-0 | t | BAR-CP|BAR\b
 RSS-07 | Rate plan type | rv-06 | t | best available|member|advance purchase
 RSS-07 | Extra adult / extra child charge | rs-05, rs-08, fd-03 | t | extra adult
 RSS-07 | Inclusions | rs-05, rs-04, rs-11 | t | inclusion|includes|included
@@ -96,7 +96,7 @@ RSS-07 | Package inclusions (daily Ayurveda) | rs-05, rs-24, rs-11 | t | Ayurved
 RSS-08 | Price by date, type, plan | rs-04, rs-05, rs-07, rs-08, rs-11, rv-06, fd-10, fd-04 | t | \d{1,2} ?oct|rate for each night|nightly|per night
 RSS-08 | Rate of each date when extending | fd-10 | t | rate of each date|rate for each|loaded rate|season|each night
 # ---- RSS-09 Seasons and special dates
-RSS-09 | Season name | rs-05, rs-19, rs-08, rs-04, rv-0, rss-08 | t | season
+RSS-09 | Season name | rs-05, sl-01, rs-08, rs-04, rv-0, rss-08 | t | season
 RSS-09 | Season price change | rss-08, rv-06 | t | season|\+35|peak
 RSS-09 | Special date name | rs-04, rss-08, rv-05 | t | Diwali|Christmas|New Year|Onam|event
 RSS-09 | Special date minimum stay | rs-05, rss-10 | t | min(imum)? stay
@@ -145,15 +145,15 @@ RSS-14 | Business date moves | fd-21 | t | business date
 RSS-14 | Day-use rooms | rs-05, fd-04, fd-08, hk-0 | t | day.use
 RSS-14 | Automatic pricing | rv-0, rss-26 | t | pricing rule|automatic pricing
 RSS-14 | Auto-group at 6th room | rs-05, rs-14 | t | group
-RSS-14 | Allocation rules (dirty, same floor, last room) | rs-25 | t | same floor|last room
+RSS-14 | Allocation rules (dirty, same floor, last room) | fd-40 | t | same floor|last room
 RSS-14 | Extension rules | rs-08, fd-10 | t | extend
 # ---- RSS-15 Sources etc
-RSS-15 | Source | rs-02, rs-03, rs-05, rs-06, rs-07, rs-21, rs-26, rs-25, fd-02, fd-04, rv-0, an-0 | fct | source
-RSS-15 | Segment | rs-05, rs-07, rs-21, rs-14, rs-19, fd-04, fd-07, rv-02, an-0 | fct | segment
+RSS-15 | Source | rs-02, rs-03, rs-05, rs-06, rs-07, rs-21, rs-26, fd-40, fd-02, fd-04, rv-0, an-0 | fct | source
+RSS-15 | Segment | rs-05, rs-07, rs-21, rs-14, sl-01, fd-04, fd-07, rv-02, an-0 | fct | segment
 RSS-15 | Channel | rs-06, rs-07, rs-21, rs-23, rs-27, rv-09, in-0 | fct | channel
-RSS-15 | Commission | rs-07, rs-19, rss-16, fn-0, ac-0 | t | commission
+RSS-15 | Commission | rs-07, sl-01, rss-16, fn-0, ac-0 | t | commission
 RSS-15 | Who collects the payment | rs-05, rs-07, rs-23, fd-08 | t | collect
-RSS-15 | Account type | rs-19, fn-02, rs-21 | t | account type|travel agent
+RSS-15 | Account type | sl-01, fn-02, rs-21 | t | account type|travel agent
 # ---- RSS-16 Mapping
 RSS-16 | Channel room / rate code | rs-23, in-0 | t | channel room|channel rate|mapping
 RSS-16 | Rate parity alert | rv-09 | t | parity
@@ -169,13 +169,13 @@ RSS-17 | Maximum per day | rs-24, rs-05 | t | max(imum)? per day|per day
 RSS-17 | Package | rs-05, rs-07 | t | package|retreat
 RSS-17 | Add-on GST | rs-05, fd-08 | t | gst
 # ---- RSS-18 Lists
-RSS-18 | VIP level | rs-05, rs-06, rs-07, rs-18, rs-25, rs-26, fd-02, fd-03, fd-07, hk-02, hk-23, rt-0, rs-21 | t | VIP
-RSS-18 | Preferences | rs-05, rs-18, rs-25, rs-09, hk-03, fd-03, hk-23 | t | preference
+RSS-18 | VIP level | rs-05, rs-06, rs-07, rs-18, fd-40, rs-26, fd-02, fd-03, fd-07, hk-02, hk-23, rt-0, rs-21 | t | VIP
+RSS-18 | Preferences | rs-05, rs-18, fd-40, rs-09, hk-03, fd-03, hk-23 | t | preference
 RSS-18 | Title | rs-02, rs-05, rs-18, fd-03, fd-04 | ft | title
 RSS-18 | Country + dial code | rs-02, rs-05, rs-18, fd-03, fd-04, fd-20 | f | country|nationality
 RSS-18 | Dial code | rs-05, rs-02, rs-18, fd-04 | t | \+91|dial code
-RSS-18 | State + GST code | rs-05, rs-19, fd-o03, fd-16, tx-0 | t | state|place of supply
-RSS-18 | Guest class | rs-25, rs-26, fd-02, rs-09, rs-21 | t | guest class|first timer
+RSS-18 | State + GST code | rs-05, sl-01, fd-o03, fd-16, tx-0 | t | state|place of supply
+RSS-18 | Guest class | fd-40, rs-26, fd-02, rs-09, rs-21 | t | guest class|first timer
 # ---- RSS-19 Requests
 RSS-19 | Special request | rs-05, rs-07, rs-24, fd-02, fd-03, hk-03, hk-23, rs-26 | t | special request|airport pickup|flowers
 RSS-19 | Department notified | rs-24, hk-23, fd-11 | t | department|housekeeping
@@ -184,7 +184,7 @@ RSS-20 | Cancellation reason | rs-12, rs-21 | ot | change of plans
 RSS-20 | No-show reason | rs-13 | ot | guest did not arrive
 RSS-20 | Discount reason | rs-05, rs-08, fd-07 | ot | loyal guest
 RSS-20 | Rate change reason | rs-05, rs-08, fd-07 | ot | rate correction
-RSS-20 | Upgrade reason | rs-09, rs-25 | ot | vip upgrade|room type oversold
+RSS-20 | Upgrade reason | rs-09, fd-40 | ot | vip upgrade|room type oversold
 RSS-20 | Lost enquiry reason | rs-02, rs-03 | ot | price too high
 RSS-20 | Refund reason | rs-10, rs-12 | ot | excess payment
 RSS-20 | Waiver reason | rs-12, rs-13 | ot | goodwill
@@ -208,7 +208,7 @@ RSS-21 | Group confirmation | rs-14 | t | group confirmation
 RSS-21 | Language | rs-11, fd-38 | ft | language|malayalam
 RSS-21 | Consent | rs-18 | t | consent
 # ---- RSS-22 Numbering
-RSS-22 | Booking number FK- | rs-06, rs-07, fd-02, fd-07 | t | FK-\d{5}
+RSS-22 | Booking number FK | rs-06, rs-07, fd-02, fd-07 | t | FK\d{5}
 RSS-22 | Enquiry number EQ- | rs-03, rs-02 | t | EQ-
 RSS-22 | Receipt number RC- | rs-10, fd-o16 | t | RC-
 RSS-22 | Group number GRP- | rs-14, rs-15 | t | GRP-\d
@@ -240,5 +240,13 @@ RSS-26 | Needs approval above | rv-0 | t | approv
 # ---- Pop-up forms added in the click round 2026-11-05 (options from setup)
 RSS-03 | Room type in the Add another room pop-up | rs-05 | t | GDLX · Garden Deluxe Room
 RSS-03 | Room type in the Add a row pop-up | rs-15 | t | GDLX · Garden Deluxe Room
-RSS-05 | Meal plan in the Add another room pop-up | rs-05 | t | CP · With breakfast
-RSS-15 | Account type added in setup is used on Corporate | rs-19 | t | account type
+RSS-05 | Meal plan in the Add another room pop-up | rs-05 | t | CP · Room with breakfast
+RSS-15 | Account type added in setup is used on Corporate | sl-01 | t | account type
+
+# ---- Client notes 26-28 Nov 2026 (round 2026-12-03)
+RSS-11 | Waitlist may take rooms when none are free + most rooms per night | rs-16 | t | no room is free|RSS-11
+RSS-14 | Rooms treated as a group (from) | rs-05, rs-14 | t | group
+RSS-20 | Closed enquiry reasons | rs-03, rs-02 | t | Closing reason|Guest cancelled the trip
+RSS-21 | Quote document (QUOTE-DOC): format, terms and conditions | rs-02, rs-03a | t | QUOTE-DOC|Terms &amp; conditions
+RSS-23 | Payment upon arrival | rs-05 | t | Payment upon arrival
+RSS-10 | Where restrictions apply (Aviv PMS only / OTAs through the Channel Manager) | rv-07 | t | Where these restrictions apply|Channel Manager

@@ -26,7 +26,7 @@ function pages(dir, rel = '') {
 const paths = pages(ROOT).filter(p => p !== '/' && !p.startsWith('/common/cm-06') && !p.startsWith('/common/cm-01') && !p.startsWith('/common/cm-02') && (!prefix || p.startsWith(prefix)));
 
 const PORT = 9500 + Math.floor(Math.random() * 90);
-const profile = (process.env.TEMP || '/tmp') + '/zeno-design-audit-' + PORT;
+const profile = (process.env.TEMP || '/tmp') + '/aviv-design-audit-' + PORT;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });
@@ -90,7 +90,7 @@ const worker = async queue => {
     await send('Page.navigate', { url: base + encodeURI(p) }, sessionId);
     await loaded; await sleep(350);
     // a page whose stylesheets did not arrive gives nonsense: reload it once, then report it
-    const styled = async () => (await send('Runtime.evaluate', { expression: "getComputedStyle(document.querySelector('.app__content')||document.body).boxSizing==='border-box' && !!document.querySelector('link[href*=\"zeno.css\"]')?.sheet", returnByValue: true }, sessionId)).result?.result?.value;
+    const styled = async () => (await send('Runtime.evaluate', { expression: "getComputedStyle(document.querySelector('.app__content')||document.body).boxSizing==='border-box' && !!document.querySelector('link[href*=\"aviv.css\"]')?.sheet", returnByValue: true }, sessionId)).result?.result?.value;
     if (!(await styled())) { await send('Page.reload', {}, sessionId); await sleep(4000); if (!(await styled())) { console.error('no styles', p); await send('Target.closeTarget', { targetId }); continue; } }
     const res = await Promise.race([send('Runtime.evaluate', { expression: MEASURE, returnByValue: true }, sessionId), sleep(45000).then(() => null)]);
     const v = res?.result?.result?.value;

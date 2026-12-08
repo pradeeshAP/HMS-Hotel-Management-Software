@@ -23,7 +23,7 @@ JOBS = [
     (["lost-and-found/lf-07*/*.html", "lost-and-found/lf-r03*/*.html", "lost-and-found-setup/lfs-02*/*.html"], r">\s*(Donate|Destroy)", ["Hand to police", "Give to finder", "Return to hotel stock", "Hand to embassy / consulate"]),
     (["tax-and-compliance/tx-07*/*.html"], r">\s*194C", ["194O", "194A"]),
     (["front-desk/fd-35*/*.html"], r"Credit card", ["Foreign currency cash", "Advance transfer"]),
-    (["front-desk/fd-02*/*.html"], r">\s*(Zeno Club )?Gold", ["Platinum"]),
+    (["front-desk/fd-02*/*.html"], r">\s*(Aviv Club )?Gold", ["Platinum"]),
     (["setup/rss-08*/*.html", "setup/rss-10*/*.html", "setup/rss-16*/*.html"], r">\s*BAR-CP[^<]*<.*BAR-EP", PLANS_ALL),
     (["laundry/la-06*/*.html"], r"Floor pantry F1", ["Uniform room", "Pool towel kiosk"]),
     (["stores-and-inventory/st-08*/*.html"], r">\s*nos\s*<", ["tray", "g", "ml", "bottle", "can", "pair", "roll", "sachet", "kit", "m", "dozen", "case"]),

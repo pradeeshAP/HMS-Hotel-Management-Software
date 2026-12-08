@@ -80,7 +80,7 @@ for i, (title, sub, tiles) in enumerate(GROUPS, 1):
 
 new_main = f'''<section class="hm-hero" data-code="CM-06-greeting">
             <div class="hm-hero__txt">
-              <span class="hm-hero__kicker">The Zeno Kochi · Bristow Road, Willingdon Island</span>
+              <span class="hm-hero__kicker">The Aviv Kochi · Bristow Road, Willingdon Island</span>
               <h1 class="hm-hero__t">Good morning, Anita</h1>
               <p class="hm-hero__s">Welcome back. Choose a section below to begin your day.</p>
               <div class="hm-hero__btns">

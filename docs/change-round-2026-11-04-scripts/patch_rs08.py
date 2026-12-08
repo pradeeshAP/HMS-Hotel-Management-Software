@@ -81,7 +81,7 @@ def strip_tags(s):
 
 
 def read_bookings(src):
-    starts = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="variant v-(FK-\d+)">', src)]
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="variant v-(FK\d+)">', src)]
     out = {}
     for i, (pos, fk) in enumerate(starts):
         block = src[pos: starts[i + 1][0] if i + 1 < len(starts) else len(src)]
@@ -380,7 +380,7 @@ def main():
         raise SystemExit("date picker sample is not complete")
 
     pat = re.compile(r'<div class="card">\s*<div class="s-empty">\s*This booking is <strong>In house</strong>, so it cannot be modified\.\s*</div>\s*</div>')
-    starts = [(x.start(), x.group(1)) for x in re.finditer(r'<div class="variant v-(FK-\d+)">', src8)]
+    starts = [(x.start(), x.group(1)) for x in re.finditer(r'<div class="variant v-(FK\d+)">', src8)]
     done = [0]
 
     def repl(mt):

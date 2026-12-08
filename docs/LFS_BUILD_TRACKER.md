@@ -36,7 +36,7 @@ None.
 
 ## Decisions
 
-- 2026-11-01 The GM approval PDFs name The Fern Kochi; the project keeps The Zeno Kochi. Retention values are those of the GM approval: perishable 24 h, medicines 72 h (guest contacted first – matches FD-23 LF-2026-0110 “3 days”), general 90 days, valuable 180 days.
+- 2026-11-01 The GM approval PDFs name The Fern Kochi; the project keeps The Aviv Kochi. Retention values are those of the GM approval: perishable 24 h, medicines 72 h (guest contacted first – matches FD-23 LF-2026-0110 “3 days”), general 90 days, valuable 180 days.
 - 2026-11-01 Passport / ID: the GM approval says “until handed to police / authority”; the retention field needs a number, so 30 days then Hand to police (or the embassy method added on LFS-04) – to confirm with the GM.
 - 2026-11-01 Cards / documents kept 90 days (as FD-23 “Documents – 90 days”), stored in the safe, destroyed with a witness.
 - 2026-11-01 FD-23 storage names map to LFS-03: “Front office safe” = Valuables safe, “Housekeeping store” = the store room bins by month, “Luggage room 1” = inactive (left luggage only, FDS-24).

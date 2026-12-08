@@ -1,0 +1,23 @@
+/* SDT-42 All Tabs Launcher – Data Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-42 .tx__bar { gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--tx-line); }
+.sdt-42 .tx__bar > .tx__tab { height: 40px; padding: 0 14px; border-radius: 10px; }
+.sdt-42 .tx__bar > .tx__tab:hover { background: var(--tx-soft); }
+.sdt-42 .tx__bar > .tx__r:checked + .tx__tab, .sdt-42 .tx__bar > .tx__alt { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--tx-acc) calc(var(--on, 0) * 100%), transparent); }
+.sdt-42 .tx__bar > .tx__r:checked + .tx__tab { color: var(--tx-acc-dk); background: color-mix(in srgb, var(--tx-acc) 7%, #fff); box-shadow: inset 0 -2px 0 var(--tx-acc); }
+.sdt-42 .tx__bar > .tx__alt { background: color-mix(in srgb, var(--tx-acc) calc(var(--on, 0) * 7%), #fff); }
+.sdt-42 .tx__bar > .tx__tab .tx__ic { color: var(--tx-acc); }
+.sdt-42 .tx__all { margin-left: auto; }
+.sdt-42 .tx__asum { height: 40px; padding: 0 14px; border-radius: 999px; background: var(--tx-deep); color: #fff !important; }
+.sdt-42 .tx__asum .icon { color: var(--tx-gold); }
+.sdt-42 .tx__asum b { background: rgb(255 255 255 / .15) !important; color: #fff !important; }
+.sdt-42 .tx__all[open] > .tx__asum { background: var(--tx-acc); }
+.sdt-42 .tx--n6 .tx__all:has(.tx__r:is([value="4"], [value="5"], [value="6"]):checked) > .tx__asum,
+.sdt-42 .tx--n11 .tx__all:has(.tx__r:is([value="5"], [value="6"], [value="7"], [value="8"], [value="9"], [value="10"], [value="11"]):checked) > .tx__asum { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tx-gold); }
+.sdt-42 .tx__grid { width: min(640px, 80vw); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-radius: 18px; }
+.sdt-42 .tx__cell { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 2px 10px; padding: 10px; border-radius: 12px; white-space: normal; }
+.sdt-42 .tx__cell .tx__ic { grid-row: 1 / 3; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tx-soft); color: var(--tx-acc); }
+.sdt-42 .tx__cell .tx__s { display: block; font-size: 11px; font-weight: 500; color: var(--tx-muted); }
+.sdt-42 .tx__cell .tx__t { color: var(--tx-ink); font-size: 13px; }
+.sdt-42 .tx__cell:hover { background: var(--tx-soft); }
+.sdt-42 .tx__r:checked + .tx__cell { background: color-mix(in srgb, var(--tx-acc) 9%, #fff); box-shadow: inset 0 0 0 1px var(--tx-acc); }
+.sdt-42 .tx__r:checked + .tx__cell .tx__ic { background: var(--tx-acc); color: #fff; }

@@ -132,94 +132,94 @@
 | All orders | button | `/laundry/la-02-guest-laundry-orders/` |
 | Production board | button | `/laundry/la-04-production-board/` |
 | New order | pop-up / tab / after-state | `#new` |
-| FK-10142 | link | `/front-desk/fd-08-guest-folio/#FK-10142` |
+| FK10142 | link | `/front-desk/fd-08-guest-folio/#FK10142` |
 | Add | pop-up / tab / after-state | `#o20261022-001` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-001` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-001` |
-| FK-10002 | link | `/front-desk/fd-08-guest-folio/#FK-10002` |
+| FK10002 | link | `/front-desk/fd-08-guest-folio/#FK10002` |
 | Add | pop-up / tab / after-state | `#o20261022-002` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-002` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-002` |
-| FK-10170 | link | `/front-desk/fd-08-guest-folio/#FK-10170` |
+| FK10170 | link | `/front-desk/fd-08-guest-folio/#FK10170` |
 | Add | pop-up / tab / after-state | `#o20261022-003` |
 | Count difference | pop-up / tab / after-state | `#la-p02` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-003` |
 | Cancel | pop-up / tab / after-state | `#la-cxl` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-003` |
-| FK-10027 | link | `/front-desk/fd-08-guest-folio/#FK-10027` |
+| FK10027 | link | `/front-desk/fd-08-guest-folio/#FK10027` |
 | Add | pop-up / tab / after-state | `#o20261022-004` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-004` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-004` |
-| FK-10031 | link | `/front-desk/fd-08-guest-folio/#FK-10031` |
+| FK10031 | link | `/front-desk/fd-08-guest-folio/#FK10031` |
 | Add | pop-up / tab / after-state | `#o20261022-005` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-005` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-005` |
-| FK-10165 | link | `/front-desk/fd-08-guest-folio/#FK-10165` |
+| FK10165 | link | `/front-desk/fd-08-guest-folio/#FK10165` |
 | Add | pop-up / tab / after-state | `#o20261022-006` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-006` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-006` |
-| FK-10033 | link | `/front-desk/fd-08-guest-folio/#FK-10033` |
+| FK10033 | link | `/front-desk/fd-08-guest-folio/#FK10033` |
 | Add | pop-up / tab / after-state | `#o20261022-007` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-007` |
 | Deliver | pop-up / tab / after-state | `#p04-o20261022-007` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-007` |
-| FK-10109 | link | `/front-desk/fd-08-guest-folio/#FK-10109` |
-| FK-10082 | link | `/front-desk/fd-08-guest-folio/#FK-10082` |
+| FK10109 | link | `/front-desk/fd-08-guest-folio/#FK10109` |
+| FK10082 | link | `/front-desk/fd-08-guest-folio/#FK10082` |
 | Add | pop-up / tab / after-state | `#o20261022-009` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-009` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-009` |
-| FK-10048 | link | `/front-desk/fd-08-guest-folio/#FK-10048` |
+| FK10048 | link | `/front-desk/fd-08-guest-folio/#FK10048` |
 | Add | pop-up / tab / after-state | `#o20261022-010` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-010` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-010` |
-| FK-10193 | link | `/front-desk/fd-08-guest-folio/#FK-10193` |
+| FK10193 | link | `/front-desk/fd-08-guest-folio/#FK10193` |
 | Add | pop-up / tab / after-state | `#o20261022-011` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261022-011` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261022-011` |
-| FK-10159 | link | `/front-desk/fd-08-guest-folio/#FK-10159` |
-| FK-10106 | link | `/front-desk/fd-08-guest-folio/#FK-10106` |
-| FK-10143 | link | `/front-desk/fd-08-guest-folio/#FK-10143` |
+| FK10159 | link | `/front-desk/fd-08-guest-folio/#FK10159` |
+| FK10106 | link | `/front-desk/fd-08-guest-folio/#FK10106` |
+| FK10143 | link | `/front-desk/fd-08-guest-folio/#FK10143` |
 | Add | pop-up / tab / after-state | `#o20261021-005` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261021-005` |
 | Deliver | pop-up / tab / after-state | `#p04-o20261021-005` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261021-005` |
-| FK-10200 | link | `/front-desk/fd-08-guest-folio/#FK-10200` |
+| FK10200 | link | `/front-desk/fd-08-guest-folio/#FK10200` |
 | Add | pop-up / tab / after-state | `#o20261021-007` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261021-007` |
 | Deliver | pop-up / tab / after-state | `#p04-o20261021-007` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261021-007` |
-| FK-10161 | link | `/front-desk/fd-08-guest-folio/#FK-10161` |
+| FK10161 | link | `/front-desk/fd-08-guest-folio/#FK10161` |
 | Add | pop-up / tab / after-state | `#o20261021-010` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261021-010` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261021-010` |
-| FK-10029 | link | `/front-desk/fd-08-guest-folio/#FK-10029` |
+| FK10029 | link | `/front-desk/fd-08-guest-folio/#FK10029` |
 | Add | pop-up / tab / after-state | `#o20261021-012` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261021-012` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261021-012` |
-| FK-10047 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10047 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Add | pop-up / tab / after-state | `#o20261021-006` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261021-006` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261021-006` |
-| FK-10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Add | pop-up / tab / after-state | `#o20261020-014` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261020-014` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261020-014` |
 | Add | pop-up / tab / after-state | `#o20261020-004` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261020-004` |
-| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK-10002` |
+| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK10002` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261020-004` |
 | Add | pop-up / tab / after-state | `#o20261019-011` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261019-011` |
-| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK-10031` |
+| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK10031` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261019-011` |
-| FK-10097 | link | `/front-desk/fd-08-guest-folio/#FK-10097` |
+| FK10097 | link | `/front-desk/fd-08-guest-folio/#FK10097` |
 | Add | pop-up / tab / after-state | `#o20261018-006` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261018-006` |
-| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK-10097` |
+| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK10097` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261018-006` |
 | Add | pop-up / tab / after-state | `#o20261017-009` |
 | Mark damage | pop-up / tab / after-state | `#p03-o20261017-009` |
-| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK-10048` |
+| Cancel | button | `/front-desk/fd-08-guest-folio/#FD-P11-FK10048` |
 | Print bill | button | `/laundry/la-o01-laundry-bill-voucher/#o20261017-009` |
 | Take photo | pop-up / tab / after-state | `#new` |
 | Cancel | button | `/laundry/la-02-guest-laundry-orders/` |
@@ -354,27 +354,27 @@
 | Delivered – not billed 2 | pop-up / tab / after-state | `#la-05-2` |
 | Late charges 2 | pop-up / tab / after-state | `#la-05-3` |
 | LDY-20261022-007 | link | `/laundry/la-03-guest-laundry-order/#o20261022-007` |
-| FK-10033 | link | `/front-desk/fd-08-guest-folio/#FK-10033` |
+| FK10033 | link | `/front-desk/fd-08-guest-folio/#FK10033` |
 | Deliver | button | `/laundry/la-03-guest-laundry-order/#p04-o20261022-007` |
 | LDY-20261021-005 | link | `/laundry/la-03-guest-laundry-order/#o20261021-005` |
-| FK-10143 | link | `/front-desk/fd-08-guest-folio/#FK-10143` |
+| FK10143 | link | `/front-desk/fd-08-guest-folio/#FK10143` |
 | Deliver | button | `/laundry/la-03-guest-laundry-order/#p04-o20261021-005` |
 | LDY-20261021-007 | link | `/laundry/la-03-guest-laundry-order/#o20261021-007` |
-| FK-10200 | link | `/front-desk/fd-08-guest-folio/#FK-10200` |
+| FK10200 | link | `/front-desk/fd-08-guest-folio/#FK10200` |
 | Deliver | button | `/laundry/la-03-guest-laundry-order/#p04-o20261021-007` |
 | LDY-20261021-010 | link | `/laundry/la-03-guest-laundry-order/#o20261021-010` |
-| FK-10161 | link | `/front-desk/fd-08-guest-folio/#FK-10161` |
+| FK10161 | link | `/front-desk/fd-08-guest-folio/#FK10161` |
 | Open | button | `/laundry/la-03-guest-laundry-order/#o20261021-010` |
 | LDY-20261021-012 | link | `/laundry/la-03-guest-laundry-order/#o20261021-012` |
-| FK-10029 | link | `/front-desk/fd-08-guest-folio/#FK-10029` |
+| FK10029 | link | `/front-desk/fd-08-guest-folio/#FK10029` |
 | Approval | button | `/reservation/rs-20-approvals/` |
 | LDY-20261021-006 | link | `/laundry/la-03-guest-laundry-order/#o20261021-006` |
-| FK-10047 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10047 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Post to the closed folio (FD-P09, permission) | link | `/front-desk/fd-08-guest-folio/#FD-P09` |
 | Charge the company account | link | `/front-desk/fd-17-company-billing-city-ledger-transfer/` |
 | Write off (FOM approval) | pop-up / tab / after-state | `#wo-o20261021-006` |
 | LDY-20261020-014 | link | `/laundry/la-03-guest-laundry-order/#o20261020-014` |
-| FK-10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
+| FK10018 | link | `/front-desk/fd-34-folio-history-tracking/` |
 | Write off (FOM approval) | pop-up / tab / after-state | `#wo-o20261020-014` |
 | Close without saving | close / back | `#main` |
 | ← Back | close / back | `#main` |

@@ -28,7 +28,7 @@ function pages(dir, rel = '') {
 const paths = pages(ROOT).filter(p => p !== '/' && !p.startsWith('/common/cm-01') && !p.startsWith('/common/cm-02') && !p.startsWith('/setup/rss-01'));
 
 const PORT = W <= 760 ? 9338 : 9337;
-const profile = (process.env.TEMP || '/tmp') + '/zeno-layout-audit-' + W;
+const profile = (process.env.TEMP || '/tmp') + '/aviv-layout-audit-' + W;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });

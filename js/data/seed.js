@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Demo data for The Zeno Kochi – generated with a seeded random generator, so it is identical every time.
+ * Demo data for The Aviv Kochi – generated with a seeded random generator, so it is identical every time.
  * Built in layers (js/data/seed/): setup masters → people → guests and accounts → bookings → extras (enquiries, approvals, channels).
  * Business date = the computer's date when the data is created (change it in dev-tools/dev-panel).
  */
@@ -32,7 +32,7 @@ export function buildSeed(today = realToday()) {
   /* ── room status (clean / dirty / occupied / out of order) ── */
   const rooms = /** @type {any[]} */ (M.rooms);
   const occupiedNow = new Set(B.reservationRooms.filter((l) => { const r = B.reservations.find((x) => x.id === l.reservationId); return r?.status === "checked-in" && l.roomId; }).map((l) => l.roomId));
-  const rng = createRandom("zeno-room-status-v1");
+  const rng = createRandom("aviv-room-status-v1");
   for (const r of rooms) {
     if (r.status === "out-of-order") continue;
     r.status = occupiedNow.has(r.id) ? "occupied" : "ready";
@@ -47,7 +47,7 @@ export function buildSeed(today = realToday()) {
     s.stays++; s.nights += r.nights; if (r.departure > s.last) s.last = r.departure;
     stayStats.set(r.guestId, s);
   }
-  const histRng = createRandom("zeno-guest-history-v1");
+  const histRng = createRandom("aviv-guest-history-v1");
   for (const g of guests) {
     const prior = histRng.weighted([[0, 45], [1, 25], [2, 14], [3, 8], [5, 5], [8, 3]]);
     const s = stayStats.get(g.id);

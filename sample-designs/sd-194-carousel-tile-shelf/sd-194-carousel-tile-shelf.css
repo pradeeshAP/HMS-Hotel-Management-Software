@@ -1,0 +1,35 @@
+/* SD-194 Tile Shelf – Carousel layout (Sample Designs). Project fonts only. */
+.sd-194 { --sd-ink: var(--deep); --sd-ink-2: var(--deep); --sd-muted: #7d7690; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-accent: color-mix(in srgb, var(--em-600) 65%, #fff); --sd-accent-dk: color-mix(in srgb, var(--em-600) 65%, #fff); --sd-bg: transparent; --sd-surface: transparent; --sd-on: #fff; --sd-field: transparent; --sd-fh: 34px; --sd-gap: 8px; --sd-fr: 12px; --pf-bg: #fff; --pf-sh: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); color: var(--deep);  }
+.sd-194 .sd-btn { border-radius: 999px; height: 42px; padding: 0 20px; background: #fff; border: 0; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); transition: transform 160ms, box-shadow 160ms; }
+.sd-194 .sd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 8%, transparent), 0 0 0 0 transparent; }
+.sd-194 .sd-btn--primary { background: linear-gradient(135deg, color-mix(in srgb, var(--em-600) 65%, #fff), color-mix(in srgb, color-mix(in srgb, var(--em-600) 65%, #fff) 62%, var(--deep))); color: #fff; box-shadow: 0 0 0 0 transparent, inset 0 1px 0 rgb(255 255 255 / .25); }
+.sd-194 .sd-ready { background: #fff; border: 0; color: #7d7690; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); }
+.sd-194 :is(input, select, textarea) { color: var(--deep); } 
+.sd-194 .sd-seg__opts span { height: 36px; border: 0; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-194 .sd-seg__opts input:checked + span { background: linear-gradient(135deg, color-mix(in srgb, var(--em-600) 65%, #fff), color-mix(in srgb, color-mix(in srgb, var(--em-600) 65%, #fff) 62%, var(--deep))); color: #fff; font-weight: 700; box-shadow: 0 0 0 0 transparent; }
+.sd-194 .sd-room { border: 0; border-radius: 16px; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-194 .sd-room:has(input:checked) { background: #fff; border: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--em-600) 65%, #fff); } .sd-194 .sd-room__left b { color: var(--deep); }
+.sd-194 .sd-roomtools .sd-btn { height: 34px; padding: 0 12px; color: color-mix(in srgb, var(--em-600) 65%, #fff); box-shadow: none; background: transparent; }
+.sd-194 :is(input:not(.sd-r), select, textarea) { border: 0; background-color: var(--pf-bg); border-radius: 12px; box-shadow: var(--pf-sh); height: max(var(--sd-fh), 48px); padding: 19px 12px 4px; }
+.sd-194 :is(input:not(.sd-r), select, textarea):hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sd-accent) 35%, transparent); }
+.sd-194 :is(input:not(.sd-r), select, textarea):focus { box-shadow: 0 0 0 1.5px var(--sd-accent), 0 0 0 6px rgb(var(--gold-rgb, 200 169 106) / .28); }
+.sd-194 textarea { height: auto; padding-top: 24px; }
+.sd-194 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+.sd-194 .sd-f:not(.sd-seg) > .sd-l { position: absolute; left: 13px; top: 15px; z-index: 1; font-size: 13px; font-weight: 500; color: var(--sd-muted); pointer-events: none; transition: all 160ms ease-out; }
+.sd-194 .sd-f--notes > .sd-l { top: 14px; }
+.sd-194 .sd-f:is(:focus-within, :has(select), :has(input[type=date]), :has(input[type=number]), :has(input:not(:placeholder-shown)), :has(textarea:not(:placeholder-shown))) > .sd-l { top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sd-accent); }
+
+.sd-194 .rm { display: grid; gap: 8px; } .sd-194 .rm-r { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 16px; cursor: pointer; border-radius: 16px; background: var(--pf-bg); box-shadow: var(--pf-sh); transition: transform 160ms, box-shadow 160ms; } .sd-194 .rm-r:hover { transform: translateY(-1px); }
+.sd-194 .rm-r b { letter-spacing: .08em; } .sd-194 .rm-n { display: grid; line-height: 1.2; } .sd-194 .rm-n small { font-size: 11.5px; color: var(--sd-muted); } .sd-194 .rm-l { flex: 1; } .sd-194 .rm-r strong { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--sd-accent) 10%, transparent); font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; }
+.sd-194 .rm-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sd-line); } .sd-194 .rm-r:has(input:checked) { box-shadow: 0 0 0 2px var(--sd-accent); } .sd-194 .rm-r:has(input:checked) .rm-dot { border-color: var(--sd-accent); background: radial-gradient(circle, var(--sd-accent) 42%, transparent 46%); }
+
+.sd-194 .sd-room { padding: 8px 12px; gap: 10px; } .sd-194 .sd-rooms { gap: 6px; } .sd-194 h2 { font-family: var(--font-display); font-weight: 600; }
+.sd-194 .trk { scroll-snap-type: x mandatory; scroll-behavior: smooth; overflow-x: auto; } .sd-194 .trk > * { scroll-snap-align: start; }
+.sd-194 .grow { flex: 1; } .sd-194 .bd { flex: 1; display: flex; flex-direction: column; } .sd-194 .bd > .sd-grid { flex: 1; align-content: space-between; } .sd-194 .bd .sd-f--notes, .sd-194 .bd textarea { flex: 1; height: 100%; } .sd-194 .bd .sd-rooms { flex: 1; grid-auto-rows: 1fr; }
+
+.sd-194 .hd { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; } .sd-194 .hd > div { flex: 1; } .sd-194 .hd h1 { font-family: var(--font-display); font-size: 28px; letter-spacing: -.02em; } .sd-194 .hd p { color: var(--sd-muted); font-size: 13px; } .sd-194 .hd b { font-family: var(--font-display); font-size: 26px; }
+.sd-194 .trk { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 270px; gap: 14px; padding: 4px 4px 16px; } .sd-194 .tl { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; border: 1px solid var(--sd-line); border-radius: 22px; transition: box-shadow 180ms; } .sd-194 .tl:hover { box-shadow: 0 0 0 1.5px var(--sd-accent); } .sd-194 .tl h2 { font-size: 15px; } .sd-194 .tl .sd-grid { gap: 8px; } .sd-194 .wide { grid-column: span 2; grid-row: span 2; } .sd-194 .wide .sd-rooms { flex: 1; grid-auto-rows: 1fr; } .sd-194 .tl .sd-f--notes { flex: 1; } .sd-194 .tl textarea { height: 100%; min-height: 80px; }
+/* premium layer */
+.sd-194 .tl { border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-194 { position: relative; padding: 22px; border-radius: 34px; background: radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--em-600) 62%, #fff) 14%, transparent), transparent 62%), radial-gradient(700px 400px at 0% 90%, color-mix(in srgb, color-mix(in srgb, var(--em-600) 62%, #fff) 9%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--em-600) 3%, #fff), color-mix(in srgb, var(--em-600) 6%, #fff)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); }
+.sd-194 h1, .sd-194 h2 { letter-spacing: -.02em; }
+.sd-194 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

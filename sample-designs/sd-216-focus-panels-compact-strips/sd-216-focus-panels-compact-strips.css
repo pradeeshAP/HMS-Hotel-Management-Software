@@ -1,0 +1,22 @@
+/* SD-216 Compact Strips – Focus panels layout (Sample Designs). Project fonts only. */
+.sd-216 { --sd-ink: #10241f; --sd-ink-2: #10241f; --sd-muted: #6a7f77; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-accent: #0f6b54; --sd-accent-dk: #0f6b54; --sd-bg: transparent; --sd-surface: transparent; --sd-on: #fff; --sd-field: transparent; --sd-fh: 32px; --sd-gap: 6px; --sd-fr: 12px; --pf-bg: #fff; --pf-sh: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); color: #10241f;  }
+.sd-216 .sd-btn { border-radius: 12px; height: 42px; padding: 0 20px; background: #fff; border: 0; color: #10241f; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); transition: transform 160ms, box-shadow 160ms; }
+.sd-216 .sd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 8%, transparent), 0 0 0 0 transparent; }
+.sd-216 .sd-btn--primary { background: linear-gradient(135deg, #0f6b54, color-mix(in srgb, #0f6b54 62%, var(--deep))); color: #fff; box-shadow: 0 0 0 0 transparent, inset 0 1px 0 rgb(255 255 255 / .25); }
+.sd-216 .sd-ready { background: #fff; border: 0; color: #6a7f77; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); }
+.sd-216 :is(input, select, textarea) { color: #10241f; } 
+.sd-216 .sd-seg__opts span { height: 36px; border: 0; background: #fff; color: #10241f; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-216 .sd-seg__opts input:checked + span { background: linear-gradient(135deg, #0f6b54, color-mix(in srgb, #0f6b54 62%, var(--deep))); color: #fff; font-weight: 700; box-shadow: 0 0 0 0 transparent; }
+.sd-216 .sd-room { border: 0; border-radius: 16px; background: #fff; color: #10241f; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-216 .sd-room:has(input:checked) { background: #fff; border: 0; box-shadow: 0 0 0 2px #0f6b54; } .sd-216 .sd-room__left b { color: #10241f; }
+.sd-216 .sd-roomtools .sd-btn { height: 34px; padding: 0 12px; color: #0f6b54; box-shadow: none; background: transparent; }
+.sd-216 :is(input:not(.sd-r), select, textarea) { border: 0; background-color: var(--pf-bg); border-radius: 12px; box-shadow: var(--pf-sh);  }
+.sd-216 :is(input:not(.sd-r), select, textarea):hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sd-accent) 35%, transparent); }
+.sd-216 :is(input:not(.sd-r), select, textarea):focus { box-shadow: 0 0 0 1.5px var(--sd-accent), 0 0 0 6px rgb(var(--gold-rgb, 200 169 106) / .28); }
+
+.sd-216 .sd-room { padding: 8px 12px; gap: 10px; } .sd-216 .sd-rooms { gap: 6px; } .sd-216 h2 { font-family: var(--font-display); font-weight: 600; }
+.sd-216 .p { transition: opacity 240ms, box-shadow 240ms; } .sd-216 .fp:has(.p:focus-within) .p:not(:focus-within) { opacity: .42; } .sd-216 .bd .sd-f--notes, .sd-216 .bd textarea { flex: 1; height: 100%; min-height: 70px; }
+
+.sd-216 { --sd-lw: 100px; } .sd-216 .top { display: flex; align-items: center; gap: 12px; justify-content: flex-end; padding-bottom: 8px; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--sd-gold, #c8a96a), rgb(200 169 106 / 0)) 1; } .sd-216 .top b { flex: 1; font-family: var(--font-display); font-size: 26px; } .sd-216 .p { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--sd-line); } .sd-216 .p header { display: flex; align-items: flex-start; gap: 10px; } .sd-216 .p header b { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--sd-ink); } .sd-216 h2 { font-size: 20px; } .sd-216 .sd-grid { column-gap: 30px; } .sd-216 .sd-l { font-size: 12px; font-weight: 600; } .sd-216 .sd-room { padding: 6px 10px; } .sd-216 textarea { min-height: 56px; }
+/* premium layer */
+.sd-216 section.p { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-216 { position: relative; padding: 22px; border-radius: 34px; background: radial-gradient(900px 420px at 0% 0%, color-mix(in srgb, color-mix(in srgb, var(--deep) 83%, #fff) 16%, transparent), transparent 62%), radial-gradient(700px 380px at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--em-600) 62%, #fff) 12%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--br-500) 5%, #fff), #e8f3f1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); }
+.sd-216 h1, .sd-216 h2 { letter-spacing: -.02em; }

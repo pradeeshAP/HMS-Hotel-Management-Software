@@ -257,3 +257,11 @@ body:has(#ap-v3031:target) #t-ap-v3031 {
     padding: 14px;
   }
 }
+
+.vn-fa, .vn-b2 { display: none; }
+.vn-row:has(.pm--fa:target) .vn-fa { display: inline-flex; }
+.vn-row:has(.pm--fa:target) .vn-fa.fd-sub { display: block; }
+.vn-row:has(.pm--fa:target) .vn-b2 { display: inline-flex; }
+.vn-row:has(.pm--fa:target) :is(.vn-now, .vn-b1) { display: none; }
+.vn-row:has(.pm--ap:target) .vn-fa { display: none; }
+.vn5-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }

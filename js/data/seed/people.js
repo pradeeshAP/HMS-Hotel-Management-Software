@@ -38,13 +38,13 @@ export function buildPeople(today) {
     { id: "role-rm", name: "Reservation Manager", description: "Runs the reservation desk; approves within limits.", permissions: ["RS-*", "RSS-*.view", "CM-*"], isSystem: false },
     { id: "role-ra", name: "Reservation Agent", description: "Takes and changes bookings; asks for approval above limits.", permissions: ["RS-*.view", "RS-0[1-9].create", "RS-0[1-9].edit", "RS-1[0-9].create", "RS-1[0-9].edit", "RS-05.give-discount", "RSS-04.view", "RSS-08.view", "CM-*"], isSystem: false },
     { id: "role-rev", name: "Revenue Manager", description: "Owns rates, restrictions and inventory.", permissions: ["RSS-07", "RSS-08", "RSS-09", "RSS-10", "RSS-11", "RSS-26", "RSS-*.view", "RS-*.view", "RS-05.override-rate", "RS-05.give-discount", "RS-20.view", "RS-20.approve", "CM-*"], isSystem: false },
-    { id: "role-sm", name: "Sales Manager", description: "Enquiries, groups and company accounts.", permissions: ["RS-02", "RS-03", "RS-04", "RS-05", "RS-14", "RS-15", "RS-16", "RS-18", "RS-19", "RS-21", "RS-*.view", "RS-05.give-discount", "RSS-*.view", "CM-*"], isSystem: false },
-    { id: "role-acc", name: "Accounts", description: "Payments, refunds and company credit.", permissions: ["RS-10", "RS-19", "RS-21", "RS-*.view", "RS-10.refund", "RS-10.void", "RSS-06.view", "RSS-23.view", "CM-*"], isSystem: false },
+    { id: "role-sm", name: "Sales Manager", description: "Enquiries, groups and company accounts.", permissions: ["RS-02", "RS-03", "RS-04", "RS-05", "RS-14", "RS-15", "RS-16", "RS-18", "SL-01", "RS-21", "RS-*.view", "RS-05.give-discount", "RSS-*.view", "CM-*"], isSystem: false },
+    { id: "role-acc", name: "Accounts", description: "Payments, refunds and company credit.", permissions: ["RS-10", "SL-01", "RS-21", "RS-*.view", "RS-10.refund", "RS-10.void", "RSS-06.view", "RSS-23.view", "CM-*"], isSystem: false },
   ];
 
   /** @type {(id: string, name: string, roleId: string, phone: string, mfa?: "otp" | "pin", daysAgo?: number) => import("../../domain/models.js").User} */
   const user = (id, name, roleId, phone, mfa = "otp", daysAgo = 400) => ({
-    id, name, email: `${name.toLowerCase().replace(/[^a-z ]/g, "").replace(/ +/g, ".")}@zenokochi.example`, phone, roleId, propertyIds: [PROPERTY_ID], mfaMethod: mfa, locked: false,
+    id, name, email: `${name.toLowerCase().replace(/[^a-z ]/g, "").replace(/ +/g, ".")}@avivkochi.example`, phone, roleId, propertyIds: [PROPERTY_ID], mfaMethod: mfa, locked: false,
     lastLoginAt: at(today, 9, 5), createdAt: at(addDays(today, -daysAgo), 10, 0), active: true,
   });
   const users = [
@@ -60,7 +60,7 @@ export function buildPeople(today) {
     user("u-admin", "System Admin", "role-admin", "+91 9847011010", "otp", 600),
   ];
   // the user written into audit entries made by channels and background jobs (cannot sign in)
-  const system = { ...user("u-system", "Zeno PMS (automatic)", "role-admin", "+91 9847011011"), email: "system@zenokochi.example" };
+  const system = { ...user("u-system", "Aviv PMS (automatic)", "role-admin", "+91 9847011011"), email: "system@avivkochi.example" };
   delete (/** @type {any} */ (system)).lastLoginAt;
   system.active = false;
   users.push(system);

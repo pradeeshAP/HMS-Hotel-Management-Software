@@ -1,0 +1,29 @@
+# Reservation Setup -> Reservation, strict rules written in the audit of 2026-11-19. Format: see tools/flow-verify.py
+RSS-14 | Warn the owner before release (hours) | rs-05, rs-07 | t | owner is warned 12 hours
+RSS-14 | Who can extend a hold, extensions allowed, reason | rs-07 | t | Extend the hold
+RSS-14 | Discount the user may give on an extension | rs-08 | t | Discount you may give on the extra nights
+RSS-14 | Block the extension when no room of the type is free | rs-08 | t | extension is not blocked
+RSS-14 | Allocation rules (days ahead, dirty, same floor, last room, changeable until) | rs-09 | t | changeable until check-in
+RSS-14 | Require a partner reference for an OTA booking typed by hand | rs-05 | t | cannot be saved without it
+RSS-14 | Extra beds per room (max) | rs-05 | t | At most 1 extra bed
+RSS-14 | Release after: 24 / 48 / 72 / 96 hours / 7 days | rs-05 | o | 7 days
+RSS-02 | Tax rounding and tax-rate date | rs-07 | t | Tax rounding · rate date
+RSS-23 | Reference needed per payment mode | rs-10 | t | Needed for every mode except Cash
+RSS-23 | Payment link valid for | rs-10 | f | Link valid for
+RSS-23 | Payment mode names | rs-05, rs-10, rs-14 | o | Credit / debit card
+RSS-23 | Payment mode names (bank transfer) | rs-05, rs-10, rs-14 | o | Bank transfer \(NEFT / RTGS\)
+RSS-03 | Description, size, beds, amenities, base occupancy | rs-05 | t | 30 m² · King / Twin
+RSS-03 | Minimum guests | rs-05 | t | at least 1 guest
+RSS-07 | Extra adult / extra child charge | rs-05 | t | extra adult charge
+RSS-07 | Audience, booking window, minimum stay of a rate plan | rs-05 | t | Audience, booking window
+RSS-07 | Rate plan names | rs-05, rs-14, rs-23 | o | Best available rate – with breakfast
+RSS-05 | Meal plan names | rs-02, rs-05, rs-14 | o | CP · Room with breakfast
+RSS-11 | Hold an offered waitlist room | rs-16 | o | 6 hours
+RSS-12 | Cancellation policy names | rs-05, rs-14 | o | Standard – free until 72 hours
+RSS-13 | Guarantee types | rs-05, rs-14 | o | OTA prepaid
+RSS-17 | Departments of a special request (RSS-19) | rs-05, rs-14, rs-18 | o | Engineering
+RSS-18 | Guest alerts | rs-05, rs-14 | o | Prefers quiet room
+RSS-18 | Guest classes | rs-09, rs-26 | o | Aviv Club Platinum
+RSS-20 | Group types | rs-02, rs-05, rs-14 | o | Corporate training or retreat
+RSS-20 | Penalty waiver and other approval actions | rs-20 | o | Penalty waiver
+RSS-24 | Users and roles (names) | rs-28 | t | Meera Prem

@@ -1,0 +1,42 @@
+/* SD-52 Boarding Pass – Hero header layout (Sample Designs). Project fonts only. */
+.sd-52 { --sd-fh: 44px; --sd-line: #dde1e6; }
+.sd-52 .bp { display: grid; gap: 22px; }
+.sd-52 .bp-pass { display: grid; grid-template-columns: 1fr 190px; border-radius: 18px; overflow: hidden; color: #fff;  }
+.sd-52 .bp-main { padding: 14px 22px; background: linear-gradient(120deg, var(--em-800), var(--em-600)); }
+.sd-52 .bp-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; opacity: .9; }
+.sd-52 .bp-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sd-gold); }
+.sd-52 .bp-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin: 10px 0; }
+.sd-52 .bp-route small, .sd-52 .bp-meta small, .sd-52 .bp-stub small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.sd-52 .bp-route b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
+.sd-52 .bp-route span { font-size: 11.5px; opacity: .7; }
+.sd-52 .bp-r { text-align: right; }
+.sd-52 .bp-path { position: relative; display: flex; align-items: center; gap: 10px; color: var(--sd-gold); }
+.sd-52 .bp-path i { flex: 1; height: 0; border-top: 2px dashed rgb(255 255 255 / .4); }
+.sd-52 .bp-path em { position: absolute; left: 50%; top: 20px; translate: -50%; font-style: normal; font-size: 11px; color: #fff; opacity: .7; }
+.sd-52 .bp-meta { justify-content: flex-start; gap: 34px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .15); }
+.sd-52 .bp-meta b { font-size: 14px; }
+.sd-52 .bp-stub { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 14px 20px; background: var(--deep, var(--deep));
+  background-image: radial-gradient(circle at 0 8px, transparent 7px, var(--deep, var(--deep)) 8px); background-size: 100% 22px; background-position: -1px 0; }
+.sd-52 .bp-stub b { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--sd-gold); font-variant-numeric: tabular-nums; }
+.sd-52 .bp-stub span { font-size: 12px; opacity: .7; }
+.sd-52 .bp-code { margin-top: 8px; padding: 4px; border: 1px dashed rgb(255 255 255 / .3); border-radius: 8px; text-align: center; letter-spacing: .3em; }
+.sd-52 .bp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.sd-52 .bp-form section, .sd-52 .bp-fares-w { padding: 24px; border-radius: 22px; background: #fff; border: 1px solid color-mix(in srgb, var(--em-600) 11%, #fff); }
+.sd-52 h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.sd-52 h3 svg { color: var(--sd-accent); }
+.sd-52 .sd-grid { gap: 16px; }
+.sd-52 .bp-fares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sd-52 .bp-fare { position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--em-600) 12%, #fff); cursor: pointer; transition: all 200ms ease-out; }
+.sd-52 .bp-fare:hover { border-color: var(--sd-accent); }
+.sd-52 .bp-fare__c { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--sd-accent); }
+.sd-52 .bp-fare__n { font-weight: 700; }
+.sd-52 .bp-fare__m { font-size: 12px; color: var(--sd-muted); }
+.sd-52 .bp-fare__p { margin-top: 4px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.sd-52 .bp-fare__s { position: absolute; top: 14px; right: 14px; padding: 3px 10px; border-radius: 999px; background: var(--sd-gold); color: var(--deep, var(--deep)); font-size: 11px; font-weight: 700; opacity: 0; transition: opacity 200ms; }
+.sd-52 .bp-fare:has(input:checked) { border-color: var(--deep, var(--deep)); background: var(--deep, var(--deep)); color: #fff; }
+.sd-52 .bp-fare:has(input:checked) .bp-fare__c { color: var(--sd-gold); }
+.sd-52 .bp-fare:has(input:checked) .bp-fare__m { color: rgb(255 255 255 / .6); }
+.sd-52 .bp-fare:has(input:checked) .bp-fare__s { opacity: 1; }
+.sd-52 .bp-form--b textarea { min-height: 136px; }
+.sd-52 .bp-end { display: flex; justify-content: space-between; align-items: center; }
+.sd-52 .sd-btn { height: 48px; border-radius: 999px; padding: 0 24px; }

@@ -33,9 +33,9 @@
 
 ## Decisions
 
-- 2026-11-02 Files follow the project layout (folder per screen `prs-NN-name/index.html` + `prs-NN-name.css`) instead of the brief's `.html` names; shared styles in `css/zeno/purchase.css`.
+- 2026-11-02 Files follow the project layout (folder per screen `prs-NN-name/index.html` + `prs-NN-name.css`) instead of the brief's `.html` names; shared styles in `css/aviv/purchase.css`.
 - 2026-11-02 No setup home in the spec: the sidebar item **Purchase Setup** (Setup group) opens PRS-01; a section strip on every PRS page links the five screens.
-- 2026-11-02 New people: Purchase Manager **Sanjay Menon**, Financial Controller **Lakshmi Iyer** (not named in earlier documents). The GM document still names the Fern Kochi; the project keeps The Zeno Kochi.
+- 2026-11-02 New people: Purchase Manager **Sanjay Menon**, Financial Controller **Lakshmi Iyer** (not named in earlier documents). The GM document still names the Fern Kochi; the project keeps The Aviv Kochi.
 - 2026-11-02 Vendors reuse the codes already shown in Laundry Setup (V-1021 … V-1052) and Engineering (V-1988, V-2011 … V-2044); food, electrical, liquor, amenities and printing vendors V-3001 … V-3044 are new.
 - 2026-11-02 PRS-01 columns: PAN shown under the GSTIN and the MSME flag beside the vendor name so the list fits 1280 px without sideways scrolling; Hold / Blacklist ask for a reason in a small pop-up (spec: "with reason").
 - 2026-11-02 PRS-03 approvers are chosen by role (the spec allows role or user); the current holder of each role is listed above the grid. Rate-contract limits (₹5,00,000) and the liquor rule are proposals – the GM document does not give them.

@@ -56,9 +56,9 @@ def main():
         raise SystemExit("already patched")
     bookings = read_bookings(open(RS07, encoding="utf-8", newline="").read())
     stats = {"docs": 0, "bookings": 0, "addons": 0, "less": 0, "skipped": []}
-    parts = re.split(r'(?=<div class="variant v-FK-\d+">)', src)
+    parts = re.split(r'(?=<div class="variant v-FK\d+">)', src)
     for i, part in enumerate(parts):
-        m = re.match(r'<div class="variant v-(FK-\d+)">', part)
+        m = re.match(r'<div class="variant v-(FK\d+)">', part)
         if not m:
             continue
         fk = m.group(1)

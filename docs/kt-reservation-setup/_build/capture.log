@@ -1,0 +1,852 @@
+850 jobs to do
+   2 ok   rss-02-001--src 
+   7 ok   rss-02-001--fd-o01 
+   8 ok   rss-02-001--ad-02 
+   9 ok   rss-02-002--src tab:Location
+  10 ok   rss-02-002--rs-11 
+  11 ok   rss-02-002--fd-o01 
+  12 ok   rss-02-002--fd-o02 
+  13 ok   rss-02-002--fd-o03 
+  14 ok   rss-02-002--fd-o05 
+  15 ok   rss-02-003--src tab:Finance
+  16 ok   rss-02-003--fd-o02 
+  17 ok   rss-02-003--fd-o03 
+  18 MISS rss-02-001--rs-11 timeout Runtime.evaluate
+  19 ok   rss-02-003--txs-01 
+  20 ok   rss-02-003--ad-02 
+  21 ok   rss-02-004--src 
+  22 ok   rss-02-004--rs-11 
+  23 ok   rss-02-004--fd-o03 
+  24 ok   rss-02-004--fd-o02 
+  25 MISS rss-02-001--fd-o02 timeout Runtime.evaluate
+  26 ok   rss-02-005--rs-11 
+  27 MISS rss-02-003--fd-o04 timeout Runtime.evaluate
+  28 MISS rss-02-006--fd-o03 
+  29 ok   rss-02-006--txs-01 
+  30 ok   rss-02-006--ad-02 
+  31 ok   rss-02-007--src 
+  32 ok   rss-02-007--ad-02 
+  33 MISS rss-02-006--src timeout Page.captureScreenshot
+  34 ok   rss-02-008--rs-01 
+  35 ok   rss-02-008--fd-32 
+  36 ok   rss-02-008--hk-01 
+  37 ok   rss-02-008--rv-01 
+  38 ok   rss-02-009--src 
+  39 ok   rss-02-009--ad-02 
+  40 ok   rss-02-009--rs-11 
+  41 ok   rss-02-010--src 
+  42 ok   rss-02-010--ows-01 
+  43 ok   rss-02-010--ad-02 
+  44 ok   rss-02-011--src 
+  45 MISS rss-02-001--fd-o16 timeout Runtime.evaluate
+  46 MISS rss-02-011--rs-05 timeout Runtime.evaluate
+  47 ok   rss-02-011--rs-18 
+  48 ok   rss-02-012--src tab:Location
+  49 ok   rss-02-001--fd-o05 
+  50 ok   rss-02-012--rs-11 
+  51 ok   rss-02-013--rs-11 
+  52 ok   rss-02-014--src tab:Location
+  53 MISS rss-02-005--src timeout Page.captureScreenshot
+  54 ok   rss-02-014--fd-o10 
+  55 ok   rss-02-015--src tab:Operations
+  56 MISS rss-02-001--fd-o03 timeout Page.captureScreenshot
+  57 ok   rss-02-015--fd-03 popup:Early check-in charge
+  58 MISS rss-02-015--fd-o01 
+  59 ok   rss-02-015--rs-11 
+  60 ok   rss-02-014--rs-11 
+  61 ok   rss-02-015--rs-05 
+  62 ok   rss-02-016--fd-14 
+  63 ok   rss-02-016--fd-o01 
+  64 MISS rss-02-011--fd-31 
+  65 ok   rss-02-017--src tab:Operations
+  66 ok   rss-02-017--fds-20 
+  67 ok   rss-02-008--src 
+  68 ok   rss-02-018--src tab:Operations
+  69 ok   rss-02-018--fds-20 
+  70 ok   rss-02-013--src tab:Location
+  71 ok   rss-02-019--src tab:Operations
+  72 ok   rss-02-017--fd-21 
+  73 ok   rss-02-019--cm-05 
+  74 ok   rss-02-016--src tab:Operations
+  75 ok   rss-02-020--src tab:Operations
+  76 ok   rss-02-018--fd-21 
+  77 ok   rss-02-021--src tab:Operations
+  78 ok   rss-02-021--fd-03 
+  79 ok   rss-02-021--fds-04 
+  80 ok   rss-02-019--lg-03 
+  81 ok   rss-02-019--ad-03 
+  82 ok   rss-02-022--src tab:Operations
+  83 ok   rss-02-016--rs-11 
+  84 ok   rss-02-023--src tab:Operations
+  85 ok   rss-02-023--rs-02 
+  86 ok   rss-02-022--fds-04 
+  87 ok   rss-02-022--fd-14 
+  88 ok   rss-02-023--fd-38 
+  89 ok   rss-02-020--ad-03 
+  90 ok   rss-02-024--fns-05 
+  91 ok   rss-02-025--src tab:Finance
+  92 ok   rss-02-025--fd-o03 
+  93 ok   rss-02-025--fds-11 
+  94 ok   rss-02-024--rss-22 
+  95 ok   rss-02-023--rs-18 popup:New guest
+  96 ok   rss-02-024--src tab:Finance
+  97 ok   rss-02-026--src tab:Finance
+  98 ok   rss-02-027--src tab:Finance
+  99 ok   rss-02-027--fd-o03 
+ 100 ok   rss-02-024--acs-01 
+ 101 ok   rss-02-028--src tab:Guests
+ 102 MISS rss-02-028--rs-05 
+ 103 ok   rss-02-029--src tab:Guests
+ 104 ok   rss-02-029--rs-11 
+ 105 ok   rss-02-029--fd-o01 
+ 106 MISS rss-02-021--rs-05 timeout Runtime.evaluate
+ 107 ok   rss-02-030--rs-11 
+ 108 ok   rss-02-030--fd-o01 
+ 109 ok   rss-02-031--src tab:Guests
+ 110 ok   rss-02-031--fd-o01 
+ 111 ok   rss-02-031--fd-03 
+ 112 ok   rss-02-031--rs-11 
+ 113 ok   rss-02-032--src tab:Guests
+ 114 ok   rss-02-032--fd-o10 
+ 115 ok   rss-02-032--rs-11 
+ 116 ok   rss-02-026--txs-01 
+ 117 MISS rss-02-030--src timeout Page.captureScreenshot
+ 118 ok   rss-02-032--fd-o01 
+ 119 MISS rss-02-026--fd-o03 timeout Runtime.evaluate
+ 120 MISS rss-02-026--tx-01 timeout Page.captureScreenshot
+ 121 ok   rss-02-034--fd-o01 
+ 122 ok   rss-02-034--rs-18 popup:Edit guest details
+ 123 ok   rss-02-034--rs-11 
+ 124 ok   rss-02-035--src tab:Systems
+ 125 ok   rss-02-035--sy-03 
+ 126 ok   rss-02-036--src tab:Guests
+ 127 MISS rss-02-036--cm-06 
+ 128 ok   rss-02-034--src tab:Systems
+ 129 MISS rss-02-036--cm-07 
+ 130 ok   rss-02-028--fd-03 
+ 131 ok   rss-02-033--rs-05 tab:Guest
+ 132 ok   rss-02-033--src tab:Spaces
+ 133 ok   rss-02-033--rs-18 
+ 134 ok   rss-02-037--src tab:Rates & distribution
+ 135 ok   rss-02-037--rss-08 popup:Export the rate calendar
+ 136 ok   rss-02-038--in-01 
+ 137 ok   rss-02-038--rss-16 
+ 138 MISS rss-02-037--rs-05 timeout Page.navigate
+ 139 ok   rss-02-039--fds-08 
+ 140 ok   rss-02-039--rss-17 popup:Add-on
+ 141 ok   rss-02-040--src 
+ 142 ok   rss-02-040--fds-21 
+ 143 ok   rss-02-038--src tab:Rates & distribution
+ 144 ok   rss-02-040--cm-04 expand:Find a person or company (CM-03) > tab:Common
+ 145 ok   rss-02-041--fd-o03 
+ 146 ok   rss-02-041--fd-o02 
+ 147 ok   rss-02-038--rs-23 
+ 148 ok   rss-02-042--src tab:Finance
+ 149 ok   rss-03-043--src popup:Room type
+ 150 ok   rss-03-043--rs-04 
+ 151 ok   rss-02-039--rts-02 
+ 152 ok   rss-02-041--src tab:Finance
+ 153 ok   rss-03-043--rs-05 
+ 154 ok   rss-02-039--src tab:Spaces
+ 155 ok   rss-03-043--rs-06 
+ 156 ok   rss-02-042--rss-06 
+ 157 ok   rss-03-043--rs-11 popup:Preview before sending
+ 158 ok   rss-03-043--rs-21 popup:Arrivals list – preview
+ 159 ok   rss-03-043--fd-40 
+ 160 ok   rss-03-043--fd-02 
+ 161 ok   rss-03-043--rs-26 
+ 162 ok   rss-03-043--fd-07 
+ 163 ok   rss-03-043--hk-03 
+ 164 ok   rss-03-043--rv-06 
+ 165 ok   rss-03-044--src popup:Room type
+ 166 ok   rss-03-043--hk-02 
+ 167 ok   rss-03-044--rs-05 tab:Rooms & rates
+ 168 ok   rss-03-045--src popup:Room type
+ 169 ok   rss-03-044--rss-08 popup:Export the rate calendar
+ 170 ok   rss-03-043--fd-06 
+ 171 ok   rss-03-045--rs-05 tab:Rooms & rates
+ 172 ok   rss-03-046--src popup:Room type
+ 173 ok   rss-03-046--rs-05 tab:Rooms & rates
+ 174 ok   rss-03-045--fd-03 popup:Add sharer / accompanying guest
+ 175 ok   rss-03-047--src popup:Room type
+ 176 ok   rss-03-047--fd-40 popup:Allocate a room
+ 177 MISS rss-03-047--fd-03 
+ 178 ok   rss-03-048--src popup:Room type
+ 179 ok   rss-03-048--rs-05 tab:Rooms & rates
+ 180 ok   rss-03-047--rs-05 tab:Guest
+ 181 ok   rss-03-048--fd-03 
+ 182 ok   rss-03-048--hk-03 
+ 183 ok   rss-03-049--src popup:Room type
+ 184 MISS rss-03-043--rs-14 
+ 185 MISS rss-03-048--rs-08 
+ 186 ok   rss-03-050--src popup:Room type
+ 187 ok   rss-03-050--rs-05 tab:Guest
+ 188 ok   rss-03-049--fd-06 popup:Room 101 – GDLX Garden Deluxe Room
+ 189 ok   rss-03-051--src popup:Room type
+ 190 ok   rss-03-051--fd-09 
+ 191 ok   rss-03-052--src popup:Room type
+ 192 ok   rss-03-049--rs-05 tab:Rooms & rates
+ 193 ok   rss-03-052--rs-05 tab:Rooms & rates
+ 194 ok   rss-04-053--fd-40 
+ 195 ok   rss-04-053--fd-06 
+ 196 ok   rss-04-053--fd-03 
+ 197 ok   rss-04-053--fd-07 
+ 198 ok   rss-04-053--hk-02 
+ 199 ok   rss-04-053--src popup:Room 101
+ 200 ok   rss-04-053--hk-03 
+ 201 ok   rss-04-053--mb-02 
+ 202 ok   rss-03-051--rs-05 tab:Requests > option:
+ 203 ok   rss-04-053--la-02 
+ 204 ok   rss-04-053--ln-01 
+ 205 MISS rss-02-037--sl-01 
+ 206 ok   rss-04-053--mt-02 
+ 207 ok   rss-04-053--rt-01 
+ 208 ok   rss-04-054--fd-40 
+ 209 ok   rss-04-054--src 
+ 210 ok   rss-04-054--hk-05 panel:Filter > option:
+ 211 ok   rss-04-054--hk-02 
+ 212 ok   rss-04-055--fd-40 
+ 213 ok   rss-04-055--src 
+ 214 ok   rss-04-055--hk-03 
+ 215 ok   rss-04-054--fd-06 
+ 216 ok   rss-04-056--fd-40 
+ 217 ok   rss-04-056--hk-03 
+ 218 ok   rss-04-056--src 
+ 219 ok   rss-04-055--fd-06 popup:Room 101 – GDLX Garden Deluxe Room
+ 220 ok   rss-04-056--fd-06 popup:Guest and booking
+ 221 ok   rss-04-057--fd-06 popup:Room 301 – GDLX Garden Deluxe Room
+ 222 ok   rss-04-057--hk-03 
+ 223 ok   rss-04-057--src popup:Room 101
+ 224 ok   rss-04-058--fds-15 popup:Change log – Door Lock & Key Settings
+ 225 ok   rss-04-058--src popup:Room 101
+ 226 ok   rss-04-058--hk-03 
+ 227 ok   rss-04-059--hk-03 
+ 228 ok   rss-04-060--src 
+ 229 MISS rss-03-045--rs-08 
+ 230 ok   rss-04-060--fd-06 popup:Room 101 – GDLX Garden Deluxe Room
+ 231 ok   rss-04-060--fd-40 
+ 232 ok   rss-04-061--src popup:Room 101
+ 233 ok   rss-04-060--hk-03 
+ 234 ok   rss-04-061--hk-02 
+ 235 ok   rss-04-059--src popup:Room 101
+ 236 ok   rss-04-057--fd-09 
+ 237 ok   rss-04-059--fd-06 
+ 238 ok   rss-04-061--fds-02 
+ 239 ok   rss-04-061--hks-02 
+ 240 ok   rss-04-062--rs-21 
+ 241 ok   rss-04-062--fd-32 
+ 242 ok   rss-04-062--hk-11 
+ 243 ok   rss-04-062--mt-01 
+ 244 ok   rss-05-063--src popup:Meal plan CP
+ 245 ok   rss-04-062--src panel:Filter > option:
+ 246 ok   rss-04-062--fd-06 
+ 247 ok   rss-05-063--rs-04 popup:Rate sheet for reception
+ 248 ok   rss-05-063--rs-05 
+ 249 ok   rss-05-063--fd-40 
+ 250 ok   rss-05-063--rs-26 
+ 251 ok   rss-05-063--rs-08 
+ 252 ok   rss-05-063--fd-02 
+ 253 ok   rss-05-063--fd-03 
+ 254 ok   rss-05-063--fd-07 
+ 255 ok   rss-05-063--rv-06 
+ 256 ok   rss-05-063--rs-07 
+ 257 ok   rss-05-063--rs-21 popup:Arrivals list – preview
+ 258 ok   rss-05-064--src popup:Meal plan CP
+ 259 ok   rss-05-064--rs-11 
+ 260 ok   rss-05-064--rt-01 
+ 261 ok   rss-05-064--rs-05 popup:Billing instructions
+ 262 ok   rss-05-065--src popup:Meal plan EP
+ 263 ok   rss-05-065--fds-08 
+ 264 ok   rss-05-066--src popup:Meal plan CP
+ 265 ok   rss-05-065--rs-05 
+ 266 ok   rss-05-066--kt-02 
+ 267 ok   rss-05-066--fd-22 popup:Room status – preview
+ 268 ok   rss-05-067--src popup:Meal plan EP
+ 269 ok   rss-05-066--rt-01 
+ 270 MISS rss-05-067--rs-05 
+ 271 MISS rss-05-067--fd-03 
+ 272 MISS rss-05-067--rs-08 
+ 273 ok   rss-05-068--src 
+ 274 ok   rss-05-068--fd-o10 
+ 275 ok   rss-05-063--fd-08 
+ 276 ok   rss-05-068--rs-11 
+ 277 ok   rss-05-068--rts-01 
+ 278 ok   rss-05-069--acs-03 
+ 279 ok   rss-05-069--fds-29 popup:Account mapping grid
+ 280 ok   rss-05-069--ms-01 
+ 281 ok   rss-06-070--src popup:Tax slab
+ 282 ok   rss-05-069--src popup:Meal plan CP
+ 283 MISS rss-05-063--rs-11 
+ 284 ok   rss-06-070--rs-05 
+ 285 ok   rss-06-070--rs-07 
+ 286 ok   rss-06-070--txs-02 
+ 287 ok   rss-06-070--rv-01 
+ 288 MISS rss-03-043--rs-07 
+ 289 ok   rss-06-071--src popup:Tax slab > option:
+ 290 ok   rss-06-071--fd-o03 
+ 291 ok   rss-06-071--fd-16 
+ 292 ok   rss-06-071--tx-01 
+ 293 ok   rss-06-072--src popup:Tax slab
+ 294 ok   rss-06-072--txs-02 
+ 295 ok   rss-06-070--fd-o03 
+ 296 ok   rss-06-073--src popup:Tax slab
+ 297 ok   rss-06-073--rss-07 popup:Rate plan BAR-CP
+ 298 ok   rss-06-070--fd-08 
+ 299 MISS rss-05-063--rs-14 
+ 300 ok   rss-06-071--rs-05 tab:Guest
+ 301 ok   rss-06-073--rs-05 
+ 302 ok   rss-06-074--fd-o03 
+ 303 ok   rss-06-074--txs-04 
+ 304 ok   rss-07-075--src popup:Rate plan BAR-CP
+ 305 ok   rss-06-073--fd-o02 
+ 306 ok   rss-06-074--src popup:Tax slab
+ 307 ok   rss-07-075--rs-05 
+ 308 ok   rss-07-075--rs-04 popup:Rate sheet for reception
+ 309 ok   rss-07-075--rs-08 
+ 310 ok   rss-06-074--rs-05 tab:Billing
+ 311 ok   rss-07-075--sl-01 
+ 312 ok   rss-07-075--rs-07 
+ 313 ok   rss-07-075--rs-23 
+ 314 ok   rss-07-075--rs-06 popup:Export reservations > option:
+ 315 ok   rss-07-075--rs-21 popup:Company / agent production – preview
+ 316 ok   rss-07-075--fd-40 
+ 317 ok   rss-07-075--rs-26 
+ 318 ok   rss-07-075--fd-03 
+ 319 ok   rss-07-075--fd-04 
+ 320 ok   rss-07-075--rs-14 option:
+ 321 ok   rss-07-075--rss-08 
+ 322 ok   rss-07-075--rv-06 
+ 323 ok   rss-07-075--fd-02 
+ 324 ok   rss-07-075--rvs-01 
+ 325 ok   rss-07-075--rss-10 panel:Filter > option:
+ 326 ok   rss-07-076--rv-06 
+ 327 ok   rss-07-077--src popup:Rate plan BAR-CP
+ 328 ok   rss-07-075--fd-07 
+ 329 ok   rss-07-075--rss-16 
+ 330 ok   rss-07-076--src popup:Rate plan BAR-CP
+ 331 ok   rss-07-077--fd-03 
+ 332 ok   rss-07-078--src popup:Rate plan BAR-CP
+ 333 MISS rss-07-077--rs-05 
+ 334 ok   rss-07-078--rs-04 popup:Rate sheet for reception
+ 335 ok   rss-07-078--rs-11 
+ 336 ok   rss-07-079--src popup:Rate plan BAR-CP > tab:Policies
+ 337 ok   rss-07-079--rs-05 
+ 338 ok   rss-07-079--rs-11 
+ 339 ok   rss-07-080--src popup:Rate plan BAR-CP > tab:Policies
+ 340 ok   rss-07-080--rs-05 
+ 341 MISS rss-07-079--rs-12 
+ 342 ok   rss-07-080--rs-11 
+ 343 ok   rss-07-081--src popup:Rate plan BAR-CP
+ 344 MISS rss-07-075--rs-11 
+ 345 ok   rss-07-081--rss-16 
+ 346 ok   rss-07-081--rs-23 
+ 347 ok   rss-07-081--rv-09 
+ 348 ok   rss-07-082--src 
+ 349 ok   rss-07-080--rs-10 
+ 350 ok   rss-07-083--src popup:Rate plan BAR-CP > tab:Channels & window
+ 351 ok   rss-07-084--src popup:Rate plan BAR-CP > tab:Channels & window
+ 352 MISS rss-06-073--rs-04 
+ 353 ok   rss-07-082--rs-05 option:
+ 354 ok   rss-07-083--rs-05 
+ 355 ok   rss-07-086--src popup:Rate plan BAR-CP
+ 356 ok   rss-07-086--rss-08 tab:BAR-EP
+ 357 ok   rss-07-084--rs-05 tab:Rooms & rates
+ 358 ok   rss-07-085--src popup:Rate plan BAR-CP > tab:Channels & window
+ 359 ok   rss-07-087--src popup:Rate plan PKG-AYUR
+ 360 ok   rss-07-086--rv-06 
+ 361 ok   rss-07-087--rs-11 
+ 362 ok   rss-08-088--src panel:Filter
+ 363 ok   rss-08-088--rs-04 
+ 364 ok   rss-07-085--rs-05 tab:Rooms & rates
+ 365 ok   rss-07-087--rs-05 popup:Add-ons & extras
+ 366 ok   rss-08-088--rs-07 
+ 367 ok   rss-08-088--rs-08 
+ 368 ok   rss-08-088--rs-05 
+ 369 ok   rss-08-088--rs-11 
+ 370 ok   rss-08-088--rv-06 
+ 371 ok   rss-08-088--fd-04 
+ 372 ok   rss-08-088--fd-10 
+ 373 ok   rss-08-089--src 
+ 374 ok   rss-08-089--fd-10 
+ 375 ok   rss-09-090--src popup:Season
+ 376 ok   rss-09-090--rs-05 option:
+ 377 ok   rss-09-090--rs-04 
+ 378 ok   rss-09-090--rv-02 
+ 379 ok   rss-09-090--rss-08 
+ 380 ok   rss-09-091--src popup:Season
+ 381 ok   rss-09-091--rss-08 
+ 382 ok   rss-09-092--src popup:Season
+ 383 ok   rss-09-091--rv-06 
+ 384 ok   rss-09-092--rss-08 
+ 385 ok   rss-09-092--rv-05 
+ 386 ok   rss-09-092--rs-04 
+ 387 ok   rss-09-093--src popup:Season
+ 388 MISS rss-07-077--rs-08 
+ 389 ok   rss-10-094--src 
+ 390 ok   rss-09-093--rss-10 
+ 391 ok   rss-10-094--rs-04 
+ 392 ok   rss-09-093--rs-05 tab:Rooms & rates
+ 393 ok   rss-10-094--rv-07 
+ 394 ok   rss-10-094--rs-05 tab:Rooms & rates
+ 395 MISS rss-09-090--rs-08 
+ 396 ok   rss-10-095--src popup:Restriction
+ 397 ok   rss-10-095--rs-04 
+ 398 ok   rss-10-095--rss-08 
+ 399 ok   rss-10-095--rv-07 
+ 400 ok   rss-10-096--src popup:Restriction
+ 401 ok   rss-10-095--rs-05 tab:Rooms & rates
+ 402 ok   rss-10-096--rv-07 
+ 403 ok   rss-10-096--rs-04 
+ 404 ok   rss-10-096--rss-08 popup:Export the rate calendar > option:
+ 405 ok   rss-10-097--src popup:Restriction
+ 406 ok   rss-10-097--rs-04 
+ 407 ok   rss-10-097--rv-07 
+ 408 ok   rss-10-097--rss-08 
+ 409 ok   rss-10-096--rs-05 tab:Rooms & rates
+ 410 ok   rss-10-098--src popup:Restriction
+ 411 ok   rss-10-098--rv-07 
+ 412 ok   rss-10-098--rs-23 
+ 413 ok   rss-10-098--rss-16 
+ 414 ok   rss-11-099--src popup:Overbooking or allotment
+ 415 ok   rss-11-099--rs-04 
+ 416 MISS rss-09-090--sl-01 
+ 417 ok   rss-11-099--rs-20 
+ 418 ok   rss-11-099--rv-07 
+ 419 ok   rss-11-099--rs-01 
+ 420 ok   rss-10-097--rs-05 tab:Rooms & rates
+ 421 ok   rss-11-100--rs-16 
+ 422 ok   rss-11-100--src 
+ 423 ok   rss-11-100--rs-04 
+ 424 ok   rss-11-101--src 
+ 425 ok   rss-11-101--rs-16 
+ 426 ok   rss-11-102--rs-04 
+ 427 ok   rss-11-102--src popup:Overbooking or allotment
+ 428 ok   rss-11-099--rs-05 tab:Rooms & rates
+ 429 ok   rss-11-102--rv-07 
+ 430 ok   rss-11-103--src popup:Overbooking or allotment
+ 431 ok   rss-11-103--rs-14 
+ 432 ok   rss-11-103--rv-02 
+ 433 ok   rss-12-104--src popup:Cancellation policy
+ 434 ok   rss-11-100--rs-05 tab:Rooms & rates
+ 435 ok   rss-11-103--rs-04 
+ 436 ok   rss-12-104--rs-11 
+ 437 ok   rss-12-104--rs-12 
+ 438 ok   rss-12-105--src popup:Cancellation policy
+ 439 ok   rss-12-104--rs-05 
+ 440 ok   rss-12-106--src popup:Cancellation policy
+ 441 ok   rss-12-104--rs-07 
+ 442 ok   rss-12-106--fd-21 popup:Night audit blocker – Unresolved arrivals
+ 443 ok   rss-12-106--rs-13 
+ 444 MISS rss-10-094--rs-08 
+ 445 ok   rss-12-105--rs-12 
+ 446 ok   rss-12-107--src popup:Cancellation policy
+ 447 ok   rss-12-105--rs-05 
+ 448 ok   rss-12-106--fd-08 popup:Post charge – Mr Ajay Jatin > option:
+ 449 ok   rss-12-108--rs-12 
+ 450 ok   rss-12-107--rs-12 
+ 451 ok   rss-12-108--src popup:Cancellation policy
+ 452 ok   rss-12-108--rs-20 tab:Approval history
+ 453 ok   rss-12-109--rs-13 
+ 454 ok   rss-12-108--rs-13 
+ 455 ok   rss-12-107--rs-05 
+ 456 ok   rss-12-109--src popup:Cancellation policy
+ 457 ok   rss-12-109--fd-21 
+ 458 ok   rss-12-110--rs-13 
+ 459 ok   rss-12-106--rs-05 tab:Billing
+ 460 ok   rss-12-110--src popup:Cancellation policy
+ 461 ok   rss-13-111--src popup:Advance policy
+ 462 ok   rss-12-110--fd-02 
+ 463 ok   rss-13-112--src popup:Advance policy
+ 464 ok   rss-13-111--rs-05 
+ 465 ok   rss-13-111--rs-14 
+ 466 ok   rss-13-112--rs-01 
+ 467 ok   rss-13-112--rs-06 panel:Done
+ 468 ok   rss-13-113--src popup:Advance policy
+ 469 ok   rss-13-113--rs-01 
+ 470 ok   rss-13-111--rs-10 
+ 471 ok   rss-13-112--rs-05 
+ 472 ok   rss-13-114--src popup:Advance policy
+ 473 ok   rss-13-114--rs-06 
+ 474 ok   rss-13-112--rs-10 
+ 475 ok   rss-13-114--fd-02 
+ 476 ok   rss-13-115--src popup:Advance policy
+ 477 MISS rss-07-078--rs-05 
+ 478 ok   rss-13-116--src popup:Advance policy
+ 479 ok   rss-13-116--rs-20 tab:Approval history
+ 480 ok   rss-13-114--rs-07 
+ 481 ok   rss-13-111--rs-07 
+ 482 ok   rss-14-117--src 
+ 483 ok   rss-13-115--rs-05 tab:Billing
+ 484 ok   rss-13-114--rs-05 tab:Billing
+ 485 ok   rss-14-117--fd-03 
+ 486 ok   rss-14-118--src 
+ 487 MISS rss-14-117--rs-14 
+ 488 ok   rss-14-117--rs-08 
+ 489 ok   rss-13-116--rs-10 
+ 490 ok   rss-14-117--rs-05 popup:Add another room
+ 491 ok   rss-14-119--fd-03 
+ 492 ok   rss-14-117--rs-11 
+ 493 ok   rss-14-119--src 
+ 494 ok   rss-14-119--rs-11 
+ 495 ok   rss-14-118--rs-05 tab:Rooms & rates
+ 496 ok   rss-14-120--src 
+ 497 ok   rss-14-121--src 
+ 498 ok   rss-14-121--rs-06 
+ 499 ok   rss-14-121--rs-01 
+ 500 ok   rss-14-119--rs-05 tab:Rooms & rates
+ 501 ok   rss-14-121--rs-05 
+ 502 ok   rss-14-119--fd-08 popup:Post charge – Mr Ajay Jatin
+ 503 ok   rss-14-122--rs-01 
+ 504 ok   rss-14-122--src 
+ 505 ok   rss-14-120--rs-05 tab:Rooms & rates
+ 506 ok   rss-14-123--rss-08 
+ 507 ok   rss-14-123--src 
+ 508 ok   rss-14-123--rv-04 
+ 509 ok   rss-14-124--src 
+ 510 ok   rss-14-123--rs-05 tab:Rooms & rates
+ 511 ok   rss-14-124--fd-10 
+ 512 ok   rss-14-124--rs-05 tab:Rooms & rates
+ 513 ok   rss-14-122--rs-07 
+ 514 ok   rss-14-125--src 
+ 515 ok   rss-14-126--src 
+ 516 ok   rss-14-126--rss-08 
+ 517 ok   rss-14-125--rs-05 tab:Rooms & rates
+ 518 ok   rss-14-126--rs-05 tab:Rooms & rates
+ 519 ok   rss-14-127--src popup:Edit list · Consent source (guest profile)
+ 520 ok   rss-14-128--src 
+ 521 ok   rss-14-127--rs-05 
+ 522 ok   rss-14-128--lg-01 
+ 523 ok   rss-14-129--src 
+ 524 ok   rss-14-129--rs-13 
+ 525 ok   rss-14-129--fd-02 
+ 526 ok   rss-14-130--src 
+ 527 MISS rss-14-119--rs-08 
+ 528 ok   rss-14-130--fd-21 
+ 529 ok   rss-14-131--src 
+ 530 ok   rss-14-131--fd-04 
+ 531 ok   rss-14-131--rs-05 
+ 532 ok   rss-14-132--src 
+ 533 ok   rss-14-132--rv-01 
+ 534 ok   rss-14-131--fd-08 popup:Post charge – Mr Ajay Jatin > option:
+ 535 ok   rss-14-131--hk-02 panel:Filter > option:
+ 536 ok   rss-14-132--rss-26 
+ 537 ok   rss-14-133--src popup:Edit list · Policy accepted by a group
+ 538 MISS rss-14-124--rs-08 
+ 539 ok   rss-14-133--rs-14 
+ 540 ok   rss-14-135--src 
+ 541 ok   rss-14-134--fd-40 panel:Filter
+ 542 ok   rss-14-134--src 
+ 543 ok   rss-15-136--src 
+ 544 ok   rss-14-135--fd-10 
+ 545 ok   rss-14-133--rs-05 
+ 546 ok   rss-15-136--rs-03 
+ 547 ok   rss-14-135--rs-08 
+ 548 ok   rss-15-136--rs-02 
+ 549 ok   rss-15-136--rs-21 
+ 550 ok   rss-15-136--rs-26 panel:Filter
+ 551 ok   rss-15-136--rs-06 
+ 552 ok   rss-15-136--rs-05 
+ 553 ok   rss-15-136--fd-02 panel:Filter
+ 554 ok   rss-15-136--fd-04 
+ 555 ok   rss-15-136--fd-40 panel:Filter
+ 556 ok   rss-15-137--src 
+ 557 ok   rss-15-136--rv-02 expand:System – what runs automatically on this screen
+ 558 ok   rss-15-136--an-01 
+ 559 ok   rss-15-137--rs-21 
+ 560 ok   rss-15-136--rs-07 
+ 561 ok   rss-15-137--fd-04 
+ 562 ok   rss-15-137--rs-14 
+ 563 ok   rss-15-137--rs-05 
+ 564 ok   rss-15-137--fd-07 
+ 565 ok   rss-15-138--src 
+ 566 ok   rss-15-138--rs-06 panel:Done
+ 567 MISS rss-14-126--rs-08 
+ 568 ok   rss-15-137--rv-02 panel:Filter > option:
+ 569 ok   rss-15-137--an-01 
+ 570 ok   rss-15-138--rs-27 
+ 571 ok   rss-15-138--rv-09 
+ 572 MISS rss-14-121--rs-07 
+ 573 ok   rss-15-138--in-01 
+ 574 ok   rss-15-139--src tab:Channels
+ 575 ok   rss-15-138--rs-21 
+ 576 ok   rss-15-138--rs-23 
+ 577 ok   rss-15-139--rss-16 
+ 578 ok   rss-15-139--fn-03 
+ 579 ok   rss-15-138--rs-07 
+ 580 ok   rss-15-140--src popup:Source
+ 581 ok   rss-15-139--ac-02 popup:AJ/26-27/01535 · Card and UPI batches of 21-10-2026 settled – Federal 
+ 582 ok   rss-15-140--rs-23 tab:Channel rates
+ 583 ok   rss-15-140--rs-05 
+ 584 ok   rss-15-139--rs-07 
+ 585 ok   rss-15-141--src tab:Corporate account types
+ 586 ok   rss-15-141--fn-02 
+ 587 ok   rss-15-141--sl-01 
+ 588 ok   rss-15-140--rs-07 
+ 589 ok   rss-15-141--rs-21 popup:Arrivals list – preview
+ 590 ok   rss-16-142--src 
+ 591 ok   rss-16-142--rs-23 
+ 592 ok   rss-16-142--in-02 
+ 593 ok   rss-16-143--src 
+ 594 ok   rss-16-143--rv-09 
+ 595 ok   rss-15-140--fd-08 popup:Payment – Mr Ajay Jatin
+ 596 ok   rss-16-144--rs-23 
+ 597 ok   rss-16-144--in-01 
+ 598 ok   rss-16-144--src popup:Channel mapping
+ 599 ok   rss-17-145--rs-05 popup:Add-ons & extras
+ 600 ok   rss-17-145--src popup:Add-on
+ 601 ok   rss-17-145--fd-03 option:
+ 602 MISS rss-15-139--sl-01 
+ 603 ok   rss-17-145--rs-07 tab:Add-ons & requests
+ 604 ok   rss-17-145--rs-11 
+ 605 MISS rss-17-145--rs-14 
+ 606 ok   rss-17-145--fd-04 option:
+ 607 ok   rss-17-147--src 
+ 608 ok   rss-17-145--fd-08 
+ 609 ok   rss-17-148--src popup:Add-on
+ 610 ok   rss-17-146--src popup:Add-on
+ 611 ok   rss-17-148--rt-01 
+ 612 ok   rss-17-148--rs-24 panel:Filter
+ 613 ok   rss-17-149--src popup:Add-on
+ 614 ok   rss-17-146--rs-05 tab:Rooms & rates
+ 615 ok   rss-17-150--src popup:Add-on
+ 616 MISS rss-15-137--sl-01 
+ 617 ok   rss-17-149--fd-21 
+ 618 ok   rss-17-151--src popup:Add-on
+ 619 ok   rss-17-152--src 
+ 620 ok   rss-17-150--rs-05 
+ 621 ok   rss-17-147--rs-05 tab:Requests
+ 622 ok   rss-17-153--src 
+ 623 ok   rss-17-149--fd-08 
+ 624 ok   rss-17-151--rs-05 popup:Add-ons & extras
+ 625 ok   rss-17-152--rs-05 popup:Make this a group reservation > option:
+ 626 ok   rss-18-154--src 
+ 627 ok   rss-17-152--rs-07 
+ 628 ok   rss-17-153--rs-05 
+ 629 ok   rss-17-153--fd-08 
+ 630 ok   rss-18-154--rs-18 popup:New guest
+ 631 ok   rss-18-154--rs-26 
+ 632 ok   rss-18-154--fd-40 
+ 633 ok   rss-18-154--fd-02 
+ 634 ok   rss-18-154--fd-03 
+ 635 ok   rss-18-154--fd-07 
+ 636 ok   rss-18-154--hk-23 
+ 637 ok   rss-18-154--rs-06 tab:Unassigned
+ 638 ok   rss-18-154--hk-02 
+ 639 ok   rss-18-154--rs-05 tab:Guest
+ 640 ok   rss-18-154--rt-02 popup:Travancore Restaurant – tables RT-02
+ 641 ok   rss-18-155--src 
+ 642 ok   rss-18-154--rs-21 popup:Occupancy status report – preview
+ 643 ok   rss-18-155--fd-40 
+ 644 ok   rss-18-155--rs-18 
+ 645 ok   rss-18-155--hk-23 
+ 646 ok   rss-18-156--src 
+ 647 ok   rss-18-155--hk-03 
+ 648 ok   rss-18-156--rs-02 
+ 649 ok   rss-18-156--fd-03 
+ 650 ok   rss-18-156--fd-04 
+ 651 MISS rss-17-145--rs-08 
+ 652 MISS rss-18-154--rs-07 
+ 653 ok   rss-18-157--src tab:Countries & states
+ 654 ok   rss-18-156--rs-18 popup:Edit guest details
+ 655 ok   rss-18-155--rs-05 tab:Guest
+ 656 ok   rss-18-157--fd-04 
+ 657 ok   rss-18-157--fd-03 
+ 658 ok   rss-18-157--rs-02 
+ 659 ok   rss-18-157--fd-20 
+ 660 ok   rss-18-158--src tab:Countries & states
+ 661 ok   rss-18-156--rs-05 tab:Guest
+ 662 ok   rss-18-158--fd-04 
+ 663 ok   rss-18-158--rs-18 
+ 664 ok   rss-18-157--rs-18 popup:New guest
+ 665 ok   rss-18-158--rs-02 
+ 666 ok   rss-18-159--src tab:Countries & states
+ 667 ok   rss-18-157--rs-05 tab:Guest
+ 668 ok   rss-18-159--fd-o03 
+ 669 ok   rss-18-159--tx-01 
+ 670 ok   rss-18-160--src 
+ 671 ok   rss-18-158--rs-05 popup:Find a guest
+ 672 ok   rss-18-160--fd-40 
+ 673 ok   rss-18-159--fd-16 popup:Export invoices and credit notes > option:
+ 674 ok   rss-18-160--rs-26 
+ 675 ok   rss-18-160--fd-02 
+ 676 ok   rss-18-160--rs-21 popup:Cancellation report – preview
+ 677 ok   rss-19-161--src popup:Special request code
+ 678 ok   rss-19-161--fd-03 
+ 679 ok   rss-19-161--hk-03 popup:Room 517 · Premium Suite
+ 680 ok   rss-19-161--hk-23 
+ 681 ok   rss-19-161--rs-26 
+ 682 ok   rss-18-159--rs-05 tab:Guest
+ 683 ok   rss-19-162--src popup:Special request code
+ 684 ok   rss-19-162--fd-11 
+ 685 ok   rss-20-163--src popup:Reason code
+ 686 ok   rss-19-161--rs-05 tab:Requests
+ 687 ok   rss-20-163--rs-21 popup:Cancellation report – preview
+ 688 ok   rss-20-164--src popup:Reason code
+ 689 MISS rss-19-162--hk-23 
+ 690 ok   rss-20-163--rs-12 
+ 691 ok   rss-20-165--src popup:Reason code
+ 692 ok   rss-20-164--rs-13 
+ 693 ok   rss-20-165--rs-08 option:
+ 694 ok   rss-20-166--src popup:Reason code
+ 695 ok   rss-20-165--rs-05 tab:Rooms & rates > option:
+ 696 ok   rss-19-161--fd-02 popup:Mrs Swathi Sahil – guest details
+ 697 ok   rss-20-167--fd-40 popup:Allocate a room > option:
+ 698 ok   rss-20-168--src popup:Reason code
+ 699 ok   rss-20-167--src popup:Reason code
+ 700 ok   rss-20-166--rs-08 option:
+ 701 ok   rss-20-169--src popup:Reason code
+ 702 ok   rss-20-168--rs-03 popup:Close enquiries
+ 703 ok   rss-20-166--rs-05 tab:Rooms & rates > option:
+ 704 ok   rss-20-169--rs-12 
+ 705 ok   rss-20-170--src popup:Reason code
+ 706 ok   rss-20-168--rs-02 popup:Close enquiry
+ 707 ok   rss-20-170--rs-13 popup:Penalty waiver request
+ 708 ok   rss-20-171--src popup:Reason code
+ 709 ok   rss-20-170--rs-12 popup:Penalty waiver request
+ 710 ok   rss-19-161--rs-07 tab:Add-ons & requests
+ 711 ok   rss-20-172--src popup:Reason code
+ 712 ok   rss-20-172--rs-18 popup:Blacklist guest
+ 713 ok   rss-20-173--src popup:Reason code
+ 714 ok   rss-20-171--rs-20 popup:AP-0003 · Overbooking
+ 715 ok   rss-20-169--rs-10 popup:Refund > option:
+ 716 ok   rss-20-171--rs-05 popup:No room free – take as over-booking?
+ 717 ok   rss-20-174--src 
+ 718 ok   rss-20-173--rss-04 popup:Out-of-order period
+ 719 ok   rss-20-174--rs-12 
+ 720 MISS rss-18-159--sl-01 
+ 721 ok   rss-20-173--hk-11 
+ 722 ok   rss-21-175--src popup:Template editor
+ 723 ok   rss-21-176--src popup:Template editor
+ 724 ok   rss-21-175--rs-02 
+ 725 ok   rss-21-177--src popup:Template editor
+ 726 ok   rss-20-173--fd-06 popup:Room status change – 101 > option:
+ 727 ok   rss-21-176--rs-11 
+ 728 ok   rss-21-178--src popup:Template editor
+ 729 ok   rss-21-177--rs-11 
+ 730 ok   rss-21-179--src popup:Template editor
+ 731 ok   rss-21-178--rs-11 
+ 732 ok   rss-21-179--rs-12 
+ 733 ok   rss-21-180--src popup:Template editor
+ 734 ok   rss-21-179--rs-11 option:
+ 735 ok   rss-21-181--src popup:Template editor
+ 736 ok   rss-21-178--rs-08 
+ 737 ok   rss-21-182--src popup:Template editor
+ 738 ok   rss-21-183--src popup:Template editor
+ 739 ok   rss-21-183--fd-o10 
+ 740 ok   rss-21-183--fd-38 
+ 741 ok   rss-21-184--src popup:Template editor
+ 742 ok   rss-21-184--rs-16 
+ 743 ok   rss-21-185--rs-01 
+ 744 ok   rss-20-174--rs-05 tab:Requests
+ 745 ok   rss-21-185--rs-06 panel:Done
+ 746 ok   rss-21-185--src popup:Template editor
+ 747 ok   rss-21-180--rs-10 
+ 748 ok   rss-21-181--rs-10 
+ 749 ok   rss-21-187--src popup:Template editor
+ 750 ok   rss-21-186--src popup:Template editor
+ 751 ok   rss-21-187--fd-38 
+ 752 ok   rss-21-185--rs-07 
+ 753 ok   rss-22-189--src popup:Numbering series
+ 754 ok   rss-22-189--rs-06 
+ 755 ok   rss-21-188--rs-18 popup:New guest
+ 756 ok   rss-22-189--fd-02 
+ 757 ok   rss-21-187--rs-11 
+ 758 ok   rss-22-190--src popup:Numbering series
+ 759 ok   rss-21-188--src popup:Template editor
+ 760 ok   rss-22-190--rs-03 
+ 761 ok   rss-22-191--src popup:Numbering series
+ 762 ok   rss-21-186--rs-14 popup:Group confirmation
+ 763 ok   rss-22-191--fd-o16 
+ 764 ok   rss-22-192--src popup:Numbering series
+ 765 ok   rss-22-192--rs-14 
+ 766 ok   rss-22-190--rs-02 popup:Send quote
+ 767 ok   rss-22-192--rs-15 
+ 768 ok   rss-22-193--src popup:Numbering series
+ 769 ok   rss-22-194--src popup:Numbering series
+ 770 ok   rss-22-189--rs-07 
+ 771 ok   rss-22-195--src popup:Numbering series
+ 772 ok   rss-22-191--rs-10 
+ 773 ok   rss-22-196--src popup:Numbering series
+ 774 ok   rss-22-194--rs-12 
+ 775 ok   rss-22-196--rs-03 
+ 776 ok   rss-23-197--src popup:Payment mode
+ 777 ok   rss-22-196--rs-02 popup:Send quote
+ 778 MISS rss-22-193--rs-12 
+ 779 ok   rss-23-197--fd-08 popup:Payment – Mr Ajay Jatin
+ 780 ok   rss-23-197--fd-35 
+ 781 ok   rss-23-197--rs-10 
+ 782 ok   rss-23-197--rs-05 tab:Billing
+ 783 ok   rss-23-197--fd-18 popup:Cashier shift report
+ 784 ok   rss-23-197--rt-05 
+ 785 ok   rss-23-197--bq-05 
+ 786 ok   rss-23-198--src 
+ 787 ok   rss-23-199--src 
+ 788 ok   rss-23-199--rs-10 
+ 789 MISS rss-22-194--rs-10 
+ 790 ok   rss-23-199--fd-08 
+ 791 ok   rss-23-198--rs-10 
+ 792 ok   rss-23-200--fd-19 
+ 793 ok   rss-23-198--fd-08 popup:Payment – Mr Ajay Jatin
+ 794 ok   rss-23-200--fds-14 
+ 795 ok   rss-23-200--rs-10 option:
+ 796 ok   rss-24-201--rs-20 
+ 797 ok   rss-24-201--src popup:User & permission report
+ 798 ok   rss-23-200--src 
+ 799 ok   rss-24-202--src 
+ 800 MISS rss-24-201--lg-04 
+ 801 ok   rss-24-201--lg-02 
+ 802 ok   rss-24-202--rs-06 popup:Export reservations
+ 803 ok   rss-24-203--src popup:User
+ 804 ok   rss-24-204--src popup:User
+ 805 ok   rss-24-203--lg-01 
+ 806 ok   rss-24-204--rs-18 
+ 807 ok   rss-25-205--rs-20 popup:AP-0001 · Rate override
+ 808 ok   rss-25-205--src 
+ 809 ok   rss-25-205--rs-05 popup:Blacklist / credit warning
+ 810 ok   rss-25-206--src 
+ 811 ok   rss-25-206--rs-20 
+ 812 ok   rss-25-206--da-02 
+ 813 ok   rss-25-207--src 
+ 814 ok   rss-25-207--rs-20 
+ 815 ok   rss-23-200--fd-08 popup:Payment – Mr Ajay Jatin > option:
+ 816 ok   rss-25-208--src popup:Approval limit
+ 817 ok   rss-25-208--rs-20 
+ 818 ok   rss-25-208--da-03 
+ 819 ok   rss-25-209--rs-20 
+ 820 ok   rss-25-209--src popup:Approval limit
+ 821 MISS rss-25-209--da-03 
+ 822 ok   rss-24-202--rs-07 
+ 823 ok   rss-26-210--rv-01 
+ 824 ok   rss-26-210--rss-08 
+ 825 ok   rss-26-210--src popup:Pricing rule
+ 826 ok   rss-26-211--src popup:Pricing rule
+ 827 ok   rss-26-211--rvs-04 
+ 828 ok   rss-26-212--src popup:Pricing rule
+ 829 ok   rss-03-213--src popup:Room type
+ 830 ok   rss-26-211--rv-06 
+ 831 MISS rss-03-214--src 
+ 832 ok   rss-03-214--rs-15 popup:Add a row > option:
+ 833 MISS rss-05-215--src 
+ 834 ok   rss-26-212--rv-06 popup:Rate change log
+ 835 ok   rss-03-213--rs-05 popup:Add another room > option:
+ 836 ok   rss-11-217--src 
+ 837 ok   rss-11-217--rs-16 popup:Waitlist entry
+ 838 ok   rss-14-218--src 
+ 839 ok   rss-15-216--src 
+ 840 ok   rss-14-218--rs-05 
+ 841 ok   rss-20-219--src popup:Reason code
+ 842 ok   rss-20-219--rs-03 popup:Close enquiries
+ 843 ok   rss-14-218--rs-14 
+ 844 ok   rss-05-215--rs-05 popup:Add another room > option:
+ 845 ok   rss-21-220--src popup:Template editor
+ 846 MISS rss-22-195--rs-10 
+ 847 ok   rss-20-219--rs-02 popup:Close enquiry
+ 848 MISS rss-23-221--src 
+ 849 ok   rss-21-220--rs-03a popup:Send quote
+ 850 ok   rss-10-222--src 
+ 850 ok   rss-10-222--rv-07 
+ 850 ok   rss-21-220--rs-02 popup:Send quote
+ 850 ok   rss-23-221--rs-05 tab:Billing > option:
+ 850 MISS rss-25-205--rs-08 
+ 850 MISS rss-22-189--fd-07 
+done: 789 ok, 61 missed

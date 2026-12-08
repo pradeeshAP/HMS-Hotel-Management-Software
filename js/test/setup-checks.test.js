@@ -19,7 +19,7 @@ const step = (/** @type {ReturnType<typeof evaluateSetup>} */ r, /** @type {stri
 async function isolated(fn) {
   const previous = currentUser();
   _setDelayScale(0);
-  store._useKeyForTests("zenopms.test5");
+  store._useKeyForTests("avivpms.test5");
   store._dropForTests();
   resetEvents();
   clearSession();
@@ -27,7 +27,7 @@ async function isolated(fn) {
     await fn();
   } finally {
     store._dropForTests();
-    store._useKeyForTests("zenopms.v1");
+    store._useKeyForTests("avivpms.v1");
     _setDelayScale(1);
     setSession(previous);
     resetEvents();
@@ -138,7 +138,7 @@ describe("setup service", () => {
   });
   test("a change to setup data shows up in the change report, with who and what; other data does not", async () => {
     await isolated(async () => {
-      setSession({ id: "u-anita", name: "Anita Mohan", role: "General Manager", roleId: "role-gm", realRoleId: "role-gm", permissions: ["*"], propertyId: "prop-zeno-kochi", lastActive: Date.now() });
+      setSession({ id: "u-anita", name: "Anita Mohan", role: "General Manager", roleId: "role-gm", realRoleId: "role-gm", permissions: ["*"], propertyId: "prop-aviv-kochi", lastActive: Date.now() });
       W.updateRecord("roomTypes", "rt-fcs", { description: "Two-room suite with a lounge." });
       W.updateRecord("guests", store.filter("guests")[0].id, { notes: "Prefers a high floor" });
       const { items, total } = await setupSvc.listSetupChanges({ limit: 5 });

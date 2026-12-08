@@ -1,0 +1,17 @@
+/* SD-63 Badges – Section blocks layout (Sample Designs). Project fonts only. */
+.sd-63 { --sd-fh: 40px; --sd-fr: 10px; --sd-line: #e0e3e1; }
+.sd-63 .bgw { padding: 38px 22px 22px; border-radius: 24px; background-color: #f6f7f6; background-image: radial-gradient(#d9dedb 1px, transparent 1px); background-size: 16px 16px; }
+.sd-63 .bg-row { display: grid; gap: 18px; margin-bottom: 40px; }
+.sd-63 .bg-row--a { grid-template-columns: 2fr 3fr; }
+.sd-63 .bg-row--b { grid-template-columns: 1fr 1fr 1.3fr; margin-bottom: 10px; }
+.sd-63 .bk { position: relative; padding: 40px 20px 20px; border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-63 .bg-h { text-align: center; margin-bottom: 16px; }
+.sd-63 .bg-badge { position: absolute; top: -26px; left: 50%; translate: -50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 4px solid #f6f7f6; background: linear-gradient(140deg, var(--em-600), var(--em-800)); color: #fff; }
+.sd-63 .bg-h h2 { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.sd-63 .bg-h p { font-size: 12px; color: var(--sd-muted); }
+.sd-63 .sd-grid { gap: 12px; }
+.sd-63 .sd-l { font-size: 11.5px; color: var(--sd-muted); }
+.sd-63 .bk--notes textarea { min-height: 158px; }
+.sd-63 .sd-rooms { gap: 6px; }
+.sd-63 .sd-room { padding: 8px 12px; gap: 10px; border-radius: 12px; }
+.sd-63 .bg-end { display: flex; justify-content: space-between; align-items: center; padding: 12px 6px 0; }

@@ -1,0 +1,25 @@
+/* SD-41 Editorial – Section rows layout (Sample Designs). Project fonts only. */
+.sd-41 { --sd-fh: 44px; --sd-line: #d7dad8; --sd-field: transparent; }
+.sd-41 .ed { padding: 10px 40px 30px; background: #fff; border-radius: 6px; }
+.sd-41 .ed-by { display: flex; gap: 28px; align-items: center; padding: 14px 0; border-bottom: 2px solid var(--sd-ink); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-41 .ed-by span:last-child { margin-left: auto; letter-spacing: 0; text-transform: none; }
+.sd-41 .ed-r { display: grid; grid-template-columns: 340px 1fr; gap: 60px; padding: 46px 0; border-bottom: 1px solid #e6e8e7; }
+.sd-41 .ed-l { position: sticky; top: 90px; align-self: start; }
+.sd-41 .ed-n { display: block; font-family: var(--font-display); font-size: 64px; font-weight: 600; line-height: .9; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px var(--sd-accent); }
+.sd-41 .ed-l h2 { margin-top: 14px; font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -.02em; }
+.sd-41 .ed-l p { margin-top: 6px; max-width: 26ch; font-size: 15px; color: var(--sd-muted); }
+.sd-41 .sd-grid { gap: 30px 36px; }
+.sd-41 .sd-l { font-size: 12px; font-weight: 600; color: var(--sd-muted); }
+.sd-41 :is(input:not(.sd-r), select) { border: 0; border-bottom: 1px solid var(--sd-line); border-radius: 0; padding-left: 0; font-size: 17px; font-weight: 500; }
+.sd-41 :is(input, select):focus { border-bottom: 2px solid var(--sd-accent); box-shadow: none; }
+.sd-41 textarea { border: 0; border-left: 2px solid var(--sd-gold); border-radius: 0; background: color-mix(in srgb, var(--br-500) 4%, #fff); font-size: 16px; min-height: 140px; }
+.sd-41 .rw-line { margin-bottom: 14px; color: var(--sd-muted); }
+.sd-41 .sd-rooms { gap: 0; border-top: 1px solid #e6e8e7; }
+.sd-41 .sd-room { border: 0; border-bottom: 1px solid #e6e8e7; border-radius: 0; padding: 18px 6px; background: transparent; }
+.sd-41 .sd-room:has(input:checked) { box-shadow: none; background: transparent; }
+.sd-41 .sd-room:has(input:checked) .sd-room__code { color: var(--sd-accent); }
+.sd-41 .sd-room__code { font-family: var(--font-display); font-size: 22px; letter-spacing: 0; }
+.sd-41 .sd-room__price { font-family: var(--font-display); font-size: 22px; }
+.sd-41 .ed-end { display: flex; justify-content: flex-end; padding-top: 26px; }
+.sd-41 .sd-btn { height: 50px; padding: 0 28px; border-radius: 0; }
+.sd-41 .sd-btn--primary { background: var(--sd-ink); border-color: var(--sd-ink); }

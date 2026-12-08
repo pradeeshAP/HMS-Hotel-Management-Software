@@ -233,7 +233,7 @@ Table columns: Guest name; Nationality; Passport no. / issue / expiry; Visa no. 
 - **Never** [radio] = Never → integrations:22, front-desk-setup:20, setup:14, reservation:11, front-desk:8, user-and-access-management:6
 - **Not for company-paid** [radio] = Not for company-paid → NOWHERE
 - **House rules text *** [textarea] = Check-out time is 12:00 noon.  → NOWHERE
-- **Data consent text *** [textarea] = I consent to The Zeno Kochi pr → NOWHERE
+- **Data consent text *** [textarea] = I consent to The Aviv Kochi pr → NOWHERE
 - **WhatsApp** [checkbox] = WhatsApp → lost-and-found:29, integrations:28, front-desk:20, purchase:19, reservation:11, restaurant-pos:10
 - **SMS** [checkbox] = SMS → user-and-access-management:183, integrations:29, lost-and-found:20, front-desk:7, reservation:5, front-desk-setup:4
 - **Paper** [radio] = Paper → lost-and-found:7, purchase:4, stores-setup:4, common:2, engineering-and-maintenance:2, front-desk:2
@@ -320,7 +320,7 @@ Table columns: Code; Name; Active; When When; User User; Setting; Old → new Ol
 
 - **Accommodation registered on e-FRRO** [checkbox] → NOWHERE
 - **e-FRRO user ID / accommodation ID *** [text] = KL-ACC-482291 → NOWHERE
-- **Accommodation name and address** [textarea] = The Zeno Kochi, Bristow Road,  → NOWHERE
+- **Accommodation name and address** [textarea] = The Aviv Kochi, Bristow Road,  → NOWHERE
 - **Registration / licence no.** [text] → NOWHERE
 - **Responsible person *** [text] = Meera Prem – Front Office Mana → stores-setup:1
 - **Responsible person mobile *** [tel] = +91 98470 11002 → NOWHERE
@@ -564,7 +564,7 @@ Table columns: Template Template; Applies to Applies to; Rules Rules; Auto at ch
 
 Table columns: Date Date; Description; SAC; Taxable value Taxable value; CGST CGST; SGST SGST; Amount Amount; Rate; Taxable; CGST; SGST; Taxable value; Amount; Received from; When When; User User; Setting; Old → new Old → new; Note Note
 
-- **Supplier legal name / trade name** [text] = The Zeno Kochi (trade name) → NOWHERE
+- **Supplier legal name / trade name** [text] = The Aviv Kochi (trade name) → NOWHERE
 - **Supplier GSTIN and state code** [text] = 32AACCE1226H1Z9 · 32 Kerala → NOWHERE
 - **Invoice series *** [text] = INV/26-27/000001 → restaurant-pos-setup:2
 - **Credit note series *** [text] = CN/26-27/000001 → NOWHERE
@@ -743,7 +743,7 @@ Table columns: Currency Currency; Today's buy rate (₹ per unit) Today's buy ra
 
 - **Foreign exchange enabled** [checkbox] → NOWHERE
 - **Authorisation / licence no. *** [text] = FFMC/KL/2025/0187 → NOWHERE
-- **Licence holder *** [text] = The Zeno Kochi – Meera Prem → NOWHERE
+- **Licence holder *** [text] = The Aviv Kochi – Meera Prem → NOWHERE
 - **In-house guests only** [radio] = In-house guests only → front-desk:6
 - **Registered guests** [radio] = Registered guests → front-desk-setup:4, front-desk:2
 - **Travellers' cheques** [checkbox] = Travellers' cheques → front-desk:1
@@ -1096,7 +1096,7 @@ Table columns: Name; Type; Location; Timings; Extension; Amenity; Rules; Contact
 - **New Location** [text] → engineering-setup:1
 - **New Timings** [text] → NOWHERE
 - **New Extension** [text] → NOWHERE
-- **Wi-Fi network name** [text] = ZenoGuest → NOWHERE
+- **Wi-Fi network name** [text] = AvivGuest → NOWHERE
 - **Parking** [text] = Free parking for guests – fore → front-desk-setup:5, banquets-and-events:2, banquets-and-events-setup:2, front-desk:2, setup:2
 - **House rules** [textarea] = Pets are not allowed. Smoking  → front-desk:2, front-desk-setup:2
 - **Local information** [textarea] = Fort Kochi 8 km · Mattancherry → NOWHERE
@@ -1278,7 +1278,7 @@ Table columns: When When; User User; Setting; Old → new Old → new; Note Note
 - **When *** [select] {After night audit / Daily at time / Weekly day + time / Monthly day} → user-and-access-management:190, hr-and-payroll:185, front-desk:102, front-desk-setup:35, engineering-and-maintenance:31, setup:26
 - **Vikram Nathan (GM)** [checkbox] = Vikram Nathan (GM) → hr-and-payroll:20, receivables-payables-and-banking:14, user-and-access-management:12, purchase:7, analytics-and-reports:6, dashboards-and-approvals:6
 - **Meera Prem (FOM)** [checkbox] = Meera Prem (FOM) → front-desk-setup:31, lost-and-found:30, front-desk:25, integrations:21, hr-and-payroll:8, housekeeping:6
-- **Owner – owner@zenokochi.example** [checkbox] = Owner – owner@zenokochi.exampl → NOWHERE
+- **Owner – owner@avivkochi.example** [checkbox] = Owner – owner@avivkochi.exampl → NOWHERE
 - **George Mathew (Accounts)** [checkbox] = George Mathew (Accounts) → user-and-access-management:7, banquets-and-events:4, analytics-and-reports:2, banquets-and-events-setup:2, dashboards-and-approvals:2, lost-and-found:2
 - **Extra e-mail addresses** [email] → NOWHERE
 - **Filters** [text] = Default → general-ledger:88, front-desk:43, housekeeping:27, engineering-and-maintenance:18, laundry:16, linen-and-amenities:16
@@ -1446,7 +1446,7 @@ Table columns: Vendor Vendor; Contact Contact; Vehicle Vehicle; Airport pickup A
 - **Guest price Local 4 h** [number] = 1500 → NOWHERE
 - **Guest price Local 8 h** [number] = 2500 → NOWHERE
 - **Guest price Outstation per km** [number] = 14 → NOWHERE
-- **Vendor** [select] {Backwater Travels / Kochi Cabs / Zeno Concierge / Ayurvedic Centre} → user-and-access-management:227, purchase:53, stores-and-inventory:44, receivables-payables-and-banking:14, engineering-and-maintenance:13, laundry:9
+- **Vendor** [select] {Backwater Travels / Kochi Cabs / Aviv Concierge / Ayurvedic Centre} → user-and-access-management:227, purchase:53, stores-and-inventory:44, receivables-payables-and-banking:14, engineering-and-maintenance:13, laundry:9
 - **Duration / start times** [text] = 09:00 · 14:00 · 4 hours → NOWHERE
 - **Price per adult *** [number] = 2500.00 → NOWHERE
 - **Price per child *** [number] = 1500.00 → NOWHERE
@@ -1470,11 +1470,11 @@ Table columns: Vendor Vendor; Contact Contact; Vehicle Vehicle; Airport pickup A
 
 Table columns: Tier Tier; Benefits shown at check-in Benefits shown at check-in; Priority in room assignment Priority in room assignment; Status; When When; User User; Setting; Old → new Old → new; Note Note
 
-- **Programme name *** [text] = Zeno Club → NOWHERE
+- **Programme name *** [text] = Aviv Club → NOWHERE
 - **Member number format** [text] = AVC-000000 → NOWHERE
 - **Lookup available** [checkbox] → NOWHERE
 - **Enrolment at desk allowed** [checkbox] → NOWHERE
-- **Consent text *** [textarea] = I agree that The Zeno Kochi ma → front-desk:1, front-desk-setup:1, owner-app-and-multi-property-setup:1
+- **Consent text *** [textarea] = I agree that The Aviv Kochi ma → front-desk:1, front-desk-setup:1, owner-app-and-multi-property-setup:1
 - **Show tier on arrivals and in-house** [checkbox] → NOWHERE
 - **Sort by Tier, lowest or A first** [radio] → front-desk:2
 - **Sort by Tier, highest or Z first** [radio] → front-desk:2

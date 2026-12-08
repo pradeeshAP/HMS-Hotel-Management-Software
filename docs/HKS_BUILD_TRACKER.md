@@ -83,7 +83,7 @@ All links between HKS screens, the outputs HKS-O01 … O03 and the shared screen
 
 - 2026-10-28 Folder layout follows `CLAUDE.md` (one folder per screen: `housekeeping-setup/hks-01-housekeeping-setup-home/index.html` + `.css`), not the flat `.html` names of the brief. Linked tabs / print outputs are files or folders inside the same module folder.
 - 2026-10-28 Pages are hand-written HTML (no generator); a one-off script in the session scratchpad only wrapped the shell around new bodies.
-- 2026-10-28 The GM approval PDFs name the hotel "The Fern Kochi" with room types WGR / FCR / FCS / FPS; the project keeps **The Zeno Kochi** (GDR 48, PDR 40, DLS 3, PRS 1). Credits, rules and times of the PDF are used as they are.
+- 2026-10-28 The GM approval PDFs name the hotel "The Fern Kochi" with room types WGR / FCR / FCS / FPS; the project keeps **The Aviv Kochi** (GDR 48, PDR 40, DLS 3, PRS 1). Credits, rules and times of the PDF are used as they are.
 - 2026-10-28 Sections: GM approval says "about 12–14 rooms per section, 92 rooms make 7 sections"; the demo uses 7 cross-floor sections S1…S7 (see `HKS_DEMO_DATA.md`).
 
 - 2026-10-28 HKS-02 Save always shows the approval path (demo: 2 inspection changes pending, others active) – the spec says approval applies "when the setting is on"; the real condition needs the backend.

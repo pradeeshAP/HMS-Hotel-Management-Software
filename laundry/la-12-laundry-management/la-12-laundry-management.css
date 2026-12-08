@@ -1,0 +1,9 @@
+/* la-12-laundry-management.css: LA-12 Laundry Management – daily send / return register (2026-12-04). */
+.lm-for{font-weight:600}
+.lm-pend{color:#C05621;font-weight:600}
+.lm-q{max-width:96px}
+.lm-tabs{margin-bottom:12px}
+body[data-code="LA-12"] [data-code="LA-12-1"] td[data-label="Items"]{min-width:200px}
+.lm-it{display:flex;justify-content:space-between;gap:10px;line-height:1.55}.lm-it b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+body[data-code="LA-12"] [data-code="LA-12-1"] td[data-label="Order"] strong{white-space:nowrap}
+body[data-code="LA-12"] [data-code="LA-12-1"] td[data-label="Actions"] .btn{justify-content:center;white-space:nowrap;margin:2px 0;display:flex}

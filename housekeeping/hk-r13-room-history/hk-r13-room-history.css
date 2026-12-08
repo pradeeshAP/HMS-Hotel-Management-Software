@@ -65,3 +65,6 @@
     break-inside: auto;
   }
 }
+
+/* 2026-12-06 – rooms multi-select */
+.hkr13-rooms{height:auto;min-height:120px;padding:6px}

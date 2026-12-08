@@ -125,3 +125,11 @@ body:has(#exported:target) #t-exported {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+.ow-dd { position: relative; display: inline-block; margin: 0 12px 8px 0; }
+.ow-dd summary { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line, #e7e3da); border-radius: 10px; background: #fff; list-style: none; }
+.ow-dd summary::-webkit-details-marker { display: none; }
+.ow-dd ul { position: absolute; z-index: 5; margin: 4px 0 0; padding: 6px; list-style: none; min-width: 260px; background: #fff; border: 1px solid var(--line, #e7e3da); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+.ow-dd li a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; }
+.ow-dd li a:hover { background: color-mix(in srgb, var(--em-600, #1f3d33) 8%, transparent); }
+#main:has(#pv-mine:checked) .ow-hc:not(.rg-mine):target { display: block; }

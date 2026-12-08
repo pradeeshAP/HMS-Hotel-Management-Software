@@ -93,7 +93,7 @@ rs-20-approvals | Request | Cancellation fee waiver
 rs-21-reservation-reports | Repeat | Every Monday / First day of month
 rs-21-reservation-reports | State | Arrivals only / In house only
 rs-24-service-view | Service Breakfast, lunch and d | Breakfast only / Lunch only / Dinner only
-rs-25-room-allocation | Allocate in this order VIP and | VIP and Zeno Club tier first / Earliest ETA first / Longest stay first
+rs-25-room-allocation | Allocate in this order VIP and | VIP and Aviv Club tier first / Earliest ETA first / Longest stay first
 rs-27-pick-up-performance | Pick-up since Yesterday (last  | A saved snapshot…
 rs-27-pick-up-performance | Compare with Same dates last y | Same dates last year / Saved snapshot
 rs-27-pick-up-performance | Source / channel | Phone, e-mail and walk-in

@@ -1,0 +1,51 @@
+/* SD-11 Atelier – Side menu layout (Sample Designs). Project fonts only. */
+.sd-11 { --sd-fh: 46px; --sd-line: #d9d4c7; --sd-field: transparent; }
+.sd-11 .at { display: grid; grid-template-columns: 300px 1fr; min-height: 640px; border-radius: 24px; overflow: hidden; background: color-mix(in srgb, var(--br-500) 4%, #fff); box-shadow: none; }
+.sd-11 .at-rail { display: flex; flex-direction: column; gap: 26px; padding: 30px 22px; color: #e9e4d6; background: radial-gradient(140% 70% at 0% 0%, color-mix(in srgb, var(--em-600) 55%, transparent), transparent 60%), var(--deep, var(--deep)); }
+.sd-11 .at-brand small { display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--sd-gold); }
+.sd-11 .at-brand b { display: block; margin: 4px 0 10px; font-family: var(--font-display); font-size: 24px; font-weight: 400; color: #fff; }
+.sd-11 .at-nav { display: grid; gap: 4px; }
+.sd-11 .at-tab { display: flex; align-items: center; gap: 14px; padding: 12px 12px; border-radius: 14px; cursor: pointer; transition: background 180ms ease-out; }
+.sd-11 .at-tab:hover { background: rgb(255 255 255 / .05); }
+.sd-11 .at-tab__n { font-family: var(--font-display); font-size: 22px; font-weight: 300; color: rgb(255 255 255 / .35); width: 30px; }
+.sd-11 .at-tab span:last-child { font-weight: 600; color: #fff; }
+.sd-11 .at-tab small { display: block; font-size: 11.5px; font-weight: 400; color: rgb(255 255 255 / .5); }
+.sd-11 .at-quote { margin-top: auto; padding: 18px; border-radius: 18px; border: 1px solid rgb(var(--gold-rgb, 200 169 106) / .35); background: rgb(var(--gold-rgb, 200 169 106) / .08); }
+.sd-11 .at-quote small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--sd-gold); }
+.sd-11 .at-quote b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 400; color: #fff; font-variant-numeric: tabular-nums; }
+.sd-11 .at-quote span { font-size: 12px; color: rgb(255 255 255 / .6); }
+.sd-11 .at-panels { padding: 44px 56px; }
+.sd-11 .at-p { display: none; animation: sd11in 260ms ease-out; }
+@keyframes sd11in { from { opacity: 0; transform: translateY(8px); } }
+.sd-11 .at-p header { margin-bottom: 30px; }
+.sd-11 .at-p header small { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-11 .at-p h2 { margin-top: 6px; font-family: var(--font-display); font-size: 44px; font-weight: 300; letter-spacing: -.02em; color: var(--sd-accent-dk); }
+.sd-11 .at-grid { --cols: 2; gap: 26px 40px; margin-bottom: 26px; }
+.sd-11 .at-grid .sd-f--notes { grid-column: 1 / -1; }
+.sd-11 .sd-l { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-11 :is(input:not(.sd-r), select, textarea) { border: 0; border-bottom: 1px solid var(--sd-line); border-radius: 0; padding-left: 0; font-size: 16px; }
+.sd-11 textarea { border: 1px solid var(--sd-line); border-radius: 14px; padding: 14px; }
+.sd-11 :is(input, select):focus { box-shadow: none; }
+.sd-11 .sd-seg__opts span { border-radius: 10px; background: #fff; }
+.sd-11 .at-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid #ebe6da; }
+.sd-11 .at-foot > span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-11 .at-next { background: var(--sd-accent-dk); color: #fff; border: 0; height: 46px; padding: 0 22px; border-radius: 999px; }
+.sd-11 .at-line { margin-bottom: 14px; color: var(--sd-muted); }
+.sd-11 .sd-room { background: #fff; border-radius: 16px; padding: 16px 18px; border-color: #ebe6da; }
+.sd-11 .sd-room__price { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+.sd-11 .sd-btn--primary { background: var(--sd-accent-dk); border-radius: 999px; }
+.sd-11:has(#d11-tab1:checked) .at-p1 { display: block; }
+.sd-11:has(#d11-tab1:checked) .at-tab1 { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .4); }
+.sd-11:has(#d11-tab2:checked) .at-p2 { display: block; }
+.sd-11:has(#d11-tab2:checked) .at-tab2 { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .4); }
+.sd-11:has(#d11-tab3:checked) .at-p3 { display: block; }
+.sd-11:has(#d11-tab3:checked) .at-tab3 { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .4); }
+.sd-11:has(#d11-tab4:checked) .at-p4 { display: block; }
+.sd-11:has(#d11-tab4:checked) .at-tab4 { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .4); }
+.sd-11:has(#d11-tab5:checked) .at-p5 { display: block; }
+.sd-11:has(#d11-tab5:checked) .at-tab5 { background: rgb(255 255 255 / .09); box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .4); }
+.sd-11:has(#d11-tab1:checked) .at-tab1 .at-tab__n { color: var(--sd-gold); }
+.sd-11:has(#d11-tab2:checked) .at-tab2 .at-tab__n { color: var(--sd-gold); }
+.sd-11:has(#d11-tab3:checked) .at-tab3 .at-tab__n { color: var(--sd-gold); }
+.sd-11:has(#d11-tab4:checked) .at-tab4 .at-tab__n { color: var(--sd-gold); }
+.sd-11:has(#d11-tab5:checked) .at-tab5 .at-tab__n { color: var(--sd-gold); }

@@ -8,7 +8,7 @@ const [file, base = 'http://127.0.0.1:5501'] = process.argv.slice(2);
 const R = JSON.parse(fs.readFileSync(file, 'utf8'));
 const byPage = R.map(r => ({ page: r.page, hrefs: (r.links || []).filter(l => l.s === 'dead').map(l => ({ href: l.href, label: l.labels[0] })) })).filter(r => r.hrefs.length);
 const PORT = 9349;
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/zeno-click-recheck', '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/aviv-click-recheck', '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ver;
 for (let i = 0; i < 50; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }

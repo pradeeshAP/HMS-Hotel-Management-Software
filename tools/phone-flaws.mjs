@@ -34,7 +34,7 @@ function pages(dir, rel = '') {
 const paths = pages(ROOT).filter(p => p.startsWith(prefix) && p !== '/' && !p.startsWith('/common/cm-01') && !p.startsWith('/common/cm-02') && !p.startsWith('/setup/rss-01'));
 
 const PORT = 9335 + Math.floor(Math.random() * 50);
-const profile = (process.env.TEMP || '/tmp') + '/zeno-phone-flaws-profile' + PORT;
+const profile = (process.env.TEMP || '/tmp') + '/aviv-phone-flaws-profile' + PORT;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });

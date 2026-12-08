@@ -1,4 +1,4 @@
-"""Make listing tables sortable without script (see "Sortable tables (.srt)" at the end of css/zeno/zeno.css).
+"""Make listing tables sortable without script (see "Sortable tables (.srt)" at the end of css/aviv/aviv.css).
 
 For every <table> with one header row and at least three body rows it
   * adds class "srt" and the column template (--srt-cols) to the table,

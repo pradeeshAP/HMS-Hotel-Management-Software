@@ -1,4 +1,4 @@
-/* da-04-approval-detail.css – styles of DA-04 Approval – Rate override 12 % – FK-10115 (laptop rules; phone rules sit in max-width media queries). */
+/* da-04-approval-detail.css – styles of DA-04 Approval – Rate override 12 % – FK10115 (laptop rules; phone rules sit in max-width media queries). */
 
 body:has(#d-approved:target) #t-ap,
 body:has(#d-change:target) #t-ch,

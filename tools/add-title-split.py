@@ -7,7 +7,7 @@ view can show the short title big and the detail under it in small quiet text (t
  -> Statement of Account<span class="pt-more"><span class="pt-sep"> – </span>Kerala Tourism Development Corp.</span>
 
 On the laptop the two spans have no style, so the title looks exactly as before. The phone rules (.pt-more, .pt-sep)
-are in css/zeno/responsive.css. Safe to run again: titles that already have .pt-more are skipped.
+are in css/aviv/responsive.css. Safe to run again: titles that already have .pt-more are skipped.
 """
 import re
 import sys

@@ -1,68 +1,122 @@
 /* record variants */
-#FK-10216:target ~ .v-FK-10216 {
+#FK10274:target ~ .v-FK10274 {
   display: block;
 }
 
-#FK-10006:target ~ .v-FK-10006 {
+#FK10270:target ~ .v-FK10270 {
   display: block;
 }
 
-#FK-10091:target ~ .v-FK-10091 {
+#FK10262:target ~ .v-FK10262 {
   display: block;
 }
 
-#FK-10013:target ~ .v-FK-10013 {
+#FK10257:target ~ .v-FK10257 {
   display: block;
 }
 
-#FK-10015:target ~ .v-FK-10015 {
+#FK10251:target ~ .v-FK10251 {
   display: block;
 }
 
-#FK-10022:target ~ .v-FK-10022 {
+#FK10244:target ~ .v-FK10244 {
   display: block;
 }
 
-#FK-10034:target ~ .v-FK-10034 {
+#FK10240:target ~ .v-FK10240 {
   display: block;
 }
 
-#FK-10039:target ~ .v-FK-10039 {
+#FK10231:target ~ .v-FK10231 {
   display: block;
 }
 
-#FK-10067:target ~ .v-FK-10067 {
+#FK10216:target ~ .v-FK10216 {
   display: block;
 }
 
-#FK-10089:target ~ .v-FK-10089 {
+#FK10006:target ~ .v-FK10006 {
   display: block;
 }
 
-#FK-10096:target ~ .v-FK-10096 {
+#FK10091:target ~ .v-FK10091 {
   display: block;
 }
 
-#FK-10121:target ~ .v-FK-10121 {
+#FK10013:target ~ .v-FK10013 {
   display: block;
 }
 
-#FK-10146:target ~ .v-FK-10146 {
+#FK10015:target ~ .v-FK10015 {
   display: block;
 }
 
-#FK-10201:target ~ .v-FK-10201 {
+#FK10022:target ~ .v-FK10022 {
   display: block;
 }
 
-#FK-10233:target ~ .v-FK-10233 {
+#FK10034:target ~ .v-FK10034 {
   display: block;
 }
 
-#FK-10239:target ~ .v-FK-10239 {
+#FK10039:target ~ .v-FK10039 {
   display: block;
 }
 
-#FK-10250:target ~ .v-FK-10250 {
+#FK10067:target ~ .v-FK10067 {
   display: block;
 }
+
+#FK10089:target ~ .v-FK10089 {
+  display: block;
+}
+
+#FK10096:target ~ .v-FK10096 {
+  display: block;
+}
+
+#FK10121:target ~ .v-FK10121 {
+  display: block;
+}
+
+#FK10146:target ~ .v-FK10146 {
+  display: block;
+}
+
+#FK10201:target ~ .v-FK10201 {
+  display: block;
+}
+
+#FK10233:target ~ .v-FK10233 {
+  display: block;
+}
+
+#FK10239:target ~ .v-FK10239 {
+  display: block;
+}
+
+#FK10250:target ~ .v-FK10250 {
+  display: block;
+}
+
+/* 2026-11-14: several registration cards at once (ticked arrivals) */
+.grc-bulk { display: none; }
+.variants:has(#selected:target) > .grc-bulk { display: flex; }
+.variants:has(#selected:target) > .variant { display: block; margin-bottom: 24px; }
+.variants:has(#selected:target) > .variant > .paper-bar { display: none; }
+@media print { .variants:has(#selected:target) > .variant + .variant { break-before: page; } }
+
+/* 2026-12-03 (client 200): every GRC of one arrival date – opened from RS-26 Print GRCs */
+.variants:has(#day-2026-10-22:target) > .v-FK10006, .variants:has(#day-2026-10-22:target) > .v-FK10015, .variants:has(#day-2026-10-22:target) > .v-FK10022, .variants:has(#day-2026-10-22:target) > .v-FK10034, .variants:has(#day-2026-10-22:target) > .v-FK10039, .variants:has(#day-2026-10-22:target) > .v-FK10067, .variants:has(#day-2026-10-22:target) > .v-FK10096, .variants:has(#day-2026-10-22:target) > .v-FK10121, .variants:has(#day-2026-10-22:target) > .v-FK10146, .variants:has(#day-2026-10-22:target) > .v-FK10089, .variants:has(#day-2026-10-22:target) > .v-FK10201, .variants:has(#day-2026-10-22:target) > .v-FK10216 { display: block; margin-bottom: 24px; }
+.variants:has(#day-2026-10-22:target) > .grc-bulk { display: flex; }
+.variants:has(#day-2026-10-23:target) > .v-FK10231, .variants:has(#day-2026-10-23:target) > .v-FK10233, .variants:has(#day-2026-10-23:target) > .v-FK10240, .variants:has(#day-2026-10-23:target) > .v-FK10244 { display: block; margin-bottom: 24px; }
+.variants:has(#day-2026-10-23:target) > .grc-bulk { display: flex; }
+.variants:has(#day-2026-10-24:target) > .v-FK10251, .variants:has(#day-2026-10-24:target) > .v-FK10257, .variants:has(#day-2026-10-24:target) > .v-FK10262 { display: block; margin-bottom: 24px; }
+.variants:has(#day-2026-10-24:target) > .grc-bulk { display: flex; }
+.variants:has(#day-2026-10-25:target) > .v-FK10270, .variants:has(#day-2026-10-25:target) > .v-FK10274 { display: block; margin-bottom: 24px; }
+.variants:has(#day-2026-10-25:target) > .grc-bulk { display: flex; }
+.variants:has([id^="day-"]:target) > .variant > .paper-bar { display: none; }
+@media print { .variants:has([id^="day-"]:target) > .variant + .variant { break-before: page; } }
+.grc-bulk .grc-day, .grc-bulk .grc-rs26 { display: none; }
+.variants:has([id^="day-"]:target) .grc-bulk .grc-day, .variants:has([id^="day-"]:target) .grc-bulk .grc-rs26 { display: inline-flex; }
+.variants:has([id^="day-"]:target) .grc-bulk .grc-sel, .variants:has([id^="day-"]:target) .grc-bulk .pb-back:not(.grc-rs26) { display: none; }

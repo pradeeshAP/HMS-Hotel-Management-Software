@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section tabs – Dock design</title>
+<!--
+  STANDALONE DESIGN PREVIEW – not linked from any page.
+  Redesign of the AD-10 property-detail tab bar (.sa-tabs__bar).
+  Same markup contract as the live bar (radio inputs + labels), so it can be
+  attached later by swapping the markup / copying the .pt-* rules. HTML + CSS only.
+-->
+<style>
+  :root{
+    --forest:#1f3d33; --forest-2:#16302a; --ink:#0e1a2b;
+    --gold:#c8a96a; --gold-soft:#e6d3a3; --ivory:#f7f4ee; --pearl:#fff;
+    --mist:#e7e3da; --stone:#6b7280; --alert:#c05621;
+    --canvas:#f3f0e9;
+  }
+  @media (prefers-color-scheme:dark){ :root{ --canvas:#0b1320; --mist:#243044; } }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--canvas);font:14px/1.5 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);padding:40px 24px}
+  @media (prefers-color-scheme:dark){ body{color:var(--ivory)} }
+  .pt-wrap{max-width:1500px;margin:0 auto;container-type:inline-size}
+  .pt-note{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+
+  /* ───────────── the dock ───────────── */
+  .pt{position:relative}
+  .pt > input{position:absolute;opacity:0;pointer-events:none}
+
+  .pt-dock{
+    --n:8; --pad:7px;
+    position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);
+    padding:var(--pad);border-radius:22px;isolation:isolate;overflow:hidden;
+    background:
+      radial-gradient(120% 220% at 0% 0%, rgba(200,169,106,.22), transparent 42%),
+      radial-gradient(90% 200% at 100% 100%, rgba(63,130,104,.30), transparent 55%),
+      linear-gradient(135deg,var(--forest) 0%,var(--forest-2) 52%,var(--ink) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.12),
+      inset 0 0 0 1px rgba(200,169,106,.18),
+      0 22px 44px -22px rgba(14,26,43,.65),
+      0 2px 6px rgba(14,26,43,.18);
+  }
+  /* fine guilloche-style texture */
+  .pt-dock::before{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 9px);
+    mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+  }
+
+  /* sliding spotlight */
+  .pt-thumb{
+    position:absolute;z-index:0;top:var(--pad);bottom:var(--pad);left:var(--pad);
+    width:calc((100% - 2 * var(--pad)) / var(--n));
+    border-radius:16px;
+    background:linear-gradient(180deg,#fffdf8 0%,var(--ivory) 100%);
+    box-shadow:
+      0 10px 22px -8px rgba(0,0,0,.55),
+      0 0 0 1px rgba(200,169,106,.65),
+      0 0 26px rgba(200,169,106,.28);
+    transform:translateX(calc(var(--i,0) * 100%));
+    transition:transform .45s cubic-bezier(.34,1.45,.5,1);
+  }
+  /* gold crest on the spotlight */
+  .pt-thumb::after{
+    content:"";position:absolute;left:50%;bottom:-1px;width:34%;height:3px;border-radius:3px 3px 0 0;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    box-shadow:0 0 12px 1px rgba(200,169,106,.8);
+  }
+
+  .pt-tab{
+    position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:11px;
+    min-height:58px;padding:0 12px;border-radius:16px;cursor:pointer;user-select:none;
+    color:rgba(247,244,238,.74);font-weight:550;font-size:14px;letter-spacing:.005em;white-space:nowrap;
+    transition:color .25s ease,transform .25s ease;
+  }
+  .pt-tab:hover{color:#fff}
+  .pt-tab:active{transform:scale(.98)}
+
+  .pt-ico{
+    flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;
+    background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+    transition:background .3s,color .3s,box-shadow .3s,transform .4s cubic-bezier(.34,1.56,.5,1);
+  }
+  .pt-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pt-tab:hover .pt-ico{background:rgba(255,255,255,.13)}
+
+  .pt-count{
+    font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1;
+    padding:4px 7px;border-radius:999px;color:var(--gold-soft);
+    background:rgba(200,169,106,.16);box-shadow:inset 0 0 0 1px rgba(200,169,106,.35);
+    transition:background .3s,color .3s,box-shadow .3s;
+  }
+  /* an item that needs attention */
+  .pt-count--alert{color:#fff;background:var(--alert);box-shadow:0 0 0 3px rgba(192,86,33,.28);animation:pt-pulse 2.4s ease-in-out infinite}
+  @keyframes pt-pulse{50%{box-shadow:0 0 0 6px rgba(192,86,33,0)}}
+
+  /* ── active state (driven by the radios, no script) ── */
+  #t0:checked ~ .pt-dock label[for=t0],
+  #t1:checked ~ .pt-dock label[for=t1],
+  #t2:checked ~ .pt-dock label[for=t2],
+  #t3:checked ~ .pt-dock label[for=t3],
+  #t4:checked ~ .pt-dock label[for=t4],
+  #t5:checked ~ .pt-dock label[for=t5],
+  #t6:checked ~ .pt-dock label[for=t6],
+  #t7:checked ~ .pt-dock label[for=t7]{color:var(--ink);font-weight:650}
+
+  #t0:checked ~ .pt-dock label[for=t0] .pt-ico,
+  #t1:checked ~ .pt-dock label[for=t1] .pt-ico,
+  #t2:checked ~ .pt-dock label[for=t2] .pt-ico,
+  #t3:checked ~ .pt-dock label[for=t3] .pt-ico,
+  #t4:checked ~ .pt-dock label[for=t4] .pt-ico,
+  #t5:checked ~ .pt-dock label[for=t5] .pt-ico,
+  #t6:checked ~ .pt-dock label[for=t6] .pt-ico,
+  #t7:checked ~ .pt-dock label[for=t7] .pt-ico{
+    color:var(--gold-soft);transform:rotate(-6deg) scale(1.06);
+    background:linear-gradient(145deg,var(--forest),var(--ink));
+    box-shadow:0 6px 14px -4px rgba(14,26,43,.55),inset 0 0 0 1px rgba(200,169,106,.45);
+  }
+  #t2:checked ~ .pt-dock label[for=t2] .pt-count,
+  #t5:checked ~ .pt-dock label[for=t5] .pt-count{color:var(--forest);background:rgba(31,61,51,.09);box-shadow:inset 0 0 0 1px rgba(31,61,51,.25)}
+  #t5:checked ~ .pt-dock label[for=t5] .pt-count--alert{color:#fff;background:var(--alert);box-shadow:0 0 0 3px rgba(192,86,33,.22)}
+
+  /* spotlight position */
+  .pt:has(#t0:checked){--i:0} .pt:has(#t1:checked){--i:1} .pt:has(#t2:checked){--i:2} .pt:has(#t3:checked){--i:3}
+  .pt:has(#t4:checked){--i:4} .pt:has(#t5:checked){--i:5} .pt:has(#t6:checked){--i:6} .pt:has(#t7:checked){--i:7}
+
+  /* keyboard focus */
+  #t0:focus-visible ~ .pt-dock label[for=t0], #t1:focus-visible ~ .pt-dock label[for=t1],
+  #t2:focus-visible ~ .pt-dock label[for=t2], #t3:focus-visible ~ .pt-dock label[for=t3],
+  #t4:focus-visible ~ .pt-dock label[for=t4], #t5:focus-visible ~ .pt-dock label[for=t5],
+  #t6:focus-visible ~ .pt-dock label[for=t6], #t7:focus-visible ~ .pt-dock label[for=t7]{
+    outline:2px solid var(--gold);outline-offset:-3px;
+  }
+
+  /* ── demo panel (preview only) ── */
+  .pt-pane{margin-top:18px;padding:26px 28px;border-radius:18px;background:var(--pearl);border:1px solid var(--mist);color:var(--ink);min-height:120px}
+  .pt-pane h2{margin:0 0 4px;font:600 22px/1.2 Fraunces,Georgia,serif}
+  .pt-pane p{margin:0;color:var(--stone)}
+  .pt-pane > div{display:none}
+  .pt:has(#t0:checked) .pt-pane > div:nth-child(1), .pt:has(#t1:checked) .pt-pane > div:nth-child(2),
+  .pt:has(#t2:checked) .pt-pane > div:nth-child(3), .pt:has(#t3:checked) .pt-pane > div:nth-child(4),
+  .pt:has(#t4:checked) .pt-pane > div:nth-child(5), .pt:has(#t5:checked) .pt-pane > div:nth-child(6),
+  .pt:has(#t6:checked) .pt-pane > div:nth-child(7), .pt:has(#t7:checked) .pt-pane > div:nth-child(8){display:block;animation:pt-in .35s ease-out}
+  @keyframes pt-in{from{opacity:0;transform:translateY(8px)}}
+
+  /* ── narrower containers: icon above label, then a 4 × 2 grid ── */
+  @container (max-width:1180px){
+    .pt-tab{flex-direction:column;gap:6px;min-height:76px;padding:8px 6px;font-size:13px}
+    .pt-count{position:absolute;top:8px;right:calc(50% - 34px);padding:3px 6px;font-size:10.5px}
+  }
+  @container (max-width:760px){
+    .pt-dock{--n:4;grid-template-columns:repeat(4,1fr);gap:4px}
+    .pt-thumb{display:none}
+    .pt-tab{min-height:70px}
+    #t0:checked ~ .pt-dock label[for=t0], #t1:checked ~ .pt-dock label[for=t1],
+    #t2:checked ~ .pt-dock label[for=t2], #t3:checked ~ .pt-dock label[for=t3],
+    #t4:checked ~ .pt-dock label[for=t4], #t5:checked ~ .pt-dock label[for=t5],
+    #t6:checked ~ .pt-dock label[for=t6], #t7:checked ~ .pt-dock label[for=t7]{
+      background:linear-gradient(180deg,#fffdf8,var(--ivory));
+      box-shadow:0 0 0 1px rgba(200,169,106,.65),0 8px 18px -8px rgba(0,0,0,.5);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pt-thumb,.pt-tab,.pt-ico{transition:none} .pt-count--alert{animation:none} .pt-pane > div{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="pt-wrap">
+  <p class="pt-note">Preview · AD-10 section tabs · “Dock” design (not attached to any page)</p>
+
+  <div class="pt">
+    <input type="radio" name="sec" id="t0" aria-label="Overview" checked>
+    <input type="radio" name="sec" id="t1" aria-label="Plan &amp; billing">
+    <input type="radio" name="sec" id="t2" aria-label="Modules">
+    <input type="radio" name="sec" id="t3" aria-label="People">
+    <input type="radio" name="sec" id="t4" aria-label="Technical">
+    <input type="radio" name="sec" id="t5" aria-label="Support">
+    <input type="radio" name="sec" id="t6" aria-label="Onboarding">
+    <input type="radio" name="sec" id="t7" aria-label="Activity">
+
+    <nav class="pt-dock" role="tablist" aria-label="Sections">
+      <span class="pt-thumb" aria-hidden="true"></span>
+
+      <label class="pt-tab" for="t0"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></span>Overview</label>
+
+      <label class="pt-tab" for="t1"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Plan &amp; billing</label>
+
+      <label class="pt-tab" for="t2"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>Modules<b class="pt-count">26</b></label>
+
+      <label class="pt-tab" for="t3"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>People</label>
+
+      <label class="pt-tab" for="t4"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>Technical</label>
+
+      <label class="pt-tab" for="t5"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Support<b class="pt-count pt-count--alert">1</b></label>
+
+      <label class="pt-tab" for="t6"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>Onboarding</label>
+
+      <label class="pt-tab" for="t7"><span class="pt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span>Activity</label>
+    </nav>
+
+    <!-- demo content so the tabs can be tried; remove when attaching -->
+    <div class="pt-pane">
+      <div><h2>Overview</h2><p>Identity, tax, address and contact.</p></div>
+      <div><h2>Plan &amp; billing</h2><p>Plan, invoices and payment status.</p></div>
+      <div><h2>Modules</h2><p>26 licensed modules.</p></div>
+      <div><h2>People</h2><p>Users and roles at this property.</p></div>
+      <div><h2>Technical</h2><p>Version, health and connections.</p></div>
+      <div><h2>Support</h2><p>1 open ticket.</p></div>
+      <div><h2>Onboarding</h2><p>Go-live checklist.</p></div>
+      <div><h2>Activity</h2><p>Recent changes and sign-ins.</p></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

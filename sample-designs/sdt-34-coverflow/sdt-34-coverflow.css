@@ -1,0 +1,20 @@
+/* SDT-34 Coverflow – Glass & Dark (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-34 .tx__bar { display: block; height: 160px; overflow: hidden; perspective: 900px; border-radius: 20px;
+  background: radial-gradient(60% 90% at 50% 115%, color-mix(in srgb, var(--tx-acc) 55%, var(--tx-deep)), var(--tx-deep) 75%); }
+.sdt-34 .tx__bar::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--tx-gold-rgb) / .5), transparent); }
+.sdt-34 .tx__tab { --d: calc(var(--k) - var(--i)); --a: max(var(--d), calc(var(--d) * -1));
+  position: absolute; left: 50%; top: 24px; z-index: calc(20 - var(--a)); flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2px;
+  width: 210px; height: 108px; margin-left: -105px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / .16); border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tx-deep) 80%, #fff), var(--tx-deep)); color: rgb(255 255 255 / .75);
+  transform: translateX(calc(var(--d) * 240px + clamp(-1, var(--d), 1) * 20px)) translateZ(calc(var(--a) * -60px)) rotateY(calc(clamp(-1, var(--d), 1) * -30deg));
+  opacity: calc(1 - var(--a) * .14); transition: transform 560ms cubic-bezier(.2, .8, .2, 1), opacity 400ms ease-out, background 300ms ease-out; }
+.sdt-34 .tx__ic { position: absolute; left: 16px; top: 14px; color: rgb(var(--tx-gold-rgb) / .8); }
+.sdt-34 .tx__ic .icon { width: 20px; height: 20px; }
+.sdt-34 .tx__t { font-size: 14px; color: #fff; }
+.sdt-34 .tx__s { display: block; overflow: hidden; max-width: 100%; text-overflow: ellipsis; font-size: 11px; font-weight: 500; color: rgb(255 255 255 / .55); }
+.sdt-34 .tx__tab .tx__n { position: absolute; right: 14px; top: 12px; background: rgb(255 255 255 / .12); color: #fff; }
+.sdt-34 .tx__tab:hover { color: #fff; }
+.sdt-34 .tx__r:checked + .tx__tab { border-color: rgb(var(--tx-gold-rgb) / .7); background: linear-gradient(160deg, var(--tx-acc), var(--tx-acc-dk)); }
+.sdt-34 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-34 .tx__r:checked + .tx__tab .tx__s { color: rgb(255 255 255 / .75); }
+.sdt-34 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); color: var(--tx-deep); }

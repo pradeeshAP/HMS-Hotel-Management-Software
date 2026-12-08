@@ -1,0 +1,100 @@
+/* AD-01 Properties – "colour-wash bento" command bar (user 2026-11-23, eighth design).
+   No borders, no shadows. Six soft colour-wash tiles: big count top-left, a large faded status icon as a watermark at the
+   right, name and caption underneath; the open tile floods with its full status colour. Filters are outlined fields with the
+   label notched into the top border (floating-label style); "All filters" is the one solid Deep Ink pill with a gold icon.
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt. Own file so edits to ad-01-properties.css do not overwrite it. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 12px 0; padding: 0 0 16px; display: block; border-radius: 0; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-cmd::before, body[data-screen="AD-01"] .ad1-cmd::after { content: none; }
+body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { display: grid; }
+body[data-screen="AD-01"] .ad1-cmd > .ad1-fil { display: flex; }
+
+/* ---- wash tiles ---- */
+body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; row-gap: 10px; padding: 0; border: 0; border-image: none; border-radius: 0; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-tiles > input { order: 0; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b);
+  order: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "b" "s"; row-gap: 1px; align-content: end; justify-items: start;
+  min-width: 0; height: auto; min-height: 104px; margin: 0; padding: 14px 18px 14px; overflow: hidden; transform: none; border: 0; border-radius: 18px; box-shadow: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 17%, #fff), color-mix(in srgb, var(--c) 5%, #fff) 80%);
+  color: var(--ink, #14201b); cursor: pointer; transition: background .2s ease-out, color .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c05621; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 24%, #fff), color-mix(in srgb, var(--c) 8%, #fff) 80%); transform: none; }
+/* watermark icon */
+body[data-screen="AD-01"] .ad1-ic {
+  position: absolute; display: grid; place-items: center; right: -8px; bottom: -14px; width: 78px; height: 78px; border-radius: 0; background: none; box-shadow: none;
+  color: var(--c); opacity: .2; transform: rotate(-12deg); pointer-events: none; transition: opacity .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-ic .icon { width: 78px; height: 78px; stroke-width: 1.5; }
+body[data-screen="AD-01"] .ad1-tx { display: contents; }
+body[data-screen="AD-01"] .ad1-n {
+  grid-area: n; position: relative; margin: 0 0 8px; padding: 0; min-width: 0; border-radius: 0; background: none; box-shadow: none; text-align: left;
+  font-size: 34px; font-weight: 700; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--c) 88%, #14201b);
+}
+body[data-screen="AD-01"] .ad1-tx b { grid-area: b; position: relative; font-size: 13.5px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-tx small { grid-area: s; position: relative; display: block; font-size: 11.5px; line-height: 1.3; opacity: 1; color: color-mix(in srgb, var(--ink, #14201b) 62%, transparent); }
+body[data-screen="AD-01"] .ad1-tiles > label::before,
+body[data-screen="AD-01"] .ad1-tiles > label::after,
+body[data-screen="AD-01"] .ad1-tiles > label + input + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { content: none; display: none; }
+/* open tile floods with its colour */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  z-index: 0; margin: 0; border-radius: 18px; box-shadow: none; color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 92%, #fff), color-mix(in srgb, var(--c) 66%, #0b2a22));
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-ic { color: #fff; opacity: .24; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-tx b { color: #fff; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-tx small { color: rgb(255 255 255 / .8); }
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+
+/* ---- notched-label filter fields ---- */
+body[data-screen="AD-01"] .ad1-fil { flex-wrap: wrap; align-items: center; gap: 12px 10px; margin: 20px 0 0; padding: 0; border-radius: 0 !important; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-fil .sa-find { order: 0; flex: 2 1 300px; max-width: none; display: block; position: relative; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find::before {
+  content: "Search"; position: absolute; z-index: 2; left: 34px; top: -7px; padding: 0 5px; background: var(--pearl, #fff); font-size: 11px; font-weight: 600; line-height: 14px; color: var(--ink-3, #67716a);
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input { height: 44px; width: 100%; border: 1px solid var(--sa-line, #d9ddd8); border-radius: 12px; background: none; box-shadow: none; font-size: 13.5px; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 0; border-color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  order: 0; flex: 1 1 auto; position: relative; display: inline-flex; align-items: center; height: 44px; margin: 0; padding: 0 34px 0 14px; box-sizing: border-box;
+  border: 1px solid var(--sa-line, #d9ddd8); border-radius: 12px; background: none; box-shadow: none; white-space: nowrap; transition: border-color .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { border-color: var(--em-300, #8fbfaa); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { border-color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-pill__k {
+  position: absolute; left: 9px; top: -7px; padding: 0 5px; background: var(--pearl, #fff); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: 0; text-transform: none; color: var(--ink-3, #67716a);
+}
+body[data-screen="AD-01"] .ad1-pill__k::after { content: none; }
+body[data-screen="AD-01"] .ad1-pill select { width: 100%; max-width: 160px; height: 100%; font-size: 13.5px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 12px; }
+/* actions */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  order: 0; flex: none; align-self: auto; width: auto; height: 44px; min-height: 0; margin: 0; padding: 0 18px; border: 1px solid var(--sa-line, #d9ddd8); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 13px; font-weight: 650; line-height: normal; background: none; box-shadow: none; color: var(--ink, #14201b); transform: none; cursor: pointer; transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .ad1-more:first-of-type { margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 7%, transparent); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 15px; height: 15px; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more { background: var(--deep, #0e1a2b); border-color: var(--deep, #0e1a2b); color: #fff; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { background: color-mix(in srgb, var(--deep, #0e1a2b) 85%, var(--em-600, #1f5c4b)); }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more .icon { color: var(--gold, #c8a96a); }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body[data-screen="AD-01"] .ad1-tx small { display: none; }
+  body[data-screen="AD-01"] .ad1-tiles > label { min-height: 92px; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 8px 0; }
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scrollbar-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-pill, body[data-screen="AD-01"] .ad1-ic { transition: none; } }

@@ -1,8 +1,8 @@
 /* laundry.css: rules shared by the Laundry (LA) screens – order status colours, read-only fields, help panel,
-   the screen wrapper, order cards (.lac) and the after-state marker. Built only from the Zeno tokens.
+   the screen wrapper, order cards (.lac) and the after-state marker. Built only from the Aviv tokens.
    Hero (.hkh), views (.hv), pop-up markers (.pm), record cards (.pr) and the System note (.hk-sys) come from housekeeping.css. */
 
-/* ───────── order status: colour + icon + label (uses the .pill.hk-pill look of zeno.css) ───────── */
+/* ───────── order status: colour + icon + label (uses the .pill.hk-pill look of aviv.css) ───────── */
 .lo--pick { --hk: #b7791f; }
 .lo--recv { --hk: #2b6cb0; }
 .lo--proc { --hk: #c05621; }
@@ -411,4 +411,150 @@
 .lo3-in--sel {
   min-width: 128px;
   white-space: nowrap;
+}
+
+/* Fabric condition at pickup (LA-P01, LA-03 new order) – user 2026-11-24. "Some items are damaged" opens the
+   item list; Save stays locked until "Shown to the guest and agreed" is ticked. */
+.lfc {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lfc-card > .lfc { padding: 0; box-shadow: none; }
+
+.lfc__h { display: flex; align-items: center; gap: 10px; }
+.lfc__h > .icon { flex: none; color: var(--em-600); }
+.lfc__h div { display: grid; gap: 1px; }
+.lfc__h b { font-size: 14px; }
+.lfc__h small { color: var(--ink-3); font-size: 12.5px; }
+
+.lfc__q { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.lfc__opt { position: relative; cursor: pointer; }
+.lfc__opt input { position: absolute; opacity: 0; pointer-events: none; }
+
+.lfc__opt > span {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 150ms ease-out, background 150ms ease-out;
+}
+
+.lfc__opt .icon { grid-row: span 2; color: var(--ink-3); }
+.lfc__opt b { font-size: 13.5px; }
+.lfc__opt small { color: var(--ink-3); font-size: 12px; }
+.lfc__opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.lfc__opt--ok input:checked + span { background: var(--ok-bg); box-shadow: inset 0 0 0 2px var(--st-ready); }
+.lfc__opt--ok input:checked + span .icon { color: var(--st-ready); }
+.lfc__opt--dmg input:checked + span { background: #fbf1dc; box-shadow: inset 0 0 0 2px #c58a1d; }
+.lfc__opt--dmg input:checked + span .icon { color: #b0700f; }
+
+.lfc__box { display: none; gap: 8px; }
+.lfc:has(.lfc__dmg:checked) .lfc__box { display: grid; }
+
+.lfc__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.lfc__row--h { color: var(--ink-3); font-size: 11.5px; font-weight: 650; letter-spacing: 0.03em; text-transform: uppercase; }
+
+.lfc__chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.lfc__chip { position: relative; cursor: pointer; }
+.lfc__chip input { position: absolute; opacity: 0; pointer-events: none; }
+
+.lfc__chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.lfc__chip input:checked + span { background: #fbf1dc; box-shadow: inset 0 0 0 1px #d9a441; color: #7a4f0e; font-weight: 650; }
+.lfc__chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.lfc__ph {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lfc__ph:hover { background: var(--surface-2); }
+
+.lfc__more { display: grid; grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr); gap: 10px; }
+
+.lfc__ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbf1dc;
+  box-shadow: inset 0 0 0 1px #e8c98a;
+  color: #5e3d0b;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.lfc__ack input { position: absolute; opacity: 0; pointer-events: none; }
+
+.lfc__tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #c58a1d;
+  color: transparent;
+}
+
+.lfc__ack input:checked + .lfc__tick { background: var(--st-ready); box-shadow: none; color: #fff; }
+.lfc__ack input:focus-visible + .lfc__tick { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lfc__ack:has(input:checked) { background: var(--ok-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-ready) 40%, var(--line)); color: var(--ink); }
+
+.lfc__lock { display: none; align-items: center; gap: 6px; margin: 0; color: #a12626; font-size: 12.5px; font-weight: 600; }
+.lfc:has(.lfc__dmg:checked):not(:has(.lfc__ack-in:checked)) .lfc__lock { display: flex; }
+
+form:has(.lfc__dmg:checked):not(:has(.lfc__ack-in:checked)) .lfc-save {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .lfc__q,
+  .lfc__more { grid-template-columns: minmax(0, 1fr); }
+
+  .lfc__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lfc__row--h { display: none; }
+  .lfc__row > .lfc__chips { grid-column: 1 / -1; grid-row: 2; }
 }

@@ -1,5 +1,5 @@
 /* owner.css – Owner App & Multi-property Setup (OWS) and Module (OW).
-   Built from the Zeno tokens only; brand colours always through var(--deep | --gold | --em-* | --br-*). */
+   Built from the Aviv tokens only; brand colours always through var(--deep | --gold | --em-* | --br-*). */
 
 /* ───────── property code chip ───────── */
 .ow-chip {
@@ -279,7 +279,7 @@
 }
 
 .ow-u__scope .check {
-  padding: 4px 10px 4px 6px;
+  padding: 4px 12px 4px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 12.5px;
@@ -777,7 +777,7 @@ a.ow-k:hover {
   align-items: center;
   gap: 3px;
   width: fit-content;
-  padding: 1px 7px 1px 4px;
+  padding: 1px 8px 1px 7px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 700;

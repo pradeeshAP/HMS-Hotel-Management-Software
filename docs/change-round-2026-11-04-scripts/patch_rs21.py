@@ -61,16 +61,16 @@ def cat_summary(rows, cols, cap):
 
 # ------------------------------------------------------------------ R10 cancellation / R11 no-show (all columns of the hotel's own report)
 CAN = [
- ("FK-10017","21 Oct 10:18","Sat 24 Oct",2,"GDLX",1,2,0,0,"Mon 26 Oct","Ms Anitha Pillai","BAR-CP","Regular",6820,"Booking.com","Found a better price",0,0,"Sneha J.","Guest cancelled on the extranet"),
- ("FK-10049","21 Oct 14:02","Fri 23 Oct",3,"PDLX",1,2,0,0,"Mon 26 Oct","Mr Rohit Bansal","ADV15","Regular",8199,"Self booking","Found a better price",7558.95,0,"Rahul V.","Penalty as per policy: first night"),
- ("FK-10062","21 Oct 16:45","Sun 25 Oct",2,"GDLX",1,2,0,0,"Tue 27 Oct","Mrs Fathima Beevi","BAR-CP","Zeno Club Silver",6820,"Zeno mobile app","Flight cancelled",0,9226.51,"Anita M.","Airline notice attached"),
- ("FK-10087","21 Oct 18:20","Thu 22 Oct",4,"PDLX",1,1,0,0,"Mon 26 Oct","Mr Joseph Mathai","BAR-EP","Regular",8199,"Phone","Illness or emergency",10972.82,0.18,"Anita M.","Penalty 100% (inside 24 hours) – manager waived paise"),
- ("FK-10113","22 Oct 08:05","Mon 26 Oct",2,"GDLX",1,2,0,0,"Wed 28 Oct","Dr Priya Menon","BAR-CP","Zeno Club Gold",6820,"Expedia","Found a better price",0,0,"Sneha J.",""),
- ("FK-10126","22 Oct 08:41","Mon 26 Oct",1,"PDLX",1,1,0,0,"Tue 27 Oct","Mr Ashok Kumar","CORP-CP","Corporate",8199,"Cochin Marine Services Ltd","Found a better price",0,0,"Rahul V.",""),
- ("FK-10131","22 Oct 09:12","Fri 30 Oct",3,"GDLX",2,3,0,1,"Mon 2 Nov","Mr Biju Thomas","BAR-CP","Regular",6820,"MakeMyTrip / Goibibo","Change of plans",0,10383,"Anita M.","Refund to the same card"),
- ("FK-10158","22 Oct 09:30","Wed 28 Oct",2,"DLXS",1,2,0,0,"Fri 30 Oct","Mrs Lekha Nair","BAR-MAP","Zeno Club Gold",16500,"Self booking","Illness or emergency",0,0,"Sneha J.",""),
- ("FK-10176","22 Oct 09:41","Sat 24 Oct",2,"GDLX",1,2,0,0,"Mon 26 Oct","Mr Sanjay Pillai","BAR-CP","Regular",6820,"Agoda","Change of plans",0,0,"Rahul V.",""),
- ("FK-10210","22 Oct 09:55","Thu 5 Nov",3,"PDLX",1,2,0,0,"Sun 8 Nov","Ms Divya Chandran","ADV15","Regular",8199,"Self booking","Duplicate booking",0,10383,"Anita M.","Duplicate of FK-10209 – refund in full"),
+ ("FK10017","21 Oct 10:18","Sat 24 Oct",2,"GDLX",1,2,0,0,"Mon 26 Oct","Ms Anitha Pillai","BAR-CP","Regular",6820,"Booking.com","Found a better price",0,0,"Sneha J.","Guest cancelled on the extranet"),
+ ("FK10049","21 Oct 14:02","Fri 23 Oct",3,"PDLX",1,2,0,0,"Mon 26 Oct","Mr Rohit Bansal","ADV15","Regular",8199,"Self booking","Found a better price",7558.95,0,"Rahul V.","Penalty as per policy: first night"),
+ ("FK10062","21 Oct 16:45","Sun 25 Oct",2,"GDLX",1,2,0,0,"Tue 27 Oct","Mrs Fathima Beevi","BAR-CP","Aviv Club Silver",6820,"Aviv mobile app","Flight cancelled",0,9226.51,"Anita M.","Airline notice attached"),
+ ("FK10087","21 Oct 18:20","Thu 22 Oct",4,"PDLX",1,1,0,0,"Mon 26 Oct","Mr Joseph Mathai","BAR-EP","Regular",8199,"Phone","Illness or emergency",10972.82,0.18,"Anita M.","Penalty 100% (inside 24 hours) – manager waived paise"),
+ ("FK10113","22 Oct 08:05","Mon 26 Oct",2,"GDLX",1,2,0,0,"Wed 28 Oct","Dr Priya Menon","BAR-CP","Aviv Club Gold",6820,"Expedia","Found a better price",0,0,"Sneha J.",""),
+ ("FK10126","22 Oct 08:41","Mon 26 Oct",1,"PDLX",1,1,0,0,"Tue 27 Oct","Mr Ashok Kumar","CORP-CP","Corporate",8199,"Cochin Marine Services Ltd","Found a better price",0,0,"Rahul V.",""),
+ ("FK10131","22 Oct 09:12","Fri 30 Oct",3,"GDLX",2,3,0,1,"Mon 2 Nov","Mr Biju Thomas","BAR-CP","Regular",6820,"MakeMyTrip / Goibibo","Change of plans",0,10383,"Anita M.","Refund to the same card"),
+ ("FK10158","22 Oct 09:30","Wed 28 Oct",2,"DLXS",1,2,0,0,"Fri 30 Oct","Mrs Lekha Nair","BAR-MAP","Aviv Club Gold",16500,"Self booking","Illness or emergency",0,0,"Sneha J.",""),
+ ("FK10176","22 Oct 09:41","Sat 24 Oct",2,"GDLX",1,2,0,0,"Mon 26 Oct","Mr Sanjay Pillai","BAR-CP","Regular",6820,"Agoda","Change of plans",0,0,"Rahul V.",""),
+ ("FK10210","22 Oct 09:55","Thu 5 Nov",3,"PDLX",1,2,0,0,"Sun 8 Nov","Ms Divya Chandran","ADV15","Regular",8199,"Self booking","Duplicate booking",0,10383,"Anita M.","Duplicate of FK10209 – refund in full"),
 ]
 def can_rows():
     out = []
@@ -100,11 +100,11 @@ def can_sheet_body():
             '<h3 class="rep-sub">Summary by room type</h3>' + cat_summary(summary_by_type(CAN), SUMCOLS, "Cancelled rooms and guests by room type"))
 
 NOS = [
- ("FK-10003","20 Oct 00:39","Tue 20 Oct",2,"PDLX",1,2,0,0,"Thu 22 Oct","Ms Ayesha Patel","BAR-CP","Regular",8199,"Booking.com","Guest did not arrive",56071.24,"Night audit","Charged first night + tax; OTA prepaid"),
- ("FK-10041","20 Oct 11:45","Tue 20 Oct",1,"GDLX",1,2,0,0,"Wed 21 Oct","Ms Anjali Mathew","BAR-CP","Regular",6820,"Booking.com","Guest did not arrive",7575.75,"Meera P.","No show – OTA, not charged (parity rule)"),
- ("FK-10064","18 Oct 23:25","Sun 18 Oct",2,"GDLX",1,2,0,0,"Tue 20 Oct","Ms Fatima Al Mansoori","BAR-CP","Zeno Club Silver",6820,"Self booking","Guest did not arrive",9875.42,"Rahul V.","Guest called after midnight – no show posted"),
- ("FK-10095","19 Oct 05:02","Mon 19 Oct",1,"PDLX",1,2,0,0,"Tue 20 Oct","Mr Jayan Das","ADV15","Regular",8199,"Self booking","Guest cancelled before arrival",20765.64,"Night audit","Advance forfeited as per policy"),
- ("FK-10173","21 Oct 03:21","Wed 21 Oct",1,"GDLX",1,2,0,1,"Thu 22 Oct","Mrs Kavita Singh","BAR-CP","Regular",6820,"Expedia","No-show",9438.82,"Night audit","Child 1 – card on file charged"),
+ ("FK10003","20 Oct 00:39","Tue 20 Oct",2,"PDLX",1,2,0,0,"Thu 22 Oct","Ms Ayesha Patel","BAR-CP","Regular",8199,"Booking.com","Guest did not arrive",56071.24,"Night audit","Charged first night + tax; OTA prepaid"),
+ ("FK10041","20 Oct 11:45","Tue 20 Oct",1,"GDLX",1,2,0,0,"Wed 21 Oct","Ms Anjali Mathew","BAR-CP","Regular",6820,"Booking.com","Guest did not arrive",7575.75,"Meera P.","No show – OTA, not charged (parity rule)"),
+ ("FK10064","18 Oct 23:25","Sun 18 Oct",2,"GDLX",1,2,0,0,"Tue 20 Oct","Ms Fatima Al Mansoori","BAR-CP","Aviv Club Silver",6820,"Self booking","Guest did not arrive",9875.42,"Rahul V.","Guest called after midnight – no show posted"),
+ ("FK10095","19 Oct 05:02","Mon 19 Oct",1,"PDLX",1,2,0,0,"Tue 20 Oct","Mr Jayan Das","ADV15","Regular",8199,"Self booking","Guest cancelled before arrival",20765.64,"Night audit","Advance forfeited as per policy"),
+ ("FK10173","21 Oct 03:21","Wed 21 Oct",1,"GDLX",1,2,0,1,"Thu 22 Oct","Mrs Kavita Singh","BAR-CP","Regular",6820,"Expedia","No-show",9438.82,"Night audit","Child 1 – card on file charged"),
 ]
 NOS_H = ["Booking no.", "No-show date and time", "Arrival", "Nights", "Room type", "Rooms", "Pax adult / youth / child", "Departure", "Guest name", "Rate plan", "Guest class",
          "Tariff / night", "Agent", "Reason", "No-show charge", "Marked by", "Re-instated", "Remarks"]
@@ -225,16 +225,16 @@ sheets.append(sheet("RS-R26", "Out of service rooms", "Operations",
 
 # R27 occupancy status report
 OC = [
- ("22-10-2026", 4, "26-10-2026", "PDLX", 1, "1 / 0 / 0", "CONF", "FK-10006/1", "Arr", "Mr Ravi Kapoor / Booking.com", "BAR-CP", "₹43,277.68", "RC-26-0412", ""),
- ("22-10-2026", 2, "24-10-2026", "GDLX", 1, "2 / 0 / 0", "CONF", "FK-10015/1", "Arr", "Mr Dileep Kurian / Booking.com", "BAR-CP", "–", "–", ""),
- ("22-10-2026", 5, "27-10-2026", "PDLX", 1, "1 / 0 / 0", "CONF", "FK-10022/1", "Arr", "Ms Lakshmi Mathew / Email", "BAR-EP", "₹41,409.04", "RC-26-0418", "Anniversary – cake"),
- ("22-10-2026", 5, "27-10-2026", "GDLX", 1, "2 / 0 / 0", "CONF", "FK-10034/1", "Arr", "Ms Pooja Naidu / Cochin Marine Services Ltd", "CORP-MAP", "–", "–", "Company bill"),
- ("22-10-2026", 1, "23-10-2026", "PDLX", 3, "6 / 0 / 3", "CONF", "FK-10039/1", "Arr", "Mr Dileep Panicker / Expedia", "BAR-CP", "₹33,980.46", "RC-26-0419", "3 rooms, same floor"),
- ("22-10-2026", 5, "27-10-2026", "PDLX", 1, "2 / 0 / 0", "314", "FK-10067/1", "Arr", "Mr Lukas Keller / Self booking", "BAR-CP", "₹52,032.10", "RC-26-0409", "VIP"),
- ("19-10-2026", 6, "25-10-2026", "GDLX", 1, "2 / 0 / 0", "108", "FK-10074/1", "Occ", "Mrs Shruti Shetty / Zeno mobile app", "BAR-CP", "₹28,536.99", "RC-26-0377", ""),
- ("20-10-2026", 6, "26-10-2026", "PDLX", 1, "1 / 0 / 0", "401", "FK-10197/1", "Occ", "Mr Rahul Philip / Phone", "BAR-EP", "₹38,699.28", "RC-26-0391", ""),
- ("21-10-2026", 3, "24-10-2026", "GDLX", 1, "2 / 0 / 0", "203", "FK-10184/1", "Occ", "Mr Suresh Pai / MakeMyTrip / Goibibo", "BAR-CP", "₹15,000.00", "RC-26-0399", ""),
- ("20-10-2026", 4, "24-10-2026", "PDLX", 1, "2 / 0 / 1", "507", "FK-10169/1", "Occ", "Dr Elena Rossi / Booking.com", "BAR-MAP", "–", "–", "Extra bed"),
+ ("22-10-2026", 4, "26-10-2026", "PDLX", 1, "1 / 0 / 0", "CONF", "FK10006/1", "Arr", "Mr Ravi Kapoor / Booking.com", "BAR-CP", "₹43,277.68", "RC-26-0412", ""),
+ ("22-10-2026", 2, "24-10-2026", "GDLX", 1, "2 / 0 / 0", "CONF", "FK10015/1", "Arr", "Mr Dileep Kurian / Booking.com", "BAR-CP", "–", "–", ""),
+ ("22-10-2026", 5, "27-10-2026", "PDLX", 1, "1 / 0 / 0", "CONF", "FK10022/1", "Arr", "Ms Lakshmi Mathew / Email", "BAR-EP", "₹41,409.04", "RC-26-0418", "Anniversary – cake"),
+ ("22-10-2026", 5, "27-10-2026", "GDLX", 1, "2 / 0 / 0", "CONF", "FK10034/1", "Arr", "Ms Pooja Naidu / Cochin Marine Services Ltd", "CORP-MAP", "–", "–", "Company bill"),
+ ("22-10-2026", 1, "23-10-2026", "PDLX", 3, "6 / 0 / 3", "CONF", "FK10039/1", "Arr", "Mr Dileep Panicker / Expedia", "BAR-CP", "₹33,980.46", "RC-26-0419", "3 rooms, same floor"),
+ ("22-10-2026", 5, "27-10-2026", "PDLX", 1, "2 / 0 / 0", "314", "FK10067/1", "Arr", "Mr Lukas Keller / Self booking", "BAR-CP", "₹52,032.10", "RC-26-0409", "VIP"),
+ ("19-10-2026", 6, "25-10-2026", "GDLX", 1, "2 / 0 / 0", "108", "FK10074/1", "Occ", "Mrs Shruti Shetty / Aviv mobile app", "BAR-CP", "₹28,536.99", "RC-26-0377", ""),
+ ("20-10-2026", 6, "26-10-2026", "PDLX", 1, "1 / 0 / 0", "401", "FK10197/1", "Occ", "Mr Rahul Philip / Phone", "BAR-EP", "₹38,699.28", "RC-26-0391", ""),
+ ("21-10-2026", 3, "24-10-2026", "GDLX", 1, "2 / 0 / 0", "203", "FK10184/1", "Occ", "Mr Suresh Pai / MakeMyTrip / Goibibo", "BAR-CP", "₹15,000.00", "RC-26-0399", ""),
+ ("20-10-2026", 4, "24-10-2026", "PDLX", 1, "2 / 0 / 1", "507", "FK10169/1", "Occ", "Dr Elena Rossi / Booking.com", "BAR-MAP", "–", "–", "Extra bed"),
 ]
 OCH = ["Arrival date", "Nights", "Departure date", "Room type", "Rooms", "Pax adult / youth / child", "Status / room no.", "Ref. no. / invoice", "State", "Guest / company", "Rate plan", "Advance received", "Receipt no.", "Remarks"]
 oc_rows = [[r[0], str(r[1]), r[2], r[3], str(r[4]), r[5], r[6], f'<a class="fd-link" href="/reservation/rs-07-reservation-details/#{r[7][:8]}" data-leads-to="RS-07">{r[7]}</a>', pill("occupied" if r[8] == "Occ" else "ready", "bed" if r[8] == "Occ" else "log-in", "In house" if r[8] == "Occ" else "Arrival"), esc(r[9]), r[10], r[11], r[12], esc(r[13]) if r[13] else "–"] for r in OC]

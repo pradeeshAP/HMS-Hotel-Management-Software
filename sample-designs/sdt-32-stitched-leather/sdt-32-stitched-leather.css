@@ -1,0 +1,12 @@
+/* SDT-32 Stitched Leather – Glass & Dark (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-32 .tx__bar { --lea: color-mix(in srgb, var(--tx-gold) 40%, #3b2410); flex-wrap: wrap; gap: 6px; padding: 12px; border-radius: 16px;
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / .07) 0 1px, transparent 1.6px) 0 0 / 7px 7px,
+              radial-gradient(circle at 70% 60%, rgb(0 0 0 / .09) 0 1px, transparent 1.6px) 0 0 / 9px 9px,
+              linear-gradient(160deg, color-mix(in srgb, var(--lea) 86%, #fff), var(--lea) 55%, color-mix(in srgb, var(--lea) 78%, #000));
+  outline: 1.5px dashed rgb(255 240 210 / .55); outline-offset: -6px; }
+.sdt-32 .tx__tab { height: 42px; padding: 0 16px; border-radius: 10px; color: rgb(255 242 218 / .78); }
+.sdt-32 .tx__ic { color: rgb(255 242 218 / .6); }
+.sdt-32 .tx__tab .tx__n { background: radial-gradient(circle at 35% 30%, #fff6dc, var(--tx-gold) 45%, color-mix(in srgb, var(--tx-gold) 55%, #3a2600)); color: #3a2600; }
+.sdt-32 .tx__tab:hover { color: #fff6e6; }
+.sdt-32 .tx__r:checked + .tx__tab { color: #fff8ec; background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .05)); outline: 1.5px dashed rgb(255 240 210 / .85); outline-offset: -5px; }
+.sdt-32 .tx__r:checked + .tx__tab .tx__ic { color: color-mix(in srgb, var(--tx-gold) 70%, #fff); }

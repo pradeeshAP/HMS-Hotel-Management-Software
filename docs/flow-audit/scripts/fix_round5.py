@@ -36,10 +36,10 @@ add_row("housekeeping-setup/hks-11-housekeeping-codes/index.html", "Other choice
 
 # FD-02 and FD-14 "Assign" links to a booking RS-09 has no panel for: open the screen itself
 s9 = rd("reservation/rs-09-room-assignment/index.html")
-ids = set(re.findall(r'id="(FK-\d{5})"', s9))
+ids = set(re.findall(r'id="(FK\d{5})"', s9))
 for p in ("front-desk/fd-02-arrivals/index.html", "front-desk/fd-14-departures/index.html", "reservation/rs-25-room-allocation/index.html", "reservation/rs-26-expected-arrivals/index.html"):
     s = rd(p)
-    s2 = re.sub(r'href="/reservation/rs-09-room-assignment/#(FK-\d{5})"', lambda m: m.group(0) if m.group(1) in ids else 'href="/reservation/rs-09-room-assignment/"', s)
+    s2 = re.sub(r'href="/reservation/rs-09-room-assignment/#(FK\d{5})"', lambda m: m.group(0) if m.group(1) in ids else 'href="/reservation/rs-09-room-assignment/"', s)
     if s2 != s:
         wr(p, s2)
 print("ok")

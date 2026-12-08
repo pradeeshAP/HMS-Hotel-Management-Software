@@ -37,7 +37,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 
 - 2026-10-29 LAS-04: the spec's default charge codes LDRY / LDRC (SAC 9971) are replaced by the codes that already exist in Front Desk Setup FDS-08 – **LND** Laundry and **DRY** Dry cleaning, SAC 999711 (a 9971 code), GST 18 % – so the two modules never disagree.
 - 2026-10-29 Express and Same-day prices are shown as calculated columns (Regular + surcharge) instead of being typed per item; approvals (price versions, terms) open the Reservation approvals screen RS-20 until DA-03 is built; LA-O01 preview opens the coming-next placeholder.
-- 2026-10-29 Shared CSS `css/zeno/setup-cards.css` (copy of the HKS-01 card styles) used by LAS-01; sidebar item "Laundry Setup" added to the Setup group of every page and to `js/core/nav.js`; `tools/check-links.py` now scans `laundry-setup/` and `laundry/`.
+- 2026-10-29 Shared CSS `css/aviv/setup-cards.css` (copy of the HKS-01 card styles) used by LAS-01; sidebar item "Laundry Setup" added to the Setup group of every page and to `js/core/nav.js`; `tools/check-links.py` now scans `laundry-setup/` and `laundry/`.
 
 ## Design issues
 

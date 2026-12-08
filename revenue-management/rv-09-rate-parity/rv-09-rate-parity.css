@@ -29,3 +29,12 @@ body:has(#pr-ok-mak-2026-11-08:target) .pr-ok-mak-2026-11-08 { display: inline-f
 .pr-ok-mak-2026-11-09 { display: none; }
 body:has(#pr-ok-mak-2026-11-09:target) .pr-now-mak-2026-11-09 { display: none; }
 body:has(#pr-ok-mak-2026-11-09:target) .pr-ok-mak-2026-11-09 { display: inline-flex; }
+
+/* 2026-11-24 fixed rate, source, undercut chain (client notes 62-68) */
+.rv-fixed__g { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1024px) { .rv-fixed__g { grid-template-columns: 1fr; } }
+.rv-fixed__ch { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.rv-fixed__ch li { display: flex; gap: 8px; align-items: center; }
+.rv-fixed__f { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.rv-fixed__f .fd-muted { margin-right: auto; }
+.rv-chain { margin: 0; padding-left: 20px; display: grid; gap: 6px; }

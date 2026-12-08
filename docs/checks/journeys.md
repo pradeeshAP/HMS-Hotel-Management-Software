@@ -13,10 +13,10 @@ Run 2026-10-27T04:14 · site http://localhost:5500
 - ✅ FD-03 step 7 finish → FD-07 after state
 - ✅ FD-07 → guest panel → Folio (FD-08)
 - ✅ FD-08 Post charge pop-up → posted toast
-- ✅ FD-15 step 1 (bill review) FK-10187
-- ✅ FD-15 step 2 (settlement) FK-10187
-- ✅ FD-15 step 3 (invoice & key) FK-10187
-- ✅ FD-15 step 4 (feedback) FK-10187
+- ✅ FD-15 step 1 (bill review) FK10187
+- ✅ FD-15 step 2 (settlement) FK10187
+- ✅ FD-15 step 3 (invoice & key) FK10187
+- ✅ FD-15 step 4 (feedback) FK10187
 - ✅ FD-14-2 after state + invoice
 - ✅ FD-16 invoice → FD-O03
 
@@ -63,7 +63,7 @@ Run 2026-10-27T04:14 · site http://localhost:5500
 
 ## 8. Company billing
 
-- ✅ FD-15 step 2 company transfer pop-up (FK-10104)
+- ✅ FD-15 step 2 company transfer pop-up (FK10104)
 - ✅ FD-17 pending + transferred
 - ✅ FD-17-2 transferred → invoice
 

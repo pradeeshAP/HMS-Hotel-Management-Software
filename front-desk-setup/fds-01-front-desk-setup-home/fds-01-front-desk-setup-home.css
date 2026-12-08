@@ -83,3 +83,8 @@
 .sh__hero[data-code="FDS-01-progress"] .sh__stat-txt b {
   font-size: 26px;
 }
+
+/* Optional desks – change round 2026-11-14 B */
+.fds-opt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: start; padding: 14px 16px; border: 1px solid var(--mist, #E7E3DA); border-radius: 12px; background: var(--pearl, #fff); }
+.fds-opt .btn { align-self: center; }
+@media (max-width: 1024px) { .fds-opt { grid-template-columns: 1fr; } }

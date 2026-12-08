@@ -1,0 +1,82 @@
+/* SA-08 Fleet Health – screen styles (only this page uses them).
+   Availability panel (.sa-fb): compact. A small ring, three figures on one line, a hairline, then one small chip per hotel.
+   Status colours are muted on purpose – a healthy fleet looks still, a problem is easy to find, never loud. */
+
+.sa-fb { --ok: #3f7d63; --wn: #a9792f; --bd: #b0524c; --fb-ink: var(--ink, #14201b); --fb-mute: var(--ink-3, #67716a);
+  position: relative; container: sa-fb / inline-size; }
+.sa-fb .sa-card__h { flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.sa-fb .sa-card__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 16px; }
+.sa-fb .sa-card__t small { display: inline; margin: 0; font-size: 12.5px; font-weight: 400; }
+
+/* summary: ring + three figures + a very thin proportion line */
+.sa-fb__sum { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 26px; margin: 0; padding: 2px 0 18px; }
+.sa-fb__ring { --t: 18; --g: 14; --w: 2; position: relative; display: grid; place-content: center; justify-items: center; width: 78px; aspect-ratio: 1; text-align: center; }
+.sa-fb__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ok) 0 calc(var(--g) / var(--t) * 360deg - 4deg), transparent 0 calc(var(--g) / var(--t) * 360deg), var(--wn) 0 calc((var(--g) + var(--w)) / var(--t) * 360deg - 4deg), transparent 0 calc((var(--g) + var(--w)) / var(--t) * 360deg), var(--bd) 0 356deg, transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 85%, #000 86%); mask: radial-gradient(closest-side, transparent 85%, #000 86%); opacity: 0.9; }
+.sa-fb__ring b { position: relative; font-family: var(--font-display, inherit); font-size: 27px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--fb-ink); }
+.sa-fb__ring span { position: relative; margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fb-mute); }
+
+.sa-fb__st { display: grid; gap: 14px; min-width: 0; }
+.sa-fb__key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.sa-fb__key li { --c: #2f6b52; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 0 18px; border-left: 1px solid var(--sa-line); font-size: 12.5px; line-height: 1.3; color: var(--fb-mute); }
+.sa-fb__key li:first-child { padding-left: 0; border-left: 0; }
+.sa-fb__key .is-warn { --c: #8f6620; }
+.sa-fb__key .is-bad { --c: #9e403b; }
+.sa-fb__key b { font-family: var(--font-display, inherit); font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c); }
+.sa-fb__bar { display: flex; gap: 4px; height: 3px; margin: 0; padding: 0; list-style: none; }
+.sa-fb__bar li { flex: var(--n, 1) 1 0; min-width: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 70%, var(--sa-card)); }
+.sa-fb__bar .is-warn { background: color-mix(in srgb, var(--wn) 72%, var(--sa-card)); }
+.sa-fb__bar .is-bad { background: color-mix(in srgb, var(--bd) 80%, var(--sa-card)); }
+
+/* register: a hairline, a legend that also carries the counts, then small chips */
+.sa-fb__mapw { display: grid; gap: 12px; padding: 14px 0 0; border-top: 1px solid var(--sa-line); }
+.sa-fb__mkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--fb-mute); }
+.sa-fb__mkey li { display: inline-flex; align-items: center; gap: 6px; }
+.sa-fb__mkey li::before { content: ""; flex: none; width: 7px; height: 7px; margin-right: 2px; border-radius: 50%; background: var(--ok); }
+.sa-fb__mkey li b { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--fb-ink); }
+.sa-fb__mkey .is-bad::before { background: var(--bd); }
+.sa-fb__mkey .is-warn::before { background: var(--wn); }
+.sa-fb__mkey .is-rec::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--wn); }
+.sa-fb__map { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sa-fb__map a { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--sa-card); box-shadow: inset 0 0 0 1px var(--sa-line); font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--ink-2, #3b4640); transition: box-shadow 0.15s ease-out, background 0.15s ease-out; }
+.sa-fb__map a::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); opacity: 0.8; }
+.sa-fb__map a:hover { box-shadow: inset 0 0 0 1px var(--em-300, #8fc2ae); }
+.sa-fb__map a.is-warn { background: color-mix(in srgb, var(--wn) 7%, var(--sa-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wn) 30%, var(--sa-line)); color: #7a5518; }
+.sa-fb__map a.is-warn::before { background: var(--wn); opacity: 1; }
+.sa-fb__map a.is-bad { background: color-mix(in srgb, var(--bd) 7%, var(--sa-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 32%, var(--sa-line)); color: #8e3a35; }
+.sa-fb__map a.is-bad::before { background: var(--bd); opacity: 1; animation: sa-fb-live 2.4s ease-in-out infinite; }
+.sa-fb__map a.is-rec::before { background: transparent; opacity: 1; box-shadow: inset 0 0 0 1.5px var(--wn); }
+@keyframes sa-fb-live { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--bd) 0%, transparent); } 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bd) 35%, transparent); } }
+
+/* the panel adapts to its own width (the alerts panel may sit beside it) */
+@container sa-fb (max-width: 560px) {
+  .sa-fb__key { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sa-fb__key li, .sa-fb__key li:first-child { padding: 0; border-left: 0; }
+  .sa-fb__key b { min-width: 34px; font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .sa-fb__map a.is-bad::before { animation: none; } .sa-fb__map a { transition: none; } }
+
+/* Alerts panel – hotel code medallions (user 2026-11-23, this screen only).
+   Was a rounded square with a loose dot on its corner. Now a round medallion: a glowing severity ring around a dark
+   glass disc with the hotel code, and a small seal on the lower right carrying "!" (colour + symbol + the label beside
+   it, never colour alone). Critical medallions breathe softly. */
+body[data-screen="SA-08"] .sa-alp__it a { grid-template-columns: 48px minmax(0, 1fr) auto; }
+body[data-screen="SA-08"] .sa-alp__av {
+  width: 46px; height: 46px; border-radius: 50%;
+  background:
+    radial-gradient(120% 120% at 28% 20%, rgb(255 255 255 / .16), rgb(255 255 255 / .03) 58%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, var(--deep, #0e1a2b)), var(--deep, #0e1a2b));
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--c) 80%, transparent),
+    inset 0 0 0 4px var(--deep, #0e1a2b),
+    inset 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent),
+    0 0 18px -4px color-mix(in srgb, var(--c) 70%, transparent);
+  font-size: 11px; font-weight: 800; letter-spacing: .05em; color: #fff;
+}
+body[data-screen="SA-08"] .sa-alp__av::after {
+  content: "!"; display: grid; place-items: center; right: -4px; top: auto; bottom: -3px; width: 18px; height: 18px;
+  font-size: 11px; font-weight: 900; line-height: 1; color: #1b0d0b; background: var(--c);
+  box-shadow: 0 0 0 2.5px var(--deep, #0e1a2b), 0 4px 8px -2px color-mix(in srgb, var(--c) 70%, transparent);
+}
+body[data-screen="SA-08"] .sa-alp__it.is-bad .sa-alp__av::before { inset: -5px; border-radius: 50%; }

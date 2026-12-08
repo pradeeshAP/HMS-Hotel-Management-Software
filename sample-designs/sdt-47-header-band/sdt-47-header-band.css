@@ -1,0 +1,13 @@
+/* SDT-47 Header Band – Creative Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-47 .tx__bar { flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding: 10px 10px 10px 22px; border-radius: 18px;
+  background: radial-gradient(70% 160% at 100% 0%, rgb(var(--tx-gold-rgb) / .22), transparent 60%), linear-gradient(120deg, var(--tx-acc-dk), var(--tx-deep)); }
+.sdt-47 .tx__bar::before { content: attr(data-title); margin-right: auto; align-self: center; padding-right: 16px; color: #fff; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.sdt-47 .tx--n11 .tx__bar::before { flex-basis: 100%; margin-bottom: 6px; }
+.sdt-47 .tx--n11 .tx__bar { justify-content: flex-start; padding-left: 14px; }
+.sdt-47 .tx--n11 .tx__bar::before { padding-left: 8px; }
+.sdt-47 .tx__tab { height: 38px; padding: 0 13px; border-radius: 11px; color: rgb(255 255 255 / .72); }
+.sdt-47 .tx__tab:hover { color: #fff; background: rgb(255 255 255 / .06); }
+.sdt-47 .tx__tab .tx__n { background: rgb(255 255 255 / .12); color: #fff; }
+.sdt-47 .tx__r:checked + .tx__tab { background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); color: #fff; }
+.sdt-47 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-47 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); color: var(--tx-deep); }

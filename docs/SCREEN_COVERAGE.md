@@ -123,7 +123,7 @@
 | 117 | FD-P50 | Online Check-in Verification | Pop-up of FD-29 | /front-desk/fd-29-online-check-in-arrivals/ | Done | yes |
 | 118 | FD-06 | Room Board | Main screen | /front-desk/fd-06-room-board/ | Done | yes |
 | 119 | FD-06-1 | Room detail panel | Sub-screen of FD-06 | /front-desk/fd-06-room-board/ | Done | yes |
-| 120 | FD-06-2 | Registration board (timeline) | Sub-screen of FD-06 | /front-desk/fd-06-room-board/registration-timeline.html | Done | yes |
+| 120 | FD-06-2 | Registration board (timeline) | Sub-screen of FD-06 | – | Removed 2026-12-05 (user) | – |
 | 121 | FD-P33 | Room Status Change | Pop-up of FD-06 | /front-desk/fd-06-room-board/ | Done | yes |
 | 122 | FD-32 | House Status (Live) | Main screen | /front-desk/fd-32-house-status-live/ | Done | yes |
 | 123 | FD-07 | In-house Guests | Main screen | /front-desk/fd-07-in-house-guests/ | Done | yes |

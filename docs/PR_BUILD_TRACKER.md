@@ -54,12 +54,12 @@
 ## Decisions
 
 - 2026-11-02 Files follow the project layout (folder per screen `pr-NN-name/index.html` + `pr-NN-name.css`); PR-03 and PR-07 have one page per document (`pr-2026-00nnn.html`, `po-2026-00nnn.html`), PR-O02 one per PO; outputs and reports are folders `pr-o01-…`, `pr-r01-…` (like BQ).
-- 2026-11-02 The sidebar has the nine entry screens of Part C1; **+ New → Purchase Requisition** was added to every page. The shared styles are `css/zeno/purchase.css` (PRS and PR).
+- 2026-11-02 The sidebar has the nine entry screens of Part C1; **+ New → Purchase Requisition** was added to every page. The shared styles are `css/aviv/purchase.css` (PRS and PR).
 - 2026-11-02 PR-P01: Reject and Send back are the two confirm buttons of the pop-up (the spec's Action radio + Confirm would need script to change the target).
 - 2026-11-02 Approval value is the value **before GST** (PR: estimated value; PO: taxable value), as the matrix is quoted in PRS-03; PO totals include GST, CGST + SGST for Kerala vendors and IGST for others (PO-2026-00303 Daikin, Delhi).
 - 2026-11-02 Budget check uses the department budgets of October (MS is static); capital PRs use the capital budget line K-04.
 - 2026-11-02 PR-11 “Run” opens the report page (the after-state), not an inline result.
-- 2026-11-02 The GM document names the Fern Kochi; the project keeps The Zeno Kochi (renamed from Aviv on 2026-11-02).
+- 2026-11-02 The GM document names the Fern Kochi; the project keeps The Aviv Kochi (renamed from Aviv on 2026-11-02).
 
 ## Design issues
 

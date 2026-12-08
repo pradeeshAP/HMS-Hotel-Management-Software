@@ -7,3 +7,15 @@ body:has(#log-exported:target) #t-log {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+/* 2026-11-24 rate rules and matrix (client notes 47-55) */
+.rv-mx { width: 92px; text-align: right; padding: 4px 8px; border: 1px solid var(--mist, #E7E3DA); border-radius: 8px; font: inherit; font-variant-numeric: tabular-nums; }
+.rv-mx--base { border-color: var(--gold); box-shadow: 0 0 0 2px rgb(var(--gold-rgb, 200 169 106) / .3); font-weight: 600; }
+.rv-h3 { margin: 16px 0 8px; font-size: 15px; }
+.rv-rules__f { display: flex; justify-content: flex-end; margin-top: 12px; }
+.rv-sugg .btn { margin-left: 8px; }
+
+/* 2026-12-03 (client 249–253): base rate per room type, increments, linked plans */
+.rv-inct .field__wrap--money { min-width: 120px; }
+.rv-inct, .rv-linkt { margin-bottom: 4px; }
+.rv-mealsrc { margin: 4px 0 12px; }

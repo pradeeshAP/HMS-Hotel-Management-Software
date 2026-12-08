@@ -1,5 +1,5 @@
 // @ts-check
-/** Data model – validators, rate / GST / pricing engines, inventory, the Zeno Kochi seed and the mock database. */
+/** Data model – validators, rate / GST / pricing engines, inventory, the Aviv Kochi seed and the mock database. */
 import { describe, test, expect } from "./runner.js";
 import { createRandom } from "../core/random.js";
 import { validate, f } from "../domain/schema.js";
@@ -48,7 +48,7 @@ describe("random – seeded and repeatable", () => {
 describe("schema engine", () => {
   const schema = { name: f.string({ required: true, min: 2 }), rate: f.money({ min: 0 }), kind: f.enum(["a", "b"], { required: true }), on: f.date(), tags: f.array(f.string(), { max: 2 }), box: f.object({ w: f.int({ required: true }) }) };
   test("a good record passes", () => {
-    expect(validate({ name: "Zeno", rate: 799900, kind: "a", on: "2026-10-22", tags: ["x"], box: { w: 3 } }, schema).ok).toBe(true);
+    expect(validate({ name: "Aviv", rate: 799900, kind: "a", on: "2026-10-22", tags: ["x"], box: { w: 3 } }, schema).ok).toBe(true);
   });
   test("plain-English messages per field", () => {
     const r = validate({ name: "", kind: "z", rate: 79.99, on: "2026-02-30", tags: ["a", "b", "c"], box: {} }, schema);
@@ -60,12 +60,12 @@ describe("schema engine", () => {
     expect(r.errors["box.w"]).toBe("Enter w.");
   });
   test("floats are never accepted as money and unknown fields are reported", () => {
-    expect(validate({ name: "Zeno", kind: "a", rate: 10.5 }, schema).ok).toBe(false);
-    expect(validate({ name: "Zeno", kind: "a", surprise: 1 }, schema).errors.surprise).toContain("Unknown field");
-    expect(validate({ name: "Zeno", kind: "a", surprise: 1 }, schema, { allowExtra: true }).ok).toBe(true);
+    expect(validate({ name: "Aviv", kind: "a", rate: 10.5 }, schema).ok).toBe(false);
+    expect(validate({ name: "Aviv", kind: "a", surprise: 1 }, schema).errors.surprise).toContain("Unknown field");
+    expect(validate({ name: "Aviv", kind: "a", surprise: 1 }, schema, { allowExtra: true }).ok).toBe(true);
   });
   test("optional fields may be empty; required ones may not", () => {
-    expect(validate({ name: "Zeno", kind: "a", on: null, rate: undefined }, schema).ok).toBe(true);
+    expect(validate({ name: "Aviv", kind: "a", on: null, rate: undefined }, schema).ok).toBe(true);
     expect(validate({ name: null, kind: "a" }, schema).ok).toBe(false);
   });
   test("custom checks run after the type check", () => {
@@ -212,7 +212,7 @@ describe("rate engine (derived rates, hand-checked)", () => {
     expect(rate("rp-bar-ap")).toBe(rupees(13195));
     expect(rate("rp-bar-ep", 1)).toBe(rupees(6600)); // one person: −799 only
   });
-  test("linked plans follow the base: Zeno Club −10%, advance −15%, corporate −12%, agent −18%, group −20%, complimentary free", () => {
+  test("linked plans follow the base: Aviv Club −10%, advance −15%, corporate −12%, agent −18%, group −20%, complimentary free", () => {
     expect(rate("rp-club")).toBe(rupees(7199));
     expect(rate("rp-adv15")).toBe(rupees(6799));
     expect(rate("rp-corp")).toBe(rupees(7039));
@@ -348,7 +348,7 @@ describe("inventory (rooms free per night)", () => {
   });
 });
 
-describe("the Zeno Kochi demo data (built around 22 Oct 2026)", () => {
+describe("the Aviv Kochi demo data (built around 22 Oct 2026)", () => {
   test("loads fast and stays small", () => {
     const t0 = performance.now();
     const s = buildSeed("2026-12-01");
@@ -388,7 +388,7 @@ describe("the Zeno Kochi demo data (built around 22 Oct 2026)", () => {
     expect(col("cancellationPolicies")[0].rules[0]).toEqual({ minHoursBefore: 72, penaltyType: "none", penaltyValue: 0 });
     expect(col("rooms").filter((r) => r.featureIds.includes("ft-accessible"))).toHaveLength(2);
   });
-  test("rate plans: BAR in four meal plans, Zeno Club, advance purchase, corporate, agent, group, package, complimentary; only BAR-CP stores prices", () => {
+  test("rate plans: BAR in four meal plans, Aviv Club, advance purchase, corporate, agent, group, package, complimentary; only BAR-CP stores prices", () => {
     expect(col("ratePlans").map((p) => p.code)).toEqual(["BAR-CP", "BAR-EP", "BAR-MAP", "BAR-AP", "CLUB", "ADV15", "CORP", "AGENT", "GROUP", "PKG-AYUR", "COMP"]);
     expect(new Set(col("rateCalendar").map((c) => c.ratePlanId))).toEqual(new Set(["rp-bar-cp"]));
     const future = col("rateCalendar").filter((c) => c.date >= TODAY && c.roomTypeId === "rt-wgr");
@@ -481,7 +481,7 @@ describe("the Zeno Kochi demo data (built around 22 Oct 2026)", () => {
 });
 
 describe("mock database with the full demo data", () => {
-  const fresh = () => { store._useKeyForTests("zenopms.test3"); store._dropForTests(); };
+  const fresh = () => { store._useKeyForTests("avivpms.test3"); store._dropForTests(); };
   test("first load builds the demo data; business date is today's date", () => {
     fresh();
     expect(store.count("rooms")).toBe(92);
@@ -493,7 +493,7 @@ describe("mock database with the full demo data", () => {
     fresh();
     const original = store.get("rooms", "R-101").status;
     store.update("rooms", "R-101", { status: "out-of-order" });
-    store._useKeyForTests("zenopms.test3");
+    store._useKeyForTests("avivpms.test3");
     expect(store.get("rooms", "R-101").status).toBe("out-of-order");
     store.reset();
     expect(store.get("rooms", "R-101").status).toBe(original);
@@ -539,7 +539,7 @@ describe("mock database with the full demo data", () => {
     expect(await system.getBusinessDate()).toBe("2026-11-15");
     await expect(() => system.resetData({ aroundDate: "2026-02-30" })).rejects("VALIDATION");
     store._dropForTests();
-    store._useKeyForTests("zenopms.v1");
+    store._useKeyForTests("avivpms.v1");
     _setDelayScale(1);
   });
 });

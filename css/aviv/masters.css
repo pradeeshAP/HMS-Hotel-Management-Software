@@ -1,0 +1,537 @@
+/* masters.css: shared rules of the Masters screens (MAS-01 Country, MAS-02 State, MAS-03 District).
+   HTML + CSS only: the "added" row and the toasts are shown with :target, as on the other setup lists. */
+
+/* one-line purpose note under the tabs */
+.mas-k {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.mas-k .icon {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+/* ISO / state / district code chip */
+.mas-code {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* inactive rows read quieter */
+tr.is-off > td {
+  color: var(--ink-3);
+}
+
+/* target markers (scroll nowhere) */
+.mas-mks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* the new entry sits first in the list, highlighted, outside the paging */
+.mas-new {
+  display: none;
+}
+
+body:has(#added:target) tr.mas-new {
+  display: table-row;
+}
+
+body:has(#added:target) table.srt > tbody > tr.mas-new {
+  display: grid;
+}
+
+body:has(#added:target) tr.mas-new > td {
+  background: var(--ok-bg);
+}
+
+/* toasts */
+body:has(#added:target) #t-added,
+body:has(#saved-rec:target) #t-rec {
+  display: flex;
+  animation: av-rise 320ms var(--ease);
+}
+
+/* ───────── flags ───────── */
+.mas-flag {
+  display: inline-block;
+  flex: none;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.14);
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+/* flag + country name (lists) */
+.mas-cn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mas-cn__t {
+  display: grid;
+  min-width: 0;
+}
+
+/* small flag beside a Country label on the State / District forms */
+.mas-fi {
+  width: 20px;
+  height: 15px;
+  margin-left: 6px;
+  vertical-align: -3px;
+}
+
+.mas-flag[hidden] {
+  display: none;
+}
+
+/* ───────── Add / Edit country: flag of the country being typed ───────── */
+.mas-auto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 1px dashed var(--mist, #e7e3da);
+  border-radius: var(--r-md, 10px);
+  background: var(--sunken, #f6f4ef);
+}
+
+.mas-flagbox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--surface, #fff);
+  box-shadow: inset 0 0 0 1px var(--line-strong, #d9d5cb);
+}
+
+.mas-flagbox .mas-flag {
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.16), 0 6px 16px -8px rgb(14 26 43 / 0.35);
+}
+
+.mas-auto__t {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mas-auto__t > strong {
+  font-size: 16px;
+}
+
+.mas-auto__msg {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* inside the pop-up the panel stays at the top, above the fields */
+.modal--full .modal__body .s-grid2 > .mas-auto {
+  order: 0;
+}
+
+/* ───────── Country form (2026-11-19): options on the left, fields on the right ─────────
+   Left rail = live preview card (flag, name, codes) + option cards with switches.
+   Right = three grouped field sections on a 6-column grid, so every row is filled. */
+.modal--full .modal__body.mas-body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 26px;
+}
+
+.mas-rail {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* live preview card */
+.mas-hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 70% at 85% -10%, rgb(var(--gold-rgb, 200 169 106) / 0.32), transparent 60%),
+    radial-gradient(90% 60% at 0% 110%, rgb(255 255 255 / 0.08), transparent 60%),
+    linear-gradient(165deg, var(--em-700), var(--em-950));
+  box-shadow: 0 22px 40px -26px rgb(6 28 22 / 0.7);
+  color: #fff;
+  text-align: center;
+}
+
+.mas-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -40px -70px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 28px rgb(255 255 255 / 0.03), 0 0 0 58px rgb(255 255 255 / 0.02);
+  pointer-events: none;
+}
+
+.mas-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--br-200);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mas-flagbox--lg {
+  position: relative;
+  width: 112px;
+  height: 84px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 18px 30px -16px rgb(0 0 0 / 0.6);
+}
+
+.mas-flagbox--lg .mas-flag {
+  width: 88px;
+  height: 66px;
+  border-radius: 6px;
+}
+
+.mas-flagph {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.mas-flagbox .mas-flag:not([hidden]) ~ .mas-flagph {
+  display: none;
+}
+
+.mas-hero__t {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mas-hero__t > strong {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.mas-hero .mas-auto__msg {
+  color: rgb(255 255 255 / 0.72);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.mas-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+  margin: 2px 0 0;
+}
+
+.mas-chips > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.mas-chips dt {
+  color: rgb(255 255 255 / 0.6);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mas-chips dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* option cards */
+.mas-opts {
+  display: grid;
+  gap: 10px;
+}
+
+.mas-opts__h {
+  margin: 0 2px;
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mas-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-areas: "ic t sw" "ic t st";
+  align-items: center;
+  gap: 2px 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: box-shadow var(--t-base) var(--ease), background var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+
+.mas-opt:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 22px -18px rgb(16 24 40 / 0.45);
+}
+
+.mas-opt:has(input:checked) {
+  background: linear-gradient(180deg, var(--em-50), var(--surface));
+  box-shadow: 0 0 0 1px var(--em-200);
+}
+
+.mas-opt:has(input:focus-visible) {
+  box-shadow: var(--ring);
+}
+
+.mas-opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mas-opt__ic {
+  display: grid;
+  grid-area: ic;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--sunken);
+  color: var(--ink-3);
+  transition: background var(--t-base) var(--ease), color var(--t-base) var(--ease);
+}
+
+.mas-opt:has(input:checked) .mas-opt__ic {
+  background: var(--em-600);
+  color: #fff;
+}
+
+.mas-opt__t {
+  display: grid;
+  grid-area: t;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mas-opt__t > strong {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.mas-opt__t > span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.mas-opt .sw__track {
+  grid-area: sw;
+  justify-self: end;
+  align-self: start;
+}
+
+.mas-opt .sw__track::after {
+  content: "";
+}
+
+.mas-opt input:checked + .sw__track {
+  background: var(--em-600);
+}
+
+.mas-opt input:checked + .sw__track::after {
+  transform: translateX(16px);
+}
+
+.mas-opt__st {
+  grid-area: st;
+  justify-self: end;
+  align-self: start;
+  color: var(--ink-4);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mas-opt__st::before {
+  content: "Off";
+}
+
+.mas-opt input:checked ~ .mas-opt__st {
+  color: var(--em-600);
+}
+
+.mas-opt input:checked ~ .mas-opt__st::before {
+  content: "On";
+}
+
+/* field sections */
+.mas-main {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.mas-sec {
+  display: grid;
+  gap: 16px;
+  padding: 20px 22px 22px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.mas-sec__h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.mas-sec__ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--em-50);
+  color: var(--em-600);
+  box-shadow: inset 0 0 0 1px var(--em-100);
+}
+
+.mas-sec__h h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mas-sec__h p {
+  margin: 2px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.mas-req {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.mas-req b {
+  color: var(--st-cancelled);
+}
+
+.mas-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px 18px;
+  align-items: start;
+}
+
+.mas-grid > .mas-f {
+  min-width: 0;
+  margin: 0;
+}
+
+.mas-f2 { grid-column: span 2; }
+.mas-f3 { grid-column: span 3; }
+
+@media (max-width: 1100px) {
+  .modal--full .modal__body.mas-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .mas-rail {
+    position: static;
+  }
+
+  .mas-opts {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .mas-opts__h {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .modal--full .modal__body.mas-body {
+    padding: 16px;
+  }
+
+  .mas-sec {
+    padding: 16px;
+  }
+
+  .mas-req {
+    display: none;
+  }
+
+  .mas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mas-f3 { grid-column: 1 / -1; }
+  .mas-f2 { grid-column: span 1; }
+}

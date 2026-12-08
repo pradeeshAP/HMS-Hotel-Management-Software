@@ -904,7 +904,7 @@
   color: #fff;
 }
 
-/* constellation: 8 channels on a ring around the Zeno hub */
+/* constellation: 8 channels on a ring around the Aviv hub */
 .cq-orbit {
   position: relative;
   width: 260px;
@@ -1234,3 +1234,21 @@
 .chr-t.chr-t.chr-t th {
   white-space: nowrap;
 }
+
+/* 2026-11-24 Rate push queue and custom OTA rates (client notes 59) */
+.rpq-sum { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 12px; padding: 0; color: var(--ink-3); }
+.rpq-sum b { color: var(--em-600); }
+.rpq-t td { vertical-align: top; }
+.rpq-in { width: 88px; padding: 4px 8px; border: 1px solid var(--mist, #E7E3DA); border-radius: 8px; font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
+.rpq-in.is-custom { border-color: #805AD5; box-shadow: 0 0 0 2px rgb(128 90 213 / .18); }
+.rpq-st { display: block; width: max-content; margin: 4px 0 0 auto; font-size: 11px; }
+.rpq-h { margin: 18px 0 8px; font-size: 15px; }
+/* 2026-11-24 B – one centred stack per cell: rate box and status pill share one width */
+.rpq-t.rpq-t td, .rpq-t.rpq-t thead th:not(:first-child) { text-align: center; vertical-align: middle; padding: 8px 10px; }
+.rpq-t.rpq-t.rpq-t tbody th { min-width: 168px; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.35; vertical-align: middle; white-space: nowrap; }
+.rpq-t.rpq-t.rpq-t tbody th .fd-sub { display: block; white-space: nowrap; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 400; }
+.rpq-t.rpq-t .rpq-in { display: block; box-sizing: border-box; width: 108px; height: 32px; margin: 0 auto; text-align: center; }
+.rpq-t.rpq-t .rpq-st { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 108px; min-height: 20px; margin: 4px auto 0; padding: 0 6px; border: 0; white-space: nowrap; font-size: 11px; line-height: 1; }
+.rpq-t.rpq-t .rpq-st::before { display: none; }
+.rpq-t.rpq-t .pill--vip.rpq-st { background: rgb(128 90 213 / .12); color: #553C9A; }
+@media (min-width: 1025px) { .cq-work .stabs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-radius: 16px; } .cq-work .stabs__list > label { justify-content: center; white-space: nowrap; } }

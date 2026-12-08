@@ -22,7 +22,7 @@ None inside TXS. Tax & Compliance (TX) uses these settings and is built next; AC
 - Sidebar: one item "Tax Setup" in the Setup group (after General Ledger Setup) opening TXS-01, plus the section strip on every TXS page (same as the other setup modules).
 - Tax classes, SAC codes and charge-code mapping are taken from Charge Codes (FDS-08); HSN codes and goods rates from the Stores item master (STS-01); TDS sections and rates match the Finance bills (194Q 0.1 %, 194C 1 / 2 %, 194J 10 %).
 - Rates follow CLAUDE.md (rooms up to ₹7,500 – 5 %, above – 18 %; restaurant 5 %; banquets, laundry, other services 18 %; liquor outside GST) and are marked *to confirm* as the GM approval asks. The rooms 12 % → 5 % change from 22-09-2025 is shown as the Superseded / Active pair (BR-02).
-- The legal entity name is blank in Hotel Details (RSS-02), so the registration shows "The Zeno Kochi (legal entity to confirm in Hotel Details)".
+- The legal entity name is blank in Hotel Details (RSS-02), so the registration shows "The Aviv Kochi (legal entity to confirm in Hotel Details)".
 - Credentials are password inputs with placeholders only – no value is stored in the page.
 - Practitioner: K. Raghavan & Co. (demo name).
 

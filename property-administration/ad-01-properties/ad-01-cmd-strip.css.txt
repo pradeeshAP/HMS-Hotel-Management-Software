@@ -1,0 +1,94 @@
+/* AD-01 Properties – "stat strip" command bar (user 2026-11-23, fourth design).
+   Flat and light, no shadows and no boxes behind the controls. Six status views are one stat strip: a big count in the
+   status colour beside name + caption, hairline dividers, and a coloured underline (with a faint tint) on the open view.
+   Filters are a quiet row: tinted search, plain text fields (label · value) divided by hairlines, ghost buttons.
+   Earlier designs are kept, unlinked, in ad-01-cmd-segmented.css.txt and ad-01-cmd-cards.css.txt.
+   Own file so edits to ad-01-properties.css do not overwrite it. Scoped to this page. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 6px 12px 0; padding: 0 0 14px; display: block; border-radius: 0; background: none; box-shadow: none; }
+
+/* ---- stat strip ---- */
+body[data-screen="AD-01"] .ad1-tiles {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; row-gap: 0; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid var(--sa-line, #e7e3da);
+}
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n tx"; align-items: center; column-gap: 14px;
+  min-width: 0; height: auto; margin: 0; padding: 14px 18px 15px; border-radius: 0; overflow: visible; transform: none;
+  background: none; box-shadow: none; color: var(--ink, #14201b); cursor: pointer; transition: background .18s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label + input + label { box-shadow: inset 1px 0 0 var(--sa-line, #e7e3da); }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c05621; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 5%, transparent)); transform: none; }
+body[data-screen="AD-01"] .ad1-ic { display: none; }
+body[data-screen="AD-01"] .ad1-n {
+  grid-area: n; margin: 0; padding: 0; background: none; box-shadow: none; text-align: left;
+  font-size: 32px; font-weight: 700; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c);
+}
+body[data-screen="AD-01"] .ad1-tx { display: grid; grid-area: tx; gap: 1px; min-width: 0; }
+body[data-screen="AD-01"] .ad1-tx b { font-size: 13.5px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; color: inherit; }
+body[data-screen="AD-01"] .ad1-tx small { display: block; font-size: 11.5px; line-height: 1.25; opacity: 1; color: var(--ink-3, #67716a); }
+/* curves / dots from earlier rules are off */
+body[data-screen="AD-01"] .ad1-tiles > label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > label::after { display: none; content: none; }
+/* open view: faint tint and a status-coloured underline sitting on the strip's line */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  z-index: 0; margin: 0; border-radius: 0; color: var(--ink, #14201b);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 9%, transparent));
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after {
+  content: ""; display: block; position: absolute; left: 0; right: 0; bottom: -1px; top: auto; width: auto; height: 3px; border-radius: 3px 3px 0 0; background: var(--c); pointer-events: none;
+}
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: -2px; }
+
+/* ---- filter row ---- */
+body[data-screen="AD-01"] .ad1-fil {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 12px 0 0; padding: 0; border-radius: 0 !important; background: none; box-shadow: none;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find { flex: 2 1 300px; max-width: none; display: block; position: relative; margin: 0 14px 0 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input {
+  height: 36px; width: 100%; border: 0; border-radius: 999px; box-shadow: none; font-size: 13px;
+  background: color-mix(in srgb, var(--em-600, #1f5c4b) 6%, #fff);
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 2px solid rgb(var(--gold-rgb, 200 169 106) / .7); outline-offset: 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find kbd { background: #fff; }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 0 30px 0 16px; border: 0; border-radius: 0;
+  background: none; box-shadow: inset 1px 0 0 var(--sa-line, #e7e3da); white-space: nowrap; transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 5%, transparent); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { background: color-mix(in srgb, var(--em-600, #1f5c4b) 7%, transparent); box-shadow: inset 1px 0 0 var(--sa-line, #e7e3da), inset 0 -2px 0 var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-pill__k { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: normal; color: var(--ink-3, #67716a); }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: " ·"; }
+body[data-screen="AD-01"] .ad1-pill select { height: 100%; max-width: 150px; font-size: 13px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 10px; }
+/* ghost buttons */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  flex: none; align-self: auto; width: auto; height: 36px; min-height: 0; margin: 0 0 0 6px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 13px; font-weight: 650; line-height: normal; background: none; box-shadow: none; color: var(--em-700, #174a3c); transform: none;
+  transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .ad1-more:first-of-type { margin-left: 10px; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: var(--em-50, #eef5f1); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 15px; height: 15px; margin: 0; }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 0; }
+  body[data-screen="AD-01"] .ad1-tiles > label { box-shadow: inset 0 -1px 0 var(--sa-line, #e7e3da); }
+  body[data-screen="AD-01"] .ad1-tiles > label + input + label { box-shadow: inset 0 -1px 0 var(--sa-line, #e7e3da), inset 1px 0 0 var(--sa-line, #e7e3da); }
+  body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after { bottom: 0; }
+  body[data-screen="AD-01"] .ad1-tx small { display: none; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; margin: 0 0 8px; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 6px 8px 0; }
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scrollbar-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-pill { transition: none; } }

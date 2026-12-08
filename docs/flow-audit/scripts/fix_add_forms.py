@@ -77,7 +77,7 @@ RSS02 = {
     "Add contact": ("rss02-add-contact", "Add contact", "A new line in the Contact directory.", "Save contact", [
         dict(label="Role", req=1, type="select", options=ROLES),
         dict(label="Name", req=1, ph="Full name"),
-        dict(label="Email", type="email", ph="name@zenokochi.example"),
+        dict(label="Email", type="email", ph="name@avivkochi.example"),
         dict(label="Phone", type="tel", ph="+91 484 000 0000"),
         dict(label="Coverage", type="select", options=["Daily", "Weekdays", "Weekends", "On call"]),
         dict(label="Escalation", type="select", options=["Level 1", "Level 2", "Level 3"]),

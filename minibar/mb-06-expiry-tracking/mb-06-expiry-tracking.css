@@ -28,3 +28,9 @@ body:has(#swap:target) .ex-done,
 body:has(#swap:target) #t-swap {
   display: flex;
 }
+
+/* 2026-12-06 – expiry write-off requests */
+.mb-wo{margin-top:16px}
+.mb-wo-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.mb-wo-steps li{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px}
+.mb-wo-steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--em-600);color:#fff;font-size:11px}

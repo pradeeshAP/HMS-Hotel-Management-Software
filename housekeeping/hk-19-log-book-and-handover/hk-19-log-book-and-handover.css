@@ -1,6 +1,6 @@
 /* hk-19-log-book-and-handover.css: Log Book & Handover – hero, views, log entries as cards (category badge, meta,
    text, attachment, read by, follow-up with state, acknowledge / close), HK-P16 entry and the close-follow-up pop-up.
-   Shared patterns (.hkh, .hv, .pm, .pr) are in css/zeno/housekeeping.css. */
+   Shared patterns (.hkh, .hv, .pm, .pr) are in css/aviv/housekeeping.css. */
 .lgw {
   display: grid;
   gap: 16px;

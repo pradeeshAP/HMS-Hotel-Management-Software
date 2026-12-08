@@ -133,7 +133,7 @@
 
 /* ───────── Stores & Inventory (ST) ───────── */
 
-/* status chips: colour + icon + label (the .pill.hk-pill look of zeno.css) */
+/* status chips: colour + icon + label (the .pill.hk-pill look of aviv.css) */
 .st--draft { --hk: #718096; }
 .st--wait { --hk: #b7791f; }
 .st--ok { --hk: #2f855a; }

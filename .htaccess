@@ -1,9 +1,15 @@
-# Zeno PMS - live server cache rules (Hostinger).
-# Without this, CSS and JS are cached for 7 days while the HTML is not, so after an
-# upload a browser can show the new page with last week's styles.
-# "no-cache" does not mean "download every time": the browser asks whether the file
-# changed and gets a quick 304 reply when it has not.
-# Fonts and images keep the host's normal caching.
+# Aviv PMS - live server cache and speed rules (Hostinger / Apache). Azure uses web.config instead.
+#
+# HTML and the screen stylesheets in the screen folders: "no-cache" = the browser asks whether
+# the file changed and gets a quick 304 reply when it has not, so an upload shows at once.
+# /css/ and /js/theme/: kept for a year. Every page links them with ?v=<content hash>, written by
+#   python tools/stamp-assets.py   - run it before every upload.
+# Fonts and images (/assets/): 30 days.
+# Gzip: pages are large (the menu alone is ~160 KB on every page), gzip makes them 8-10x smaller.
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json text/plain
+</IfModule>
 
 <IfModule mod_expires.c>
   <FilesMatch "\.(html?|css|js|mjs|svg)$">
@@ -16,4 +22,11 @@
     Header unset Expires
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/(css|js/theme)/# && %{QUERY_STRING} =~ /(^|&)v=/">
+    Header unset Expires
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=2592000"
+  </If>
 </IfModule>

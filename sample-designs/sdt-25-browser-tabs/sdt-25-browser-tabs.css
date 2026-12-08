@@ -1,0 +1,14 @@
+/* SDT-25 Browser Tabs – Shaped Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-25 .tx__bar { gap: 2px; padding: 8px 14px 0; border-radius: 16px 16px 0 0; background: #e9ebef; }
+.sdt-25 .tx__tab { flex: 0 1 230px; min-width: 0; height: 40px; padding: 0 12px 0 14px; border-radius: 12px 12px 0 0; color: #5b626c; }
+.sdt-25 .tx__tx { flex: 1; }
+.sdt-25 .tx__tab:not(:last-child)::after { content: ""; position: absolute; right: -2px; top: 12px; bottom: 12px; width: 1px; background: #c9cdd3; }
+.sdt-25 .tx__tab:hover { background: rgb(255 255 255 / .55); }
+.sdt-25 .tx__tab:hover::after, .sdt-25 .tx__r:checked + .tx__tab::after { opacity: 0; }
+.sdt-25 .tx__r:checked + .tx__tab { z-index: 2; background: #fff; color: var(--tx-ink); }
+.sdt-25 .tx__r:checked + .tx__tab::before { content: ""; position: absolute; left: -12px; right: -12px; bottom: 0; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 0 0, transparent 11.5px, #fff 12px) left bottom / 12px 12px no-repeat,
+              radial-gradient(circle at 100% 0, transparent 11.5px, #fff 12px) right bottom / 12px 12px no-repeat; }
+.sdt-25 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-acc); }
+.sdt-25 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc); color: #fff; }
+.sdt-25 .tx__panels { margin-top: 0; padding: 16px; border: 1px solid #e9ebef; border-top: 0; border-radius: 0 0 16px 16px; background: #fff; }

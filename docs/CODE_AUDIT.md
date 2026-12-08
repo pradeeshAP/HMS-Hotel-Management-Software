@@ -13,7 +13,7 @@ that rule (evidence in section 4).
 | | |
 |---|---|
 | Screens | 199 pages in 153 screen folders (main screens, tabs / steps, printable outputs) + the entry `index.html` |
-| Stylesheets | 7 shared design-system files in `css/zeno/` (≈ 320 KB: `zeno`, one per module, `legacy`, `print`) + one stylesheet per screen |
+| Stylesheets | 7 shared design-system files in `css/aviv/` (≈ 320 KB: `aviv`, one per module, `legacy`, `print`) + one stylesheet per screen |
 | JavaScript | 108 files, 17.3 k lines – used by 10 pages only (login, search, setup home, placeholder, dev tools); every other screen is HTML + CSS |
 | Tests | 272 in-browser tests (`/dev-tools/tests/`) + a screen verification harness (`/dev-tools/verify/?all=1`) |
 | Git | **none** – the folder is not a repository |
@@ -26,7 +26,7 @@ Status: **Fixed** = done in this pass · **Open** = deliberately not changed, re
 
 | # | Finding | Status |
 |---|---|---|
-| S1 | Pages sat flat in module folders (`reservation/rs-05-new-reservation.html`) while their CSS lived in two unrelated folders (`css/pages/` 101 files, `css/zeno/screens/` 30 files), split over two files per screen with no rule about which to edit. | **Fixed** – one folder per screen: `index.html` + `<screen>.css` (+ `<tab>.html` / `<tab>.css` for tabs and steps). The two stray stylesheet folders no longer exist. Merged in the original cascade order, so every page receives exactly the CSS it had. |
+| S1 | Pages sat flat in module folders (`reservation/rs-05-new-reservation.html`) while their CSS lived in two unrelated folders (`css/pages/` 101 files, `css/aviv/screens/` 30 files), split over two files per screen with no rule about which to edit. | **Fixed** – one folder per screen: `index.html` + `<screen>.css` (+ `<tab>.html` / `<tab>.css` for tabs and steps). The two stray stylesheet folders no longer exist. Merged in the original cascade order, so every page receives exactly the CSS it had. |
 | S2 | Nine HTML pages in the project root mixed product screens (login) with developer tools. | **Fixed** – login → `common/cm-01-login/`, placeholder → `common/coming-next/`, developer pages → `dev-tools/`. Only `index.html` stays in the root. |
 | S3 | 460 MB of scratch in the project: `shots/` (6,158 files incl. Chrome profile caches), two stray `shots$1.png` / `shots$n.png`. | **Fixed** – moved to `../live screens_ARCHIVE/`. |
 | S4 | The pages were **machine output**: 135 Python generators + a Node "stamper" in `docs/tools/` and 37 MB of body fragments in `docs/static-src/` (a second copy of every page's content). Editing a page by hand risked being overwritten by the next rebuild. | **Fixed** – pipeline retired and moved to `../live screens_ARCHIVE/legacy-pipeline/`. The HTML in the screen folders is now the single source of truth. `CLAUDE.md`, `README.md` and the hand-over docs say so. |
@@ -55,7 +55,7 @@ Status: **Fixed** = done in this pass · **Open** = deliberately not changed, re
 |---|---|---|
 | C1 | 64 stylesheets were empty or a single line; 47 main screens had no stylesheet at all, so there was nowhere obvious to put screen-specific rules. | **Fixed** – every main screen now has `<screen>.css` (47 contain one comment line: "no screen-specific rules, uses the shared styles"). |
 | C2 | Comments that belonged in a chat log, not in code: "(user 2026-10-27 – rows felt squeezed)", "stamper adds …", "the generator does not write this file". | **Fixed** – ~40 comments reworded to say what the rule is for. |
-| C3 | Very large files: `zeno.css` 147 KB, `fd.css` 129 KB, `rs-09-room-assignment.css` ≈ 13 k lines (a rule per room). | Open – split `zeno.css` / `fd.css` by component when next touched; RS-09's per-room rules should become attribute-driven. |
+| C3 | Very large files: `aviv.css` 147 KB, `fd.css` 129 KB, `rs-09-room-assignment.css` ≈ 13 k lines (a rule per room). | Open – split `aviv.css` / `fd.css` by component when next touched; RS-09's per-room rules should become attribute-driven. |
 | C4 | 32 `!important`. | Open – low; none audited. |
 
 ### JavaScript
@@ -63,7 +63,7 @@ Status: **Fixed** = done in this pass · **Open** = deliberately not changed, re
 | # | Finding | Status |
 |---|---|---|
 | J1 | Healthy: 0 `console.log`, 0 TODO / FIXME, 4 `innerHTML` (all static SVG), `// @ts-check` on 107 of 108 files (the classic `boot.js` is exempt on purpose), no unreachable modules (the 4 scenario files are loaded dynamically by the harness). | No change needed. |
-| J2 | 15 of the 272 tests failed. Five colour-contrast tests fetched `/css/tokens.css` (gone since the move to `css/zeno/`); ten page checks reported real contrast problems (notification badge white on gold 3.14 : 1; `<code>` and table-sort text 4.44 : 1; tab counters 4.06 : 1). The search page also still marked every Front Desk result as a placeholder. | **Fixed (2026-10-28, second pass)** – the token tests now read `css/zeno/zeno.css` (single light theme, 4 tests replace the old 5); badge uses `--br-700` (6.1 : 1); `code` / sort buttons use `--ink-2`; tab counters are a light pill; `--st-tentative` darkened `#a06f14` → `#946510` (4.39 → 5.0 : 1; a barely visible change to the amber "Tentative" colour); CM-02 uses `isBuilt()` instead of a hard-coded `FD-` check, and its verification scenario was updated to match. |
+| J2 | 15 of the 272 tests failed. Five colour-contrast tests fetched `/css/tokens.css` (gone since the move to `css/aviv/`); ten page checks reported real contrast problems (notification badge white on gold 3.14 : 1; `<code>` and table-sort text 4.44 : 1; tab counters 4.06 : 1). The search page also still marked every Front Desk result as a placeholder. | **Fixed (2026-10-28, second pass)** – the token tests now read `css/aviv/aviv.css` (single light theme, 4 tests replace the old 5); badge uses `--br-700` (6.1 : 1); `code` / sort buttons use `--ink-2`; tab counters are a light pill; `--st-tentative` darkened `#a06f14` → `#946510` (4.39 → 5.0 : 1; a barely visible change to the amber "Tentative" colour); CM-02 uses `isBuilt()` instead of a hard-coded `FD-` check, and its verification scenario was updated to match. |
 | J3 | 1.1 MB of JavaScript (mock database, services, seed data, schemas, harness) exists for 10 pages; 189 screens do not use it. | Open – decide whether the mock-service layer stays as the future API contract's reference or is retired. |
 
 ### Docs and process
@@ -128,4 +128,4 @@ Both can be deleted once you are satisfied; nothing in the project refers to the
 2. Decide on the date picker (H6) – the single biggest cut in page weight.
 3. Give the sidebar a sync script, or accept per-page edits (H7).
 4. Fix duplicate ids (H5) screen by screen.
-5. Split `zeno.css` and `fd.css` by component (C3).
+5. Split `aviv.css` and `fd.css` by component (C3).

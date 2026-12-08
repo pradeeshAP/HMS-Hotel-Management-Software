@@ -3,7 +3,7 @@
 | Item | Result |
 |---|---|
 | Tracker rows (`docs/LA_BUILD_TRACKER.md`) | **40 / 40 Done** with evidence – 11 main screens, 3 tabs (LA-05-1/2/3), 6 pop-ups (LA-P01 … P06), 5 background processes (LA-X01 … X05, static equivalents + "System" notes), 6 outputs (LA-O01 … O06), 9 reports (LA-R01 … R09) |
-| Pages in `laundry/` | 26 folders (11 screens + 6 outputs + 9 reports), each `index.html` + its stylesheet; shared module CSS `css/zeno/laundry.css` |
+| Pages in `laundry/` | 26 folders (11 screens + 6 outputs + 9 reports), each `index.html` + its stylesheet; shared module CSS `css/aviv/laundry.css` |
 | JavaScript | 0 pages with `<script` in `laundry/` and `laundry-setup/` (HTML + CSS only) |
 | Links | `python tools/check-links.py`: 310 pages, 0 broken files; in-page anchors of every laundry page checked as well – 0 missing `#ids` (4 found and fixed at the gate) |
 | Housekeeping checker | `python tools/check-housekeeping.py`: 0 problems (titles, one h1, labelled controls, identical sidebar) |

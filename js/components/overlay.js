@@ -99,7 +99,7 @@ let tipTimer = 0;
 
 function ensureTip() {
   if (!tipEl) {
-    tipEl = h("div", { class: "tooltip", attrs: { role: "tooltip", id: "zeno-tooltip", hidden: true } });
+    tipEl = h("div", { class: "tooltip", attrs: { role: "tooltip", id: "aviv-tooltip", hidden: true } });
     document.body.append(tipEl);
   }
   return tipEl;
@@ -127,7 +127,7 @@ function hideTip() {
  */
 export function tooltip(el, text, keys) {
   ensureTip();
-  el.setAttribute("aria-describedby", "zeno-tooltip");
+  el.setAttribute("aria-describedby", "aviv-tooltip");
   el.addEventListener("mouseenter", () => {
     clearTimeout(tipTimer);
     tipTimer = window.setTimeout(() => showTip(el, text, keys), 350);

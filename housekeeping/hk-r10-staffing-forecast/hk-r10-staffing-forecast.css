@@ -66,3 +66,47 @@
     break-inside: auto;
   }
 }
+
+/* 2026-12-06 – interactive staffing forecast (CSS only) */
+.sfx{margin:14px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--em-600) 4%,#fff),#fff)}
+.sfx-k{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sfx-k li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;color:var(--ink-3)}
+.sfx-k b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sfx-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.sfx-ctl input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.sfx-ctl label{cursor:pointer;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2,#374151);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.sfx-ctl input[type=radio]:checked + label{background:var(--em-600);color:#fff;box-shadow:none}
+.sfx-ctl input[type=radio]:focus-visible + label{outline:2px solid rgb(var(--gold-rgb,200 169 106));outline-offset:2px}
+.sfx-sep{flex:1}
+.sfx-ctl .sfx-tg{box-shadow:none;background:none;font-weight:500;display:flex;align-items:center;gap:6px}
+.sfx-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;font-size:12px;color:var(--ink-3)}
+.sfx-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.l-need{--c:var(--em-600)}.l-ros{--c:rgb(var(--gold-rgb,200 169 106))}.l-dep{--c:#C05621}.l-stay{--c:#2B6CB0}.l-occ{--c:var(--em-600)}
+.sfx-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;height:220px;align-items:end;padding:8px 4px 0;border-bottom:1px solid var(--line);
+  background:repeating-linear-gradient(to top,transparent 0 43px,color-mix(in srgb,var(--line) 70%,transparent) 43px 44px)}
+.sfx-col{position:relative;display:grid;grid-template-rows:1fr auto;height:100%;border-radius:8px;outline:none;cursor:default}
+.sfx-col.is-wk{background:color-mix(in srgb,rgb(var(--gold-rgb,200 169 106)) 10%,transparent)}
+.sfx:has(#sfx-wk:not(:checked)) .sfx-col.is-wk{background:none}
+.sfx-bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 3px}
+.sfx-b{display:none;width:12px;height:var(--h);border-radius:5px 5px 2px 2px;transition:height .25s ease-out,filter .15s}
+.sfx:has(#sfx-v1:checked) .sfx-b--need{display:block;background:var(--em-600)}
+.sfx:has(#sfx-v1:checked) .sfx-b--ros{display:block;background:rgb(var(--gold-rgb,200 169 106))}
+.sfx:has(#sfx-v2:checked) .sfx-b--dep{display:block;background:#C05621}
+.sfx:has(#sfx-v2:checked) .sfx-b--stay{display:block;background:#2B6CB0}
+.sfx:has(#sfx-v3:checked) .sfx-b--occ{display:block;width:22px;background:linear-gradient(180deg,var(--em-600),color-mix(in srgb,var(--em-600) 55%,#fff))}
+.sfx:has(#sfx-v1:checked) .sfx-legend :is(.l-dep,.l-stay,.l-occ),.sfx:has(#sfx-v2:checked) .sfx-legend :is(.l-need,.l-ros,.l-occ),.sfx:has(#sfx-v3:checked) .sfx-legend :is(.l-need,.l-ros,.l-dep,.l-stay){display:none}
+.sfx-d{display:grid;justify-items:center;padding:6px 0 4px;font-size:10.5px;color:var(--ink-3);line-height:1.2}
+.sfx-d b{font-size:12px;color:var(--ink)}
+.sfx-col:hover .sfx-b,.sfx-col:focus-visible .sfx-b{filter:brightness(1.12)}
+.sfx-col:focus-visible{box-shadow:0 0 0 2px rgb(var(--gold-rgb,200 169 106))}
+.sfx-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);z-index:5;width:220px;display:grid;gap:3px;padding:10px 12px;border-radius:10px;
+  background:var(--em-900,#0E1A2B);color:#fff;font-size:11.5px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 10px 24px rgb(0 0 0 / .18)}
+.sfx-tip b{font-size:12.5px}.sfx-tip em{font-style:normal;color:rgb(var(--gold-rgb,200 169 106))}
+.sfx-col:first-child .sfx-tip,.sfx-col:nth-child(2) .sfx-tip{left:0;transform:translate(0,4px)}
+.sfx-col:last-child .sfx-tip,.sfx-col:nth-last-child(2) .sfx-tip{left:auto;right:0;transform:translate(0,4px)}
+.sfx-col:hover .sfx-tip,.sfx-col:focus-visible .sfx-tip{opacity:1;transform:translate(-50%,0)}
+.sfx-col:is(:first-child,:nth-child(2),:last-child,:nth-last-child(2)):is(:hover,:focus-visible) .sfx-tip{transform:translate(0,0)}
+.sfx-hint{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.sfx-b,.sfx-tip{transition:none}}
+@media print{.sfx-ctl,.sfx-hint,.sfx-tip{display:none}}
+@media (max-width:760px){.sfx-k{grid-template-columns:repeat(2,minmax(0,1fr))}.sfx-chart{height:180px;gap:2px}.sfx-b{width:7px}}

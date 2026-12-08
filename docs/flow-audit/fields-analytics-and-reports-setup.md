@@ -782,13 +782,13 @@ Table columns: List; Members; People; External emails; Report; Frequency; Time; 
 - **External emails** [text] → NOWHERE
 - **List** [text] = Flash list → user-and-access-management:203, front-desk:40, front-desk-setup:28, reservation:19, housekeeping:18, housekeeping-setup:17
 - **Members of Flash list** [text] = General Manager, Resident Mana → NOWHERE
-- **External emails of Flash list** [text] = owner@zenokochi.example → NOWHERE
+- **External emails of Flash list** [text] = owner@avivkochi.example → NOWHERE
 - **Members of Management list** [text] = General Manager, Resident Mana → NOWHERE
 - **External emails of Management list** [text] → NOWHERE
 - **Members of Night audit pack list** [text] = Financial Controller, Income a → NOWHERE
 - **External emails of Night audit pack list** [text] → NOWHERE
 - **Members of Owner list** [text] = General Manager → NOWHERE
-- **External emails of Owner list** [text] = owner@zenokochi.example, accou → NOWHERE
+- **External emails of Owner list** [text] = owner@avivkochi.example, accou → NOWHERE
 - **Report** [text] = Flash report → hr-and-payroll:202, front-desk:53, user-and-access-management:52, restaurant-pos:27, housekeeping:26, analytics-and-reports:19
 - **Frequency of Flash report** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
 - **Time of Flash report** [time] = 07:30 → NOWHERE
@@ -816,13 +816,13 @@ Table columns: List; Members; People; External emails; Report; Frequency; Time; 
 
 Table columns: Layout; Paper; Contents; Status; When; Who; What; Old → new
 
-- **Hotel name in the header *** [text] = The Zeno Kochi → NOWHERE
+- **Hotel name in the header *** [text] = The Aviv Kochi → NOWHERE
 - **Address *** [text] = Bristow Road, Willingdon Islan → hr-and-payroll:189, lost-and-found:18, front-desk:15, property-administration:10, front-desk-setup:7, integrations:6
 - **GSTIN · PAN *** [text] = 32AACCE1226H1Z9 · AACCE1226H → purchase-setup:1
 - **Telephone · email *** [text] = +91 484 266 8888 · reservation → NOWHERE
 - **Logo *** [file] → property-administration:8, purchase:4, front-desk-setup:3, common:1, mis-and-budgeting-setup:1, owner-app-and-multi-property-setup:1
 - **Paper *** [select] {A4 portrait / A4 landscape} → lost-and-found:7, purchase:4, stores-setup:4, front-desk-setup:3, common:2, engineering-and-maintenance:2
-- **Footer *** [text] = The Zeno Kochi · Confidential  → front-desk-setup:1, mis-and-budgeting-setup:1, property-administration:1, restaurant-pos-setup:1
+- **Footer *** [text] = The Aviv Kochi · Confidential  → front-desk-setup:1, mis-and-budgeting-setup:1, property-administration:1, restaurant-pos-setup:1
 - **Confidentiality note *** [textarea] = This report contains guest and → mis-and-budgeting-setup:1
 
 ## ans-05-data-sets-and-export-rules

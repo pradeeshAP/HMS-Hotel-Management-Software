@@ -139,7 +139,7 @@ body:has(#imported:target) .it-row--imp {
   display: table-row;
 }
 
-/* inside a sortable table (.srt, zeno.css) the rows are grid rows */
+/* inside a sortable table (.srt, aviv.css) the rows are grid rows */
 table.srt > tbody > tr:is(.it-row--new, .it-row--imp) {
   display: none;
 }

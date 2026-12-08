@@ -1,0 +1,19 @@
+/* SDT-12 Liquid Fill – Pills & Segments (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-12 .tx__bar { flex-wrap: wrap; gap: 8px; }
+.sdt-12 .tx__tab { height: 48px; padding: 0 18px; overflow: hidden; isolation: isolate; border: 1.5px solid color-mix(in srgb, var(--tx-acc) 32%, #fff); border-radius: 14px;
+  background: #fff; color: var(--tx-acc-dk); }
+.sdt-12 .tx__tab::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 0%;
+  background: linear-gradient(180deg, var(--tx-acc), var(--tx-acc-dk)); transition: height 650ms cubic-bezier(.3, .7, .2, 1); }
+.sdt-12 .tx__tab::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0%; height: 5px; opacity: 0;
+  background: radial-gradient(circle at 11px 11px, var(--tx-acc) 10.5px, transparent 11px) 0 0 / 22px 5px repeat-x;
+  transition: bottom 650ms cubic-bezier(.3, .7, .2, 1), opacity 300ms ease-out; animation: sdt12-wave 2.2s linear infinite; }
+@keyframes sdt12-wave { to { background-position: 22px 0; } }
+.sdt-12 .tx__tab:hover::before { height: 14%; }
+.sdt-12 .tx__tab:hover::after { bottom: 14%; opacity: .7; }
+.sdt-12 .tx__r:checked + .tx__tab { border-color: var(--tx-acc); color: #fff; }
+.sdt-12 .tx__r:checked + .tx__tab::before { height: 74%; }
+.sdt-12 .tx__r:checked + .tx__tab::after { bottom: 74%; opacity: 1; }
+.sdt-12 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-12 .tx__r:checked + .tx__tab .tx__n { background: rgb(255 255 255 / .22); color: #fff; }
+.sdt-12 .tx__tab .tx__n { background: color-mix(in srgb, var(--tx-acc) 9%, #fff); }
+@media (prefers-reduced-motion: reduce) { .sdt-12 .tx__tab::after { animation: none; } }

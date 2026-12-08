@@ -1,4 +1,4 @@
-# Dead-end register, Zeno PMS (audit of 2026-11-05)
+# Dead-end register, Aviv PMS (audit of 2026-11-05)
 
 **Result:** 171 setup-to-screen dead ends were found and fixed; the recheck of 1,612 field-to-screen checks shows 0 open. Reverse gaps, duplicated settings, stale links, unreachable pop-ups and dead buttons are listed below with what was done.
 
@@ -462,7 +462,7 @@ rs-24-service-view | Reason Guest will eat out Earl | Guest will eat out / Booke
 rs-25-room-allocation | Agent / corporate | Cochin Marine Services Ltd / Malabar Spice Exports Pvt Ltd / Self booking
 rs-25-room-allocation | Reason Guest request Preferenc | Keep a group together
 rs-25-room-allocation | Reason Guest asked for another | Guest asked for another room / Re-planning allocations
-rs-25-room-allocation | Allocate in this order VIP and | VIP and Zeno Club tier first / Earliest ETA first / Longest stay first
+rs-25-room-allocation | Allocate in this order VIP and | VIP and Aviv Club tier first / Earliest ETA first / Longest stay first
 rs-26-expected-arrivals | Agent / corporate | Cochin Marine Services Ltd / Kerala Holidays & Tours / Malabar Spice Exports Pvt Ltd / Self booking
 rs-27-pick-up-performance | Pick-up since Yesterday (last  | A saved snapshot…
 rs-27-pick-up-performance | Compare with Same dates last y | Same dates last year / Saved snapshot
@@ -537,3 +537,26 @@ The first pass in section 5 only looked at buttons outside a form, so a `type="b
 - The other actions on the Done message (Send, Confirm, Reinstate, Run connection test and the like) were judged by label (60 distinct labels) as confirming something already on screen; a sample was opened, not every one.
 - Forms that go to a page's own `#saved` / `#…` message were not changed; they reload and show their message, so an open tab on that page may reset.
 - Options on the RSS-02 forms that are not roles (facility category, registration type, system state) belong to RSS-02 itself, which owns those registers.
+
+## 11. Reservation Setup <-> Reservation re-audit (2026-11-19, requested again after the 11-11 to 11-16 change rounds)
+Scope: RSS-01…26 and RS-01…28 only. Backup: `../live screens_ARCHIVE/before-rs-rss-audit-2026-11-19.tar.gz`. Fix scripts: `docs/flow-audit/scripts/fix_rs_rss_round6_names.py`, `…_show.py`, `…_setup.py` (idempotent). New checks: `python tools/rs-rss-options.py` (every RS dropdown choice must exist in RSS, writes `rs-rss-options.md`) and `docs/flow-audit/rules-rs2.txt` (45 strict field → screen rules; `python tools/flow-verify.py rs2 rss --fails`).
+
+**Option on a Reservation screen, no place in Setup (fixed)**
+| Option list | Where | Now |
+|---|---|---|
+| Guest alert (Blacklisted, Credit risk, Prefers quiet room, Allergy noted) | RS-05, RS-14 | New tab **Guest alerts** in RSS-18 with Add / Edit pop-ups |
+| Group types (three different lists) | RS-02, RS-05, RS-14 | One list, held in RSS-14 |
+| Booking channel groups, Bill to, Payment collected by | RS-05, RS-06, RS-14 | Lists in RSS-15, same wording everywhere |
+| Guarantee method, group status / rate source / tax treatment / arrival pattern / welcome / rooming list, waitlist priority and offer, contact method, enquiry type, refund to, data-request type, profile retention, ID-document viewers, policy acceptance, consent source | RS-02, 05, 10, 13, 14, 16, 18 | Lists in RSS-14 / RSS-20 |
+| "Lists used on other screens" cards were read-only text | RSS-14, 15, 20 | Every list has an **Edit** pop-up (one value per line); the card has **Add a list** |
+| Guest languages (Tamil, Arabic, German, French) | RS-02, RS-18 | RSS-02 Additional languages |
+| Hold an offered waitlist room (2 / 6 / 12 / 24 h) | RS-16 | New field in RSS-11 |
+| Payment-link validity (6 h / 24 h / 3 days) | RS-10 | New field on the Payment link mode, RSS-23 |
+
+**Name differed from the master (fixed on the Reservation side)**: payment modes (Card, Bank transfer), meal plans, cancellation policies, guarantee types (+OTA prepaid), release-after (+7 days), rate plan labels (now the RSS-07 names), special-request departments (+Engineering), special-request names, guest classes (+Platinum), approval request types (RS-20, now RSS-25 actions), group source, RS-06 source list, document types (now FDS-06), over-booking reasons, "Hotel initiated", RS-14 price-entry wording, escalation names in RS-28 (Meera Prem, Vikram Nathan), "BAR · EP" → BAR-EP, CORP-CP / CORP-MAP → CORP, agent names that were in no account list (RS-06, 21, 26, 27), no-show reason, guest class values in RS-21 / RS-26.
+
+**Setup value with no place on the Reservation screens (fixed)**: hold warning (12 h) and hold extension (RS-07 pop-up, RS-05 hint), extension discount and no-block rule (RS-08), allocation rules (RS-09), tax rounding / rate date (RS-07), partner-reference rule (RS-05), payment reference rule and all ten payment modes (RS-10), room-type description / size / beds / amenities / base occupancy / minimum guests (RS-05), extra adult charge, rate-plan audience / booking window / minimum stay, extra beds per room (RS-05).
+
+**Data that contradicted a rule (fixed)**: RS-04 showed a suite over-sold (RSS-11: suites never); the hotel cap of 3 was exceeded (4). Premium Suite usable capacity 4 vs maximum 5 (RSS-03, now 5).
+
+**Still open / outside this scope**: RSS-18 preferences on FD-03 and RSS-20 discount / rate-change reasons on FD-07 (Front Desk screens); "Meera Pillai" also appears on FD-27 and FD-39. Decorated option text (package labels, GST place of supply with code, "(now)", "USD – ₹88.00") is derived from Setup, not a separate list. Saving still ends on the Done message (no JavaScript / backend).

@@ -4,7 +4,7 @@
   display: none;
 }
 
-.cotab:has(#co-FK-10104:target) .fd-after--x {
+.cotab:has(#co-FK10104:target) .fd-after--x {
   display: table-row;
   background: color-mix(in srgb, var(--st-ready) 12%, var(--surface));
 }

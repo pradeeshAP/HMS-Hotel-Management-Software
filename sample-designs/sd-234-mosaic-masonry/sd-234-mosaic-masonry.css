@@ -1,0 +1,30 @@
+/* SD-234 Masonry Cards – Mosaic grid layout (Sample Designs). Project fonts only. */
+.sd-234 { --sd-ink: var(--deep); --sd-ink-2: var(--deep); --sd-muted: #85795f; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-accent: color-mix(in srgb, var(--em-950) 17%, var(--br-600)); --sd-accent-dk: color-mix(in srgb, var(--em-950) 17%, var(--br-600)); --sd-bg: transparent; --sd-surface: transparent; --sd-on: #fff; --sd-field: transparent; --sd-fh: 32px; --sd-gap: 10px; --sd-fr: 12px; --pf-bg: #fff; --pf-sh: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); color: var(--deep);  }
+.sd-234 .sd-btn { border-radius: 12px; height: 42px; padding: 0 20px; background: #fff; border: 0; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); transition: transform 160ms, box-shadow 160ms; }
+.sd-234 .sd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 8%, transparent), 0 0 0 0 transparent; }
+.sd-234 .sd-btn--primary { background: linear-gradient(135deg, color-mix(in srgb, var(--em-950) 17%, var(--br-600)), color-mix(in srgb, color-mix(in srgb, var(--em-950) 17%, var(--br-600)) 62%, var(--deep))); color: #fff; box-shadow: 0 0 0 0 transparent, inset 0 1px 0 rgb(255 255 255 / .25); }
+.sd-234 .sd-ready { background: #fff; border: 0; color: #85795f; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); }
+.sd-234 :is(input, select, textarea) { color: var(--deep); } 
+.sd-234 .sd-seg__opts span { height: 36px; border: 0; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-234 .sd-seg__opts input:checked + span { background: linear-gradient(135deg, color-mix(in srgb, var(--em-950) 17%, var(--br-600)), color-mix(in srgb, color-mix(in srgb, var(--em-950) 17%, var(--br-600)) 62%, var(--deep))); color: #fff; font-weight: 700; box-shadow: 0 0 0 0 transparent; }
+.sd-234 .sd-room { border: 0; border-radius: 16px; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-234 .sd-room:has(input:checked) { background: #fff; border: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--em-950) 17%, var(--br-600)); } .sd-234 .sd-room__left b { color: var(--deep); }
+.sd-234 .sd-roomtools .sd-btn { height: 34px; padding: 0 12px; color: color-mix(in srgb, var(--em-950) 17%, var(--br-600)); box-shadow: none; background: transparent; }
+.sd-234 :is(input:not(.sd-r), select, textarea) { border: 0; background-color: var(--pf-bg); border-radius: 12px; box-shadow: var(--pf-sh); height: max(var(--sd-fh), 48px); padding: 19px 12px 4px; }
+.sd-234 :is(input:not(.sd-r), select, textarea):hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sd-accent) 35%, transparent); }
+.sd-234 :is(input:not(.sd-r), select, textarea):focus { box-shadow: 0 0 0 1.5px var(--sd-accent), 0 0 0 6px rgb(var(--gold-rgb, 200 169 106) / .28); }
+.sd-234 textarea { height: auto; padding-top: 24px; }
+.sd-234 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+.sd-234 .sd-f:not(.sd-seg) > .sd-l { position: absolute; left: 13px; top: 15px; z-index: 1; font-size: 13px; font-weight: 500; color: var(--sd-muted); pointer-events: none; transition: all 160ms ease-out; }
+.sd-234 .sd-f--notes > .sd-l { top: 14px; }
+.sd-234 .sd-f:is(:focus-within, :has(select), :has(input[type=date]), :has(input[type=number]), :has(input:not(:placeholder-shown)), :has(textarea:not(:placeholder-shown))) > .sd-l { top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sd-accent); }
+
+.sd-234 .sd-room { padding: 8px 12px; gap: 10px; } .sd-234 .sd-rooms { gap: 6px; } .sd-234 h2, .sd-234 h3 { font-family: var(--font-display); font-weight: 600; }
+.sd-234 .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; }
+.sd-234 .c2 { grid-column: span 2; } .sd-234 .c3 { grid-column: span 3; } .sd-234 .c4 { grid-column: span 4; } .sd-234 .c5 { grid-column: span 5; } .sd-234 .c6 { grid-column: span 6; } .sd-234 .c8 { grid-column: span 8; } .sd-234 .c9 { grid-column: span 9; } .sd-234 .c12 { grid-column: 1 / -1; } .sd-234 .r2 { grid-row: span 2; } .sd-234 .r3 { grid-row: span 3; } .sd-234 .r4 { grid-row: span 4; }
+
+.sd-234 .top { display: flex; align-items: baseline; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--sd-gold, #c8a96a), rgb(200 169 106 / 0)) 1; } .sd-234 .top b { flex: 1; font-family: var(--font-display); font-size: 26px; } .sd-234 .top span { font-family: var(--font-display); font-size: 24px; } .sd-234 .ms { columns: 3; column-gap: 16px; padding-top: 14px; } .sd-234 .mc { break-inside: avoid; margin-bottom: 16px; padding: 14px 16px 16px; border: 1px solid var(--sd-ink); } .sd-234 h3 { margin-bottom: 10px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-family: var(--font-ui); font-weight: 800; } .sd-234 textarea { min-height: 120px; } .sd-234 footer { display: flex; justify-content: flex-end; }
+/* premium layer */
+.sd-234 .mc { border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-234 { position: relative; padding: 22px; border-radius: 34px; background: radial-gradient(900px 420px at 100% 0%, rgb(200 169 106 / .26), transparent 62%), radial-gradient(700px 400px at 0% 100%, rgb(176 120 70 / .12), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--br-500) 5%, #fff), #f5eddc); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); }
+.sd-234 h1, .sd-234 h2 { letter-spacing: -.02em; }
+.sd-234 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

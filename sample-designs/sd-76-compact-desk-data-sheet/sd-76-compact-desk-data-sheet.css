@@ -1,0 +1,9 @@
+/* SD-76 Data Sheet – Compact desk layout (Sample Designs). Project fonts only. */
+.sd-76 { --sd-fh: 32px; --sd-fr: 6px; --sd-lw: 96px; --sd-gap: 6px; --sd-line: #d9e0dd; --sd-field: color-mix(in srgb, var(--br-500) 3%, #fff); }
+.sd-76 .ds { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid #d9e0dd; }
+.sd-76 .ds-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--em-800); color: #fff; font-weight: 600; } .sd-76 .ds-top b { font-family: var(--font-display); font-size: 18px; color: var(--sd-gold); }
+.sd-76 .ds-cols { display: grid; grid-template-columns: 1fr 1fr; } .sd-76 .ds-cols > div { display: flex; flex-direction: column; } .sd-76 .ds-cols > div:first-child { border-right: 1px solid #e6ece9; }
+.sd-76 .ds-s { padding: 10px 16px 12px; border-bottom: 1px solid #e6ece9; flex: 1; } .sd-76 .ds-s h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sd-accent-dk); }
+.sd-76 .ds-s h2 i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--em-600) 12%, #fff); }
+.sd-76 .ds-g { display: grid; gap: 6px; } .sd-76 .sd-l { font-size: 12px; font-weight: 600; color: var(--sd-muted); } .sd-76 .ds-w .sd-rooms { grid-template-columns: 1fr 1fr; gap: 6px; } .sd-76 .sd-room { padding: 7px 12px; border-radius: 8px; gap: 8px; }
+.sd-76 .ds-end { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 8px 16px; background: color-mix(in srgb, var(--br-500) 7%, #fff); } .sd-76 .sd-btn { height: 36px; }

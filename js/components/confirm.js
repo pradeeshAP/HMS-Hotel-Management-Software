@@ -9,7 +9,7 @@ import { field, textInput } from "./fields.js";
 
 /**
  * @param {Object} o
- * @param {string} o.title                 e.g. "Cancel reservation FK-10234?"
+ * @param {string} o.title                 e.g. "Cancel reservation FK10234?"
  * @param {string} [o.message]
  * @param {Node} [o.details]               extra content (what will happen, amounts)
  * @param {string} [o.confirmLabel]        e.g. "Cancel booking"

@@ -216,8 +216,8 @@ IN-03 | Our code | HK
 IN-03 | Our code | FB
 IN-07 | Client | STAAH channel manager STAAH
 IN-07 | Client | Simplotel booking engine Simplotel
-IN-07 | Client | Group BI (Power BI) Zeno Hotels IT
-IN-07 | Client | Guest app (Zeno mobile) Zeno Hotels IT
+IN-07 | Client | Group BI (Power BI) Aviv Hotels IT
+IN-07 | Client | Guest app (Aviv mobile) Aviv Hotels IT
 IN-07 | Client | Old website widget Webloft
 IN-07 | Event | Reservation created
 KTS-01 | Station | Chinese / wok No Chinese section yet – kept for the future m
@@ -634,7 +634,7 @@ SY-06 | Code | LG-X04
 SY-06 | Code | IN-X05
 SY-06 | Code | SY-X02
 SY-07 | Component | Web application
-SY-07 | Component | Zeno Owner app (Android / iOS)
+SY-07 | Component | Aviv Owner app (Android / iOS)
 SY-07 | Component | Guest app
 SY-07 | Component | POS tablets
 TXS-02 | Tax class | Outdoor catering / banquet BNQ (FDS-08); banquet billing BQ-

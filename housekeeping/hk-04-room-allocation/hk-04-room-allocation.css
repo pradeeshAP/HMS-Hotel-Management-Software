@@ -825,3 +825,14 @@
 .ap-cols {
   position: relative;
 }
+
+/* 2026-11-16 D: the allocation settings share one row – no lone field with blank space beside it */
+.ap-set__f { column-gap: 12px; }
+.ap-set__f > .ap-f { flex: 1 1 auto; min-width: 0; }
+.ap-set__f > .ap-f .field__input { min-width: 0; width: 100%; }
+
+/* 2026-11-24 assign ticked rooms by staff dropdown (client notes 101) */
+.ap-asg { display: grid; gap: 8px; margin: 8px 0 12px; padding: 10px; border: 1px solid var(--mist, #E7E3DA); border-radius: 12px; }
+.ap-asg .field { margin: 0; }
+.ap-asg__b { display: flex; justify-content: flex-end; }
+.ap-tick { display: inline-flex; align-items: center; margin-right: 4px; }

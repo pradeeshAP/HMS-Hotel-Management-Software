@@ -1,1 +1,135 @@
 /* fd-26-visitor-register.css: no screen-specific rules, this screen uses the shared styles. */
+
+/* 2026-12-06 – summary cards, "bento" design: each card carries its own small picture on the right
+   (live initials, allowed ring, seat pips, night badge) beside label, Fraunces figure and one line;
+   a slim footer closes every card. The first card is the dark "live" card. Brand colours via tokens. */
+.app__content .vr-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.vr {
+  --t: var(--em-600);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  column-gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(14 26 43 / .04), 0 14px 30px -22px rgb(14 26 43 / .4);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.vr:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 30%, var(--line)), 0 20px 36px -22px rgb(14 26 43 / .45); }
+.vr__main { display: flex; flex-direction: column; min-width: 0; padding: 14px 0 12px 16px; }
+.vr__viz { display: grid; place-items: center; padding: 14px 16px 12px 0; }
+.vr__l {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  color: var(--ink-3); font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+}
+.vr__ic {
+  display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 8px;
+  background: color-mix(in srgb, var(--t) 12%, transparent); color: var(--t);
+}
+.vr__n {
+  display: flex; align-items: baseline; gap: 6px; margin-top: 10px;
+  font-family: var(--font-display); font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums lining-nums;
+}
+.vr__n small { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
+.vr__s {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
+  overflow: hidden; color: var(--ink-2, #4b5563); font-size: 12px; white-space: nowrap; text-overflow: ellipsis;
+}
+.vr__f {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 0 16px; padding: 8px 0 10px;
+  border-top: 1px dashed color-mix(in srgb, var(--t) 25%, var(--line));
+  color: var(--ink-3); font-size: 12px; font-weight: 600; text-decoration: none;
+}
+.vr__f b { color: var(--t); font-weight: 700; font-variant-numeric: tabular-nums; }
+a.vr__f:hover { color: var(--t); }
+a.vr__f .icon { transition: transform 180ms ease-out; }
+a.vr__f:hover .icon { transform: translateX(3px); }
+a.vr__f:focus-visible { outline: 2px solid var(--br-400); outline-offset: 2px; border-radius: 4px; }
+
+/* 1 · live card – dark, gold hairline, pulsing dot, guest initials */
+.vr--live {
+  --t: var(--br-400, #c8a96a);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / .22), transparent 60%),
+    linear-gradient(150deg, var(--em-700, #1f3d33), var(--deep, #0e1a2b));
+  box-shadow: 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .35), 0 16px 32px -20px var(--em-800, #14281f);
+  color: #fff;
+}
+.vr--live .vr__l, .vr--live .vr__n small, .vr--live .vr__f { color: rgb(255 255 255 / .7); }
+.vr--live .vr__n { color: #fff; }
+.vr--live .vr__s { color: rgb(255 255 255 / .85); }
+.vr--live .vr__ic { background: rgb(255 255 255 / .1); color: var(--br-400, #c8a96a); }
+.vr--live .vr__f { border-top-color: rgb(255 255 255 / .16); }
+.vr-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #48bb78; }
+.vr-pulse::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid rgb(72 187 120 / .55); animation: vr-pulse 1.8s ease-out infinite;
+}
+@keyframes vr-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.vr-av { display: flex; }
+.vr-av i {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--br-300, #e3cf9f), var(--br-500, #b08d4a));
+  box-shadow: 0 0 0 3px var(--em-800, #14281f);
+  color: var(--deep, #0e1a2b); font-size: 12.5px; font-style: normal; font-weight: 700; letter-spacing: .02em;
+}
+.vr-av i + i { margin-left: -12px; background: linear-gradient(145deg, #f3f4f6, #cbd5e1); }
+
+/* 2 · today – allowed ring */
+.vr--today { --t: #2b6cb0; }
+.vr-ring {
+  display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--surface, #fff) 76%, transparent 78%),
+    conic-gradient(#2f855a 0 var(--p), #e05252 var(--p) 100%);
+  box-shadow: 0 6px 16px -10px rgb(14 26 43 / .5);
+}
+.vr-ring b { font-family: var(--font-display); font-size: 17px; font-weight: 500; color: var(--ink); }
+.vr-ring small { font-family: var(--font-ui); font-size: 10px; color: var(--ink-3); }
+.vr-key { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.vr-key::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+.vr-key--ok { color: #2f855a; }
+.vr-key--no { color: #c53030; }
+
+/* 3 · rule – visiting-hours strip and four seat pips */
+.vr--rule { --t: var(--br-600, #9a7a3c); }
+.vr-hours { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--ink-3); font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vr-hours i {
+  flex: 1; height: 6px; border-radius: 999px;
+  background: linear-gradient(90deg, rgb(var(--gold-rgb, 200 169 106) / .35), var(--br-400, #c8a96a), rgb(var(--gold-rgb, 200 169 106) / .35));
+}
+.vr-pips { display: grid; grid-template-columns: repeat(2, 16px); gap: 6px; padding: 9px; border-radius: 14px; background: rgb(var(--gold-rgb, 200 169 106) / .12); }
+.vr-pips i { width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgb(var(--gold-rgb, 200 169 106) / .6); }
+.vr-pips i.is-on { background: linear-gradient(145deg, var(--br-400, #c8a96a), var(--br-600, #9a7a3c)); box-shadow: none; }
+
+/* 4 · night – crescent badge on a dusk tile */
+.vr--night { --t: #6b46c1; }
+.vr-moon {
+  position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px;
+  background: radial-gradient(circle at 30% 25%, #4c51bf, #1a1f4b 70%);
+  box-shadow: 0 8px 18px -10px #1a1f4b;
+}
+.vr-moon i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset -7px 3px 0 0 #f6e05e; transform: rotate(-20deg); }
+.vr-moon::before, .vr-moon::after { content: ""; position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.vr-moon::before { top: 12px; right: 12px; }
+.vr-moon::after { bottom: 14px; left: 13px; opacity: .7; }
+
+@media (max-width: 1180px) { .app__content .vr-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px)  { .app__content .vr-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .vr, a.vr__f .icon { transition: none; }
+  .vr-pulse::after { animation: none; }
+}

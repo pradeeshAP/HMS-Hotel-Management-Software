@@ -1,0 +1,1694 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Reputation Manager
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 16 November 2026
+Module code:   RPM
+Module group:  Guest Experience
+Application:   Hotel PMS web application + mobile app + guest pages
+                                                           Screen Inventory & Flows · Reputation Manager
+
+Purpose
+
+This document lists every screen, sub-screen, drawer (off-canvas panel), pop-up window, background
+(off-screen) process and output of the Reputation Manager, with the screen flow, action flow,
+workflows and data flow between them. Codes are used the same way in design, development and
+testing.
+
+Count at a glance
+
+Module                         Main      Sub-scre  Drawer  Pop-up   Off-screen             Outputs    Total
+                               screens   ens       s       windows  processes              & reports
+
+Reputation Manager (RPM) 27              52        21      45       13                     12         170
+
+Main screens include 4 guest-facing pages (RPM-18 to RPM-21) and 6 mobile app screens (RPM-M01
+to RPM-M06). Sub-screens include 5 widgets placed inside other PMS modules (RPM-W01 to
+RPM-W05).
+
+How to read this document
+
+Type             What it means                                                             Code example
+
+Main screen      A full page opened from the menu or another screen. Has its own           RPM-02
+                 address in the web app.
+
+Sub-screen       A tab, section or panel inside a main screen, or a widget inside another  RPM-03-2, RPM-W03
+                 PMS screen. Does not open on its own.
+
+Drawer           A panel that slides in from the right over the screen; the screen stays   RPM-D15
+(off-canvas)     visible behind it. Closes back to the screen.
+
+Pop-up window    A small window in the centre for one task (enter, confirm, choose,        RPM-P15
+                 warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: syncing, calculations,     RPM-X04
+process          jobs, alerts, connections to other systems.
+
+Output / report  Messages, public replies and reports the system produces (website,        RPM-O01 / RPM-R01
+                 email, WhatsApp, SMS, PDF, Excel).
+
+Code          Module                               Code        Module
+prefix                                             prefix
+
+RPM           Reputation Manager                   CM          Channel Manager
+
+RES           Reservations                         RM          Revenue Management
+
+FD            Front Desk                           NT          Notification Service
+
+GP            Guest Profile & CRM                  UA          Users & Access
+
+HK            Housekeeping                         DA          Dashboards & Approvals
+
+MT            Maintenance & Engineering            BI          Reports & BI
+
+FO            Folio & Billing                      WEB         Review websites (Google, Booking.com,
+                                                               Expedia, Airbnb)
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen, drawer and pop-up and where it goes
+· 6. Full lists: main screens, sub-screens, drawers, pop-ups, off-screen processes, outputs and reports
+
+                                             Page 2 of 55
+                                                                                                                Screen Inventory & Flows · Reputation Manager
+
+SECTION 1
+
+Data flow between the modules
+
+What the Reputation Manager reads from other modules and outside websites, what it writes,
+and who uses it.
+
+From  To                     Data passed                                          When
+                                                                                  Website notification;
+Review websites  Reputation  New and edited reviews, ratings, sub-ratings, reply  every 15-60 min
+Manager                      approved / rejected                                  On change; on arrival
+
+Channel Manager  Reputation  OTA listing IDs; reviews relayed for OTAs without    On change (for
+Manager                      direct API                                           matching)
+                                                                                  Real time
+Reservations  Reputation     Booking number, OTA booking ID, guest names,
+Manager                      dates, room, source
+
+Front Desk  Reputation       guest.checked_in, guest.checked_out, room move
+Manager
+                             Email, phone, language, VIP level, consent per       Real time
+Guest Profile & CRM          purpose                                              On login / change
+Reputation Manager
+                             Users, roles, hotel and department scope
+Users & Access  Reputation
+Manager                      ADR, occupancy (dashboard overlay)                   Daily
+
+Revenue Management           Public replies                                       On post
+Reputation Manager
+                             Reviews, survey answers, NPS, unhappy-last-stay flag On save
+Reputation Manager  Review
+websites
+
+Reputation Manager  Guest
+Profile & CRM
+
+                                             Page 3 of 55
+                                                                Screen Inventory & Flows · Reputation Manager
+
+From  To                        Data passed                                         When
+                                Tasks and work orders created from cases            On case action
+Reputation Manager                                                                  On save
+Housekeeping / Maintenance      Compensation (discount, credit) with reason code    Scheduled / real time
+                                                                                    Nightly
+Reputation Manager  Folio &     Survey messages, review invitations, alerts, guest
+Billing                         follow-ups
+                                Reputation score, competitor rank, daily scores
+Reputation Manager 
+Notification Service
+
+Reputation Manager  Revenue
+Management, Reports & BI
+
+Events and the data they write
+
+Event                           Data written                     Who uses it
+                                                                 RPM-02, GP, BI
+review.received                 Review, topics, matched booking  RPM-X07, RPM-W03, RPM-X06
+                                                                 RPM-03, RPM-04, BI
+review.negative                 Priority, alert                  RPM-X05
+
+reply.status_changed            Reply status, audit line         RPM-11, GP, RPM-X06
+                                                                 HK, MT, RPM-W03, RPM-W04
+guest.checked_in / checked_out  Scheduled survey / invitation    RPM-D15
+(from FD)
+                                                                 FO, GP
+survey.completed                Answers, NPS                     RPM-X13
+                                                                 RPM-16, RPM-01
+case.created / case.resolved    Case, linked task                RPM-01, RM, BI
+                                                                 All RPM processes
+task.status_changed (from HK /  Linked task status on the case
+MT)
+
+compensation.posted             Folio line, case compensation
+
+consent.changed (from GP)       Cancelled planned messages
+
+connection.status_changed       Connection status, alert
+
+reputation.score.updated        Daily score, rank
+
+setting.saved                   Setting value, audit line
+
+                                Page 4 of 55
+                                                          Screen Inventory & Flows · Reputation Manager
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step Screen              Who              What happens                        Data           Next
+                                                                              written        RPM-02
+1   RPM-01 Reputation    Guest Relations Sees new and bad reviews,
+                                                                              --
+
+    Dashboard            Manager          overdue cases and broken
+
+                                          connections
+
+2   RPM-02 Review Inbox Guest Relations Filters reviews that need a reply;    Assignee       RPM-03
+
+    (Needs reply)        Manager          assigns some to colleagues
+
+3   RPM-03 Review        Guest Relations  Writes reply from template or AI;   Reply draft,   RPM-04 or
+                         Manager          policy check; creates case for      case           RPM-X04
+    Details                               complaints
+
+4   RPM-04 Approval      GM               Approves or rejects replies to bad  Reply status RPM-X04
+                                          reviews
+    Queue
+
+5   RPM-X04 Reply        System           Posts the reply and tracks website  Reply status,  RPM-02
+                                          approval                            audit
+    publisher
+
+6   RPM-13 Cases /       Department       Fix complaints; create HK / MT      Case, task,    RPM-01
+                         Heads, Front     tasks; add compensation; resolve    folio line
+    RPM-D15              Office
+
+7   RPM-W03 In-house     Front Office     Handles low in-stay survey scores   Case           RPM-D15
+                                          before check-out
+    alerts (Front Desk)  Manager
+
+8   RPM-11 Survey        Guest Relations  Reads post-stay answers; raises     Cases          RPM-13
+                         Manager          cases on low scores
+    Results
+
+9   RPM-06 Insights /    GM, Department Weekly review of topics,              --             RPM-15
+
+    RPM-07 Competitors Heads              departments and rank
+
+10  RPM-15 Reports       GM, Owner        Monthly report and owner pack       Report file    --
+                                          (scheduled)
+
+                                          Page 5 of 55
+                                                                                                                Screen Inventory & Flows · Reputation Manager
+SECTION 3
+
+Reputation Manager - screen flow
+
+27 main screens · 52 sub-screens · 21 drawers · 45 pop-up windows · 13 off-screen processes ·
+12 outputs and reports
+
+ Screen flow. Sidebar menu groups on the left; arrows show which screen opens which. Drawers and pop-ups are shown
+                                                                          per screen in section 5.
+
+                                                                                  Page 6 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+               Mobile app screen flow.
+
+               Guest pages screen flow (public links, no login).
+
+Review status
+
+Status        Meaning                                       Set by          Can move to
+New           Review received, nobody has worked on it      RPM-X02         In progress, Cannot reply,
+                                                                            Removed
+In progress   Opened, assigned or reply being written       User            Replied, Removed
+Replied                                                     RPM-X04         Closed
+Closed        A reply is live on the website                System / user   --
+Cannot reply                                                User / RPM-X02  --
+              No more action needed
+Removed by                                                  RPM-X01         --
+website       Website does not allow a reply (e.g. score
+              only)
+
+              Deleted at the source; kept for history, not
+              counted
+
+               Page 7 of 55
+                                                             Screen Inventory & Flows · Reputation Manager
+
+Reply status
+
+Status            Meaning                                    Set by             Can move to
+Draft             Being written, not sent                    User               Waiting approval, Posting,
+                                                                                Marked as replied
+Waiting approval Needs a manager                             RPM-P12            Posting (approved), Draft
+                                                                                (rejected)
+Posting           Being sent to the website                  RPM-X04            Waiting for website, Live,
+                                                                                Failed
+Waiting for       Website moderates before showing           RPM-X04            Live, Rejected
+website
+                  Shown publicly                             RPM-X04            --
+Live              Website refused it; reason kept            RPM-X04            Draft
+                  Could not post after 5 tries               RPM-X04            Posting (retry)
+Rejected          Posted by hand on a website without reply  RPM-P14            --
+                  API
+Failed
+
+Marked as
+replied
+
+Case status
+
+Status            Meaning                                    Set by             Can move to
+New               Created by rule or by a user               RPM-X06 / RPM-P15  Assigned
+Assigned          Has a person and due time                  RPM-X06 / RPM-P31  In progress
+In progress       Being worked on; may be escalated when     User               Waiting on guest, Resolved
+                  late
+Waiting on guest  Needs the guest (e.g. room access)         User               In progress
+Resolved          Fixed with a resolution note               RPM-P33            Closed, Reopened
+Closed            Final                                      System (48 h)      --
+Reopened          Guest still unhappy                        RPM-P36            Assigned
+
+                                             Page 8 of 55
+                                                           Screen Inventory & Flows · Reputation Manager
+
+Survey / invitation message status
+
+Status            Meaning                                  Set by        Can move to
+Scheduled         Waiting for send time                    RPM-X05       Sent, Suppressed
+Suppressed        Not sent: no consent, limit or excluded  RPM-X05       --
+Sent / Delivered  Message left / reached the guest         NT            Opened, Bounced, Expired
+Opened            Guest opened the link                    RPM-18        Completed, Expired
+Completed         Answers saved                            RPM-18        --
+Bounced /         Not delivered / link too old             NT / RPM-X05  --
+Expired
+
+Website connection status
+
+Status            Meaning                                  Set by        Can move to
+Pending           Wizard started, not tested               RPM-P40       Connected
+Connected         Working                                  RPM-X12       Syncing, Expired,
+                                                                         Disconnected
+Syncing           Import running                           RPM-X01       Connected, Error
+Expired           Login needed again; Admin alerted        RPM-X12       Connected
+Error             Website not answering; retried           RPM-X12       Syncing
+Disconnected      Turned off by Admin                      RPM-P41       --
+
+                           Page 9 of 55
+                                           Screen Inventory & Flows · Reputation Manager
+
+Workflows                   Screen path
+
+ Workflow                   RPM-16-1 (RPM-P40 per website)  RPM-16-2  RPM-16-3  RPM-16-4  RPM-05 
+ Setting up before go-live  RPM-14  RPM-09  RPM-10  RPM-12  RPM-07  RPM-15  RPM-01
+
+ New review to live reply   RPM-X01  RPM-X02  RPM-X03  RPM-X07  RPM-02  RPM-03  RPM-P11 
+                            (RPM-P12  RPM-04 / RPM-D06)  RPM-P13  RPM-X04  WEB
+ Complaint to fix
+                            RPM-03 / RPM-D13  RPM-P15  RPM-X06  RPM-D15  RPM-P35  HK / MT 
+ Check-out survey and       RPM-P33  RPM-O05
+ review invitation
+ In-stay complaint          FD check-out  RPM-X05  RPM-O02 / RPM-O03  RPM-18  RPM-19  RPM-X03 /
+                            RPM-X06  RPM-11
+ Reply rejected by website
+ Broken connection          FD check-in  RPM-X05  RPM-O02  RPM-18  RPM-X06  RPM-W03  RPM-D15 
+                            HK  RPM-P33
+
+                            RPM-X04  RPM-X07  RPM-02 (Needs reply)  RPM-03  RPM-P13  RPM-X04
+
+                            RPM-X12  RPM-O04  RPM-01 banner  RPM-16-1  RPM-D19  RPM-P40 
+                            RPM-X01 (backfill)
+
+                            Page 10 of 55
+                                          Screen Inventory & Flows · Reputation Manager
+
+Setting up before go-live
+
+                           Page 11 of 55
+                                         Screen Inventory & Flows · Reputation Manager
+
+New review to live reply
+
+                          Page 12 of 55
+                                                    Screen Inventory & Flows · Reputation Manager
+
+Complaint to fix (review or survey)
+
+                                     Page 13 of 55
+                                        Screen Inventory & Flows · Reputation Manager
+
+Check-out survey and review invitation
+
+Page 14 of 55
+                                          Screen Inventory & Flows · Reputation Manager
+
+Broken website connection
+
+                           Page 15 of 55
+                                                               Screen Inventory & Flows · Reputation Manager
+
+SECTION 4
+
+Data flow by screen
+
+What each screen, drawer and pop-up reads, what it writes and where the data goes next.
+
+Screen                 Reads                           Writes                         Sends to
+                                                       -- (view only)                 RPM-02, RPM-13,
+RPM-01 Reputation      Daily scores (RPM-X08),                                        RPM-06, RPM-16
+Dashboard              cases, connections, RM ADR /    Assignee, tags, saved views
+                       occupancy                                                      RPM-03
+                                                       Reply draft, reply status,
+RPM-02 Review Inbox    Reviews, review topics,         notes, assignment, case        RPM-X04, RPM-X06, GP,
+                       assignees (UA)                                                 audit
+                                                       Approve / reject, edited text
+RPM-03 Review Details  Review, topics, matched                                        RPM-X04, author (alert)
+                       booking (RES), guest (GP),      Templates
+                       templates                                                      RPM-03 (Template
+                                                       --                             Picker)
+RPM-04 Approval        Replies waiting approval                                       RPM-15
+Queue                                                  Competitors (via RPM-P22)
+                                                                                      RPM-01, RM
+RPM-05 Reply           Templates                       Status (pause, archive)
+Templates                                              Survey, questions, logic,      RPM-X05
+                                                       design, languages              RPM-X05, RPM-18
+RPM-06 Insights        Review topics, survey           Sending rule
+                       answers, topic settings                                        RPM-X05
+                                                       Cases (via RPM-P15)
+RPM-07 Competitors     Competitor list and scores,     Campaigns                      RPM-13, GP
+                       our daily score                                                RPM-X05
+                                                       Case status, assignee,
+RPM-08 Surveys         Surveys                         comments                       HK, MT, FO, RPM-X07
+                                                       Alert rules
+RPM-09 Survey Builder  Survey, question bank,                                         RPM-X07
+                       departments                     Schedules
+                                                                                      RPM-X09, RPM-17
+RPM-10 Survey          Survey rule, FD event types,    Settings, tokens (secure
+Sending Rules          consent settings                vault), topic mapping          All RPM screens and
+                                                       --                             processes
+RPM-11 Survey Results Survey answers, guests (GP)                                     Download
+                                                       Survey answers
+RPM-12 Review          Campaigns, invitation log                                      RPM-X03, RPM-X06, GP
+Invitations                                            Consent per purpose
+                                                                                      GP, RPM-X13
+RPM-13 Cases           Cases, HK / MT task status      Saves: imported reviews
+                                                       (website, date, rating, text,  RPM-X02
+RPM-14 Alert Rules     Alert rules, users and roles    guest)
+                       (UA)                            Saves: approver, note; reply   RPM-04
+RPM-15 Reports         Daily scores, reviews, cases,   status Waiting approval
+                       surveys, report history
+RPM-16 Reputation      Connections, settings, topics,
+Settings               audit log
+RPM-17 Report          Generated report file
+Preview
+RPM-18 Guest Survey    Survey, guest language
+Page
+RPM-21 Unsubscribe &   Guest consent (GP)
+Consent Page
+RPM-P08 Import         --
+Reviews (CSV)
+
+RPM-P12 Send for       --
+
+Approval
+
+                                                Page 16 of 55
+                                                             Screen Inventory & Flows · Reputation Manager
+
+Screen               Reads                       Writes                          Sends to
+RPM-P15 Create Case  Review / survey context
+                                                 Saves: department, problem,     RPM-X06
+                                                 priority, assignee, due time
+
+RPM-P22 Add / Edit   --                          Saves: hotel name, page link    RPM-X08
+Competitor           --                          per website
+                     Folio (FO)
+RPM-P23 Create       Room (RES)                  Saves: name, type, start        RPM-09
+Survey               --                          template
+                     Website listings
+RPM-P34 Add          Reservations (RES), guests  Saves: type, amount, reason, FO
+Compensation         (GP)                        post to folio
+                     --
+RPM-P35 Create PMS   Consent settings            Saves: task type, room,         HK, MT
+Task                 Users and roles (UA)        description, priority
+                     Departments
+RPM-P39 Schedule                                 Saves: report, frequency, day,  RPM-X09
+Report                                           time, recipients
+
+RPM-P40 Connect                                  Saves: website, listing ID,     RPM-X01
+Website Wizard                                   token
+
+RPM-D05 Match                                    Saves: booking link, match      GP, RES
+Booking Drawer                                   confidence
+
+RPM-D07 Template                                 Saves: name, language, type, --
+Editor Drawer                                    topic, text, active
+
+RPM-D14 Campaign                                 Saves: websites, delay,         RPM-X05
+Editor Drawer                                    channel, message
+
+RPM-D17 Alert Rule                               Saves: condition, recipients,   RPM-X07
+Editor Drawer                                    channels, quiet hours
+
+RPM-D20 Topic                                    Saves: keywords, department, RPM-X03
+Mapping Drawer                                   alert flag
+
+                                              Page 17 of 55
+                                                                                                                Screen Inventory & Flows · Reputation Manager
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, drawer and pop-up, what it does and the screen,
+drawer, pop-up or process it leads to.
+
+Global (header on every screen)
+
+RPM-D01 Notifications Drawer
+
+Button / option  What happens                            Goes to
+Open item        Opens the review, approval or case      RPM-03 Review Details, RPM-04
+                                                         Approval Queue, RPM-D15 Case
+Mark all read    Clears the badge                        Drawer
+Settings icon    Opens My Notification Preferences       stays on screen
+                                                         RPM-P38 My Notification
+RPM-P01 Property Switcher                                Preferences
+
+Button / option  What happens                            Goes to
+Select / Apply   Reloads all data for the chosen hotel   stays on screen
+Cancel           Closes without saving                   stays on screen
+
+RPM-P02 Date Range Picker                                Goes to
+                                                         stays on screen
+Button / option  What happens                            stays on screen
+Select / Apply   Reloads all data for the period
+Cancel           Closes without saving                   Goes to
+                                                         RPM-03 Review Details, RPM-D15
+RPM-P03 Global Search                                    Case Drawer
+                                                         stays on screen
+Button / option  What happens
+Select / Apply   Opens the chosen review, guest or case
+
+Cancel           Closes without saving
+
+                                        Page 18 of 55
+RPM-P38 My Notification Preferences                    Screen Inventory & Flows · Reputation Manager
+
+Button / option  What happens                                         Goes to
+Save             Saves my preferences                                 stays on screen
+Cancel           Closes without saving                                stays on screen
+
+RPM-P43 Confirm Delete / Deactivate                                   Goes to
+                                                                      RPM-X11 Audit logger
+Button / option  What happens                                         stays on screen
+Confirm          Does the action; audit logged
+Cancel           Closes without saving                                Goes to
+                                                                      stays on screen
+RPM-P44 Unsaved Changes                                               stays on screen
+                                                                      stays on screen
+Button / option  What happens                                         stays on screen
+Save             Saves and leaves
+Discard          Leaves without saving
+Stay             Back to the screen
+Cancel           Closes without saving
+
+                                        Page 19 of 55
+                                                                   Screen Inventory & Flows · Reputation Manager
+
+RPM-01 Reputation Dashboard
+
+Button / option       What happens                                 Goes to
+KPI card              Opens the KPI details drawer                 RPM-D02 KPI Details Drawer
+Needs attention item  Opens the bad review or overdue case         RPM-03 Review Details, RPM-D15
+                                                                   Case Drawer
+Top topic             Opens Insights filtered on the topic         RPM-06 Insights
+Connection error      Opens Settings > Connections                 RPM-16 Reputation Settings
+banner
+Competitor rank       Opens Competitors                            RPM-07 Competitors
+Customize             Opens Customize Dashboard                    RPM-P04 Customize Dashboard
+Export                Opens Export Dashboard                       RPM-P05 Export Dashboard
+Hotel / date          Change hotel or period; reloads all numbers  RPM-P01 Property Switcher,
+                                                                   RPM-P02 Date Range Picker
+
+                      Page 20 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+RPM-D02 KPI Details Drawer
+
+Button / option  What happens                                       Goes to
+View list        Opens the inbox or cases filtered for this number  RPM-02 Review Inbox, RPM-13
+                                                                    Cases
+Close            Closes the drawer                                  stays on screen
+
+RPM-P04 Customize Dashboard                                         Goes to
+                                                                    stays on screen
+Button / option  What happens                                       stays on screen
+Save             Saves layout for this user
+Cancel           Closes without saving                              Goes to
+                                                                    stays on screen
+RPM-P05 Export Dashboard                                            RPM-P39 Schedule Report
+                                                                    stays on screen
+Button / option  What happens
+Download PDF     Downloads the dashboard
+Schedule         Opens Schedule Report
+Cancel           Closes without saving
+
+                                             Page 21 of 55
+                                                                    Screen Inventory & Flows · Reputation Manager
+
+RPM-02 Review Inbox
+
+Button / option       What happens                                  Goes to
+                                                                    RPM-02-1 ... RPM-02-5
+Tabs                  Switch between All, Needs reply, My reviews,
+                      Replied, Closed                               RPM-D03 Inbox Filters Drawer
+                                                                    RPM-D04 Review Quick View Drawer
+Filter                Opens the filters drawer                      RPM-03 Review Details
+                                                                    RPM-P07 Bulk Assign / Tag
+Click row             Opens the quick view drawer
+                                                                    RPM-P08 Import Reviews (CSV)
+Open                  Opens the full review                         stays on screen
+
+Select many > Assign  Opens Bulk Assign / Tag
+/ Tag
+
+Import                Opens Import Reviews (CSV)
+
+Search                Searches text, guest name, booking number
+
+RPM-D03 Inbox Filters Drawer
+
+Button / option       What happens                                  Goes to
+Apply                 Filters the inbox                             stays on screen
+Save view             Opens Save View                               RPM-P06 Save View
+Clear                 Clears all filters                            stays on screen
+
+                                                Page 22 of 55
+RPM-P06 Save View                                                  Screen Inventory & Flows · Reputation Manager
+
+Button / option    What happens                                                   Goes to
+Save               Saves the view as a tab                                        stays on screen
+Cancel             Closes without saving                                          stays on screen
+
+RPM-D04 Review Quick View Drawer
+
+Button / option    What happens                                       Goes to
+Quick reply        Saves a draft or posts (positive reviews only)     RPM-X04 Reply publisher
+Open full          Opens Review Details                               RPM-03 Review Details
+
+RPM-P07 Bulk Assign / Tag                                             Goes to
+                                                                      RPM-X11 Audit logger
+Button / option    What happens                                       stays on screen
+Apply              Assigns / tags the selected reviews; audit logged
+Cancel             Closes without saving                              Goes to
+                                                                      stays on screen
+RPM-P08 Import Reviews (CSV)                                          RPM-X02 Review processor
+                                                                      stays on screen
+Button / option    What happens
+Validate           Checks each row; shows errors
+Import             Imports valid rows; processing runs in RPM-X02
+Cancel             Closes without saving
+
+                                            Page 23 of 55
+                                      Screen Inventory & Flows · Reputation Manager
+
+RPM-03 Review Details
+
+Button / option    What happens                                         Goes to
+Translate          Shows the review in the hotel language               stays on screen
+Template           Opens Template Picker                                RPM-P09 Template Picker
+Write with AI      Opens AI Reply Options                               RPM-P10 AI Reply Options
+Save draft         Saves the reply as Draft; audit logged               RPM-X11 Audit logger
+Send for approval  Runs policy check, then opens Send for Approval      RPM-P11 Policy Warning, RPM-P12
+                                                                        Send for Approval
+Post reply         Runs policy check, then opens Confirm Post; posting  RPM-P11 Policy Warning, RPM-P13
+                   runs in RPM-X04                                      Confirm Post
+Reply on website   For websites without reply API                       RPM-P14 Reply on Website
+Match booking      Opens the match booking drawer                       RPM-D05 Match Booking Drawer
+Create case        Opens Create Case prefilled from the review          RPM-P15 Create Case
+Cannot reply       Opens Cannot Reply                                   RPM-P16 Cannot Reply
+Assign             Opens Assign Review                                  RPM-P17 Assign Review
+Open original      Opens the review on the website (new tab)            WEB (Review websites (Google,
+                                                                        Booking.com, Expedia, Airbnb))
+
+                       Page 24 of 55
+                                                         Screen Inventory & Flows · Reputation Manager
+
+RPM-D05 Match Booking Drawer
+
+Button / option  What happens                                         Goes to
+Confirm match    Links review to the booking and guest; writes to GP  GP (Guest Profile & CRM)
+Unlink           Removes the link                                     stays on screen
+Search           Search reservations (RES)                            RES (Reservations)
+
+RPM-P09 Template Picker
+
+Button / option  What happens                                         Goes to
+Insert           Puts the template text into the reply                stays on screen
+Cancel           Closes without saving                                stays on screen
+
+RPM-P10 AI Reply Options
+
+Button / option  What happens                                         Goes to
+Generate         Creates a draft in the review language               stays on screen
+Insert           Puts the draft into the reply                        stays on screen
+Cancel           Closes without saving                                stays on screen
+
+RPM-P11 Policy Warning
+
+Button / option  What happens                                         Goes to
+Edit             Back to the reply                                    stays on screen
+Continue         Continues to approval or posting                     RPM-P12 Send for Approval,
+                                                                      RPM-P13 Confirm Post
+Cancel           Closes without saving                                stays on screen
+
+RPM-P12 Send for Approval
+
+Button / option  What happens                                         Goes to
+Send             Reply status = Waiting approval; approver alerted
+                                                                      RPM-04 Approval Queue, RPM-X07
+Cancel           Closes without saving                                Alert engine
+
+                                                                      stays on screen
+
+RPM-P13 Confirm Post
+
+Button / option  What happens                                         Goes to
+Post             Reply status = Posting                               RPM-X04 Reply publisher
+Cancel           Closes without saving                                stays on screen
+
+                                         Page 25 of 55
+RPM-P14 Reply on Website                               Screen Inventory & Flows · Reputation Manager
+
+Button / option  What happens                                         Goes to
+Copy reply       Copies the text                                      stays on screen
+Open website     Opens the website (new tab)                          WEB (Review websites (Google,
+                                                                      Booking.com, Expedia, Airbnb))
+Mark as replied  Status = Marked as replied                           stays on screen
+Cancel           Closes without saving                                stays on screen
+
+RPM-P15 Create Case                                                   Goes to
+                                                                      RPM-X06 Case engine & SLA timer,
+Button / option  What happens                                         RPM-D15 Case Drawer
+Create           Creates the case; assignee alerted                   stays on screen
+
+Cancel           Closes without saving                                Goes to
+                                                                      stays on screen
+RPM-P16 Cannot Reply                                                  stays on screen
+
+Button / option  What happens                                         Goes to
+Save             Review status = Cannot reply                         RPM-X07 Alert engine
+Cancel           Closes without saving                                stays on screen
+
+RPM-P17 Assign Review
+
+Button / option  What happens
+Assign           Assigns; user alerted
+Cancel           Closes without saving
+
+                                        Page 26 of 55
+                                                             Screen Inventory & Flows · Reputation Manager
+
+RPM-04 Approval Queue
+
+Button / option  What happens                                Goes to
+Tabs             Waiting, Approved, Rejected                 RPM-04-1 ... RPM-04-3
+Click row        Opens the approval drawer                   RPM-D06 Approval Drawer
+Select many >    Opens Bulk Approve (positive reviews only)  RPM-P19 Bulk Approve
+Approve
+Open review      Opens the full review                       RPM-03 Review Details
+
+RPM-D06 Approval Drawer
+
+Button / option  What happens                                Goes to
+Approve          Sends the reply for posting                 RPM-X04 Reply publisher
+Edit             Edits text, then policy check               RPM-P11 Policy Warning
+Reject           Opens Reject Reply                          RPM-P18 Reject Reply
+
+RPM-P18 Reject Reply                                         Goes to
+                                                             RPM-X07 Alert engine
+Button / option  What happens                                stays on screen
+Reject           Reply back to Draft; author alerted
+Cancel           Closes without saving
+
+                         Page 27 of 55
+RPM-P19 Bulk Approve                                            Screen Inventory & Flows · Reputation Manager
+
+Button / option      What happens                                              Goes to
+Approve all          Sends all for posting                                     RPM-X04 Reply publisher
+Cancel               Closes without saving                                     stays on screen
+
+RPM-05 Reply Templates
+
+Button / option      What happens                               Goes to
+Add template         Opens the template editor                  RPM-D07 Template Editor Drawer
+Edit                 Opens the template editor for the row      RPM-D07 Template Editor Drawer
+Deactivate / Delete  Opens confirmation                         RPM-P43 Confirm Delete /
+                                                                Deactivate
+
+RPM-D07 Template Editor Drawer
+
+Button / option      What happens                               Goes to
+Insert placeholder   Opens Placeholder Picker                   RPM-P20 Placeholder Picker
+Translate            Opens Translate Template                   RPM-P21 Translate Template
+Save                 Saves the template                         stays on screen
+Cancel               Closes without saving                      stays on screen
+
+RPM-P20 Placeholder Picker                                      Goes to
+                                                                stays on screen
+Button / option      What happens                               stays on screen
+Insert               Adds the field to the text
+Cancel               Closes without saving                      Goes to
+                                                                stays on screen
+RPM-P21 Translate Template                                      stays on screen
+
+Button / option      What happens
+Translate            Creates language copies to check
+Cancel               Closes without saving
+
+                                                 Page 28 of 55
+                                                          Screen Inventory & Flows · Reputation Manager
+
+RPM-06 Insights
+
+Button / option   What happens                            Goes to
+Tabs              Topics, Departments, Words, Trends      RPM-06-1 ... RPM-06-4
+Click topic       Opens the topic drawer                  RPM-D08 Topic Drawer
+Click department  Opens the department drawer             RPM-D09 Department Drawer
+Edit mapping      Opens Settings > Departments & Topics   RPM-16 Reputation Settings
+Export            Exports the table to Excel              stays on screen
+
+RPM-D08 Topic Drawer
+
+Button / option   What happens                            Goes to
+Open sentence     Opens the review                        RPM-03 Review Details
+
+RPM-D09 Department Drawer
+
+Button / option   What happens                            Goes to
+Open cases        Opens Cases filtered on the department  RPM-13 Cases
+
+                                    Page 29 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+RPM-07 Competitors
+
+Button / option  What happens                               Goes to
+Tabs             Ranking, Trends, Topic gaps                RPM-07-1 ... RPM-07-3
+Add competitor   Opens Add / Edit Competitor                RPM-P22 Add / Edit Competitor
+Click hotel      Opens the competitor drawer                RPM-D10 Competitor Drawer
+
+RPM-D10 Competitor Drawer
+
+Button / option  What happens                               Goes to
+Edit             Opens Add / Edit Competitor                RPM-P22 Add / Edit Competitor
+Remove           Opens confirmation                         RPM-P43 Confirm Delete /
+                                                            Deactivate
+RPM-P22 Add / Edit Competitor
+                                                            Goes to
+Button / option  What happens                               RPM-X08 Daily score calculator
+Save             Saves competitor; daily job collects data  stays on screen
+Cancel           Closes without saving
+
+                               Page 30 of 55
+                                                          Screen Inventory & Flows · Reputation Manager
+
+RPM-08 Surveys
+
+Button / option  What happens                             Goes to
+Tabs             Active, Draft, Archived                  RPM-08-1 ... RPM-08-3
+New survey       Opens Create Survey                      RPM-P23 Create Survey
+Edit             Opens the survey builder                 RPM-09 Survey Builder
+Results          Opens survey results                     RPM-11 Survey Results
+Pause / Archive  Opens confirmation                       RPM-P43 Confirm Delete /
+                                                          Deactivate
+RPM-P23 Create Survey
+                                                          Goes to
+Button / option  What happens                             RPM-09 Survey Builder
+Create           Opens the builder                        stays on screen
+Cancel           Closes without saving
+
+                                           Page 31 of 55
+                                                         Screen Inventory & Flows · Reputation Manager
+
+RPM-09 Survey Builder
+
+Button / option  What happens                            Goes to
+Tabs             Questions, Design, Languages, Settings  RPM-09-1 ... RPM-09-4
+Add question     Opens the add question drawer           RPM-D11 Add Question Drawer
+Click question   Opens question settings                 RPM-D12 Question Settings Drawer
+Preview          Opens Survey Preview                    RPM-P25 Survey Preview
+Test send        Opens Test Send                         RPM-P26 Test Send
+Sending rules    Opens the sending rules screen          RPM-10 Survey Sending Rules
+Publish          Opens Publish Survey                    RPM-P27 Publish Survey
+Leave unsaved    Warns about unsaved changes             RPM-P44 Unsaved Changes
+
+RPM-D11 Add Question Drawer
+
+Button / option  What happens                            Goes to
+Pick type        Adds the question to the survey         stays on screen
+
+                             Page 32 of 55
+RPM-D12 Question Settings Drawer                           Screen Inventory & Flows · Reputation Manager
+
+Button / option    What happens                                           Goes to
+Logic              Opens Logic / Branching                                RPM-P24 Logic / Branching
+Save               Saves settings                                         stays on screen
+
+RPM-P24 Logic / Branching                                                 Goes to
+                                                                          stays on screen
+Button / option    What happens                                           stays on screen
+Save               Saves the logic
+Cancel             Closes without saving                                  Goes to
+                                                                          stays on screen
+RPM-P25 Survey Preview
+                                                                          Goes to
+Button / option    What happens                                           RPM-O02 Survey message
+Cancel / Close     Closes without saving                                  stays on screen
+
+RPM-P26 Test Send                                                         Goes to
+                                                                          RPM-08 Surveys
+Button / option    What happens                                           stays on screen
+Send               Sends a test message
+Cancel             Closes without saving
+
+RPM-P27 Publish Survey
+
+Button / option    What happens
+Publish            Survey becomes Active
+Cancel             Closes without saving
+
+                                            Page 33 of 55
+                                                        Screen Inventory & Flows · Reputation Manager
+
+RPM-10 Survey Sending Rules
+
+Button / option  What happens                           Goes to
+Save             Saves the rule; scheduler picks it up  RPM-X05 Survey & invitation
+                                                        scheduler
+Simulate         Opens Rule Simulation                  RPM-P28 Rule Simulation
+Back             Returns to the builder                 RPM-09 Survey Builder
+
+RPM-P28 Rule Simulation                                 Goes to
+                                                        stays on screen
+Button / option  What happens
+Cancel / Close   Closes without saving
+
+RPM-11 Survey Results
+
+Button / option  What happens                           Goes to
+Tabs             Summary, Questions, Responses          RPM-11-1 ... RPM-11-3
+Click response   Opens the response drawer              RPM-D13 Survey Response Drawer
+Export           Opens Export Results                   RPM-P29 Export Results
+
+                                         Page 34 of 55
+                                                           Screen Inventory & Flows · Reputation Manager
+
+RPM-D13 Survey Response Drawer
+
+Button / option      What happens                          Goes to
+Create case          Opens Create Case                     RPM-P15 Create Case
+Open guest           Opens Guest Profile                   GP (Guest Profile & CRM)
+
+RPM-P29 Export Results                                     Goes to
+                                                           stays on screen
+Button / option      What happens                          stays on screen
+Export               Downloads Excel / CSV
+Cancel               Closes without saving
+
+RPM-12 Review Invitations
+
+Button / option      What happens                          Goes to
+Tabs                 Campaigns, Activity
+                                                           RPM-12-1 Campaigns tab, RPM-12-2
+New campaign / Edit  Opens the campaign editor             Activity tab
+Pause / Activate     Opens confirmation
+                                                           RPM-D14 Campaign Editor Drawer
+
+                                                           RPM-P43 Confirm Delete /
+                                                           Deactivate
+
+                                            Page 35 of 55
+                                                        Screen Inventory & Flows · Reputation Manager
+
+RPM-D14 Campaign Editor Drawer
+
+Button / option  What happens                           Goes to
+Preview          Opens Message Preview                  RPM-P30 Message Preview
+Save             Saves campaign; scheduler picks it up  RPM-X05 Survey & invitation
+                                                        scheduler
+Cancel           Closes without saving                  stays on screen
+
+RPM-P30 Message Preview                                 Goes to
+                                                        stays on screen
+Button / option  What happens
+Cancel / Close   Closes without saving
+
+                                        Page 36 of 55
+                                                Screen Inventory & Flows · Reputation Manager
+
+RPM-13 Cases
+
+Button / option  What happens                   Goes to
+Board / List     Switch view                    RPM-13-1 Board view, RPM-13-2 List
+                                                view
+In-house tab     Cases of guests still staying  RPM-13-3 In-house guests tab
+New case         Opens Create Case              RPM-P15 Create Case
+Click case       Opens the case drawer          RPM-D15 Case Drawer
+Filter           Opens the case filters drawer  RPM-D16 Case Filters Drawer
+Drag card        Changes status; audit logged   RPM-X11 Audit logger
+
+                 Page 37 of 55
+                                                             Screen Inventory & Flows · Reputation Manager
+
+RPM-D15 Case Drawer
+
+Button / option   What happens                               Goes to
+Assign            Opens Assign Case                          RPM-P31 Assign Case
+Escalate          Opens Escalate Case                        RPM-P32 Escalate Case
+Create task       Opens Create PMS Task                      RPM-P35 Create PMS Task
+Add compensation  Opens Add Compensation                     RPM-P34 Add Compensation
+Resolve           Opens Resolve Case                         RPM-P33 Resolve Case
+Reopen            Opens Reopen Case                          RPM-P36 Reopen Case
+Origin link       Opens the review or survey response        RPM-03 Review Details, RPM-D13
+                                                             Survey Response Drawer
+Comment           Adds a comment; mentions notify (RPM-X07)  stays on screen
+
+RPM-P31 Assign Case                                          Goes to
+                                                             RPM-X07 Alert engine
+Button / option   What happens                               stays on screen
+Save              Assigns; user alerted
+Cancel            Closes without saving
+
+                                         Page 38 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+RPM-P32 Escalate Case
+
+Button / option  What happens                               Goes to
+Escalate         Escalates; next level alerted              RPM-X07 Alert engine
+Cancel           Closes without saving                      stays on screen
+
+RPM-P33 Resolve Case                                        Goes to
+                                                            RPM-O05 Guest follow-up message
+Button / option  What happens                               stays on screen
+Resolve          Status = Resolved; optional guest message
+Cancel           Closes without saving                      Goes to
+                                                            FO (Folio & Billing)
+RPM-P34 Add Compensation                                    stays on screen
+
+Button / option  What happens                               Goes to
+Save             Saves; posts to folio when ticked          HK (Housekeeping), MT
+Cancel           Closes without saving                      (Maintenance & Engineering)
+                                                            stays on screen
+RPM-P35 Create PMS Task
+                                                            Goes to
+Button / option  What happens                               stays on screen
+Create           Creates the HK or MT task and links it     stays on screen
+
+Cancel           Closes without saving
+
+RPM-P36 Reopen Case
+
+Button / option  What happens
+Reopen           Status = Reopened
+Cancel           Closes without saving
+
+RPM-D16 Case Filters Drawer
+
+Button / option  What happens                               Goes to
+Apply            Filters cases                              stays on screen
+Clear            Clears filters                             stays on screen
+
+                                        Page 39 of 55
+                                                             Screen Inventory & Flows · Reputation Manager
+
+RPM-14 Alert Rules
+
+Button / option     What happens                             Goes to
+Add rule / Edit     Opens the rule editor                    RPM-D17 Alert Rule Editor Drawer
+On / off            Turns the rule on or off                 stays on screen
+Delete              Opens confirmation                       RPM-P43 Confirm Delete /
+                                                             Deactivate
+
+RPM-D17 Alert Rule Editor Drawer
+
+Button / option     What happens                             Goes to
+Test                Opens Test Alert                         RPM-P37 Test Alert
+Save                Saves the rule; alert engine uses it     RPM-X07 Alert engine
+Cancel              Closes without saving                    stays on screen
+
+RPM-P37 Test Alert                                           Goes to
+                                                             RPM-O04 Alert notification
+Button / option     What happens                             stays on screen
+Send                Sends a test alert
+Cancel              Closes without saving
+
+                                              Page 40 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+RPM-15 Reports
+
+Button / option     What happens                            Goes to
+Tabs                Library, Scheduled, History             RPM-15-1 ... RPM-15-3
+Pick report         Opens the run report drawer             RPM-D18 Run Report Drawer
+Download (History)  Downloads a past report                 stays on screen
+Delete schedule     Opens confirmation                      RPM-P43 Confirm Delete /
+                                                            Deactivate
+
+RPM-D18 Run Report Drawer
+
+Button / option     What happens                            Goes to
+Run                 Generates the report                    RPM-X09 Report generator, RPM-17
+                                                            Report Preview
+Schedule            Opens Schedule Report                   RPM-P39 Schedule Report
+
+RPM-P39 Schedule Report                                     Goes to
+                                                            RPM-X09 Report generator
+Button / option     What happens                            stays on screen
+Save                Saves schedule; generator runs on time
+Cancel              Closes without saving
+
+                                           Page 41 of 55
+                                           Screen Inventory & Flows · Reputation Manager
+
+RPM-16 Reputation Settings
+
+Button / option   What happens                                       Goes to
+Tabs              Connections, General, Replies & AI, Departments &  RPM-16-1 ... RPM-16-6
+                  Topics, Surveys & Consent, Audit log
+Connect           Opens Connect Website Wizard                       RPM-P40 Connect Website Wizard
+Click connection  Opens the connection drawer                        RPM-D19 Connection Drawer
+Edit topic        Opens topic mapping                                RPM-D20 Topic Mapping Drawer
+Click audit row   Opens the audit entry                              RPM-D21 Audit Entry Drawer
+Alert rules       Opens Alert Rules                                  RPM-14 Alert Rules
+Save              Saves the tab; audit logged                        RPM-X11 Audit logger
+Leave unsaved     Warns about unsaved changes                        RPM-P44 Unsaved Changes
+
+                            Page 42 of 55
+                                                          Screen Inventory & Flows · Reputation Manager
+
+RPM-D19 Connection Drawer
+
+Button / option     What happens                          Goes to
+Re-sync / Backfill  Opens Re-sync / Backfill              RPM-P42 Re-sync / Backfill
+Disconnect          Opens Disconnect Website              RPM-P41 Disconnect Website
+Re-authorize        Opens the wizard at the login step    RPM-P40 Connect Website Wizard
+
+RPM-P41 Disconnect Website                                Goes to
+                                                          stays on screen
+Button / option     What happens                          stays on screen
+Disconnect          Connection = Disconnected
+Cancel              Closes without saving                 Goes to
+                                                          RPM-X01 Review sync (connectors)
+RPM-P42 Re-sync / Backfill                                stays on screen
+
+Button / option     What happens
+Start               Imports reviews for the dates
+Cancel              Closes without saving
+
+RPM-D20 Topic Mapping Drawer
+
+Button / option     What happens                          Goes to
+Save                Saves mapping; text analysis uses it  RPM-X03 Text analysis
+Cancel              Closes without saving                 stays on screen
+
+RPM-D21 Audit Entry Drawer
+
+Button / option     What happens                          Goes to
+Close               Closes the drawer                     stays on screen
+
+                                       Page 43 of 55
+                                                                         Screen Inventory & Flows · Reputation Manager
+
+RPM-P40 Connect Website Wizard
+
+Button / option     What happens                                         Goes to
+Next / Back         Moves between the 5 steps                            stays on screen
+Authorize           Opens the website login                              WEB (Review websites (Google,
+                                                                         Booking.com, Expedia, Airbnb))
+Finish              Connection = Connected; old reviews imported         RPM-X01 Review sync (connectors)
+Cancel              Closes without saving                                stays on screen
+
+RPM-17 Report Preview
+
+Button / option     What happens                                         Goes to
+Download            Downloads PDF / Excel                                stays on screen
+Back                Returns to Reports                                   RPM-15 Reports
+
+RPM-18 Guest Survey Page
+
+Button / option     What happens                                         Goes to
+Submit              Saves answers; low scores create cases (RPM-X06)     RPM-19 Survey Thank-you Page
+Language            Switches language                                    stays on screen
+
+RPM-19 Survey Thank-you Page
+
+Button / option     What happens                                         Goes to
+                    Opens the review page of the website
+Review on Google /                                                       WEB (Review websites (Google,
+Tripadvisor                                                              Booking.com, Expedia, Airbnb))
+
+RPM-20 Link Expired / Already Answered Page
+
+Button / option     What happens                                         Goes to
+Contact hotel       Opens email / phone                                  stays on screen
+
+                                                          Page 44 of 55
+                                                                                                                Screen Inventory & Flows · Reputation Manager
+
+RPM-21 Unsubscribe & Consent Page
+
+Button / option  What happens                                       Goes to
+Save choices
+                 Updates consent in Guest Profile (GP) and cancels  GP (Guest Profile & CRM), RPM-X13
+                 planned messages                                   Consent & retention job
+
+RPM-M01 Mobile: Home Summary
+
+Button / option  What happens                                       Goes to
+Alerts           Opens alerts                                       RPM-M02 Mobile: Alerts
+My cases         Opens my cases                                     RPM-M05 Mobile: My Cases
+
+RPM-M02 Mobile: Alerts
+
+Button / option  What happens                                       Goes to
+Review alert     Opens review                                       RPM-M03 Mobile: Review & Quick
+                                                                    Reply
+Approval alert   Opens approval                                     RPM-M04 Mobile: Approve Reply
+Case alert       Opens case                                         RPM-M06 Mobile: Case Detail
+
+                                 Page 45 of 55
+                                                                                                                Screen Inventory & Flows · Reputation Manager
+
+RPM-M03 Mobile: Review & Quick Reply
+
+Button / option  What happens                             Goes to
+AI reply         Drafts a reply                           stays on screen
+Post             Posts reply (RPM-X04)                    RPM-X04 Reply publisher
+Save draft       Saves for the desktop                    stays on screen
+Create case      Opens Create Case                        RPM-P15 Create Case
+
+RPM-M04 Mobile: Approve Reply
+
+Button / option  What happens                             Goes to
+Approve          Approves; posting starts                 RPM-X04 Reply publisher
+Reject           Opens Reject Reply                       RPM-P18 Reject Reply
+
+RPM-M05 Mobile: My Cases                                  Goes to
+                                                          RPM-M06 Mobile: Case Detail
+Button / option  What happens
+Open case        Opens case detail
+
+                                           Page 46 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+RPM-M06 Mobile: Case Detail
+
+Button / option    What happens                                        Goes to
+Comment / photo    Adds to activity                                    stays on screen
+Resolve            Opens Resolve Case                                  RPM-P33 Resolve Case
+
+RPM-P45 Quick Case                                                     Goes to
+                                                                       RPM-X06 Case engine & SLA timer
+Button / option    What happens                                        stays on screen
+Create             Creates the case
+Cancel             Closes without saving
+
+Widgets inside other PMS modules
+
+Button / option    What happens                                        Goes to
+                                                                       RPM-03 Review Details, RPM-D15
+RPM-W01 Open       From Guest Profile tab opens the review or case     Case Drawer
+review / case                                                          RPM-03 Review Details
+
+RPM-W02 Open       From Reservation tab opens the review of this stay  RPM-D15 Case Drawer
+review                                                                 RPM-P45 Quick Case
+                                                                       RPM-D15 Case Drawer
+RPM-W03 Open case From Front Desk in-house alerts opens the case       RPM-D15 Case Drawer
+
+RPM-W03 Quick case Opens Quick Case
+
+RPM-W04 Badge      From HK / MT task opens the linked case
+
+RPM-W05 Case link  From folio line opens the case
+
+                                          Page 47 of 55
+                                                                    Screen Inventory & Flows · Reputation Manager
+
+SECTION 6
+
+Full lists
+
+Every item in this module with its code.
+
+Main screens (27)
+
+Code    Screen              Purpose                                    Opened from        Leads to
+
+RPM-01  Reputation          Home page. Shows the reputation            Menu: Overview;    RPM-D02, RPM-03,
+        Dashboard           score, ratings, reply rate, reply time,    Login (default     RPM-D15, RPM-06,
+                            NPS, open and overdue cases, score by      page)              RPM-16, RPM-07,
+                            website, top topics and a "needs                              RPM-P04, RPM-P05,
+                            attention" list.                                              RPM-P01, RPM-P02
+
+RPM-02 Review Inbox         One list of every review from every        Menu: Reviews;     RPM-02-1 ...
+                            connected website, with tabs, filters,     RPM-01, RPM-D01    RPM-02-5, RPM-D03,
+                            search, assignment and bulk actions.                          RPM-D04, RPM-03,
+                                                                                          RPM-P07, RPM-P08
+RPM-03 Review Details       One review in full: text with good and     Opened from list;
+                            bad parts marked, translation,             RPM-02, RPM-D04,   RPM-P09, RPM-P10,
+                            matched booking and guest, reply           RPM-04, RPM-06,    RPM-X11, RPM-P11,
+                            editor, reply history and internal notes.  RPM-D01, RPM-P03   RPM-P12, RPM-P13,
+                                                                                          RPM-P14, RPM-D05,
+RPM-04  Approval Queue      Replies waiting for a manager to           Menu: Reviews;     RPM-P15, RPM-P16,
+RPM-05  Reply Templates     approve before they are posted to the      RPM-D01            RPM-P17, WEB
+RPM-06  Insights            website.
+RPM-07  Competitors                                                                       RPM-04-1 ...
+RPM-08  Surveys             Ready-made reply texts by language,        Menu: Reviews;     RPM-04-3, RPM-D06,
+                            type (positive, neutral, negative) and                        RPM-P19, RPM-03
+                            topic.
+                                                                                          RPM-D07, RPM-P43
+                            What guests talk about: topics, good vs    Menu: Insights;
+                            bad mentions, department scores,           RPM-01             RPM-06-1 ...
+                            common words and trends.                                      RPM-06-4, RPM-D08,
+                                                                                          RPM-D09, RPM-16
+                            Our score, rating and review count         Menu: Insights;
+                            against nearby competitor hotels, with     RPM-01             RPM-07-1 ...
+                            rank and topic gaps.                                          RPM-07-3, RPM-P22,
+                                                                                          RPM-D10
+                            List of all guest surveys with type,       Menu: Surveys;
+                            status, sent count, answer rate and                           RPM-08-1 ...
+                            NPS.                                                          RPM-08-3, RPM-P23,
+                                                                                          RPM-09, RPM-11,
+RPM-09 Survey Builder       Create and edit a survey: questions,       Opened from        RPM-P43
+                            departments, logic, design, languages      RPM-08; RPM-08,
+                            and settings.                              RPM-P23            RPM-09-1 ...
+                                                                                          RPM-09-4, RPM-D11,
+RPM-10  Survey Sending      When and how a survey is sent: trigger     Opened from        RPM-D12, RPM-P25,
+RPM-11  Rules               (check-in / check-out + hours), channel    RPM-09; RPM-09     RPM-P26, RPM-10,
+RPM-12                      order, who to skip, frequency limit,                          RPM-P27, RPM-P44
+                            send window.
+                                                                                          RPM-X05, RPM-P28,
+        Survey Results      NPS, answer rate, score per question       Opened from        RPM-09
+                            and department, and each guest             RPM-08; RPM-08,
+                            response with a link to create a case.     RPM-01             RPM-11-1 ...
+                                                                                          RPM-11-3, RPM-D13,
+        Review Invitations  Campaigns that invite every departing      Menu: Surveys;     RPM-P29
+                            guest to write a public review on
+                            Google or Tripadvisor, and their                              RPM-12-1,
+                            activity.                                                     RPM-12-2, RPM-D14,
+                                                                                          RPM-P43
+
+                                          Page 48 of 55
+                                                   Screen Inventory & Flows · Reputation Manager
+
+Code    Screen              Purpose                                   Opened from          Leads to
+RPM-13  Cases                                                         Menu: Service        RPM-13-1,
+                            Every guest problem raised from           Recovery; RPM-01,    RPM-13-2,
+RPM-14  Alert Rules         reviews, surveys or staff, as a board or  RPM-D01              RPM-13-3, RPM-P15,
+                            list, with time left, assignee and links                       RPM-D15, RPM-D16,
+RPM-15  Reports             to housekeeping and maintenance           Menu: Admin;         RPM-X11
+                            tasks.                                    RPM-16               RPM-D17, RPM-P43
+RPM-16  Reputation
+        Settings            Rules for who is told what and how        Menu: Insights;      RPM-15-1 ...
+RPM-17                      (app, email, WhatsApp, SMS), with         RPM-01               RPM-15-3, RPM-D18,
+        Report Preview      quiet hours and digests.                                       RPM-P43
+RPM-18                                                                Menu: Admin;         RPM-16-1 ...
+        Guest Survey        Report library, scheduled reports and     RPM-01               RPM-16-6, RPM-P40,
+RPM-19  Page                report history.                                                RPM-D19, RPM-D20,
+                                                                      Opened from          RPM-D21, RPM-14,
+RPM-20  Survey Thank-you    Website connections, score limits and     RPM-15; RPM-D18,     RPM-X11, RPM-P44
+        Page                time limits, reply and AI rules,          RPM-15               RPM-15
+RPM-21                      departments and topics, survey and        Public link;
+        Link Expired /      consent settings, audit log.              RPM-O02 survey       RPM-19
+RPM-M0  Already Answered                                              message
+1       Page                On-screen view of a generated report      Public link; RPM-18  WEB
+RPM-M0  Unsubscribe &       with download.
+2       Consent Page                                                  Public link;         --
+RPM-M0                      Mobile-first page the guest opens from    RPM-O02 survey
+3       Mobile: Home        the message: hotel branding,              message              GP, RPM-X13
+RPM-M0  Summary             questions, privacy note.                  Public link;
+4       Mobile: Alerts                                                RPM-O02, RPM-O03     RPM-M02, RPM-M05
+RPM-M0                      Thanks the guest and shows buttons to
+5       Mobile: Review &    review the hotel on Google /              Mobile app; Mobile   RPM-M03, RPM-M04,
+RPM-M0  Quick Reply         Tripadvisor (shown to every guest,        app open             RPM-M06
+6                           whatever the score).                      Mobile app;
+        Mobile: Approve                                               RPM-M01, Push        RPM-X04, RPM-P15
+        Reply               Shown when a survey link is old or        notification
+                            already used.                             Mobile app;          RPM-X04, RPM-P18
+        Mobile: My Cases                                              RPM-M02, Push
+                            Guest chooses which messages to           notification         RPM-M06
+        Mobile: Case        stop: surveys, review requests,           Mobile app; Push
+        Detail              marketing.                                notification,        RPM-P33
+                                                                      RPM-M02
+                            Today's new reviews, bad reviews,         Mobile app;
+                            open cases and score.                     RPM-M01
+                                                                      Mobile app;
+                            All alerts for the user, newest first.    RPM-M05, Push
+                                                                      notification
+                            Review text, AI reply, post or save
+                            draft, create case.
+
+                            Review and reply side by side; approve
+                            or reject.
+
+                            Cases assigned to me with time left.
+
+                            Case details, comments, add photo,
+                            resolve.
+
+Sub-screens - tabs, sections, panels and widgets (52)
+
+Code    Sub-screen          Inside  Purpose
+
+RPM-01-1 KPI cards section  RPM-01  Score, rating, reviews, reply rate, reply time, NPS,
+                                    open / overdue cases
+
+                                    Page 49 of 55
+                                                           Screen Inventory & Flows · Reputation Manager
+
+Code      Sub-screen                Inside  Purpose
+RPM-01-2                            RPM-01  Trend chart and table per website
+          Score trend & by-website
+RPM-01-3  section                   RPM-01  Bad reviews without reply, overdue cases, broken
+                                            connections
+          Needs attention panel             Every review
+                                            Respondable reviews without a live reply
+RPM-02-1  All tab                   RPM-02  Reviews assigned to me
+RPM-02-2  Needs reply tab           RPM-02  Reviews with a live reply
+RPM-02-3  My reviews tab            RPM-02  Closed, cannot-reply and removed reviews
+RPM-02-4  Replied tab               RPM-02  Text with good parts green and bad parts red, topic
+RPM-02-5  Closed tab                RPM-02  chips, translate
+RPM-03-1  Review tab                RPM-03  Matched booking, room, dates, source, past stays
+                                            and reviews, open cases
+RPM-03-2 Guest & Stay tab           RPM-03  Reply editor, template and AI buttons, character
+                                            count, post buttons
+RPM-03-3 Reply panel                RPM-03  Every reply version and status change with user and
+                                            time
+RPM-03-4 History tab                RPM-03  Internal notes (never public)
+                                            Replies waiting for approval
+RPM-03-5  Notes tab                 RPM-03  Approved replies
+RPM-04-1  Waiting tab               RPM-04  Rejected replies with comment
+RPM-04-2  Approved tab              RPM-04  Topic, mentions, % good / bad, trend, impact
+RPM-04-3  Rejected tab              RPM-04  Score card per department
+RPM-06-1  Topics tab                RPM-06  Most used good and bad words
+RPM-06-2  Departments tab           RPM-06  Topic lines over time
+RPM-06-3  Words tab                 RPM-06  Hotel, score, rating, reviews, rank
+RPM-06-4  Trends tab                RPM-06  Score comparison over time
+RPM-07-1  Ranking tab               RPM-07  Topics where competitors do better
+RPM-07-2  Trends tab                RPM-07  Live surveys
+RPM-07-3  Topic gaps tab            RPM-07  Unpublished surveys
+RPM-08-1  Active tab                RPM-08  Old surveys (answers kept)
+RPM-08-2  Draft tab                 RPM-08  Add, order, copy, delete questions
+RPM-08-3  Archived tab              RPM-08  Logo, colours, welcome and thank-you text
+RPM-09-1  Questions tab             RPM-09  Languages and translations
+RPM-09-2  Design tab                RPM-09  Link expiry, anonymous, consent text, link to RPM-10
+RPM-09-3  Languages tab             RPM-09  NPS, answer rate, department scores
+RPM-09-4  Settings tab              RPM-09  Chart per question
+RPM-11-1  Summary tab               RPM-11  Each answer with guest and room; low scores
+RPM-11-2  Questions tab             RPM-11  marked
+RPM-11-3  Responses tab             RPM-11  Campaigns with websites, timing, status, sent, clicks
+
+RPM-12-1 Campaigns tab              RPM-12
+
+                                            Page 50 of 55
+                                                            Screen Inventory & Flows · Reputation Manager
+
+Code      Sub-screen               Inside                   Purpose
+RPM-12-2  Activity tab             RPM-12                   Each message sent and clicked website
+RPM-13-1  Board view               RPM-13                   Columns by status: New, Assigned, In progress,
+                                                            Resolved, Closed
+RPM-13-2  List view                RPM-13                   Table with sort and export
+RPM-13-3  In-house guests tab      RPM-13                   Cases of guests still staying
+RPM-15-1  Library tab              RPM-15                   All report types
+RPM-15-2  Scheduled tab            RPM-15                   Scheduled reports
+RPM-15-3  History tab              RPM-15                   Past report runs
+RPM-16-1  Connections tab          RPM-16                   Card per website: status, listing, last sync
+RPM-16-2  General tab              RPM-16                   Score limits, reply and case time limits, business
+                                                            hours, time zone
+RPM-16-3  Replies & AI tab         RPM-16                   Signatures, approval rules, AI on/off, tone, banned
+                                                            words
+RPM-16-4  Departments & Topics tab RPM-16                   Departments, topics, mapping, default assignee
+RPM-16-5                                                    Consent texts, survey limit, data keep period
+RPM-16-6  Surveys & Consent tab    RPM-16                   Who changed what and when
+RPM-W01                                                     Guest's reviews, NPS, cases, unhappy-last-stay flag
+          Audit log tab            RPM-16
+RPM-W02                                                     Review, survey and cases of this stay
+RPM-W03   Reviews & Feedback tab   GP Guest Profile         In-house guests with low scores or open cases;
+          (widget)                                          unhappy past guests arriving
+RPM-W04                                                     Badge on the task with link to the case
+          Reputation tab (widget)  RES Reservation
+RPM-W05                                                     Folio line with reason and case link
+          In-house alerts panel    FD Front Desk
+          (widget)
+
+          Guest complaint badge    HK / MT task
+          (widget)
+
+          Compensation line (widget) FO Folio
+
+Drawers - off-canvas panels (21)
+
+Code      Drawer                   Opened from              Purpose
+
+RPM-D01 Notifications Drawer       Bell icon (all screens)  Latest alerts; open the review, case or approval;
+                                                            link to preferences
+RPM-D02 KPI Details Drawer         RPM-01
+                                                            How a number is worked out, breakdown by
+RPM-D03 Inbox Filters Drawer       RPM-02                   website, trend, link to the list
+
+RPM-D04   Review Quick View        RPM-02                   Website, rating, good/bad, status, reply status,
+RPM-D05   Drawer                   RPM-03                   topic, department, date, assignee, language,
+                                                            matched
+          Match Booking Drawer
+                                                            Full text, rating, quick reply, open full
+RPM-D06 Approval Drawer            RPM-04
+                                                            Suggested bookings with match %, search,
+RPM-D07 Template Editor Drawer RPM-05                       confirm or unlink
+
+RPM-D08 Topic Drawer               RPM-06                   Review and reply side by side, edit, approve,
+                                                            reject
+
+                                                            Name, language, type, topic, text, preview,
+                                                            active
+
+                                                            Sentences, trend, good vs bad, open review
+
+                                           Page 51 of 55
+                                                        Screen Inventory & Flows · Reputation Manager
+
+Code     Drawer                Opened from              Purpose
+RPM-D09                                                 Score history, top complaints, open cases
+RPM-D10  Department Drawer     RPM-06                   Score per website, history, edit, remove
+RPM-D11                                                 Question types: NPS, rating, choice, text, yes/no
+RPM-D12  Competitor Drawer     RPM-07                   Required, department, low-score limit, logic
+
+RPM-D13  Add Question Drawer   RPM-09                   All answers, guest and stay, create case
+
+RPM-D14  Question Settings     RPM-09                   Websites, delay, channel, message, A/B subject
+RPM-D15  Drawer                                         Status, priority, time left; tabs Details, Activity,
+                                                        Linked task, Compensation
+RPM-D16  Survey Response       RPM-11
+         Drawer                                         Department, priority, status, origin, overdue,
+                                                        date
+         Campaign Editor Drawer RPM-12                  Condition, recipients, channels, quiet hours,
+                                                        digest
+         Case Drawer           RPM-13, RPM-03,          Hotel, dates, format, run or schedule
+                               RPM-D01, RPM-W03,        Status, sync log, re-sync, backfill, disconnect
+                               RPM-W04                  Keywords, department, alert yes/no
+                                                        Before and after values
+         Case Filters Drawer   RPM-13
+                                                        Purpose
+RPM-D17 Alert Rule Editor Drawer RPM-14                 Pick a hotel or all hotels (group users).
+                                                        Choose period and comparison period.
+RPM-D18  Run Report Drawer     RPM-15                   Search reviews, guests, booking numbers,
+RPM-D19  Connection Drawer     RPM-16-1                 cases.
+RPM-D20  Topic Mapping Drawer  RPM-16-4                 Show, hide and reorder dashboard sections.
+RPM-D21  Audit Entry Drawer    RPM-16-6                 Download PDF now or go to schedule.
+                                                        Name and share a filter set.
+Pop-up windows (45)                                     Assign or tag many reviews.
+                                                        Upload, map columns, preview, import reviews
+Code     Pop-up                Opened from              from websites without API.
+                               Header (all screens)     Find and insert a reply template.
+RPM-P01 Property Switcher      Header (all screens)     Tone, language, regenerate, insert AI draft.
+                               Header (all screens)     Shows personal data, offers or rude words found
+RPM-P02 Date Range Picker                               in the reply.
+                                                        Choose approver and add a note.
+RPM-P03 Global Search                                   Final preview before posting.
+                                                        Copy reply, open website, mark as replied
+RPM-P04  Customize Dashboard   RPM-01                   (websites without reply API).
+RPM-P05  Export Dashboard      RPM-01                   Raise a case for a department.
+RPM-P06  Save View             RPM-D03
+RPM-P07  Bulk Assign / Tag     RPM-02
+RPM-P08  Import Reviews (CSV)  RPM-02
+
+RPM-P09  Template Picker       RPM-03-3
+RPM-P10  AI Reply Options      RPM-03-3
+RPM-P11  Policy Warning        RPM-03-3, RPM-D06
+
+RPM-P12  Send for Approval     RPM-03-3
+RPM-P13  Confirm Post          RPM-03-3
+RPM-P14  Reply on Website      RPM-03-3
+
+RPM-P15 Create Case            RPM-03, RPM-13,
+                               RPM-D13
+
+                                         Page 52 of 55
+Code     Pop-up                 Opened from                 Screen Inventory & Flows · Reputation Manager
+RPM-P16  Cannot Reply           RPM-03
+RPM-P17  Assign Review          RPM-03                   Purpose
+RPM-P18  Reject Reply           RPM-D06, RPM-M04         Mark a review as not respondable with a reason.
+RPM-P19  Bulk Approve           RPM-04                   Assign the review to a user.
+RPM-P20  Placeholder Picker     RPM-D07                  Reject with a comment to the author.
+                                                         Approve many replies to positive reviews.
+RPM-P21  Translate Template     RPM-D07                  Insert {guest_first_name}, {hotel_name},
+RPM-P22  Add / Edit Competitor  RPM-07, RPM-D10          {signature}.
+RPM-P23  Create Survey          RPM-08                   Translate a template into other languages.
+RPM-P24  Logic / Branching      RPM-D12                  Hotel name and page link per website.
+RPM-P25  Survey Preview         RPM-09                   Name, type, start from template or blank.
+RPM-P26  Test Send              RPM-09                   Show or skip questions based on an answer.
+RPM-P27  Publish Survey         RPM-09                   Mobile and desktop preview in each language.
+RPM-P28  Rule Simulation        RPM-10                   Send the survey to my email or phone.
+                                                         Checklist and confirm publishing.
+RPM-P29  Export Results         RPM-11                   How many guests last month would have
+RPM-P30  Message Preview        RPM-D14                  received it.
+RPM-P31  Assign Case            RPM-D15                  Excel / CSV for a date range.
+RPM-P32  Escalate Case          RPM-D15                  Email / WhatsApp preview of the invitation.
+RPM-P33  Resolve Case           RPM-D15, RPM-M06         Department and person.
+RPM-P34  Add Compensation       RPM-D15                  Escalate to a higher level with reason.
+RPM-P35  Create PMS Task        RPM-D15                  Resolution note; send message to guest yes/no.
+                                                         Type, amount, reason, post to folio.
+RPM-P36  Reopen Case            RPM-D15                  Create a housekeeping or maintenance task for
+RPM-P37                                                  the room.
+RPM-P38  Test Alert             RPM-D17                  Reopen with reason.
+                                                         Send a sample alert to me.
+RPM-P39  My Notification        RPM-D01                  Which alerts I get and on which channel.
+RPM-P40  Preferences
+                                                         Frequency, day, time, recipients.
+         Schedule Report        RPM-D18, RPM-P05         5 steps: website, instructions, authorize, choose
+                                                         listing, test and import.
+         Connect Website Wizard RPM-16-1                 Confirm; keep or hide old reviews.
+                                                         Date range to import again.
+RPM-P41  Disconnect Website     RPM-D19                  Generic confirmation.
+RPM-P42  Re-sync / Backfill     RPM-D19
+RPM-P43  Confirm Delete /       Any list                 Save, discard or stay.
+         Deactivate                                      Short create-case form at the front desk.
+RPM-P44  Unsaved Changes        RPM-09, RPM-16
+RPM-P45  Quick Case             RPM-W03
+
+Off-screen processes (13)
+
+                                          Page 53 of 55
+                                                                  Screen Inventory & Flows · Reputation Manager
+
+Code     Process                 Runs when                    What it does
+RPM-X01  Review sync             Website notification; every
+         (connectors)            15-60 min                    Pulls new and edited reviews from Google,
+RPM-X02                                                       Booking.com, Expedia, Airbnb and the channel
+         Review processor        Each new or edited review    manager relay
+RPM-X03
+RPM-X04  Text analysis           Each review and survey       Saves, removes duplicates, converts the rating
+RPM-X05                          comment                      to /100, detects language, translates, matches
+RPM-X06  Reply publisher         Reply approved or posted     to booking and guest
+RPM-X07
+RPM-X08  Survey & invitation     FD check-in / check-out      Finds topics, good / bad parts and the
+RPM-X09  scheduler               events                       department
+RPM-X10  Case engine & SLA       Bad review, low survey
+RPM-X11  timer                   score; every minute          Posts the reply, retries up to 5 times, tracks
+RPM-X12  Alert engine            Every event                  website approval or rejection
+RPM-X13
+         Daily score calculator  Nightly and after each       Checks consent and limits, sends surveys and
+                                 review                       review invitations at the set time
+         Report generator        Scheduled time; Run now
+         Event bridge            Always on                    Creates cases by rule, sets due time, escalates
+                                                              when late, syncs HK / MT tasks
+         Audit logger            Every change
+         Connection monitor      Every sync                   Matches alert rules and sends notifications or
+                                                              digests
+         Consent & retention     Nightly; consent change
+         job                                                  Pre-calculates dashboard numbers and
+                                                              competitor rank
+
+                                                              Builds PDF / Excel reports and emails them
+
+                                                              Receives and sends events to other PMS
+                                                              modules
+
+                                                              Writes old and new value, user and time
+
+                                                              Marks connections Expired or Error and alerts
+                                                              the Admin
+
+                                                              Cancels messages without consent; deletes
+                                                              data after the keep period
+
+Outputs and reports (12)
+
+Code     Name                    Content                                           Format / filters
+                                                                                   Website API / manual
+RPM-O01 Public reply             Reply posted on the review website                Email, WhatsApp, SMS
+                                                                                   Email, WhatsApp, SMS
+RPM-O02 Survey message           In-stay / post-stay survey link
+                                                                                   App push, email,
+RPM-O03  Review invitation       Links to review on Google / Tripadvisor           WhatsApp, SMS
+         message                                                                   Email, WhatsApp, SMS
+
+RPM-O04 Alert notification       Bad review, approval needed, case assigned        PDF / Excel; hotel, month
+                                 or late, connection error
+                                                                                   PDF / Excel; department,
+RPM-O05  Guest follow-up         "Sorry, it is fixed" message after a case         period
+         message                                                                   PDF / Excel; period
+
+RPM-R01  Monthly reputation      Score, ratings, reply rate and time, top topics,  PDF / Excel; survey, period
+         report                  by website                                        PDF; period
+
+RPM-R02  Department scorecard    Department scores, complaints, cases, time to
+                                 fix
+
+RPM-R03  Reply performance       Reply rate and time by user and website
+         report
+
+RPM-R04 Survey & NPS report      NPS, answer rate, question scores, comments
+
+RPM-R05 Competitor report        Rank, scores and gaps against competitors
+
+                                          Page 54 of 55
+                                         Screen Inventory & Flows · Reputation Manager
+
+Code     Name             Content                               Format / filters
+RPM-R06  Owner pack                                             PDF; month
+                          One-page summary with score vs ADR /
+RPM-R07 Audit log export  RevPAR                                Excel; period, user
+
+                          All changes with user and time
+
+                          Page 55 of 55
+

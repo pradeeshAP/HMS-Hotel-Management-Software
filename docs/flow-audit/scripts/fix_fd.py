@@ -134,20 +134,20 @@ if not has(s, "fd06-pick"):
 seg = {}
 for p in P:
     if p["screen"].startswith("rs-07"):
-        for m in re.finditer(r"(FK-\d{5})", p["text"][:400]):
+        for m in re.finditer(r"(FK\d{5})", p["text"][:400]):
             seg.setdefault(m.group(1), None)
 s7 = rd("reservation/rs-07-reservation-details/index.html")
-for m in re.finditer(r'id="(?:[^"]*)(FK-\d{5})"', s7):
+for m in re.finditer(r'id="(?:[^"]*)(FK\d{5})"', s7):
     pass
 # booking → segment read straight from RS-07 variants
-for blk in re.finditer(r'class="variant v-(FK-\d{5})[^"]*".*?<dt>Segment</dt>\s*<dd>([^<]*)</dd>', s7, re.S):
+for blk in re.finditer(r'class="variant v-(FK\d{5})[^"]*".*?<dt>Segment</dt>\s*<dd>([^<]*)</dd>', s7, re.S):
     seg[blk.group(1)] = blk.group(2)
 F = FD + "fd-07-in-house-guests/index.html"
 s = rd(F)
 if not has(s, "fd07-seg"):
     def fn(m):
         row = m.group(0)
-        b = re.search(r"FK-\d{5}", row)
+        b = re.search(r"FK\d{5}", row)
         sg = seg.get(b.group(0)) if b else None
         sg = sg or "Leisure (FIT)"
         return re.sub(r'(data-label="Rate / plan"[^>]*>)', lambda x: x.group(1) + f'<span class="fd-sub" data-flow="fd07-seg">Segment: {sg}</span> ', row, count=1)

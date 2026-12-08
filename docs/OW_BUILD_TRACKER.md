@@ -1,6 +1,6 @@
 # OW build tracker – Owner App & Multi-property Module
 
-HTML + CSS only. Kit `../live screens_ARCHIVE/ow-builders-2026-11-03/` (ow_data.py figures – Kochi read from the AN, MS, RV, FN, BQ kits; ow_lib.py shell from the MS kit; ow_ui.py hero / switcher / chips / sparklines; build_ow1.py OW-01 … 04, build_ow2.py OW-05 … 09, build_ow3.py outputs and reports; add_group.py + ow_group.json sidebar group; shots.sh). Styles `css/zeno/owner.css` (shared with OWS). Demo story `docs/OW_DEMO_DATA.md`.
+HTML + CSS only. Kit `../live screens_ARCHIVE/ow-builders-2026-11-03/` (ow_data.py figures – Kochi read from the AN, MS, RV, FN, BQ kits; ow_lib.py shell from the MS kit; ow_ui.py hero / switcher / chips / sparklines; build_ow1.py OW-01 … 04, build_ow2.py OW-05 … 09, build_ow3.py outputs and reports; add_group.py + ow_group.json sidebar group; shots.sh). Styles `css/aviv/owner.css` (shared with OWS). Demo story `docs/OW_DEMO_DATA.md`.
 
 Common evidence (2026-11-03): links 0 broken (whole project), anchors 0 bad, flows 17 / 17 PASS (docs/checks/ow-flows.txt) and OWS 12 / 12, overflow audit 360 · 390 · 768 · 1024 · 1280 · 1440 · 1920 · 2560 px 0 problems (OW + OWS, 160 page-sizes), theme audits pages + themes 0 problems, console clean, screenshots 1440 and 375 read.
 
@@ -41,4 +41,4 @@ Common evidence (2026-11-03): links 0 broken (whole project), anchors 0 bad, flo
 - Sister hotel figures are computed in `ow_data.py` from stated occupancy / ADR / department shares (documented in docs/OW_DEMO_DATA.md); Kochi is read from the other kits so it equals AN-03, MS-05, RV-02, FN-01 / FN-09 and BQ-04.
 
 ## Design issues
-- None open. `.ow-hero` and `.ow-route` added to the light-banner list of `css/zeno/theme.css` (section 6).
+- None open. `.ow-hero` and `.ow-route` added to the light-banner list of `css/aviv/theme.css` (section 6).

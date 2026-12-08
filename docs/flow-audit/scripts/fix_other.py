@@ -81,13 +81,13 @@ for d in glob.glob(str(ROOT / "banquets-and-events/bq-06*")):
 # ---- 2 reservation leftovers
 s = rd("reservation/rs-01-reservation-dashboard/index.html")
 if "92 rooms" not in s:
-    s = s.replace("Thu 22 Oct 2026 ", "The Zeno Kochi · 92 rooms · Thu 22 Oct 2026 ", 1)
-    s2 = re.sub(r"(<h1>Good morning, Anita.*?<p>)", r"\1The Zeno Kochi · 92 rooms · ", s, count=1, flags=re.S) if "92 rooms" not in s else s
+    s = s.replace("Thu 22 Oct 2026 ", "The Aviv Kochi · 92 rooms · Thu 22 Oct 2026 ", 1)
+    s2 = re.sub(r"(<h1>Good morning, Anita.*?<p>)", r"\1The Aviv Kochi · 92 rooms · ", s, count=1, flags=re.S) if "92 rooms" not in s else s
     wr("reservation/rs-01-reservation-dashboard/index.html", s2)
 note("reservation/rs-03-enquiry-list/index.html", "rs03-qt", "Quotes take a number from Numbering Series (RSS-22), e.g. QT-26-27-0014, shown on the enquiry when the quote is sent.")
 
-SOURCES = ["Zeno mobile app", "Zeno website", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com", "Walk-in", "Phone", "Email", "WhatsApp", "Travel agent", "Company booking"]
-CHANNELS = ["Zeno mobile app (CRS)", "Zeno website booking engine", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com"]
+SOURCES = ["Aviv mobile app", "Aviv website", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com", "Walk-in", "Phone", "Email", "WhatsApp", "Travel agent", "Company booking"]
+CHANNELS = ["Aviv mobile app (CRS)", "Aviv website booking engine", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com"]
 
 
 def filter_opts(page, label, vals, first):

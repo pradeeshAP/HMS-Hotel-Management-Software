@@ -1,0 +1,28 @@
+# RPM - Reputation Manager workflows - python tools/flow-check.py docs/checks/rpm-flows.txt
+F1 New review to live reply: /reputation-manager/rpm-01-reputation-dashboard/ -> /reputation-manager/rpm-02-review-inbox/needs-reply.html -> /reputation-manager/rpm-03-review-details/rv-0005.html -> #rpm-p09-rv-0005 -> #inserted -> #rpm-p11-rv-0005 -> #rpm-p12-rv-0005 -> #approval-sent -> ~/reputation-manager/rpm-04-approval-queue/ -> #rpm-d06-rv-0005 -> #approved
+F2 Website without reply API: /reputation-manager/rpm-02-review-inbox/needs-reply.html -> /reputation-manager/rpm-03-review-details/rv-0002.html -> #rpm-p14-rv-0002 -> #replied-marked -> ~/reputation-manager/rpm-02-review-inbox/replied.html
+F3 Complaint to fix: /reputation-manager/rpm-03-review-details/rv-0005.html -> #rpm-p15-rv-0005 -> #case-created -> ~/reputation-manager/rpm-13-cases/#rpm-d15-CS-2026-00004 -> #rpm-p35-CS-2026-00004 -> #task-created -> #rpm-p33-CS-2026-00004 -> #resolved -> ~/reputation-manager/rpm-o05-guest-follow-up-message/
+F4 In-stay complaint: /front-desk/fd-07-in-house-guests/ -> /reputation-manager/rpm-13-cases/#rpm-d15-CS-2026-00002 -> #rpm-p35-CS-2026-00002 -> #task-created -> #rpm-p33-CS-2026-00002 -> #resolved
+F4b Quick case at the front desk: /front-desk/fd-07-in-house-guests/ -> #rpm-p45 -> #rpm-case-created
+F5 Check-out survey: /reputation-manager/rpm-o02-survey-message/ -> /reputation-manager/rpm-18-guest-survey-page/ -> /reputation-manager/rpm-19-survey-thank-you-page/
+F5b Low score to case: /reputation-manager/rpm-11-survey-results/responses.html -> #rpm-d13-2 -> #rpm-p15-2 -> #case-created
+F6 Review invitation: /reputation-manager/rpm-12-review-invitations/ -> #rpm-d14-departing -> #rpm-p30-departing -> ~/reputation-manager/rpm-o03-review-invitation-message/ -> /reputation-manager/rpm-19-survey-thank-you-page/
+F7 Unsubscribe: /reputation-manager/rpm-o02-survey-message/ -> /reputation-manager/rpm-21-unsubscribe-and-consent-page/ -> #saved
+F8 Reply rejected by website: /reputation-manager/rpm-01-reputation-dashboard/ -> #rpm-d01 -> /reputation-manager/rpm-03-review-details/rv-0028.html -> #rprv-0028-reply
+F9 Broken connection: /reputation-manager/rpm-01-reputation-dashboard/ -> /reputation-manager-setup/rps-02-review-sources/#rps-d01-agoda -> #rps-p01-3
+F10 Monthly report: /reputation-manager/rpm-15-reports/ -> #sheet-RPM-R01 -> #pv-RPM-R01 -> #flow-file
+F10b Schedule a report: /reputation-manager/rpm-15-reports/ -> #sheet-RPM-R01 -> #rpm-p39 -> #sched-saved
+F11 Mobile: /reputation-manager/rpm-m01-home-summary/ -> /reputation-manager/rpm-m02-alerts/ -> /reputation-manager/rpm-m03-review-and-quick-reply/ -> #rpm-p15 -> #m3-case
+F11b Mobile approve: /reputation-manager/rpm-m02-alerts/ -> /reputation-manager/rpm-m04-approve-reply/ -> #rpm-p18 -> #m4-rej
+F11c Mobile case: /reputation-manager/rpm-m02-alerts/ -> /reputation-manager/rpm-m06-case-detail/ -> #rpm-p33 -> #m6-ok
+F12 Inbox bulk and import: /reputation-manager/rpm-02-review-inbox/ -> #rpm-p07 -> #tagged
+F12b Import reviews: /reputation-manager/rpm-02-review-inbox/ -> #rpm-p08 -> #rpm-p08-map -> #rpm-p08-prev -> #imported
+F13 Survey builder: /reputation-manager/rpm-08-surveys/ -> /reputation-manager/rpm-09-survey-builder/s-post-stay-2026.html -> #rpm-p27-post-stay-2026 -> #rpm-d11 -> #q-added
+F13b Sending rules: /reputation-manager/rpm-09-survey-builder/s-post-stay-2026.html -> /reputation-manager/rpm-10-survey-sending-rules/ -> #rpm-p28
+F14 Insights to review: /reputation-manager/rpm-06-insights/ -> #rpm-d08-cleanliness -> /reputation-manager/rpm-03-review-details/rv-0005.html
+F15 Competitors: /reputation-manager/rpm-07-competitors/ -> #rpm-d10-1 -> /reputation-manager-setup/rps-12-competitors/#rps-p09-1
+F16 Widgets: /reservation/rs-18-guest-profile/ -> /reputation-manager/rpm-02-review-inbox/
+F17 Guest complaint badge: /engineering-and-maintenance/mt-03-work-order-detail/wo-2232.html -> /reputation-manager/rpm-13-cases/#rpm-d15-CS-2026-00004
+F18 Notifications: /reputation-manager/rpm-04-approval-queue/ -> #rpm-d01 -> #rpm-p38 -> #prefs-saved
+F19 Global search: /reputation-manager/rpm-02-review-inbox/ -> #rpm-p03 -> #rpm-p03-results
+F20 Sidebar entry: /housekeeping-setup/hks-01-housekeeping-setup-home/ -> /reputation-manager/rpm-01-reputation-dashboard/

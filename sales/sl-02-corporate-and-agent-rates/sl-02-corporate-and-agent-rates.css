@@ -1,0 +1,8 @@
+/* SL-02 Corporate & Agent Rates (2026-11-14) */
+.sl02-list { display: grid; gap: 10px; }
+.sl02-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.sl02-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sl02-form { display: grid; gap: 16px; }
+.sl02-sec { display: grid; gap: 10px; }
+.sl02-wide { grid-column: 1 / -1; }
+.sl02-t td { vertical-align: top; }

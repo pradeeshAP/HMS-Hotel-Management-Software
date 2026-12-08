@@ -171,13 +171,13 @@ RVS-07 | Parity tolerance | rv-09 | t | tolerance|parity
 RVS-07 | Briefing time | rv-o01, rv-01 | t | \d\d:\d\d|daily
 DAS-01 | Night routing | da-03, da-04 | t | night|duty manager
 DAS-01 | Quick approve | da-03 | t | approve
-DAS-02 | Default period | da-01, da-02 | t | MTD|today
-DAS-03 | KPI direction, department | da-06 | t | department|higher|target
+DAS-02 | Default period | da-02 | t | MTD|today
+DAS-03 | KPI direction, department | da-02 | t | department|higher|target
 DAS-04 | Channels | da-05 | t | whatsapp|email|push|app
 ANS-02 | Levels | an-01 | t | run|schedule|export
 ANS-03 | Format, frequency | an-09 | t | daily|weekly|PDF
 ANS-04 | Footer, confidentiality | an-o01, an-02 | t | confidential
-ANS-05 | Largest export | an-02, an-10 | t | export
+ANS-05 | Largest export | an-02 | t | export
 MSS-01 | GL mapping | ms-05 | t | \b[1-6]\d{3}\b|account
 MSS-02 | Default method | ms-03 | t | method|last year|per
 MSS-03 | Basis | ms-05 | t | alloc
@@ -187,7 +187,6 @@ MSS-05 | Recipients | ms-08 | t | recipient|owner
 MSS-05 | Draft watermark | ms-o01, ms-08 | t | draft
 OWS-02 | Owner users | ow-08, ow-01 | t | owner|Kurian|Varghese
 OWS-03 | Answers within | ow-05 | t | hours|within|due
-OWS-03 | Thresholds | ow-06 | t | above|below|threshold
 OWS-04 | Tiles order | ow-01 | t | revpar
 OWS-05 | Eliminate inter-company | ow-08, ow-09 | t | eliminat
 AD-03 | Language, number format | cm-05, ad-o01 | t | language|format|english

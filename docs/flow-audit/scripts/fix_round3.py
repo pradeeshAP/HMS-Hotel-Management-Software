@@ -27,7 +27,7 @@ log["labels"] = c
 p = "reservation/rs-01-reservation-dashboard/index.html"
 s = rd(p)
 if "92 rooms" not in s:
-    s = re.sub(r"(<h1>Good morning.*?<p>)", r"\1The Zeno Kochi · 92 rooms · ", s, count=1, flags=re.S)
+    s = re.sub(r"(<h1>Good morning.*?<p>)", r"\1The Aviv Kochi · 92 rooms · ", s, count=1, flags=re.S)
     wr(p, s)
 
 # ---- RSS-08 next special dates
@@ -58,7 +58,7 @@ if "Gift voucher" not in s:
     s, n = re.subn(r'(>Mode(?: <span[^>]*>\*</span>)?\s*</label>(?:(?!</select>).){0,300}?<select[^>]*>(?:(?!</select>).)*?)(</select>)', lambda m: m.group(1) + "<option>Cheque</option><option>Corporate prepaid</option><option>Gift voucher</option>" + m.group(2), s, flags=re.S)
     wr(p, s)
     log["fd08 modes"] = n
-SOURCES = ["Zeno mobile app", "Zeno website", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com", "Walk-in", "Phone", "Email", "WhatsApp", "Travel agent", "Company booking"]
+SOURCES = ["Aviv mobile app", "Aviv website", "Booking.com", "Agoda", "Expedia", "MakeMyTrip / Goibibo", "EaseMyTrip", "Trip.com", "Walk-in", "Phone", "Email", "WhatsApp", "Travel agent", "Company booking"]
 for p in ("front-desk/fd-02-arrivals/index.html", "front-desk/fd-22-front-desk-reports/index.html"):
     s = rd(p)
     s, n = re.subn(r"(<select[^>]*>\s*<option[^>]*>All sources</option>)(?:(?!</select>).)*(</select>)", lambda m: m.group(1) + "".join(f"<option>{v}</option>" for v in SOURCES) + m.group(2), s, flags=re.S)

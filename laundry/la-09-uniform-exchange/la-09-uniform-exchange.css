@@ -253,3 +253,5 @@ body:has(#saved-13:target) #t-saved {
   --hv-b-ink: var(--hv-on-b-ink);
 }
 .uxw:has(#v-extra:target) .ux-r:not(.is-extra) { display: none; }
+
+.lm-tabs{margin-bottom:12px}

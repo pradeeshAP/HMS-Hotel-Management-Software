@@ -1,0 +1,14 @@
+/* SDT-30 Dog-ear – Shaped Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-30 .tx__bar { flex-wrap: wrap; gap: 10px; }
+.sdt-30 .tx__tab { --fold: 14px; height: 50px; padding: 0 30px 0 16px; isolation: isolate; color: var(--tx-ink-2);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%); background: #dfe2e7; border-radius: 6px; }
+.sdt-30 .tx__tab::before { content: ""; position: absolute; z-index: -1; inset: 1px; border-radius: 5px; background: #fff;
+  clip-path: polygon(0 0, calc(100% - var(--fold) + .5px) 0, 100% calc(var(--fold) - .5px), 100% 100%, 0 100%); }
+.sdt-30 .tx__tab::after { content: ""; position: absolute; top: 0; right: 0; width: var(--fold); height: var(--fold); border-bottom-left-radius: 3px;
+  background: linear-gradient(45deg, #e8eaee 50%, transparent 50%); }
+.sdt-30 .tx__ic { color: #a2a8b1; }
+.sdt-30 .tx__r:checked + .tx__tab { --fold: 22px; color: var(--tx-acc-dk); background: color-mix(in srgb, var(--tx-gold) 70%, #fff); }
+.sdt-30 .tx__r:checked + .tx__tab::before { background: color-mix(in srgb, var(--tx-gold) 9%, #fff); }
+.sdt-30 .tx__r:checked + .tx__tab::after { background: linear-gradient(45deg, color-mix(in srgb, var(--tx-gold) 85%, #fff) 0, var(--tx-gold) 50%, transparent 50%); }
+.sdt-30 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-30 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc-dk); color: #fff; }

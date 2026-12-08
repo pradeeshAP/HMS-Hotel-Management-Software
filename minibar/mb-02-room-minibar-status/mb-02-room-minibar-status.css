@@ -515,3 +515,8 @@ body:has(#zero:target) #t-zero {
 #mb-p05:has(#p05-515:target) .ph--515 { display: grid; }
 #mb-p05:has(#p05-516:target) .ph--516 { display: grid; }
 #mb-p05:has(#p05-517:target) .ph--517 { display: grid; }
+
+/* 2026-12-06 – room search on the view bar */
+.mr-find{flex:0 0 220px}
+.mr-find .field__input{height:36px;width:100%}
+@media (max-width:760px){.mr-find{flex-basis:100%}}

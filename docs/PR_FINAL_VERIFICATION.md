@@ -9,7 +9,7 @@
 - `python tools/flow-check.py docs/checks/pr-flows.txt` → 19 / 19 PASS.
 - No `<script>`, `on…=` or `javascript:` in any PR page; one h1 and unique ids on every page; every control labelled.
 - Overflow audit (headless Chrome, 70 pages × 8 sizes: 360, 390, 768, 1024, 1280, 1366, 1920, 2560 px) → 0 problems. Wide tables (line grids, quote grid, lists) scroll inside their card.
-- Laptop view untouched: the new styles are in `css/zeno/purchase.css`; responsive rules stay in `css/zeno/responsive.css`.
+- Laptop view untouched: the new styles are in `css/aviv/purchase.css`; responsive rules stay in `css/aviv/responsive.css`.
 
 ## Open links
 

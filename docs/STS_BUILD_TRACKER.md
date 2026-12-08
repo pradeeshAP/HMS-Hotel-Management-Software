@@ -34,8 +34,8 @@
 
 ## Decisions
 
-- 2026-11-02 Files follow the project layout (folder per screen `sts-NN-name/index.html` + `sts-NN-name.css`); shared styles in `css/zeno/stores.css`. The sidebar item **Stores Setup** (Setup group) opens STS-01; a section strip on every STS page links the six screens.
-- 2026-11-02 New person: Stores Manager **Joseph Chacko** (Storekeeper Ajith Kumar, Cost Controller Thomas Kurian, Financial Controller Lakshmi Iyer, GM Vikram Nair are from earlier modules). The GM document still names the Fern Kochi; the project keeps The Zeno Kochi.
+- 2026-11-02 Files follow the project layout (folder per screen `sts-NN-name/index.html` + `sts-NN-name.css`); shared styles in `css/aviv/stores.css`. The sidebar item **Stores Setup** (Setup group) opens STS-01; a section strip on every STS page links the six screens.
+- 2026-11-02 New person: Stores Manager **Joseph Chacko** (Storekeeper Ajith Kumar, Cost Controller Thomas Kurian, Financial Controller Lakshmi Iyer, GM Vikram Nair are from earlier modules). The GM document still names the Fern Kochi; the project keeps The Aviv Kochi.
 - 2026-11-02 Item codes are `ST-<sub-category>-<nnn>` – the codes already shown by Minibar Setup, Linen Setup, Linen & Amenities, Engineering and Purchase are kept; the two amenity items of LNS that were "not linked" (LN-130 sewing kit, LN-132 vanity kit) get ST-AMN-208 and ST-AMN-210.
 - 2026-11-02 Last rates, GST and units follow the purchase orders already shown in Purchase (PO-2026-00296 … 00310) and the minibar costs of MB-05 so that stock values agree.
 - 2026-11-02 The categories of the specification are kept as 9 parents (Food, Beverage, Tobacco, Housekeeping supplies, Guest amenities, Linen, Engineering spares, Printing & stationery, Fuel) with 16 sub-categories; Beverage has "Liquor, beer & wine" as one sub-category (excise) and "Bar & F&B consumables" (RC-2026-011).

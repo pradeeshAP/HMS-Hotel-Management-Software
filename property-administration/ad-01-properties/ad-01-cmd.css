@@ -1,0 +1,137 @@
+/* AD-01 Properties – "folder tabs" command bar (user 2026-11-23, fifteenth design – the dark dock was replaced on request).
+   The six status views are real folder tabs on a soft tinted strip along the top edge of the card. The open tab is a white plate with
+   rounded top corners and concave "fillets" that melt into the white toolbar row under it, a solid status-colour icon chip and a solid
+   count pill; closed tabs sit back in the strip with a tinted icon chip and a quiet count. Under the tabs, on white: a large search pill,
+   Group by, All filters (green, gold icon) and round Export / Reset buttons. Plan, Customer, State, Version and Health are in the header
+   Filter panel and in All filters; sorting is by clicking a column title in the table.
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt (the dark dock is ad-01-cmd-dock.css.txt).
+   Own file so edits to ad-01-properties.css do not overwrite it. */
+
+body[data-screen="AD-01"] .sa-dir:has(> .ad1-cmd) { overflow: hidden; border-radius: 26px; border-color: var(--mist, #e7e3da); box-shadow: 0 26px 40px -32px rgb(14 26 43 / .5); }
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd {
+  --fold: color-mix(in srgb, var(--deep, #0e1a2b) 4.5%, #fff);
+  margin: 0; padding: 0; display: block; position: relative; border: 0; border-radius: 0; background: #fff; box-shadow: none;
+}
+body[data-screen="AD-01"] .ad1-cmd::before, body[data-screen="AD-01"] .ad1-cmd::after { content: none; }
+
+/* ---- the folder tab strip ---- */
+body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles {
+  display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 4px; width: 100%; max-width: 100%; margin: 0; padding: 14px 18px 0;
+  border: 0; border-image: none; border-bottom: 1px solid var(--mist, #e7e3da); border-radius: 0; box-shadow: none; overflow: visible;
+  background:
+    radial-gradient(60% 140% at 0% 0%, rgb(var(--gold-rgb, 200 169 106) / .10), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--deep, #0e1a2b) 3%, #fff), var(--fold));
+}
+body[data-screen="AD-01"] .ad1-tiles > input { order: 0; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b);
+  order: 0; position: relative; flex: none; display: inline-flex; align-items: center; gap: 10px; height: 46px; min-width: 0; margin: 0; padding: 0 16px 0 12px; overflow: visible; transform: none;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 16px 16px 0 0; background: none; box-shadow: none; cursor: pointer; white-space: nowrap;
+  color: var(--stone, #6b7280); transition: background .2s ease-out, color .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c53030; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: rgb(255 255 255 / .7); color: var(--ink, #14201b); transform: none; }
+body[data-screen="AD-01"] .ad1-tiles > label::before, body[data-screen="AD-01"] .ad1-tiles > label::after { content: none; display: none; }
+
+body[data-screen="AD-01"] .ad1-ic {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 10px;
+  color: var(--c); background: color-mix(in srgb, var(--c) 13%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent);
+  transition: background .2s ease-out, color .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-ic .icon { width: 15px; height: 15px; }
+body[data-screen="AD-01"] .ad1-tx { display: block; min-width: 0; }
+body[data-screen="AD-01"] .ad1-tx b { display: block; font-size: 13.5px; font-weight: 650; letter-spacing: -.005em; line-height: 1.2; color: inherit; }
+body[data-screen="AD-01"] .ad1-tx b::before { content: none; }
+body[data-screen="AD-01"] .ad1-tx small { display: none; }
+body[data-screen="AD-01"] .ad1-n {
+  margin: 0; min-width: 24px; padding: 0 8px; border-radius: 999px; box-shadow: none; text-align: center;
+  background: rgb(14 26 43 / .07); color: var(--stone, #6b7280);
+  font-family: inherit; font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; line-height: 1.7; font-variant-numeric: tabular-nums;
+  transition: background .2s ease-out, color .2s ease-out;
+}
+
+/* the open tab: a white plate joined to the toolbar below */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  z-index: 2; height: 50px; margin-bottom: -1px; color: var(--ink, #14201b); background: #fff;
+  border-color: var(--mist, #e7e3da); box-shadow: 0 -10px 18px -14px rgb(14 26 43 / .35);
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-ic { color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c)); box-shadow: 0 8px 12px -6px var(--c); }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n { color: #fff; background: var(--c); }
+/* concave fillets either side of the open tab */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after {
+  content: ""; display: block; position: absolute; bottom: 0; width: 16px; height: 16px; border: 0; pointer-events: none; background: none; box-shadow: none; transform: none; opacity: 1;
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before { left: -17px; background: radial-gradient(circle at 0 0, transparent 15.5px, #fff 16px); box-shadow: none; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after { right: -17px; background: radial-gradient(circle at 100% 0, transparent 15.5px, #fff 16px); }
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { content: ""; display: block; }
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+
+/* ---- toolbar row, on white ---- */
+body[data-screen="AD-01"] .ad1-cmd > .ad1-fil {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 16px 18px 16px; border: 0; border-radius: 0; background: #fff; box-shadow: none;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find { order: 1; flex: 1 1 260px; min-width: 200px; max-width: none; display: block; position: relative; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find .icon { left: 16px; color: var(--stone, #6b7280); }
+body[data-screen="AD-01"] .ad1-fil .sa-find input {
+  height: 44px; width: 100%; padding: 0 44px 0 44px; border: 1px solid var(--mist, #e7e3da); border-radius: 999px; font-size: 13.5px; color: var(--ink, #14201b);
+  background: color-mix(in srgb, var(--deep, #0e1a2b) 2.5%, #fff); box-shadow: none; transition: background .2s, border-color .2s, box-shadow .2s;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 0; background: #fff; border-color: rgb(var(--gold-rgb, 200 169 106) / .8); box-shadow: 0 0 0 4px rgb(var(--gold-rgb, 200 169 106) / .2); }
+body[data-screen="AD-01"] .ad1-fil .sa-find kbd { right: 14px; }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+/* only Group by stays inline (the rest are in the header Filter panel / All filters; Sort = click a column title) */
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Plan"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Customer group"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="State"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Health"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Sort"]) { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  order: 2; flex: none; position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; margin: 0; padding: 0 34px 0 16px; box-sizing: border-box;
+  border: 1px solid var(--mist, #e7e3da); border-radius: 999px; background: #fff; white-space: nowrap; box-shadow: none; transition: border-color .16s ease-out, box-shadow .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { border-color: rgb(var(--gold-rgb, 200 169 106) / .9); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { border-color: var(--gold, #c8a96a); box-shadow: 0 0 0 4px rgb(var(--gold-rgb, 200 169 106) / .2); }
+body[data-screen="AD-01"] .ad1-pill__k { position: static; display: inline; padding: 0; background: none; font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: normal; color: var(--stone, #6b7280); }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: " ·"; }
+body[data-screen="AD-01"] .ad1-pill select { width: auto; max-width: 140px; height: 100%; min-height: 0; padding: 0; font-size: 13px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 14px; width: 12px; height: 12px; margin-top: -6px; color: var(--stone, #6b7280); }
+/* actions */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  order: 4; flex: none; align-self: auto; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--mist, #e7e3da); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0; line-height: 0; color: var(--ink, #14201b); background: #fff; cursor: pointer; transform: none;
+  box-shadow: none; transition: border-color .16s ease-out, background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .ad1-more:first-of-type { margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: var(--ivory, #f7f4ee); border-color: rgb(var(--gold-rgb, 200 169 106) / .9); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 17px; height: 17px; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more {
+  order: 3; width: auto; padding: 0 20px 0 16px; border-radius: 999px; gap: 8px; font-size: 13.5px; font-weight: 650; line-height: normal; color: #f7f4ee; border-color: transparent;
+  background: linear-gradient(135deg, var(--em-700, #1f5c4b), var(--em-800, #1f3d33) 60%, var(--deep, #0e1a2b)); box-shadow: 0 12px 18px -12px rgb(14 26 43 / .8), inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .35);
+}
+body[data-screen="AD-01"] .ad1-fil label.ad1-more .icon { color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { background: linear-gradient(135deg, var(--em-600, #1f5c4b), var(--em-800, #1f3d33)); }
+
+/* ---- smaller screens: tabs scroll sideways (fillets off), toolbar wraps ---- */
+@media (max-width: 1100px) {
+  body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-inline: 12px; }
+  body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { gap: 2px; }
+  body[data-screen="AD-01"] .ad1-tiles > label { gap: 7px; padding: 0 10px 0 8px; }
+  body[data-screen="AD-01"] .ad1-tx b { font-size: 13px; }
+  body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before, body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after { content: none; display: none; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir:has(> .ad1-cmd) { border-radius: 22px; }
+  body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { padding: 10px 8px 0; }
+  body[data-screen="AD-01"] .ad1-tiles > label { height: 42px; padding: 0 12px 0 8px; gap: 8px; }
+  body[data-screen="AD-01"] .ad1-tiles > input:checked + label { height: 46px; }
+  body[data-screen="AD-01"] .ad1-cmd > .ad1-fil { padding: 12px; gap: 8px; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; }
+  body[data-screen="AD-01"] .ad1-pill { flex: 1 1 100%; }
+  body[data-screen="AD-01"] .ad1-fil label.ad1-more { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] :is(.ad1-tiles > label, .ad1-ic, .ad1-n, .ad1-fil .ad1-more, .ad1-pill) { transition: none; } }

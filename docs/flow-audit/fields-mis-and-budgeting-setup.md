@@ -381,19 +381,19 @@ Table columns: No.; Section; Contents; In the pack; Order; Recipient; Email; Cha
 - **Page numbers** [checkbox] → NOWHERE
 - **Draft watermark until published** [checkbox] → NOWHERE
 - **Order of Owner** [number] = 1 → NOWHERE
-- **Email of Owner** [email] = owner@zenokochi.example → NOWHERE
+- **Email of Owner** [email] = owner@avivkochi.example → NOWHERE
 - **Channel of Owner** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → owner-app-and-multi-property-setup:1
 - **Order of Owner's accounts desk** [number] = 2 → NOWHERE
-- **Email of Owner's accounts desk** [email] = accounts@zenokochi.example → NOWHERE
+- **Email of Owner's accounts desk** [email] = accounts@avivkochi.example → NOWHERE
 - **Channel of Owner's accounts desk** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
 - **Order of Statutory auditor** [number] = 3 → NOWHERE
 - **Email of Statutory auditor** [email] = auditor@kochiaudit.example → NOWHERE
 - **Channel of Statutory auditor** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
 - **Order of General Manager** [number] = 4 → NOWHERE
-- **Email of General Manager** [email] = gm@zenokochi.example → NOWHERE
+- **Email of General Manager** [email] = gm@avivkochi.example → NOWHERE
 - **Channel of General Manager** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
 - **Order of Financial Controller** [number] = 5 → NOWHERE
-- **Email of Financial Controller** [email] = fc@zenokochi.example → NOWHERE
+- **Email of Financial Controller** [email] = fc@avivkochi.example → NOWHERE
 - **Channel of Financial Controller** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
 - **Due day of the month *** [number] = 10 → NOWHERE
 - **Language** [select] {English} → user-and-access-management:181, property-administration:13, housekeeping-setup:4, housekeeping:3, setup:2, common:1

@@ -116,10 +116,10 @@ FDS-25 | Log book categories | fd-27 | ot | .
 FDS-26 | Transport vendors | fd-30, fd-o15 | t | vendor|driver|cab|taxi
 FDS-26 | Guest prices | fd-30, fd-o15 | t | ₹|price
 FDS-26 | Tours | fd-30 | t | tour
-FDS-27 | Programme and tiers | fd-31, rs-18, rs-05, fd-02 | t | Zeno Club|gold
+FDS-27 | Programme and tiers | fd-31, rs-18, rs-05, fd-02 | t | Aviv Club|gold
 FDS-27 | Member number | fd-31, rs-18 | t | member|ZC-
 FDS-27 | Enrolment at desk | fd-31 | t | enrol
-FDS-27 | Priority in assignment | rs-09, rs-25 | t | Zeno Club|priority
+FDS-27 | Priority in assignment | rs-09, fd-40 | t | Aviv Club|priority
 FDS-28 | Online check-in | fd-29, fd-02, rs-11 | t | online check-in
 FDS-28 | Accept ID upload / pay online | fd-29 | t | ID|pay
 FDS-29 | Finance account code | fd-21, ac-02, fd-37 | t | account|\b\d{4}\b
@@ -289,7 +289,7 @@ PRS-01 | Payment terms | pr-07, pr-o02, fn-05 | t | net \d|days|terms
 PRS-01 | Vendor status (hold, blacklist) | pr-05, pr-06 | t | on hold|blacklist|approved
 PRS-02 | Vendor categories | prs-01 | t | fresh produce|dairy|category
 PRS-03 | Approval matrix | pr-03, pr-04, pr-07, da-03 | t | level|approver
-PRS-03 | Delegate | pr-04, da-07 | t | delegate
+PRS-03 | Delegate | pr-04 | t | delegate
 PRS-04 | Minimum quotations | pr-05, pr-03 | t | quot
 PRS-04 | Price tolerance | pr-07, st-03 | t | tolerance
 PRS-04 | GRN over-receipt tolerance | st-03 | t | tolerance|over-?receipt
@@ -327,8 +327,8 @@ FNS-01 | Payment file format | fn-06 | t | file|bank file
 FNS-01 | Settlement of card / UPI | fn-07, fd-18 | t | card|UPI
 FNS-02 | Cash and imprest | fn-08, st-08 | t | imprest|petty|float
 FNS-02 | Limit + custodian | fn-08 | t | limit|custodian
-FNS-03 | Credit terms and limit | fn-02, fn-03, rs-19, fd-17 | t | credit limit|credit
-FNS-03 | Warn / block | fn-02, rs-05, fd-17, rs-19 | t | hold|block|warn
+FNS-03 | Credit terms and limit | fn-02, fn-03, sl-01, fd-17 | t | credit limit|credit
+FNS-03 | Warn / block | fn-02, rs-05, fd-17, sl-01 | t | hold|block|warn
 FNS-03 | Dunning steps | fn-03 | t | reminder|dunning|follow
 FNS-04 | Tolerances | fn-05 | t | tolerance|match
 FNS-04 | Payment approvers | fn-06, da-03 | t | approv
@@ -390,20 +390,18 @@ RVS-06 | Overbooking suggestion | rv-07, rss-11 | t | overbook
 RVS-07 | KPI definition | rv-01, rv-12 | t | RevPAR|ADR
 RVS-07 | Alerts | rv-01, da-05 | t | alert|parity|pickup
 # ---- DAS Dashboards Setup
-DAS-01 | Approval types | da-03, da-04, da-09 | t | rate override|discount
+DAS-01 | Approval types | da-03, da-04 | t | rate override|discount
 DAS-01 | Night routing + escalation | da-03, da-04 | t | escalat
-DAS-01 | Delegation | da-07 | t | delegat
-DAS-02 | Widgets by role | da-01, da-02 | t | occupancy|arrivals
-DAS-03 | KPI targets | da-06, da-02 | t | target
+DAS-02 | Widgets by role | da-02 | t | occupancy|arrivals
+DAS-03 | KPI targets | da-02 | t | target
 DAS-04 | Alert rules | da-05 | t | critical|warning
-DAS-04 | Briefing | da-08, da-o01 | t | briefing
 # ---- ANS Analytics Setup
 ANS-01 | Report registry | an-01, an-02 | t | report
 ANS-02 | Report access | an-01, an-02, lg-05 | t | access|role|permission
 ANS-03 | Distribution lists | an-09, fds-23 | t | list|schedule
-ANS-04 | Layout + branding | an-o01, an-o02 | t | The Zeno Kochi
-ANS-05 | Data sets | an-10 | t | data set|reservations
-ANS-05 | Export rules | an-02, an-10 | t | export|watermark
+ANS-04 | Layout + branding | an-o01, an-o02 | t | The Aviv Kochi
+ANS-05 | Data sets | an-02 | t | data set|reservations
+ANS-05 | Export rules | an-02 | t | export|watermark
 # ---- MSS MIS Setup
 MSS-01 | Statement lines | ms-05, ms-08, ms-o01 | t | revenue
 MSS-02 | Budget templates + drivers | ms-03, ms-02 | t | driver|method
@@ -412,10 +410,9 @@ MSS-04 | Ratios | ms-07, ms-01 | t | ratio|GOP
 MSS-04 | Budget calendar | ms-02 | t | deadline|milestone|submission
 MSS-05 | Pack sections + recipients | ms-08, ms-o01 | t | section|recipient|cover
 # ---- OWS Owner Setup
-OWS-01 | Property groups | ow-08, ow-09, ow-o01 | t | Kerala|group|Zeno Hotels
+OWS-01 | Property groups | ow-08, ow-09, ow-o01 | t | Kerala|group|Aviv Hotels
 OWS-02 | Owner users | ow-01, lg-02 | t | owner
 OWS-03 | Owner approvals | ow-05, da-03 | t | approv
-OWS-03 | Owner alerts | ow-06 | t | alert
 OWS-04 | App tiles | ow-01 | t | occupancy|ADR
 OWS-05 | Sharing | ow-08, ad-05 | t | shar|group
 OWS-05 | Consolidation currency | ow-08, ow-09 | t | INR|₹
@@ -442,4 +439,14 @@ SY-02 | Audit log | an-08, hks-o01, fds-o06 | t | old|changed
 SY-03 | Retention schedules | fds-06, rss-02 | t | retention|keep|retain
 SY-04 | Privacy centre | rs-18 | t | privacy|consent|anonymis
 SY-06 | Scheduled jobs | fd-21, an-09 | t | night audit|schedule|scheduled
-SY-08 | Announcements | cm-06, cm-04, da-01 | t | announcement|help|alert
+SY-08 | Announcements | cm-06, cm-04, da-02 | t | announcement|help|alert
+# ---- RPS Reputation Setup (round 2026-11-16 G)
+RPS-12 | Competitor price tracking (room type, website, read time) | rpm-07 | t | price tonight|price history
+
+# ---- Client notes 26-28 Nov 2026 (round 2026-12-03)
+RVS-02 | Suggest below the closest competitor by (amount) | rv-08, rv-06 | t | closest competitor
+RVS-02 | Lowest of all OTAs, searched online | rv-08 | t | Lowest price across the OTAs
+FDS-07 | Red alert if not submitted after check-in (hours) | fd-20 | t | past 6 h|over 6 h
+
+STS-04 | Name on a Material Requisition | pr-03 | t | General Store|Food Store
+HRS-08 | Letter templates | hr-04 | t | Offer letter|Appointment letter

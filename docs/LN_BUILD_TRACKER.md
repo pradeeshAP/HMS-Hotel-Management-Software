@@ -58,7 +58,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 
 - 2026-11-01 Folder layout per CLAUDE.md; outputs and reports in `linen-and-amenities/ln-oNN-…/`, `ln-rNN-…/`.
 - 2026-11-01 Linen and amenity items, par, pantry par, discard reasons and uniforms from Linen Setup (LNS); uniform requests and employees from Laundry LA-09; VIP rooms from HK-23.
-- 2026-11-01 LN pages link `css/zeno/laundry.css` (housekeeping-family cards, documents) and the new `css/zeno/linen.css` (status colours `ls--*`, after-state markers).
+- 2026-11-01 LN pages link `css/aviv/laundry.css` (housekeeping-family cards, documents) and the new `css/aviv/linen.css` (status colours `ls--*`, after-state markers).
 - 2026-11-01 Amenity par = 30 days of use, reorder point = 10 days (LNS defines par only for linen).
 - 2026-11-01 Connected: HK-23 Issue amenities → LN-P02 and back (#amen-issued); LA-06 Discard check → LN-P04; LA-08 / LA-09 / LNS links → LN-02 / LN-10; the LN placeholders were removed from coming-next.
 - 2026-11-01 Sidebar group **Linen** (11 entry screens) after Minibar on every page and in `js/core/nav.js`.

@@ -415,7 +415,7 @@ function finalize() {
   }
   rows.sort((a, b) => a[4].localeCompare(b[4]));
   fs.writeFileSync(path.join(OUT, 'index.csv'), 'module,screen,kind,name,file,page url\n' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n'));
-  let md = `# Zeno PMS – screenshot index\n\n${rows.length} screenshots, ${recs.size} pages. Folder = module > screen (code and name).\n\nInside a screen folder: \`page.png\` (the screen), \`tabs/\`, \`panels/\` (Add form, filter panel), \`popups/\` (pop-ups, side drawers, and their tabs), \`sections/\` (record views opened inside the page). Each module folder also has \`_shell/\` (top-bar menus, phone menu, help panel).\n\n| Module | Pages | Screenshots | Pop-ups | Tabs | Panels | Sections | Shell |\n|---|---:|---:|---:|---:|---:|---:|---:|\n`;
+  let md = `# Aviv PMS – screenshot index\n\n${rows.length} screenshots, ${recs.size} pages. Folder = module > screen (code and name).\n\nInside a screen folder: \`page.png\` (the screen), \`tabs/\`, \`panels/\` (Add form, filter panel), \`popups/\` (pop-ups, side drawers, and their tabs), \`sections/\` (record views opened inside the page). Each module folder also has \`_shell/\` (top-bar menus, phone menu, help panel).\n\n| Module | Pages | Screenshots | Pop-ups | Tabs | Panels | Sections | Shell |\n|---|---:|---:|---:|---:|---:|---:|---:|\n`;
   for (const [m, v] of [...perMod].sort((a, b) => a[0].localeCompare(b[0]))) md += `| ${m} | ${v.pages.size} | ${v.n} | ${(v.kinds.popup || 0) + (v.kinds.popover || 0)} | ${v.kinds.tab || 0} | ${v.kinds.panel || 0} | ${v.kinds.section || 0} | ${v.kinds.shell || 0} |\n`;
   if (errors) md += `\n${errors} pages had errors – see _errors.log.\n`;
   fs.writeFileSync(path.join(OUT, 'INDEX.md'), md);
@@ -450,7 +450,7 @@ pages.sort((x, y) => fs.statSync(path.join(ROOT, y.f)).size - fs.statSync(path.j
 }
 console.log(`${pages.length} pages to capture -> ${OUT}`);
 server = spawn('node', [path.join(ROOT, 'tools', 'fast-serve.mjs'), String(SERVER_PORT)], { stdio: 'ignore' });
-chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (process.env.TEMP || '/tmp') + '/zeno-shotall-' + PORT, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + (process.env.TEMP || '/tmp') + '/aviv-shotall-' + PORT, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 let ver; for (let i = 0; i < 60; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await sleep(250); } }
 ws = new WebSocket(ver.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r));

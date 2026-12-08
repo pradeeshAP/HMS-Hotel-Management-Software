@@ -1,0 +1,180 @@
+/* SA-16 Collections & Payment Health – compact round (user 2026-11-23: "feels very big in all sections, no blank space").
+   Loaded after sa-16-collections-and-payment-health.css and only tightens it: smaller hero (ring, headline, call-to-action and the
+   two alerts on one band, the three stats in one slim row), a one-line ageing band, a 40 px tab rail, one-line hotel rows, a
+   two-column card grid that fills without gaps, compact tables, ladder, donut and insight card. Same classes, same markup. */
+body[data-screen="SA-16"][data-code] {
+
+  /* ---------------- hero ---------------- */
+  & .cp-hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); grid-template-areas: "main alerts" "stats stats"; gap: 12px 16px; margin-top: 10px; padding: 14px 16px; border-radius: 20px; box-shadow: 0 18px 28px -22px rgb(14 26 43 / .7), inset 0 0 0 1px rgb(255 255 255 / .07); }
+  & .cp-hero__main { gap: 16px; }
+  & .cp-ring { --sz: 84px; box-shadow: 0 0 24px -6px rgb(var(--gold-rgb, 200 169 106) / .38); }
+  & .cp-ring::before { inset: 7px; }
+  & .cp-ring__c b { font-size: 26px; }
+  & .cp-ring__c sup { top: 3px; font-size: 12px; }
+  & .cp-ring__c small { display: none; }
+  & .cp-eyebrow { padding: 3px 10px 3px 8px; font-size: 11.5px; }
+  & .cp-hero__h { margin: 6px 0 0; max-width: none; font-size: 21px; line-height: 1.15; }
+  & .cp-hero__p { display: none; }
+  & .cp-hero__cta { gap: 8px; margin-top: 8px; }
+  & .cp-cta { height: 30px; padding: 0 14px; gap: 6px; font-size: 12.5px; box-shadow: 0 8px 14px -10px rgb(var(--gold-rgb, 200 169 106) / .85), inset 0 1px 0 rgb(255 255 255 / .5); }
+  & .cp-cta .icon { width: 14px; height: 14px; }
+
+  /* stats: one slim row */
+  & .cp-stats { gap: 10px; }
+  & .cp-stat { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "ic l v" "ic s v" "tr tr tr"; align-items: center; gap: 0 10px; padding: 10px 12px 10px; border-radius: 14px; }
+  & .cp-stat__ic { grid-area: ic; width: 30px; height: 30px; border-radius: 10px; }
+  & .cp-stat__ic .icon { width: 15px; height: 15px; }
+  & .cp-stat__l { grid-area: l; font-size: 12px; align-self: end; }
+  & .cp-stat__v { grid-area: v; grid-column: auto; margin: 0; font-size: 26px; gap: 4px; }
+  & .cp-stat__v small { font-size: 11.5px; }
+  & .cp-track { grid-area: tr; grid-column: 1 / -1; height: 5px; margin-top: 8px; }
+  & .cp-track u { top: -3px; bottom: -3px; }
+  & .cp-stat__s { grid-area: s; grid-column: auto; margin: 0; font-size: 11.5px; align-self: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* needs attention: two slim cards side by side */
+  & .cp-alerts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border-radius: 16px; align-content: start; }
+  & .cp-alerts__h { grid-column: 1 / -1; margin: 0 2px; font-size: 13.5px; }
+  & .cp-alerts__h em { min-width: 20px; height: 20px; font-size: 11px; }
+  & .cp-alert { grid-template-columns: 30px minmax(0, 1fr); gap: 9px; padding: 8px 10px; border-radius: 12px; }
+  & .cp-alert > .icon { display: none; }
+  & .cp-alert__ic { width: 30px; height: 30px; border-radius: 10px; }
+  & .cp-alert__ic .icon { width: 15px; height: 15px; }
+  & .cp-alert__t small { font-size: 10px; letter-spacing: .07em; }
+  & .cp-alert__t b { font-size: 20px; }
+  & .cp-alert__t span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------------- ageing band: one slim row ---------------- */
+  & .cp-age { grid-template-columns: 190px minmax(0, 1fr); gap: 18px; margin-top: 10px; padding: 12px 18px; border-radius: 18px; box-shadow: 0 14px 22px -20px rgb(14 26 43 / .45); }
+  & .cp-age__tot { gap: 0; }
+  & .cp-age__tot small { font-size: 10.5px; }
+  & .cp-age__tot b { font-size: 26px; }
+  & .cp-age__tot span { display: none; }
+  & .cp-age__bar { height: 8px; }
+  & .cp-age__lg { gap: 10px; margin-top: 8px; }
+  & .cp-age__k { grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  & .cp-age__k > span:nth-child(2) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+  & .cp-age__dot { width: 9px; height: 9px; margin-top: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent); }
+  & .cp-age__k small { font-size: 11.5px; }
+  & .cp-age__k b { font-size: 14px; }
+  & .cp-age__k em { display: none; }
+  & .cp-age__k u { padding: 1px 7px; font-size: 11px; }
+
+  /* ---------------- tabs ---------------- */
+  & .sa-tabs { margin-top: 12px; }
+  & .sa-tabs__bar { gap: 4px; padding: 4px; border-radius: 16px; }
+  & .sa-tabs__bar > label { height: 38px; gap: 8px; padding: 0 12px; border-radius: 12px; font-size: 13px; }
+  & .sa-tabs__bar > label .icon { width: 14px; height: 14px; padding: 5px; border-radius: 9px; }
+  & .sa-tabs__bar > label b { padding: 0 8px; font-size: 11.5px; }
+  & .sa-tabs > .sa-pane { margin-top: 12px; }
+
+  /* ---------------- pane 1: hotel groups – two balanced columns ---------------- */
+  & .cp-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 12px; align-items: stretch; }
+  & .cp-stack { display: contents; }
+  & .cp-cols > .cp-card--ok { grid-column: 1; grid-row: 1 / span 2; }
+  & .cp-stack > .cp-card--warn { grid-column: 2; grid-row: 1; }
+  & .cp-stack > .cp-card--bad { grid-column: 2; grid-row: 2; }
+  & .cp-stack > .cp-card--info { grid-column: 1 / -1; grid-row: 3; }
+  & .cp-card { border-radius: 16px; box-shadow: 0 14px 22px -20px rgb(14 26 43 / .45); }
+  & .cp-card__h { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 10px 14px; }
+  & .cp-card__ic { width: 30px; height: 30px; border-radius: 10px; }
+  & .cp-card__ic .icon { width: 15px; height: 15px; }
+  & .cp-card__h h3 { font-size: 15px; flex-wrap: wrap; }
+  & .cp-card__h h3 small { font-size: 11.5px; }
+  & .cp-count { min-width: 26px; height: 26px; padding: 0 9px; font-size: 12.5px; }
+  & .cp-hrow { grid-template-columns: minmax(0, 1fr) 104px 40px; gap: 10px; padding: 6px 14px; }
+  & .cp-hrow__l { gap: 10px; }
+  & .cp-hrow__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  & .cp-hrow__t b { font-size: 13px; }
+  & .cp-hrow__t small { font-size: 11.5px; }
+  & .cp-hrow__t .cp-note { flex-basis: 100%; margin-top: 0; font-size: 11.5px; line-height: 1.3; }
+  & .cp-hrow__ot { gap: 3px; }
+  & .cp-hrow__ot em { font-size: 11px; }
+  & .cp-bar { height: 5px; }
+  & .cp-hrow__d b { font-size: 17px; }
+  & .cp-hrow__d small { font-size: 10px; }
+  & .cp-mono { width: 28px; height: 28px; border-radius: 9px; font-size: 10.5px; }
+  & .cp-chip { padding: 2px 9px 2px 8px; font-size: 11.5px; }
+  /* the "new – no history" list runs in three columns so the card stays short */
+  & .cp-card--info .cp-hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  & .cp-card--info .cp-hrow--new { border-left: 1px solid var(--cp-line); }
+  & .cp-card--info .cp-hrow--new:nth-child(3n+1) { border-left: 0; }
+
+  /* ---------------- pane 2/3: policy, tables, ladder ---------------- */
+  & .cp-policy { gap: 12px; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px; font-size: 12.5px; line-height: 1.45; }
+  & .cp-policy > .icon { padding: 7px; border-radius: 10px; }
+  & .cp-policy b { font-size: 14px; margin-bottom: 0; }
+  & .cp-table { border-radius: 16px; box-shadow: 0 14px 22px -20px rgb(14 26 43 / .45); }
+  & .cp-table .dt__table thead th { padding: 9px 12px; font-size: 10.5px; }
+  & .cp-table .dt__table tbody td { padding: 8px 12px; font-size: 13px; }
+  & .cp-table .sa-hotel { gap: 9px; }
+  & .cp-table .sa-hotel__t b { font-size: 13px; }
+  & .cp-btn { height: 28px; font-size: 12px; }
+  & .cp-ladder { margin-bottom: 10px; padding: 12px 18px 14px; border-radius: 16px; box-shadow: 0 14px 22px -20px rgb(14 26 43 / .45); }
+  & .cp-ladder__h h3 { margin: 0 0 10px; font-size: 15px; gap: 2px 10px; }
+  & .cp-ladder__h small { font-size: 11.5px; }
+  & .cp-step { gap: 1px; }
+  & .cp-step:not(:last-child)::after { top: 16px; left: calc(50% + 22px); right: calc(-50% + 22px); border-top-width: 2px; }
+  & .cp-step__n { width: 32px; height: 32px; margin-bottom: 5px; }
+  & .cp-step__n .icon { width: 15px; height: 15px; }
+  & .cp-step.is-now .cp-step__n { box-shadow: inset 0 0 0 2px var(--cp-warn), 0 0 0 4px rgb(183 121 31 / .14); }
+  & .cp-step b { font-size: 13px; }
+  & .cp-step small { max-width: 20ch; font-size: 11.5px; line-height: 1.3; }
+
+  /* ---------------- pane 4: payment methods ---------------- */
+  & .cp-pay { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 12px; }
+  & .cp-pay__r { gap: 12px; }
+  & .cp-pay__b { gap: 20px; padding: 6px 18px 16px; }
+  & .cp-donut { --sz: 148px; box-shadow: 0 14px 20px -16px rgb(14 26 43 / .5); }
+  & .cp-donut::before { inset: 18px; }
+  & .cp-donut__c b { font-size: 34px; }
+  & .cp-donut__c small { font-size: 11px; }
+  & .cp-pm { gap: 14px; }
+  & .cp-pm li { gap: 3px 8px; }
+  & .cp-pm__dot { width: 10px; height: 10px; }
+  & .cp-pm__n, & .cp-pm b { font-size: 13px; }
+  & .cp-pm__bar { height: 5px; }
+  & .cp-cmp { gap: 10px; padding: 4px 16px 14px; }
+  & .cp-cmp li { grid-template-columns: 112px minmax(0, 1fr) 64px; gap: 10px; font-size: 12.5px; }
+  & .cp-cmp li b { font-size: 16px; }
+  & .cp-cmp__bar { height: 10px; }
+  & .cp-insight { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; padding: 14px 16px; border-radius: 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 16px 24px -20px rgb(14 26 43 / .8), inset 0 0 0 1px rgb(255 255 255 / .07); }
+  & .cp-insight__ic { width: 34px; height: 34px; border-radius: 11px; }
+  & .cp-insight b { font-size: 15px; }
+}
+
+@media (max-width: 1320px) {
+  body[data-screen="SA-16"][data-code] .cp-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "alerts" "stats"; }
+  body[data-screen="SA-16"][data-code] .cp-alerts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  body[data-screen="SA-16"][data-code] .cp-cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  body[data-screen="SA-16"][data-code] .cp-cols > .cp-card--ok,
+  body[data-screen="SA-16"][data-code] .cp-stack > .cp-card { grid-column: 1; grid-row: auto; }
+  body[data-screen="SA-16"][data-code] .cp-pay { grid-template-columns: minmax(0, 1fr); }
+  body[data-screen="SA-16"][data-code] .cp-age { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 900px) {
+  body[data-screen="SA-16"][data-code] .cp-stats { grid-template-columns: minmax(0, 1fr); }
+  body[data-screen="SA-16"][data-code] .cp-card--info .cp-hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-screen="SA-16"][data-code] .cp-card--info .cp-hrow--new:nth-child(3n+1) { border-left: 1px solid var(--cp-line); }
+  body[data-screen="SA-16"][data-code] .cp-card--info .cp-hrow--new:nth-child(2n+1) { border-left: 0; }
+}
+@media (max-width: 760px) {
+  body[data-screen="SA-16"][data-code] .cp-hero { padding: 12px; gap: 10px; border-radius: 18px; }
+  body[data-screen="SA-16"][data-code] .cp-hero__main { flex-direction: row; align-items: center; gap: 12px; }
+  body[data-screen="SA-16"][data-code] .cp-ring { --sz: 64px; }
+  body[data-screen="SA-16"][data-code] .cp-ring::before { inset: 6px; }
+  body[data-screen="SA-16"][data-code] .cp-ring__c b { font-size: 19px; }
+  body[data-screen="SA-16"][data-code] .cp-hero__h { font-size: 17px; }
+  body[data-screen="SA-16"][data-code] .cp-eyebrow { display: none; }
+  body[data-screen="SA-16"][data-code] .cp-alerts { padding: 8px; }
+  body[data-screen="SA-16"][data-code] .cp-alert { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  body[data-screen="SA-16"][data-code] .cp-alert__ic { display: none; }
+  body[data-screen="SA-16"][data-code] .cp-age { padding: 12px; border-radius: 14px; }
+  body[data-screen="SA-16"][data-code] .cp-age__lg { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  body[data-screen="SA-16"][data-code] .sa-tabs__bar > label { height: 44px; padding: 0 8px; font-size: 12.5px; }
+  body[data-screen="SA-16"][data-code] .cp-hrow { grid-template-columns: minmax(0, 1fr) 36px; padding: 8px 12px; }
+  body[data-screen="SA-16"][data-code] .cp-card--info .cp-hl { grid-template-columns: minmax(0, 1fr); }
+  body[data-screen="SA-16"][data-code] .cp-card--info .cp-hrow--new { border-left: 0 !important; }
+  body[data-screen="SA-16"][data-code] .cp-pay__b { padding: 4px 12px 12px; }
+}

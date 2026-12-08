@@ -46,3 +46,15 @@ body:has(#al-ok-0237:target) .al-ok-0237 { display: inline-flex; }
 .al-ok-0234 { display: none; }
 body:has(#al-ok-0234:target) .al-now-0234 { display: none; }
 body:has(#al-ok-0234:target) .al-ok-0234 { display: inline-flex; }
+
+/* item 80: licence alerts */
+body:has(#al-ok-0242:target) #t-ok-0242,
+body:has(#al-as-0242:target) #t-as-0242,
+.al-ok-0242 { display: none; }
+body:has(#al-ok-0242:target) .al-now-0242 { display: none; }
+body:has(#al-ok-0242:target) .al-ok-0242 { display: inline-flex; }
+body:has(#al-ok-0243:target) #t-ok-0243,
+body:has(#al-as-0243:target) #t-as-0243,
+.al-ok-0243 { display: none; }
+body:has(#al-ok-0243:target) .al-now-0243 { display: none; }
+body:has(#al-ok-0243:target) .al-ok-0243 { display: inline-flex; }

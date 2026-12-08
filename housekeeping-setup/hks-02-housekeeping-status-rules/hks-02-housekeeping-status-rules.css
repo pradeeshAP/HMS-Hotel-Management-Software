@@ -176,3 +176,104 @@ body:has(#pending:target) .hks-pending {
 .hks-form:has(input[name="use_inspected"]:not(:checked)) .hks-dep-spot {
   pointer-events: none;
 }
+
+/* room status code format: short (VC) or long (VAC-CLN) – js/theme/status-format.js */
+.hks-sf__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hks-sf__opt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: box-shadow var(--t-fast), background var(--t-fast);
+}
+
+.hks-sf__opt:hover {
+  box-shadow: 0 0 0 1px var(--em-600);
+}
+
+.hks-sf__opt:has(input:checked) {
+  background: color-mix(in srgb, var(--em-600) 6%, var(--surface));
+  box-shadow: 0 0 0 2px var(--em-600);
+}
+
+.hks-sf__radio {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--em-600);
+}
+
+.hks-sf__body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hks-sf__body strong em {
+  color: var(--ink-3);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.hks-sf__eg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hks-sf__eg b {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--em-600) 8%, var(--surface));
+  color: var(--em-600);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hks-sf__d {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+/* the long codes need a wider code column in the colour list */
+html[data-status-format="long"] .hks-code {
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 0;
+}
+
+html[data-status-format="long"] .hks-code .hks-code__sw {
+  grid-row: 1 / span 2;
+}
+
+html[data-status-format="long"] .hks-code strong,
+html[data-status-format="long"] .hks-code > span:last-child {
+  grid-column: 2;
+  min-width: 0;
+}
+
+html[data-status-format="long"] .hks-code strong {
+  white-space: nowrap;
+}
+
+html[data-status-format="long"] .hks-code > span:last-child {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  .hks-sf__opts { grid-template-columns: minmax(0, 1fr); }
+}

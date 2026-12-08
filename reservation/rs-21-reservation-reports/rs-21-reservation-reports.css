@@ -160,3 +160,57 @@
   .rep-filters.rep-f2:has(> .field:nth-child(7):nth-last-child(2)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .rep-filters.rep-f2 > .rep-f2__go { grid-column: span 2 / -1; display: flex; justify-content: flex-end; align-self: end; margin: 0; }
 }
+
+/* Report bar on a laptop: the fields stay on one line (a long list of filters on two); the buttons take the last row (2026-11-11) */
+@media (min-width: 1025px) {
+  .rep-filters.rep-f2 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rep-filters.rep-f2 > .rep-f2__go { grid-column: 1 / -1; }
+  .rep-filters.rep-f2:has(> .field:nth-child(5):nth-last-child(2)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rep-filters.rep-f2:has(> .field:nth-child(7):nth-last-child(2)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* ten filters: six on the first line, four and the buttons on the second */
+  .rep-filters.rep-f2:has(> .field:nth-child(10):nth-last-child(2)) > .rep-f2__go { grid-column: span 2 / -1; }
+}
+
+/* a chosen option stays on one line in the report bar (cut with … if it is too long) */
+@media (min-width: 1025px) {
+  .rep-filters.rep-f2 select.field__input,
+  .rep-filters.rep-f2 .field__input--select { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* 2026-11-14: filters first, then an A4 preview with PDF / Word / Excel */
+.rep-fsheet .rep-f2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.rep-fsheet .rep-f2__go { display: none; }
+.rep-pv__body { background: var(--surface-2); }
+.rep-pv__bar { max-width: 1040px; }
+.rep-paper { max-width: 1040px; padding: 32px 36px; }
+.rep-paper .rep-summary { margin: 0; }
+.rep-paper .s-scroll { overflow: visible; max-height: none; box-shadow: none; }
+.rep-paper .dt__table { width: 100%; font-size: 12px; }
+.rep-paper .dt__table th { background: #f3f1ec; color: #3a423d; }
+.rep-paper .paper__foot { display: flex; justify-content: flex-end; padding-top: 10px; border-top: 1px solid #d9d4c6; }
+@media (max-width: 760px) {
+  .rep-fsheet .rep-f2 { grid-template-columns: 1fr 1fr; }
+  .rep-paper { padding: 18px 14px; }
+}
+
+/* 2026-11-16: a column title is never broken inside a word; a wide grid (the availability chart has 26 columns) keeps its titles on one line, with the group title above Sgl / Dbl / Total, and scrolls sideways inside the sheet */
+.paper .rep-table th { overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+.rep-table[data-mc="grid"] { width: max-content; min-width: 100%; }
+.rep-table.rep-table[data-mc="grid"] :is(th, td) { white-space: nowrap; overflow-wrap: normal; word-break: keep-all; padding-inline: 8px; }
+.rep-table[data-mc="grid"] thead th { text-align: center; vertical-align: bottom; }
+.rep-table[data-mc="grid"] thead tr:first-child th:first-child { text-align: left; }
+.rep-table[data-mc="grid"] thead th.rep-gh { border-bottom: 1px solid var(--line); text-align: center; letter-spacing: 0.1em; }
+.rep-table[data-mc="grid"] thead th.rep-g { font-weight: 600; }
+/* the sheet itself scrolls sideways when a grid is wider than the paper (titles stay whole) */
+.rep-paper .s-scroll:has(> .rep-table[data-mc="grid"]) { overflow-x: auto; overflow-y: visible; max-width: 100%; }
+
+/* 2026-11-16: a section inside the report sheet is a plain block (it shares the class name with the section tiles above the list) */
+.rep-paper .rep-sec {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.rep-paper .rep-sec:hover { transform: none; box-shadow: none; }

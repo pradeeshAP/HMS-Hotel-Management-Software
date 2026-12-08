@@ -8,11 +8,11 @@ The user asked for a customisable theme (colour palette that changes the whole p
 |---|---|
 | `js/theme/theme-boot.js` | Runs in `<head>` **before the stylesheets**: puts the saved choice on `<html>` (`data-menu`, `data-nav` (deep / brand / tint / light), `data-radius`, and the colour variables) so a saved theme never flashes the default look. |
 | `js/theme/theme-studio.js` | Colour engine (OKLCH), the Theme Studio panel, the theme handle, the horizontal mega-menu, the "Jump to…" finder, saving, keyboard shortcuts. Plain JavaScript, no library. |
-| `css/zeno/theme.css` | Styles for all of it. Linked after `responsive.css` on every page. |
+| `css/aviv/theme.css` | Styles for all of it. Linked after `responsive.css` on every page. |
 | `tools/add-theme.py` | Adds the three tags to every page (idempotent) – run it again after adding pages. |
 | `tools/theme-audit.mjs` | Headless-Chrome checks (see *Checks*). |
 
-The choice is saved per device in `localStorage` key `zenopms.theme` (`{preset, primary, accent, menu, nav, radius, vars}`); another open tab follows through the `storage` event. `?menu=horizontal`, `?nav=light`, `?radius=round`, `?preset=midnight`, `?zt=studio`, `?zt=find`, `?zt=panel:fo` in the address are demo / screenshot hooks for that page view only (nothing is saved).
+The choice is saved per device in `localStorage` key `avivpms.theme` (`{preset, primary, accent, menu, nav, radius, vars}`); another open tab follows through the `storage` event. `?menu=horizontal`, `?nav=light`, `?radius=round`, `?preset=midnight`, `?zt=studio`, `?zt=find`, `?zt=panel:fo` in the address are demo / screenshot hooks for that page view only (nothing is saved).
 
 ## How a theme reaches the whole product
 
@@ -20,7 +20,7 @@ All brand colours of the product are CSS variables: the emerald scale `--em-950 
 
 On 2026-11-03 about 400 hard-coded copies of these colours in 75 stylesheets were routed through the variables, **each keeping the old value as the fallback** (`var(--deep, #0e1a2b)`), so with no theme chosen the computed colours are unchanged (checked by pixel-comparing 14 screens against the original CSS). When you write new CSS: use the variables, never the literal brand hex or rgb. Status colours (ready / dirty / occupied / …, success greens, red alerts) are deliberately **not** themed.
 
-The Studio picks a brand colour → builds the scale in OKLCH (the picked colour becomes `--em-500`, lightness clamped so white text on buttons stays ≥ 4.5 : 1; the panel shows the ratio) and an accent colour → the brass scale. Presets (revised 2026-11-03 at the user's request – only muted, deep primaries with one soft metallic accent): Zeno Emerald (the original, no overrides), Midnight Navy, Petrol Blue, Sage Garden, Olive Grove, Slate Steel, Graphite, Espresso Bronze, Clay Terracotta, Rosewood Blush, Bordeaux Wine, Mulberry Dusk. The earlier Ocean, Indigo, Violet, Orchid, Ruby, Sunset, Teal, Spruce and Plum were withdrawn; a device that had one saved falls back to Zeno Emerald. Custom: saturation / brightness square, hue slider, hex field, eyedropper (where the browser has one), 24 quick colours per target, "Surprise me".
+The Studio picks a brand colour → builds the scale in OKLCH (the picked colour becomes `--em-500`, lightness clamped so white text on buttons stays ≥ 4.5 : 1; the panel shows the ratio) and an accent colour → the brass scale. Presets (revised 2026-11-03 at the user's request – only muted, deep primaries with one soft metallic accent): Aviv Emerald (the original, no overrides), Midnight Navy, Petrol Blue, Sage Garden, Olive Grove, Slate Steel, Graphite, Espresso Bronze, Backwater Blue, Rosewood Blush, Bordeaux Wine, Mulberry Dusk. The earlier Ocean, Indigo, Violet, Orchid, Ruby, Sunset, Teal, Clay Terracotta, Spruce and Plum were withdrawn; a device that had one saved falls back to Aviv Emerald. Custom: saturation / brightness square, hue slider, hex field, eyedropper (where the browser has one), 24 quick colours per target, "Surprise me".
 
 ## Menu layout
 
@@ -35,7 +35,7 @@ The Studio picks a brand colour → builds the scale in OKLCH (the picked colour
 
 ## Setup-home heroes (`.sh__hero`)
 
-All nine setup homes share one set of colour variables (`--hx-*` in `css/zeno/setup-home.css`: background pair, text, dim text, lines, glass, art strokes, ring track and core, gold, status colours, footer, chips). They come from the theme (`--em-*`, `--br-*`, `--gold*`) and flip with the banner setting (`html[data-surf="light"]`; HKS-01 was always light until 2026-11-03 and now follows the banner setting like the others). Each module's own artwork (`*-01-*.css`) uses only these variables, so a new theme colour or light/dark never needs per-module colour rules. Check: `HERO_MIN=4.5 node tools/theme-audit.mjs heroes <base> x 1440x900` – every hero × 12 presets (ids in the audit tool follow the list above) × light / dark: lowest text contrast ≥ 4.5 : 1 (2026-11-03: 216 combinations pass; extreme custom colours white / black / yellow / magenta / cyan / grey also checked).
+All nine setup homes share one set of colour variables (`--hx-*` in `css/aviv/setup-home.css`: background pair, text, dim text, lines, glass, art strokes, ring track and core, gold, status colours, footer, chips). They come from the theme (`--em-*`, `--br-*`, `--gold*`) and flip with the banner setting (`html[data-surf="light"]`; HKS-01 was always light until 2026-11-03 and now follows the banner setting like the others). Each module's own artwork (`*-01-*.css`) uses only these variables, so a new theme colour or light/dark never needs per-module colour rules. Check: `HERO_MIN=4.5 node tools/theme-audit.mjs heroes <base> x 1440x900` – every hero × 12 presets (ids in the audit tool follow the list above) × light / dark: lowest text contrast ≥ 4.5 : 1 (2026-11-03: 216 combinations pass; extreme custom colours white / black / yellow / magenta / cyan / grey also checked).
 
 ## Where the settings live
 

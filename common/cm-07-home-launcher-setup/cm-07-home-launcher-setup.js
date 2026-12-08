@@ -2,7 +2,7 @@
 /* CM-07 Home Launcher Setup. A script is needed here: reading an uploaded picture and remembering the choice cannot be done in HTML + CSS.
    The picture is reduced in the browser (longest side 2560 px, JPEG) so it fits in device storage; the backend will store it later. */
 (function () {
-  const home = /** @type {any} */ (window).zenoHome;
+  const home = /** @type {any} */ (window).avivHome;
   const form = /** @type {HTMLFormElement} */ (document.getElementById("hls-form"));
   const screen = /** @type {HTMLElement} */ (document.getElementById("hls-screen"));
   const nameEl = /** @type {HTMLElement} */ (document.getElementById("hls-name"));
@@ -165,10 +165,10 @@
     }
     try {
       if (wall !== savedWall) {
-        if (wall) localStorage.setItem("zenopms.home.wallpaper", wall);
-        else localStorage.removeItem("zenopms.home.wallpaper");
+        if (wall) localStorage.setItem("avivpms.home.wallpaper", wall);
+        else localStorage.removeItem("avivpms.home.wallpaper");
       }
-      localStorage.setItem("zenopms.home", JSON.stringify(c));
+      localStorage.setItem("avivpms.home", JSON.stringify(c));
     } catch (e) {
       say("This device has no room left to store the picture. Please try a smaller one.");
       setStatus("error", "Not saved");

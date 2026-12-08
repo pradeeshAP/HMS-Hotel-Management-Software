@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Reservation-setup demo data for The Zeno Kochi: property, rooms, meal plans, taxes, rate plans and the 365-day rate calendar,
+ * Reservation-setup demo data for The Aviv Kochi: property, rooms, meal plans, taxes, rate plans and the 365-day rate calendar,
  * seasons, restrictions, policies, parameters, sources / channels, add-ons, lists, templates, numbering and payment modes.
  * Prices are SAMPLE values from the build brief – the hotel replaces them in Reservation Setup. Everything is derived from `today`.
  */
@@ -9,7 +9,7 @@ import { GST_STATES } from "../../domain/fieldrules.js";
 import { baseRatesForNight } from "../../domain/rates.js";
 import { yearOf } from "./helpers.js";
 
-export const PROPERTY_ID = "prop-zeno-kochi";
+export const PROPERTY_ID = "prop-aviv-kochi";
 export const HOTEL_STATE = "32"; // Kerala
 
 /** Floors and how many rooms of each type they hold: [GDLX, PDLX, DLXS, PRMS] → 48 / 40 / 3 / 1 = 92 rooms. */
@@ -27,9 +27,9 @@ export function buildMasters(today) {
 
   /* ── property ── */
   const property = [{
-    id: PROPERTY_ID, name: "The Zeno Kochi", shortName: "The Zeno Kochi",
+    id: PROPERTY_ID, name: "The Aviv Kochi", shortName: "The Aviv Kochi",
     address: "Bristow Road, Willingdon Island, Kochi 682 003, Kerala", city: "Kochi", state: "Kerala", pin: "682003", country: "IN",
-    phone: "+91 4842668888", email: "reservations@zenokochi.example", website: "https://zenokochi.example", gstin: "32AACCE1226H1Z9", pan: "AACCE1226H", gstStateCode: HOTEL_STATE,
+    phone: "+91 4842668888", email: "reservations@avivkochi.example", website: "https://avivkochi.example", gstin: "32AACCE1226H1Z9", pan: "AACCE1226H", gstStateCode: HOTEL_STATE,
     rooms: 92, checkInTime: "15:00", checkOutTime: "12:00", auditTime: "02:00", financialYearStartMonth: 4, timezone: "Asia/Kolkata", currency: "INR", centralCode: "", clubEnabled: true,
   }];
 
@@ -120,19 +120,19 @@ export function buildMasters(today) {
 
   /* ── channels, sources, segments, mapping ── */
   const channels = [
-    { id: "ch-app", code: "APP", name: "Zeno mobile app (CRS)", type: "brand", commissionPct: 0, protocol: "Central reservation system (CRS)", active: true },
-    { id: "ch-website", code: "WEBSITE", name: "Zeno website booking engine", type: "website", commissionPct: 0, protocol: "Direct", active: true },
+    { id: "ch-app", code: "APP", name: "Aviv mobile app (CRS)", type: "brand", commissionPct: 0, protocol: "Central reservation system (CRS)", active: true },
+    { id: "ch-website", code: "WEBSITE", name: "Aviv website booking engine", type: "website", commissionPct: 0, protocol: "Direct", active: true },
     { id: "ch-booking", code: "BOOKING", name: "Booking.com", type: "ota", commissionPct: 15, protocol: "Channel manager", active: true },
     { id: "ch-agoda", code: "AGODA", name: "Agoda", type: "ota", commissionPct: 18, protocol: "Channel manager", active: true },
     { id: "ch-expedia", code: "EXPEDIA", name: "Expedia", type: "ota", commissionPct: 18, protocol: "Channel manager", active: true },
     { id: "ch-mmt", code: "MMT", name: "MakeMyTrip / Goibibo", type: "ota", commissionPct: 17, protocol: "Channel manager", active: true },
     { id: "ch-eamt", code: "EASEMYTRIP", name: "EaseMyTrip", type: "ota", commissionPct: 15, protocol: "Channel manager", active: true },
     { id: "ch-trip", code: "TRIP", name: "Trip.com", type: "ota", commissionPct: 15, protocol: "Channel manager", active: true },
-  ].map((c) => ({ ...c, contactEmail: `${c.code.toLowerCase()}@channels.zenokochi.example` }));
+  ].map((c) => ({ ...c, contactEmail: `${c.code.toLowerCase()}@channels.avivkochi.example` }));
 
   const sources = [
-    { id: "src-app", code: "APP", name: "Zeno mobile app", type: "brand", channelId: "ch-app" },
-    { id: "src-website", code: "WEBSITE", name: "Zeno website", type: "direct", channelId: "ch-website" },
+    { id: "src-app", code: "APP", name: "Aviv mobile app", type: "brand", channelId: "ch-app" },
+    { id: "src-website", code: "WEBSITE", name: "Aviv website", type: "direct", channelId: "ch-website" },
     { id: "src-booking", code: "BOOKING", name: "Booking.com", type: "ota", channelId: "ch-booking" },
     { id: "src-agoda", code: "AGODA", name: "Agoda", type: "ota", channelId: "ch-agoda" },
     { id: "src-expedia", code: "EXPEDIA", name: "Expedia", type: "ota", channelId: "ch-expedia" },
@@ -289,12 +289,12 @@ export function buildMasters(today) {
   /* ── message templates (English) ── */
   const T = (/** @type {string} */ id, /** @type {string} */ code, /** @type {string} */ name, /** @type {string} */ kind, /** @type {string} */ channel, /** @type {string | undefined} */ subject, /** @type {string} */ body) =>
     stripUndefined({ id, code, name, kind, channel, language: "en", subject, body, active: true });
-  const footer = "\n\nThe Zeno Kochi\nBristow Road, Willingdon Island, Kochi 682 003\n+91 484 266 8888";
+  const footer = "\n\nThe Aviv Kochi\nBristow Road, Willingdon Island, Kochi 682 003\n+91 484 266 8888";
   const messageTemplates = [
     T("mt-quote-w", "QUOTE-WA", "Quote – WhatsApp", "quote", "whatsapp", undefined, "Dear {{guest.name}}, thank you for your enquiry. For {{stay.arrival}} to {{stay.departure}} ({{stay.nights}} nights) we can offer {{room.type}} at {{price.total}} including taxes. This quote is valid for 48 hours. Reply to book." + footer),
-    T("mt-quote-e", "QUOTE-EMAIL", "Quote – Email", "quote", "email", "Your quote from The Zeno Kochi", "Dear {{guest.name}},\n\nThank you for your interest in The Zeno Kochi. Your quote for {{stay.arrival}} to {{stay.departure}}: {{room.type}}, {{price.total}} including taxes.\n\nWe would be delighted to host you." + footer),
+    T("mt-quote-e", "QUOTE-EMAIL", "Quote – Email", "quote", "email", "Your quote from The Aviv Kochi", "Dear {{guest.name}},\n\nThank you for your interest in The Aviv Kochi. Your quote for {{stay.arrival}} to {{stay.departure}}: {{room.type}}, {{price.total}} including taxes.\n\nWe would be delighted to host you." + footer),
     T("mt-conf-e", "CONF-EMAIL", "Booking confirmation – Email", "confirmation", "email", "Booking confirmed: {{reservation.number}}", "Dear {{guest.name}},\n\nYour booking {{reservation.number}} is confirmed.\nArrival {{stay.arrival}} from 15:00 · Departure {{stay.departure}} by 12:00\n{{room.type}} · {{price.total}} including taxes\n\n{{policy.cancellation}}" + footer),
-    T("mt-conf-w", "CONF-WA", "Booking confirmation – WhatsApp", "confirmation", "whatsapp", undefined, "Hello {{guest.name}}! Your stay {{reservation.number}} at The Zeno Kochi is confirmed for {{stay.arrival}} – {{stay.departure}}. Check-in from 15:00. See you soon!" + footer),
+    T("mt-conf-w", "CONF-WA", "Booking confirmation – WhatsApp", "confirmation", "whatsapp", undefined, "Hello {{guest.name}}! Your stay {{reservation.number}} at The Aviv Kochi is confirmed for {{stay.arrival}} – {{stay.departure}}. Check-in from 15:00. See you soon!" + footer),
     T("mt-tent-e", "TENT-EMAIL", "Tentative booking – Email", "tentative", "email", "Tentative booking {{reservation.number}}", "Dear {{guest.name}},\n\nWe are holding {{reservation.number}} until {{option.date}}. Please pay the advance of {{advance.amount}} to confirm." + footer),
     T("mt-amend-e", "AMEND-EMAIL", "Amendment – Email", "amendment", "email", "Booking {{reservation.number}} updated", "Dear {{guest.name}},\n\nYour booking {{reservation.number}} has been updated. New stay: {{stay.arrival}} to {{stay.departure}}, {{price.total}} including taxes." + footer),
     T("mt-cancel-e", "CANCEL-EMAIL", "Cancellation – Email", "cancellation", "email", "Booking {{reservation.number}} cancelled", "Dear {{guest.name}},\n\nYour booking {{reservation.number}} has been cancelled. Cancellation charge: {{cancellation.penalty}}. Refund due: {{cancellation.refund}}." + footer),

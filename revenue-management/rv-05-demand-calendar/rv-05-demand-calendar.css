@@ -5,3 +5,8 @@ body:has(#added:target) #t-added {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+/* 2026-12-03 (client 247): available rooms on every date */
+.rv-av { display: block; font-style: normal; font-size: 10.5px; line-height: 1.2; color: var(--ink-3); white-space: nowrap; }
+.rv-legend__n { margin: 0 0 6px; color: var(--ink-3); font-size: 12px; }
+.rv-cd:has(.rv-av) { min-height: 58px; height: auto; gap: 1px; padding: 3px 0; overflow: visible; }

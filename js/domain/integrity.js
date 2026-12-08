@@ -199,7 +199,7 @@ export function checkIntegrity(data, opts = {}) {
   /* 8 – number series continue after the highest used number */
   const booking = (data.numberSeries ?? []).find((s) => s.code === "BOOKING");
   if (booking) {
-    const max = Math.max(0, ...(data.reservations ?? []).map((r) => Number(String(r.number).replace("FK-", ""))));
+    const max = Math.max(0, ...(data.reservations ?? []).map((r) => Number(String(r.number).replace("FK", ""))));
     if (booking.next <= max) add("number-series", "numberSeries", booking.id, `Next booking number ${booking.next} is not above the highest used (${max}).`);
   }
   return { ok: issues.length === 0, issues, records };

@@ -18,14 +18,14 @@ b = read("reservation/rs-23-channel-booking-queue/index.html")
 for m in re.finditer(r'<tr style="--k0[^>]*>(.*?)</tr>', b, re.S):
     r = m.group(1)
     a = re.search(r'<strong>([A-Z0-9-]+)</strong>\s*<small>([^<]+)</small>', r)
-    f = re.search(r'#(FK-\d+)', r)
+    f = re.search(r'#(FK\d+)', r)
     if a and f and a.group(2) in PREFIX:
         refs.setdefault(f.group(1), (a.group(2), a.group(1)))
 # 2 existing: FD-02 table
 t = read("front-desk/fd-02-arrivals/index.html")
 for m in re.finditer(r'<tr[^>]*>(.*?)</tr>', t, re.S):
     r = m.group(1)
-    f = re.search(r'(FK-\d+)', r)
+    f = re.search(r'(FK\d+)', r)
     c = re.search(r'data-label="Caller information"[^>]*>([^<]*)<', r)
     if f and c:
         mm = re.search(r'^(.*?) · ref ([A-Z]{2}-\d+)', c.group(1).strip())
@@ -33,9 +33,9 @@ for m in re.finditer(r'<tr[^>]*>(.*?)</tr>', t, re.S):
             refs.setdefault(f.group(1), (mm.group(1), mm.group(2)))
 # 3 existing: RS-07
 t7 = read("reservation/rs-07-reservation-details/index.html")
-for m in re.finditer(r'<div class="variant v-(FK-\d+)', t7):
+for m in re.finditer(r'<div class="variant v-(FK\d+)', t7):
     pass
-vs = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="variant v-(FK-\d+)', t7)]
+vs = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="variant v-(FK\d+)', t7)]
 agent = {}
 for i, (s, fk) in enumerate(vs):
     e = vs[i + 1][0] if i + 1 < len(vs) else len(t7)
@@ -89,7 +89,7 @@ def f6(m):
         n6[0] += 1
         return m.group(0).replace('<span class="field__hint">%s</span>' % ch, '<span class="field__hint">%s · %s</span>' % (ch, refs[fk][1]))
     return m.group(0)
-t6 = re.sub(r'<strong>(FK-\d+)</strong></a><br><span class="field__hint">([^<]+)</span>', f6, t6)
+t6 = re.sub(r'<strong>(FK\d+)</strong></a><br><span class="field__hint">([^<]+)</span>', f6, t6)
 t6 = t6.replace('placeholder="Search bookings, guests, mobile or email"', 'placeholder="Search booking no., partner reference, guest, mobile or email"')
 write(p6, t6)
 print("RS-06 hints:", n6[0])
@@ -108,7 +108,7 @@ def f2(m):
             n2[0] += 1
             return new
     return blk
-t2 = re.sub(r'<div class="modal modal--drawer" id="sum-(FK-\d+)".*?(?=<div class="modal modal--drawer" id="sum-FK-|</main>)', f2, t2, flags=re.S)
+t2 = re.sub(r'<div class="modal modal--drawer" id="sum-(FK\d+)".*?(?=<div class="modal modal--drawer" id="sum-FK|</main>)', f2, t2, flags=re.S)
 write(p2, t2)
 print("FD-02 summaries:", n2[0])
 

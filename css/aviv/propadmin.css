@@ -1,2 +1,16 @@
 /* propadmin.css – shared styles of the Property Administration screens (AD-01 … AD-09). */
 
+
+/* ===== Property Administration tables (2026-11-20) – same table edge rules as the Super Admin pages =====
+   one scroll box per table (the .s-scroll wrapper, never the table itself) and no phantom vertical scrollbar */
+body[data-screen^="AD-"] .s-scroll:not(.s-scroll--tall) {
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--deep-rgb, 14 26 43) / 0.28) transparent;
+}
+body[data-screen^="AD-"] .s-scroll:not(.s-scroll--tall)::-webkit-scrollbar { height: 8px; }
+body[data-screen^="AD-"] .s-scroll:not(.s-scroll--tall)::-webkit-scrollbar-thumb { border-radius: 999px; background: rgb(var(--deep-rgb, 14 26 43) / 0.28); border: 2px solid transparent; background-clip: padding-box; }
+body[data-screen^="AD-"] .s-scroll:not(.s-scroll--tall)::-webkit-scrollbar-track { background: transparent; }
+@media (min-width: 761px) {
+  body[data-screen^="AD-"] .s-scroll > table.srt { overflow: visible; max-width: none; width: 100%; min-width: min-content; }
+}

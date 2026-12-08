@@ -10,3 +10,6 @@ body:has(#exported:target) #t-exp {
   font-size: 11.5px;
   font-weight: 700;
 }
+
+.rv-man { border-bottom: 1px dashed currentColor; cursor: help; }
+.rv-up { color: #2F855A; } .rv-dn { color: #C05621; }

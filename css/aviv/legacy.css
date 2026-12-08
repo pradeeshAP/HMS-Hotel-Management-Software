@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
-   ZENO · ATELIER — helpers for the pages that build their own markup with script
+   AVIV · ATELIER — helpers for the pages that build their own markup with script
    (sign-in, welcome, developer tools, search, setup checklist, site map)
    ═══════════════════════════════════════════════════════════════════════════════ */
 [hidden] {
@@ -471,7 +471,7 @@ dialog.dialog.drawer .dialog__body {
   min-height: 0;
 }
 
-/* ── Notifications (the list rows are in zeno.css) ── */
+/* ── Notifications (the list rows are in aviv.css) ── */
 .notif__group,
 .help__h {
   margin: 16px 0 6px;

@@ -1,4 +1,4 @@
-# Design system reference (Zeno Luxe) – what to copy for Front Desk screens
+# Design system reference (Aviv Luxe) – what to copy for Front Desk screens
 
 Everything below already exists in `css/tokens.css`, `components.css`, `layout.css`, `static.css` (shared by all static pages) and `fd.css` (Front Desk components composed **only** from the tokens). Do not add colours, fonts, radii or shadows.
 
@@ -32,7 +32,7 @@ Shorthands expanded by the stamper: `{{icon:name:16}}`, `{{pill:ready|dirty|occu
 | Empty state | `empty()` → `.s-empty` |
 | Switch / checkbox / radio | `.sw` + `.sw__track`; `.check`, `.check--radio` |
 | Print document | `.paper` (A4) / `.paper--a5` / `.paper--thermal`, `.paper-bar` (hidden when printing); output pages set `data-print` |
-| Per-record variants | `lib.variants()` – anchors `#FK-10006` + `:target`; pop-ups keep their record on screen |
+| Per-record variants | `lib.variants()` – anchors `#FK10006` + `:target`; pop-ups keep their record on screen |
 
 ## Rules to remember
 No description line under titles · filters are a slim strip under the title row · selected tab / step filled green · one input border · full-screen sheets for long forms · card grids for short lists · numbers right-aligned with tabular figures · ₹1,23,456.00 · times 24 h · status never colour alone · 44 px targets on tablet screens (room board, arrivals, in-house, departures, check-in).

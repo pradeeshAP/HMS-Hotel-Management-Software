@@ -1,0 +1,47 @@
+/* SD-12 Glass Dock – Side menu layout (Sample Designs). Project fonts only. */
+.sd-12 { --sd-fh: 56px; --sd-field: rgb(255 255 255 / .7); --sd-line: rgb(255 255 255 / .9); --sd-r: 22px; }
+.sd-12 .gd { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 22px; padding: 22px; border-radius: 28px;
+  background: radial-gradient(60% 50% at 10% 0%, color-mix(in srgb, var(--em-600) 22%, transparent), transparent 70%),
+              radial-gradient(50% 50% at 100% 20%, rgb(var(--gold-rgb, 200 169 106) / .28), transparent 70%),
+              radial-gradient(70% 60% at 60% 100%, color-mix(in srgb, var(--em-600) 14%, transparent), transparent 70%), #f2f4f1; }
+.sd-12 .gd-dock { position: sticky; top: 90px; align-self: start; display: grid; gap: 6px; padding: 10px; border-radius: 26px; background: rgb(255 255 255 / .55); border: 1px solid rgb(255 255 255 / .8); backdrop-filter: blur(14px); box-shadow: none; }
+.sd-12 .gd-dock__a { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: var(--sd-accent-dk); transition: all 180ms ease-out; }
+.sd-12 .gd-dock__a:hover { background: #fff; transform: scale(1.06); }
+.sd-12 .gd-dock__a span { position: absolute; left: 66px; padding: 6px 10px; border-radius: 8px; background: var(--deep, var(--deep)); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-4px); transition: all 160ms ease-out; }
+.sd-12 .gd-dock__a:hover span { opacity: 1; transform: none; }
+.sd-12 .gd-dock__sep { height: 1px; margin: 4px 8px; background: color-mix(in srgb, var(--deep) 10%, transparent); }
+.sd-12 .gd-dock__save { background: var(--sd-accent); color: #fff; }
+.sd-12 .gd-main { display: grid; gap: 18px; }
+.sd-12 .gd-top { display: flex; align-items: end; justify-content: space-between; padding: 8px 6px 4px; }
+.sd-12 .gd-top small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sd-accent); }
+.sd-12 .gd-top h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.sd-12 .gd-card { scroll-margin-top: 90px; padding: 22px 24px 24px; border-radius: var(--sd-r); background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .9); backdrop-filter: blur(18px) saturate(140%); box-shadow: none; }
+.sd-12 .gd-h { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.sd-12 .gd-h__i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--em-600), var(--em-800)); color: #fff; }
+.sd-12 .gd-h__t { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.sd-12 .gd-h__d { font-size: 12.5px; color: var(--sd-muted); }
+.sd-12 .gd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sd-12 .sd-f:not(.sd-seg) { gap: 0; }
+.sd-12 .sd-f:not(.sd-seg) > .sd-l { position: absolute; top: 9px; left: 14px; z-index: 1; font-size: 11px; font-weight: 600; color: var(--sd-muted); pointer-events: none; }
+.sd-12 :is(input:not(.sd-r), select) { padding-top: 18px; padding-left: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--deep) 6%, transparent); font-weight: 600; }
+.sd-12 select { background-position: right 14px center; }
+.sd-12 textarea { padding-top: 30px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--deep) 6%, transparent); min-height: 172px; }
+.sd-12 .sd-f .sd-h, .sd-12 .sd-f .sd-e { margin-top: 6px; padding-left: 4px; }
+.sd-12 .sd-seg { flex-direction: row; align-items: center; gap: 14px; }
+.sd-12 .sd-seg__opts span { height: 38px; padding: 0 18px; background: rgb(255 255 255 / .8); border-color: transparent; }
+.sd-12 .sd-rooms--tiles { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sd-12 .sd-rooms--tiles .sd-room { grid-template-columns: 1fr auto; grid-template-areas: "code dot" "left left" "price price"; align-items: start; gap: 8px; padding: 18px; border-radius: 20px; background: rgb(255 255 255 / .75); border-color: transparent; }
+.sd-12 .sd-room__dot { grid-area: dot; }
+.sd-12 .sd-room__code { grid-area: code; font-size: 18px; }
+.sd-12 .sd-room__left { grid-area: left; }
+.sd-12 .sd-room__price { grid-area: price; font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--sd-accent-dk); }
+.sd-12 .sd-room:has(input:checked) { background: #fff; box-shadow: 0 0 0 2px var(--sd-accent); }
+.sd-12 .gd-line { margin-bottom: 14px; color: var(--sd-muted); font-size: 13px; }
+.sd-12 .gd-bar { position: sticky; bottom: 14px; display: flex; align-items: center; gap: 16px; padding: 12px 14px 12px 24px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--deep) 86%, transparent); backdrop-filter: blur(12px); box-shadow: none; }
+.sd-12 .gd-bar span { font-size: 13px; opacity: .7; }
+.sd-12 .gd-bar b { font-size: 20px; font-variant-numeric: tabular-nums; margin-right: auto; }
+.sd-12 .gd-bar .sd-btn { border-radius: 999px; }
+.sd-12 .gd-bar .sd-btn:not(.sd-btn--primary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / .25); }
+.sd-12 .gd-bar .sd-btn--primary { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }
+.sd-12 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

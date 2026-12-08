@@ -9,7 +9,7 @@
   var root = document.documentElement;
 
   try {
-    var prefs = JSON.parse(localStorage.getItem("zenopms.prefs") || "{}");
+    var prefs = JSON.parse(localStorage.getItem("avivpms.prefs") || "{}");
     var q = new URLSearchParams(location.search); // ?theme=dark&density=compact – handy for demos and screenshots, not saved
     var theme = q.get("theme") || prefs.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     root.setAttribute("data-theme", theme);

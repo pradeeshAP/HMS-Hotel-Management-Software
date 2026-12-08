@@ -11,7 +11,7 @@ const sizes = sizesArg.split(',').map(s => s.split('x').map(Number));
 const paths = fs.readFileSync(listFile, 'utf8').split(/\r?\n/).filter(Boolean);
 const PORT = 9333;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/zeno-audit-profile', '--no-first-run', 'about:blank'
+  '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/aviv-audit-profile', '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

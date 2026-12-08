@@ -41,3 +41,11 @@
 .fn-age li:nth-child(n + 3) .fn-age__b > i {
   background: linear-gradient(90deg, #e0a052, #c05621);
 }
+
+.fnpl__r { position: absolute; opacity: 0; pointer-events: none; }
+.fnpl__tabs { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line, #e7e3da); border-radius: 999px; margin-bottom: 10px; }
+.fnpl__tabs label { padding: 5px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.fnpl__p { display: none; }
+#fnpl-t:checked ~ .fnpl__p--t, #fnpl-d:checked ~ .fnpl__p--d, #fnpl-y:checked ~ .fnpl__p--y { display: block; }
+#fnpl-t:checked ~ .fnpl__tabs label[for="fnpl-t"], #fnpl-d:checked ~ .fnpl__tabs label[for="fnpl-d"], #fnpl-y:checked ~ .fnpl__tabs label[for="fnpl-y"] { background: var(--em-600, #1f3d33); color: #fff; }
+.fnpl { grid-column: 1 / -1; }

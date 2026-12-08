@@ -6,7 +6,7 @@ Marks the page-header buttons that become icon-only on a phone (their icon says 
   class "ph-icons" on the .page-header__actions box when every button in it is such an icon button
                    (the phone view then puts the icons on the line of the search / filter icons).
 The words stay in the markup (screen readers read them); on the laptop the classes have no style.
-Rules: css/zeno/responsive.css ("Phone round 2026-11-04"). Safe to run again.
+Rules: css/aviv/responsive.css ("Phone round 2026-11-04"). Safe to run again.
 """
 import re
 import sys

@@ -1,0 +1,32 @@
+/* SD-35 Register – Accordion layout (Sample Designs). Project fonts only. */
+.sd-35 { --sd-fh: 36px; --sd-fr: 7px; --sd-line: #d9dde2; --sd-gap: 12px; font-size: 13px; }
+.sd-35 .rg { border: 1px solid #dfe2e6; border-radius: 14px; background: #fff; overflow: hidden; }
+.sd-35 .rg-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 18px; border-bottom: 1px solid #dfe2e6; background: color-mix(in srgb, var(--em-600) 3%, #fff); }
+.sd-35 .rg-bar > span { color: var(--sd-muted); }
+.sd-35 .rg-bar > span b { color: var(--sd-ink); font-variant-numeric: tabular-nums; }
+.sd-35 .rg-sp { flex: 1; }
+.sd-35 .rg-bar .sd-btn { height: 34px; font-size: 12.5px; border-radius: 8px; }
+.sd-35 .rg-head, .sd-35 summary { display: grid; grid-template-columns: 44px 190px 1fr 100px 130px 34px; align-items: center; gap: 12px; padding: 0 14px; }
+.sd-35 .rg-head { height: 34px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sd-muted); background: color-mix(in srgb, var(--em-600) 7%, #fff); border-bottom: 1px solid #e5e8eb; }
+.sd-35 summary { list-style: none; height: 48px; cursor: pointer; border-bottom: 1px solid #eef0f2; }
+.sd-35 summary::-webkit-details-marker { display: none; }
+.sd-35 summary:hover { background: color-mix(in srgb, var(--em-600) 4%, #fff); }
+.sd-35 .rg-no { font-variant-numeric: tabular-nums; color: var(--sd-muted); }
+.sd-35 .rg-t { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.sd-35 .rg-t svg { color: var(--sd-accent); }
+.sd-35 .rg-pv { color: var(--sd-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-35 .rg-c { font-variant-numeric: tabular-nums; color: var(--sd-muted); }
+.sd-35 .rg-st { justify-self: start; padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+.sd-35 .rg-st--todo { background: color-mix(in srgb, var(--br-500) 7%, #fff); color: #c53030; } .sd-35 .rg-st--done { background: #e6f3ec; color: #2f855a; } .sd-35 .rg-st--opt { background: #f1f2f3; color: var(--sd-muted); }
+.sd-35 .rg-ch { color: var(--sd-muted); transition: rotate 200ms; }
+.sd-35 .ac-i[open] summary { background: color-mix(in srgb, var(--em-600) 7%, #fff); border-bottom-color: transparent; }
+.sd-35 .ac-i[open] .rg-ch { rotate: 90deg; color: var(--sd-accent); }
+.sd-35 .ac-b { position: relative; margin: 0 14px 0 34px; padding: 16px 18px 20px 34px; border-left: 2px dotted color-mix(in srgb, var(--em-600) 35%, #fff); border-bottom: 1px solid #eef0f2; }
+.sd-35 .sd-grid { --cols: 6 !important; }
+.sd-35 .sd-l { font-size: 11.5px; }
+.sd-35 .sd-h { display: none; }
+.sd-35 :is(input:not(.sd-r), select) { font-size: 13px; padding: 0 10px; }
+.sd-35 textarea { min-height: 80px; font-size: 13px; }
+.sd-35 .ac-line { margin-bottom: 8px; color: var(--sd-muted); }
+.sd-35 .sd-table { border: 1px solid #e5e8eb; border-radius: 10px; font-size: 13px; }
+.sd-35 .sd-table td, .sd-35 .sd-table th { padding: 7px 12px; }

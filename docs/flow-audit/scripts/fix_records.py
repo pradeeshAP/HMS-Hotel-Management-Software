@@ -6,7 +6,7 @@ rows={};gp={}
 for p in srcs:
     s=rd(p)
     for m in re.finditer(r'<tr\b[^>]*>(?:(?!</tr>).)*?data-label="Booking no\."(?:(?!</tr>).)*</tr>',s,re.S):
-        r=m.group(0); b=re.search(r'FK-\d{5}',r)
+        r=m.group(0); b=re.search(r'FK\d{5}',r)
         if not b: continue
         d={}
         for lab,val in re.findall(r'data-label="([^"]+)"[^>]*>(.*?)</td>',r,re.S):
@@ -16,10 +16,10 @@ for p in srcs:
         rows.setdefault(b.group(0),d)
 F7="reservation/rs-07-reservation-details/index.html"; C7="reservation/rs-07-reservation-details/rs-07-reservation-details.css"
 s=rd(F7); css=rd(C7)
-have=set(re.findall(r'class="va" id="(FK-\d+)"',s))
+have=set(re.findall(r'class="va" id="(FK\d+)"',s))
 want=set()
 for p in srcs+["reservation/rs-25-room-allocation/index.html","reservation/rs-26-expected-arrivals/index.html"]:
-    want|=set(re.findall(r'rs-07-reservation-details/#(FK-\d{5})"',rd(p)))
+    want|=set(re.findall(r'rs-07-reservation-details/#(FK\d{5})"',rd(p)))
 miss=sorted(want-have)
 sp="";vr="";cs="";n=0
 for b in miss:
@@ -55,7 +55,7 @@ if m2:
     s=s[:i]+sp+vr+s[i:]; wr(F18,s); wr(C18,css+"\n"+cs)
 # RS-09: a row whose own panel does not exist opens the booking record instead
 s=rd("reservation/rs-09-room-assignment/index.html")
-ids=set(re.findall(r'id="(FK-\d{5})"',s))
-s2,n3=re.subn(r'href="#(FK-\d{5})"',lambda m:m.group(0) if m.group(1) in ids else f'href="/reservation/rs-07-reservation-details/#{m.group(1)}"',s)
+ids=set(re.findall(r'id="(FK\d{5})"',s))
+s2,n3=re.subn(r'href="#(FK\d{5})"',lambda m:m.group(0) if m.group(1) in ids else f'href="/reservation/rs-07-reservation-details/#{m.group(1)}"',s)
 wr("reservation/rs-09-room-assignment/index.html",s2)
 print('bookings',n,'guests',m2,'rs09',n3)

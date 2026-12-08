@@ -1,90 +1,394 @@
 /* record variants */
-#FK-10074:target ~ .v-FK-10074 {
+#FK10074:target ~ .v-FK10074 {
   display: block;
 }
 
-#FK-10165:target ~ .v-FK-10165 {
+#FK10165:target ~ .v-FK10165 {
   display: block;
 }
 
-#FK-10011:target ~ .v-FK-10011 {
+#FK10011:target ~ .v-FK10011 {
   display: block;
 }
 
-#FK-10108:target ~ .v-FK-10108 {
+#FK10108:target ~ .v-FK10108 {
   display: block;
 }
 
-#FK-10033:target ~ .v-FK-10033 {
+#FK10033:target ~ .v-FK10033 {
   display: block;
 }
 
-#FK-10170:target ~ .v-FK-10170 {
+#FK10170:target ~ .v-FK10170 {
   display: block;
 }
 
-#FK-10069:target ~ .v-FK-10069 {
+#FK10069:target ~ .v-FK10069 {
   display: block;
 }
 
-#FK-10031:target ~ .v-FK-10031 {
+#FK10031:target ~ .v-FK10031 {
   display: block;
 }
 
-#FK-10143:target ~ .v-FK-10143 {
+#FK10143:target ~ .v-FK10143 {
   display: block;
 }
 
-#FK-10197:target ~ .v-FK-10197 {
+#FK10197:target ~ .v-FK10197 {
   display: block;
 }
 
-#FK-10120:target ~ .v-FK-10120 {
+#FK10120:target ~ .v-FK10120 {
   display: block;
 }
 
-#FK-10172:target ~ .v-FK-10172 {
+#FK10172:target ~ .v-FK10172 {
   display: block;
 }
 
-#FK-10123:target ~ .v-FK-10123 {
+#FK10123:target ~ .v-FK10123 {
   display: block;
 }
 
-#FK-10027:target ~ .v-FK-10027 {
+#FK10027:target ~ .v-FK10027 {
   display: block;
 }
 
-#FK-10145:target ~ .v-FK-10145 {
+#FK10145:target ~ .v-FK10145 {
   display: block;
 }
 
-#FK-10006:target ~ .v-FK-10006 {
+#FK10006:target ~ .v-FK10006 {
   display: block;
 }
 
-#FK-10091:target ~ .v-FK-10091 {
+#FK10091:target ~ .v-FK10091 {
   display: block;
 }
 
-#FK-10013:target ~ .v-FK-10013 {
+#FK10013:target ~ .v-FK10013 {
   display: block;
 }
 
-#FK-10015:target ~ .v-FK-10015 {
+#FK10015:target ~ .v-FK10015 {
   display: block;
 }
 
-#FK-10034:target ~ .v-FK-10034 {
+#FK10034:target ~ .v-FK10034 {
   display: block;
 }
 
-#FK-10089:target ~ .v-FK-10089 {
+#FK10089:target ~ .v-FK10089 {
   display: block;
 }
 
-#FK-10239:target ~ .v-FK-10239 {
+#FK10239:target ~ .v-FK10239 {
   display: block;
 }
 
 /* fd-31-loyalty-desk.css: no screen-specific rules, this screen uses the shared styles. */
+
+/* 2026-12-08 – design fixes
+   1 · the list title was a grey band, square-cornered and wider than the rounded table box under it:
+       now a plain heading row above the table (title + count), no band.
+   2 · the member card no longer opens below the list: it slides in from the right (see "Member card drawer"). */
+.app__content #FD-31-1 .lm-listhead {
+  padding: 0 2px 10px;
+  background: none;
+  box-shadow: none;
+}
+.app__content #FD-31-1 .lm-listhead__t { font-size: 17px; }
+
+/* ───────── Member card drawer (2026-12-08) ─────────
+   "Open card" links to #FKnnnnn (a .va anchor). While one is targeted the .lm-drawer covers the page:
+   a dim scrim (click = close, href="#") and the chosen .variant as a panel sliding in from the right.
+   Panel: sticky head (eyebrow + close) · metallic member-card plaque by tier · stay figures ·
+   current stay · contact · benefits as chips · sticky foot with the two actions. No script. */
+.lm-drawer { display: none; }
+.lm-drawer:has(.va:target) {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: block;
+}
+.lm-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 26 43 / .42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: lmd-fade 220ms ease-out both;
+}
+.lm-drawer > .variant { margin: 0; }
+.lmd {
+  --tier-a: var(--em-600);
+  --tier-b: var(--em-800);
+  --tier-ink: #fff;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100vw);
+  overflow: hidden;
+  background: var(--surface, #fff);
+  box-shadow: -24px 0 60px -20px rgb(14 26 43 / .45), -1px 0 0 var(--line);
+  animation: lmd-in 260ms cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes lmd-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lmd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.lmd--gold     { --tier-a: var(--br-300, #e3cf9f); --tier-b: var(--br-600, #9a7a3c); --tier-ink: var(--deep, #0e1a2b); }
+.lmd--platinum { --tier-a: #e6ebf2; --tier-b: #6f7b8d; --tier-ink: #0e1a2b; }
+.lmd--silver   { --tier-a: #f1f2f4; --tier-b: #9aa1ab; --tier-ink: #0e1a2b; }
+.lmd--member   { --tier-a: var(--em-600); --tier-b: var(--deep, #0e1a2b); --tier-ink: #fff; }
+
+.lmd__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 0;
+}
+.lmd__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.lmd__eyebrow .icon { color: var(--em-600); }
+.lmd__x {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--ink-2, #4b5563);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+.lmd__x:hover { background: var(--surface-2, #f1f3f5); color: var(--ink); }
+.lmd__x:focus-visible { outline: 2px solid var(--br-400); outline-offset: 2px; }
+
+/* the plaque – a physical member card */
+.lmd__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 4px 12px;
+  margin: 14px 18px 0;
+  aspect-ratio: 2.1;
+  padding: 18px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(255 255 255 / .35), transparent 50%),
+    linear-gradient(135deg, var(--tier-a), var(--tier-b));
+  box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--tier-b) 80%, #000), inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .18);
+  color: var(--tier-ink);
+}
+.lmd__card::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -30%;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .28), transparent);
+  transform: rotate(18deg);
+  animation: lmd-sheen 1.4s 300ms ease-out both;
+}
+@keyframes lmd-sheen { from { translate: -60% 0; opacity: 0; } 40% { opacity: 1; } to { translate: 260% 0; opacity: 0; } }
+.lmd__prog {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+.lmd__tier {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  font-style: italic;
+}
+.lmd__chip {
+  grid-column: 1;
+  align-self: center;
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 45%, rgb(0 0 0 / .18) 45% 55%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, rgb(0 0 0 / .18) 45% 55%, transparent 55%),
+    linear-gradient(135deg, #f4e3b0, #c9a55a);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18);
+}
+.lmd__num {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  font-variant-numeric: tabular-nums;
+}
+.lmd__holder {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+.lmd__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px 18px;
+}
+.lmd__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 14px;
+  background: var(--surface-2, #f6f8f7);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.lmd__stats > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+}
+.lmd__stats > div + div { box-shadow: inset 1px 0 0 var(--line); }
+.lmd__stats b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.lmd__stats span {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.lmd__sec { margin-top: 16px; }
+.lmd__sec h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.lmd__sec h3 .icon { color: var(--em-600); }
+.lmd__stay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2, #4b5563);
+  font-size: 13px;
+}
+.lmd__stay .fd-link { font-weight: 700; }
+.lmd__contact {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lmd__contact li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lmd__contact li > .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--em-600) 9%, var(--surface, #fff));
+  color: var(--em-600);
+}
+.lmd__contact li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lmd__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lmd__perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(var(--gold-rgb, 200 169 106) / .12);
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .3);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lmd__perks .icon { color: var(--br-600, #9a7a3c); }
+
+.lmd__foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--surface, #fff);
+  box-shadow: 0 -1px 0 var(--line), 0 -10px 20px -18px rgb(14 26 43 / .4);
+}
+.lmd__foot .btn { flex: 1 1 0; justify-content: center; }
+
+body:has(.lm-drawer .va:target) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lmd, .lm-drawer__scrim, .lmd__card::after { animation: none; }
+}
+
+/* 2026-12-08 – smaller card plaque (about 110 px tall instead of 190): three slim rows –
+   programme · tier / chip · number / holder. Tier metals are fixed colours so a theme palette
+   cannot turn the Gold card blue. */
+.lmd--gold { --tier-a: #ecd9a4; --tier-b: #a8833f; --tier-ink: #0e1a2b; }
+.lmd__card {
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  aspect-ratio: auto;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+.lmd__prog { grid-column: 1 / 3; font-size: 10.5px; }
+.lmd__tier { grid-column: 3; font-size: 17px; }
+.lmd__chip { grid-column: 1; width: 30px; height: 22px; border-radius: 5px; }
+.lmd__num { grid-column: 2 / -1; font-size: 14.5px; letter-spacing: .16em; }
+.lmd__holder { grid-column: 1 / -1; font-size: 11px; }

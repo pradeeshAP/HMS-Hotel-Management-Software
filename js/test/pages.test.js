@@ -135,7 +135,7 @@ describe("pages – the sign-in guard and permissions in the shell", () => {
   });
   test("a role without permission for a screen sees an access message, and the sidebar only lists what the role may open", async () => {
     const before = currentUser();
-    const limited = { id: "u-test", name: "Test User", role: "Front Desk Trainee", roleId: "role-ra", realRoleId: "role-ra", permissions: ["RS-01.view", "RS-04.view", "CM-*"], propertyId: "prop-zeno-kochi", lastActive: Date.now() };
+    const limited = { id: "u-test", name: "Test User", role: "Front Desk Trainee", roleId: "role-ra", realRoleId: "role-ra", permissions: ["RS-01.view", "RS-04.view", "CM-*"], propertyId: "prop-aviv-kochi", lastActive: Date.now() };
     const { doc, done } = await openPage("/common/coming-next/?code=RSS-08&mockDelay=0", 1280, { session: limited });
     await new Promise((r) => setTimeout(r, 500));
     const denied = doc.querySelector('[data-code="SYS-DENIED"]')?.textContent ?? "";

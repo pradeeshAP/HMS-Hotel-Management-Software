@@ -186,9 +186,9 @@ Table columns: Type; Kind; Applies to; Reason required; Status; Role; Up to
 - **Kind of Corporate** [select] {% / Amount / 100 %} → NOWHERE
 - **Applies to – Corporate** [select] {Bill / Food only / Beverage only} → NOWHERE
 - **Reason required – Corporate** [checkbox] → NOWHERE
-- **Kind of Loyalty member (Zeno Club)** [select] {% / Amount / 100 %} → NOWHERE
-- **Applies to – Loyalty member (Zeno Club)** [select] {Bill / Food only / Beverage only} → NOWHERE
-- **Reason required – Loyalty member (Zeno Club)** [checkbox] → NOWHERE
+- **Kind of Loyalty member (Aviv Club)** [select] {% / Amount / 100 %} → NOWHERE
+- **Applies to – Loyalty member (Aviv Club)** [select] {Bill / Food only / Beverage only} → NOWHERE
+- **Reason required – Loyalty member (Aviv Club)** [checkbox] → NOWHERE
 - **Kind of Staff meal** [select] {% / Amount / 100 %} → NOWHERE
 - **Applies to – Staff meal** [select] {Bill / Food only / Beverage only} → NOWHERE
 - **Reason required – Staff meal** [checkbox] → NOWHERE

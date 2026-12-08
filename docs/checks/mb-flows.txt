@@ -1,5 +1,5 @@
 # MB Part F workflows – checked by: python tools/flow-check.py docs/checks/mb-flows.txt
-F1a Daily check and posting: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-02-room-minibar-status/#p01-new -> /minibar/mb-03-posting-queue/#counted -> #mb-03-2 -> /front-desk/fd-08-guest-folio/#FK-10103
+F1a Daily check and posting: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-02-room-minibar-status/#p01-new -> /minibar/mb-03-posting-queue/#counted -> #mb-03-2 -> /front-desk/fd-08-guest-folio/#FK10103
 F1b Count a room: /minibar/mb-02-room-minibar-status/ -> #p01-402 -> /minibar/mb-03-posting-queue/#counted -> #posted-sel
 F1c Refill: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-04-replenishment/ -> #refilled -> /minibar/mb-05-minibar-store-and-cart-stock/#cart-loaded
 F2a Departure check from the desk: /front-desk/fd-14-departures/ -> /minibar/mb-02-room-minibar-status/#cd-dep -> #p01-205 -> /minibar/mb-03-posting-queue/#posted-now

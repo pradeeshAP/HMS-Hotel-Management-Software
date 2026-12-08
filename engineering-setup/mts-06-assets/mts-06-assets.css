@@ -118,3 +118,7 @@ body:has(#saved-rec:target) #t-rec { display: flex; animation: av-rise 320ms var
   margin: 0 28px 20px;
   min-width: 0;
 }
+
+/* item 75: room no. only when the location is a guest room */
+.modal__box .mts-room { display: none; }
+.modal__box:has(select[name="location"] option[value="Guest rooms"]:checked) .mts-room { display: flex; }

@@ -167,7 +167,7 @@ export const SCHEMAS = {
     lostReasonId: f.string(), notes: str({ max: 1000 }), createdAt: f.datetime({ required: true }), reservationId: f.string(),
   },
   reservations: {
-    id, number: f.string({ required: true, pattern: /^FK-\d{5,}$/, message: "A booking number looks like FK-10234." }), status: f.enum(RESERVATION_STATUSES, { required: true }), guaranteeType: f.enum(GUARANTEE_TYPES, { required: true }),
+    id, number: f.string({ required: true, pattern: /^FK\d{5,}$/, message: "A booking number looks like FK10234." }), status: f.enum(RESERVATION_STATUSES, { required: true }), guaranteeType: f.enum(GUARANTEE_TYPES, { required: true }),
     sourceId: f.string({ required: true }), segmentId: f.string({ required: true }), channelId: f.string(), externalRef: str({ max: 40 }), accountId: f.string(), billTo: f.enum(["guest", "company", "agent"], { required: true }),
     bookerGuestId: f.string(), guestId: f.string({ required: true }), arrival: f.date({ required: true }), departure: f.date({ required: true, check: (v, r) => rule.stayDates(r.arrival, v) }),
     nights: f.int({ required: true, min: 1, max: 365 }), roomCount: f.int({ required: true, min: 1, max: 100 }), adults: f.int({ required: true, min: 1 }), children: f.int({ required: true, min: 0 }),

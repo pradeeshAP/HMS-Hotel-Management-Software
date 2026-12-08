@@ -1,5 +1,5 @@
 /* restaurant.css: rules shared by the Restaurant POS (RT) screens, linked after engineering.css –
-   table tiles coloured by status, check lines, item buttons, veg / non-veg mark. Built only from the Zeno tokens. */
+   table tiles coloured by status, check lines, item buttons, veg / non-veg mark. Built only from the Aviv tokens. */
 
 /* table status: colour + icon + label */
 .tst--free { --hk: #2f855a; }

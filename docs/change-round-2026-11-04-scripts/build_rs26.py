@@ -7,27 +7,27 @@ def slug(s):
 
 # (booking, guest, type, rooms, room, adults, youth, child, arrival day, eta, nights, plan, meal, tariff/night, agent, class, status, advance, balance, request)
 R = [
- ("FK-10006","Mr Ravi Kapoor","PDLX",1,"505",1,0,0,22,"09:15",4,"BAR-CP","CP",8199,"Booking.com","Zeno Club Silver","Guaranteed",43277.68,0,"Early arrival – room by 09:00"),
- ("FK-10015","Mr Dileep Kurian","GDLX",1,"",2,0,0,22,"13:30",2,"BAR-CP","CP",6820,"Booking.com","Regular","Confirmed",0,24400.04,""),
- ("FK-10022","Ms Lakshmi Mathew","PDLX",1,"",1,0,0,22,"15:00",5,"BAR-EP","EP",8199,"Email","Zeno Club Gold","Guaranteed",41409.04,0,"Anniversary – cake"),
- ("FK-10034","Ms Pooja Naidu","GDLX",1,"106",2,0,0,22,"11:00",5,"CORP-MAP","MAP",6820,"Cochin Marine Services Ltd","Corporate","Guaranteed",0,35812.35,"Company bill – room and breakfast"),
- ("FK-10039","Mr Dileep Panicker","PDLX",3,"",6,0,3,22,"16:45",1,"BAR-CP","CP",8199,"Expedia","Regular","Guaranteed",33980.46,0,"3 rooms on one floor"),
- ("FK-10067","Mr Lukas Keller","PDLX",1,"314",2,0,0,22,"12:30",5,"BAR-CP","CP",9150,"Self booking","VIP","Confirmed",52032.10,0,"VIP welcome – fruit basket"),
- ("FK-10096","Mr Hans Mueller","GDLX",2,"302, 111",3,0,1,22,"14:00",2,"BAR-CP","CP",6820,"Phone","Regular","Confirmed",41533.28,0,"Family – adjoining rooms"),
- ("FK-10121","Ms Noura Al Saud","GDLX",1,"",2,0,0,22,"18:00",5,"BAR-MAP","MAP",6820,"Zeno mobile app","VIP","Tentative",0,42608.15,"Halal meals; late arrival"),
- ("FK-10146","Mr Ganesh Malhotra","PDLX",1,"",1,0,0,22,"20:00",3,"CORP-CP","CP",8199,"Malabar Spice Exports Pvt Ltd","Corporate","Tentative",0,50368.30,""),
- ("FK-10089","Dr Shruti Mehta","PDLX",1,"",1,0,0,22,"10:20",4,"BAR-CP","CP",8199,"MakeMyTrip / Goibibo","Regular","Guaranteed",32666.46,0,""),
- ("FK-10201","Mr Karthik Joshi","PDLX",1,"512",1,0,0,22,"11:30",2,"BAR-CP","CP",8199,"Zeno mobile app","Zeno Club Silver","Guaranteed",21001.64,0,"Pool view"),
- ("FK-10216","Mrs Swathi Shah","PDLX",1,"",2,0,0,22,"14:15",1,"BAR-CP","CP",8199,"Booking.com","Regular","Guaranteed",10028.82,0,""),
- ("FK-10231","Mr Anil Varghese","GDLX",1,"",2,0,1,23,"13:00",3,"ADV15","CP",6820,"Self booking","Zeno Club Platinum","Confirmed",18420.00,2500,"Extra bed booked"),
- ("FK-10233","Mrs Radhika Menon","GDLX",1,"118",2,0,0,23,"15:00",2,"BAR-CP","CP",6820,"Agoda","Regular","Guaranteed",14320.00,0,""),
- ("FK-10240","Mr Vikram Rao","DLXS",1,"516",2,0,0,23,"16:30",2,"BAR-EP","EP",16500,"Phone","Zeno Club Gold","Confirmed",15000,19510.00,"Suite – 516 needs a move"),
- ("FK-10244","Ms Meera Nambiar","PRMS",1,"",2,0,0,23,"11:45",3,"BAR-MAP","MAP",32000,"Self booking","VIP","Guaranteed",50000,57080.00,"GM's guest – flowers"),
- ("FK-10251","Mr Thomas Abraham","GDLX",1,"",2,1,0,24,"12:00",2,"BAR-CP","CP",6820,"Zeno website","Regular","Confirmed",0,15290.00,""),
- ("FK-10257","Mrs Sheela George","PDLX",2,"",4,0,0,24,"17:30",3,"ADV15","CP",8199,"Kerala Holidays & Tours","Regular","Guaranteed",25000,38420.00,"Travel agent voucher TV-4471"),
- ("FK-10262","Mr Arjun Nair","GDLX",1,"",1,0,0,24,"19:00",1,"CORP-CP","CP",6820,"Cochin Marine Services Ltd","Corporate","Confirmed",0,7160.00,""),
- ("FK-10270","Dr Anita Rao","PDLX",1,"",2,0,0,25,"14:00",4,"BAR-MAP","MAP",8199,"Zeno mobile app","Zeno Club Gold","Guaranteed",34000,0,"Late check-out requested"),
- ("FK-10274","Mr James Whitfield","DLXS",1,"",2,0,0,25,"21:30",3,"BAR-EP","EP",16500,"Expedia","Regular","Confirmed",0,51975.00,"Late arrival – flight 21:10"),
+ ("FK10006","Mr Ravi Kapoor","PDLX",1,"505",1,0,0,22,"09:15",4,"BAR-CP","CP",8199,"Booking.com","Aviv Club Silver","Guaranteed",43277.68,0,"Early arrival – room by 09:00"),
+ ("FK10015","Mr Dileep Kurian","GDLX",1,"",2,0,0,22,"13:30",2,"BAR-CP","CP",6820,"Booking.com","Regular","Confirmed",0,24400.04,""),
+ ("FK10022","Ms Lakshmi Mathew","PDLX",1,"",1,0,0,22,"15:00",5,"BAR-EP","EP",8199,"Email","Aviv Club Gold","Guaranteed",41409.04,0,"Anniversary – cake"),
+ ("FK10034","Ms Pooja Naidu","GDLX",1,"106",2,0,0,22,"11:00",5,"CORP-MAP","MAP",6820,"Cochin Marine Services Ltd","Corporate","Guaranteed",0,35812.35,"Company bill – room and breakfast"),
+ ("FK10039","Mr Dileep Panicker","PDLX",3,"",6,0,3,22,"16:45",1,"BAR-CP","CP",8199,"Expedia","Regular","Guaranteed",33980.46,0,"3 rooms on one floor"),
+ ("FK10067","Mr Lukas Keller","PDLX",1,"314",2,0,0,22,"12:30",5,"BAR-CP","CP",9150,"Self booking","VIP","Confirmed",52032.10,0,"VIP welcome – fruit basket"),
+ ("FK10096","Mr Hans Mueller","GDLX",2,"302, 111",3,0,1,22,"14:00",2,"BAR-CP","CP",6820,"Phone","Regular","Confirmed",41533.28,0,"Family – adjoining rooms"),
+ ("FK10121","Ms Noura Al Saud","GDLX",1,"",2,0,0,22,"18:00",5,"BAR-MAP","MAP",6820,"Aviv mobile app","VIP","Tentative",0,42608.15,"Halal meals; late arrival"),
+ ("FK10146","Mr Ganesh Malhotra","PDLX",1,"",1,0,0,22,"20:00",3,"CORP-CP","CP",8199,"Malabar Spice Exports Pvt Ltd","Corporate","Tentative",0,50368.30,""),
+ ("FK10089","Dr Shruti Mehta","PDLX",1,"",1,0,0,22,"10:20",4,"BAR-CP","CP",8199,"MakeMyTrip / Goibibo","Regular","Guaranteed",32666.46,0,""),
+ ("FK10201","Mr Karthik Joshi","PDLX",1,"512",1,0,0,22,"11:30",2,"BAR-CP","CP",8199,"Aviv mobile app","Aviv Club Silver","Guaranteed",21001.64,0,"Pool view"),
+ ("FK10216","Mrs Swathi Shah","PDLX",1,"",2,0,0,22,"14:15",1,"BAR-CP","CP",8199,"Booking.com","Regular","Guaranteed",10028.82,0,""),
+ ("FK10231","Mr Anil Varghese","GDLX",1,"",2,0,1,23,"13:00",3,"ADV15","CP",6820,"Self booking","Aviv Club Platinum","Confirmed",18420.00,2500,"Extra bed booked"),
+ ("FK10233","Mrs Radhika Menon","GDLX",1,"118",2,0,0,23,"15:00",2,"BAR-CP","CP",6820,"Agoda","Regular","Guaranteed",14320.00,0,""),
+ ("FK10240","Mr Vikram Rao","DLXS",1,"516",2,0,0,23,"16:30",2,"BAR-EP","EP",16500,"Phone","Aviv Club Gold","Confirmed",15000,19510.00,"Suite – 516 needs a move"),
+ ("FK10244","Ms Meera Nambiar","PRMS",1,"",2,0,0,23,"11:45",3,"BAR-MAP","MAP",32000,"Self booking","VIP","Guaranteed",50000,57080.00,"GM's guest – flowers"),
+ ("FK10251","Mr Thomas Abraham","GDLX",1,"",2,1,0,24,"12:00",2,"BAR-CP","CP",6820,"Aviv website","Regular","Confirmed",0,15290.00,""),
+ ("FK10257","Mrs Sheela George","PDLX",2,"",4,0,0,24,"17:30",3,"ADV15","CP",8199,"Kerala Holidays & Tours","Regular","Guaranteed",25000,38420.00,"Travel agent voucher TV-4471"),
+ ("FK10262","Mr Arjun Nair","GDLX",1,"",1,0,0,24,"19:00",1,"CORP-CP","CP",6820,"Cochin Marine Services Ltd","Corporate","Confirmed",0,7160.00,""),
+ ("FK10270","Dr Anita Rao","PDLX",1,"",2,0,0,25,"14:00",4,"BAR-MAP","MAP",8199,"Aviv mobile app","Aviv Club Gold","Guaranteed",34000,0,"Late check-out requested"),
+ ("FK10274","Mr James Whitfield","DLXS",1,"",2,0,0,25,"21:30",3,"BAR-EP","EP",16500,"Expedia","Regular","Confirmed",0,51975.00,"Late arrival – flight 21:10"),
 ]
 DAYS = {22: "Thu 22 Oct", 23: "Fri 23 Oct", 24: "Sat 24 Oct", 25: "Sun 25 Oct"}
 ST = {"Guaranteed": ("ready", "shield-check"), "Confirmed": ("occupied", "check-circle"), "Tentative": ("tentative", "clock")}
@@ -101,7 +101,7 @@ filters = hfilter("rs26-f", [
     ("star", "Guest class", "select", "ea-gc", ["ALL"] + CLASSES),
     ("door-open", "Room allocation", "select", "ea-al", ["ALL", "Allocated", "Not allocated"]),
     ("utensils", "Meal plan", "select", "ea-ml", ["ALL", "EP", "CP", "MAP", "AP"]),
-    ("globe", "Source", "select", "ea-src", ["ALL", "Direct (phone, email, walk-in)", "Zeno mobile app / website", "OTA", "Travel agent", "Corporate"]),
+    ("globe", "Source", "select", "ea-src", ["ALL", "Direct (phone, email, walk-in)", "Aviv mobile app / website", "OTA", "Travel agent", "Corporate"]),
 ])
 
 actions = (btn("Print", "#RS-26-print", "printer") + btn("Export", "#RS-26-export", "download") +

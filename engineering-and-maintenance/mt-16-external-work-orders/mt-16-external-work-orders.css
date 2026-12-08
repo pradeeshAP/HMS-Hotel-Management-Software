@@ -1,0 +1,31 @@
+/* MT-16 External Work Orders */
+.xw-logo { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 8px; flex: none;
+  font: 700 12px/1 var(--font-ui); letter-spacing: .04em; color: #fff; background: var(--xw, var(--em-600)); }
+.xw-co { display: flex; align-items: center; gap: 10px; }
+.xw-doc { padding: 24px; }
+.xw-doc__h { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.xw-doc__h .xw-logo { inline-size: 52px; block-size: 52px; font-size: 18px; border-radius: 12px; }
+.xw-doc__h > div:nth-child(2) { display: grid; gap: 2px; flex: 1; font-size: 12px; color: var(--ink-3); }
+.xw-doc__co { font: 600 18px/1.2 var(--font-display); color: var(--em-900); }
+.xw-doc__no { display: grid; text-align: right; font-size: 12px; color: var(--ink-3); }
+.xw-doc__no b { font: 600 16px/1.2 var(--font-ui); color: var(--em-900); }
+.xw-doc__dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 14px 0; }
+.xw-doc__dl > div:first-child { grid-column: span 2; }
+.xw-doc__dl dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.xw-doc__dl dd { margin: 2px 0 0; font-size: 13px; }
+.xw-doc__t { inline-size: 100%; border-collapse: collapse; font-size: 13px; }
+.xw-doc__t th, .xw-doc__t td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+.xw-doc__t th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.xw-doc__terms { font-size: 12px; color: var(--ink-3); margin: 12px 0; }
+.xw-ack { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.xw-ack > div { display: grid; flex: 1; font-size: 12px; color: var(--ink-3); }
+.xw-ack strong { font-size: 13px; color: var(--em-900); }
+.xw-ack--ok { border-color: #2F855A; background: color-mix(in srgb, #2F855A 7%, transparent); }
+.xw-ack--ok > .icon { color: #2F855A; }
+.xw-doc__sign { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 12px; color: var(--ink-3); }
+.xww .lf-card__t { margin-top: 6px; }
+#xw-new .lf-card__t { margin: 6px 0 8px; }
+@media (min-width: 1025px) {
+  .xww td[data-label="Company"] { min-width: 190px; }
+  .xww td[data-label="Job"] { min-width: 190px; }
+}

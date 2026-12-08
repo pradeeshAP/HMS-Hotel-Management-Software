@@ -7,7 +7,7 @@ Table columns: GSTIN; Legal name; Trade name; State code; Registration type; E-i
 
 - **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
 - **GSTIN *** [text] → purchase:45, receivables-payables-and-banking:36, stores-and-inventory:31, front-desk:30, cost-control:27, general-ledger:24
-- **Legal name *** [text] = The Zeno Kochi (legal entity t → front-desk-setup:1, purchase-setup:1, setup:1
+- **Legal name *** [text] = The Aviv Kochi (legal entity t → front-desk-setup:1, purchase-setup:1, setup:1
 - **Trade name *** [text] → front-desk-setup:1, purchase-setup:1
 - **State *** [select] {Choose the state / 29 · Karnataka / 32 · Kerala / 33 · Tamil Nadu / 27 · Maharashtra} → receivables-payables-and-banking:35, front-desk:34, purchase:25, mis-and-budgeting:19, user-and-access-management:12, reservation:11
 - **Registration type *** [select] {Regular / Composition / Input service distributor / Casual taxable person} → NOWHERE

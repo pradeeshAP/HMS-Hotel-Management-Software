@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Zeno PMS – theme layer (user request 2026-11-03)
+   Aviv PMS – theme layer (user request 2026-11-03)
    Linked after responsive.css on every page; scripts: js/theme/theme-boot.js (head) and theme-studio.js.
    1  navigation styles (deep · brand · light) for the vertical sidebar
    2  horizontal layout – only from 1025px up; the vertical view is untouched when "vertical" is chosen
    3  horizontal mega-menu (.hnroot)       4  "Jump to" finder (.zf)
    5  theme handle and Theme Studio (.zt-*)
    Colours come from the variables the Studio writes on <html> (--em-*, --br-*, --deep, --gold …); with no theme chosen
-   every rule below falls back to the original Zeno colours.
+   every rule below falls back to the original Aviv colours.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @property --zt-spin {
@@ -335,8 +335,17 @@ html:is([data-nav="light"], [data-nav="tint"]) .hnav__mark {
   transition: background 140ms, color 140ms;
 }
 
+/* the hoverable / clickable area of a tab is the whole height of the bar and closes the 1px gap to its neighbours:
+   moving the mouse along the bar above or below the tab body used to touch no tab at all, which felt like tabs being skipped */
+.hnav__tab::before {
+  content: "";
+  position: absolute;
+  inset: -9px -1px;
+}
+
 .hnav__tab > .icon:first-child {
-  display: none;
+  display: block;
+  flex: none;
   opacity: 0.78;
 }
 
@@ -524,6 +533,30 @@ html:is([data-nav="light"], [data-nav="tint"]) .hnav__find kbd {
   }
 }
 
+
+/* ten tabs: when they do not fit, theme-studio.js adds is-t1 … is-t4 to the bar and the tabs tighten step by step.
+   The tab icons stay visible at every size; only the arrow, the brand name, the spacing and finally the labels of the quiet tabs give way. */
+.hnav.is-t1 .hnav__tab { gap: 5px; padding: 0 7px; font-size: 13px; }
+.hnav.is-t1 .hnav__tab > .icon:last-child { display: none; }
+.hnav.is-t1 .hnav__find { width: 36px; padding: 0; justify-content: center; }
+.hnav.is-t1 .hnav__find span,
+.hnav.is-t1 .hnav__find kbd { display: none; }
+.hnav.is-t2 .hnav__tab { gap: 4px; padding: 0 5px; font-size: 12.5px; }
+.hnav.is-t2 .hnav__name { display: none; }
+.hnav.is-t3 .hnav__tab { gap: 4px; padding: 0 4px; font-size: 12px; letter-spacing: 0; }
+.hnav.is-t3 .hnav__sep { display: none; }
+.hnav.is-t4 .hnav__tab { padding: 0 17px; } /* a wide target: a quick mouse move can no longer jump over a collapsed tab */
+.hnav.is-t4 .hnav__tab > .icon:first-child { width: 19px; height: 19px; opacity: 0.9; }
+/* tightest bar: a tab shows its name when hovered or open and pushes the tabs after it to the right. Every name box has the SAME width,
+   so when the pointer moves on to the next tab, that tab (now extended and moved left) is still under the pointer and no tab is skipped.
+   (With names of different widths the shrinking tab left the pointer over a tab further along.) */
+.hnav.is-t4 .hnav__tab:not(.is-current) > span { display: none; }
+.hnav.is-t4 .hnav__tab:not(.is-current):is(:hover, :focus-visible, .is-open) > span {
+  display: block;
+  width: 134px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* ───────── 3 · horizontal mega-menu: scrim and panels ───────── */
 .hnav__scrim {
   position: fixed;
@@ -1894,10 +1927,26 @@ html[data-surf="light"] :is(
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* the setup-home progress hero is not inverted: its colours are the --hx-* variables of css/zeno/setup-home.css, which flip with data-surf */
+/* the setup-home progress hero is not inverted: its colours are the --hx-* variables of css/aviv/setup-home.css, which flip with data-surf */
 
 @media print {
   html[data-surf="light"] * {
     filter: none !important;
   }
 }
+
+/* ───────── Theme button switch (user 2026-11-24): the side "Theme" button shows only when switched on from the Super Admin menu ───────── */
+.zt-tab-off .zt-handle { display: none !important; }
+.zt-tgl { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font: inherit; }
+.zt-tgl__sw { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: rgb(255 255 255 / .18); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); transition: background .2s ease-out; }
+.zt-tgl__sw i { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s ease-out; }
+.zt-tgl[aria-pressed="true"] .zt-tgl__sw { background: var(--gold); }
+.zt-tgl[aria-pressed="true"] .zt-tgl__sw i { transform: translateX(14px); }
+.hp__tgl { margin: 18px 0 0; padding: 8px 12px; border: 0; border-radius: 12px; color: #fff; background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
+.hp__tgl:hover { background: rgb(255 255 255 / .14); }
+.hp__tgl:focus-visible, .nav__item.zt-tgl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.nav__item.zt-tgl { width: 100%; border: 0; background: none; text-align: left; color: inherit; }
+@media (prefers-reduced-motion: reduce) { .zt-tgl__sw, .zt-tgl__sw i { transition: none; } }
+
+/* nested sidebar sub-section line on light menus (Sample Designs → Enquiry / Tabs) */
+html:is([data-nav="light"], [data-nav="tint"]) .nav__nest > .nav__list { border-left-color: rgb(0 0 0 / 0.1); }

@@ -1,0 +1,10 @@
+/* coming-next.css: placeholder cards of the Reputation Manager screens that are built in a later batch (same look as the other coming-next pages). */
+   the #CODE fragment picks the panel (design: .hk-next in css/aviv/housekeeping.css). */
+.hks-next > .hk-next {
+  display: none;
+}
+
+.hks-next > .hk-next:target,
+.hks-next:not(:has(> .hk-next:target)) > .hks-next__generic {
+  display: grid;
+}

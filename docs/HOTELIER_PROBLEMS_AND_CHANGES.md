@@ -36,7 +36,7 @@ Scope: the Reservation (RS) and Reservation Setup (RSS) static screens. HTML + C
 | Conflict state shown (AT01) | RS-05 "Preview: room just sold" dialog |
 | Report name | RS-R12 "Tentative / option expiry" → "Tentative / auto release" |
 
-The Marriott / Bonvoy references in the PDF belong to another property (The Fern Kochi); they were **not** copied – Zeno Club and the Zeno names stay.
+The Marriott / Bonvoy references in the PDF belong to another property (The Fern Kochi); they were **not** copied – Aviv Club and the Aviv names stay.
 
 ## 3. Hotelier problems found online, and the answer added
 

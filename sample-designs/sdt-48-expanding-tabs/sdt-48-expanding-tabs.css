@@ -1,0 +1,11 @@
+/* SDT-48 Expanding Tabs – Creative Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-48 .tx__bar { gap: 6px; width: fit-content; max-width: 100%; padding: 5px; border-radius: 999px; background: var(--tx-soft); box-shadow: inset 0 0 0 1px #eceef1; }
+.sdt-48 .tx__tab { height: 42px; padding: 0 12px; border-radius: 999px; gap: 0; color: var(--tx-ink-2); background: #fff; box-shadow: inset 0 0 0 1px #e6e8ec; }
+.sdt-48 .tx__tx { max-width: 0; overflow: hidden; transition: max-width 320ms cubic-bezier(.2, .8, .2, 1), margin 320ms ease-out; }
+.sdt-48 .tx__tab .tx__n { max-width: 0; min-width: 0; padding: 0; overflow: hidden; transition: max-width 320ms ease-out, margin 320ms ease-out; }
+.sdt-48 .tx__tab:hover { color: var(--tx-acc); }
+.sdt-48 .tx__r:checked + .tx__tab { padding: 0 8px 0 14px; background: linear-gradient(120deg, var(--tx-acc), var(--tx-acc-dk)); box-shadow: none; color: #fff; }
+.sdt-48 .tx__r:checked + .tx__tab .tx__tx { max-width: 220px; margin-left: 9px; }
+.sdt-48 .tx__r:checked + .tx__tab .tx__n { max-width: 40px; min-width: 22px; padding: 0 6px; margin-left: 8px; background: var(--tx-gold); color: var(--tx-deep); }
+.sdt-48 .tx__r:checked + .tx__tab:not(:has(.tx__n:not(:empty))) { padding-right: 16px; }
+.sdt-48 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }

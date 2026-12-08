@@ -3,7 +3,7 @@
 | Item | Result |
 |---|---|
 | Tracker rows (`docs/HK_BUILD_TRACKER.md`) | **80 / 80 Done** with evidence – 23 main screens, 3 sub-screens (HK-02-1/2/3), 6 tabs (HK-03-1…6), 18 pop-ups, 7 outputs (HK-O01…O07), 13 reports (HK-R01…R13), 10 background processes (static equivalents + "System" notes) |
-| Pages in `housekeeping/` | 43 folders (23 screens + 7 outputs + 13 reports), each `index.html` + its stylesheet; shared module CSS `css/zeno/housekeeping.css` |
+| Pages in `housekeeping/` | 43 folders (23 screens + 7 outputs + 13 reports), each `index.html` + its stylesheet; shared module CSS `css/aviv/housekeeping.css` |
 | JavaScript | 0 pages with `<script` – none (HTML + CSS only) |
 | Links | `python tools/check-links.py`: 270 pages, 131642 references checked, 0 broken |
 | Housekeeping checker | `python tools/check-housekeeping.py`:  - no data-code for HK tracker row HK-X07 (titles, one h1, labelled controls, identical sidebar, data-code for Done rows) |

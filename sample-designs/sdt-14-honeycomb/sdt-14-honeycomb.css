@@ -1,0 +1,20 @@
+/* SDT-14 Honeycomb – Cards & Tiles (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-14 .tx__bar { align-items: flex-start; gap: 4px; padding: 2px 28px 2px 2px; }
+.sdt-14 .tx__tab { --w: 116px; flex: none; flex-direction: column; justify-content: center; gap: 3px; width: var(--w); height: calc(var(--w) * .866); margin-right: calc(var(--w) * -.25);
+  padding: 0 20px; isolation: isolate; text-align: center; white-space: normal; color: var(--tx-ink-2); font-size: 12px; }
+.sdt-14 .tx__bar > .tx__tab:nth-of-type(even) { margin-top: calc(var(--w) * .433 + 2px); }
+.sdt-14 .tx__tab::before, .sdt-14 .tx__tab::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.sdt-14 .tx__tab::before { inset: 0; background: #d9dde2; }
+.sdt-14 .tx__tab::after { inset: 1.5px; background: #fff; transition: background 220ms ease-out; }
+.sdt-14 .tx__tab:hover::after { background: var(--tx-soft); }
+.sdt-14 .tx__ic { color: var(--tx-acc); }
+.sdt-14 .tx__ic .icon { width: 18px; height: 18px; }
+.sdt-14 .tx__t { line-height: 1.15; }
+.sdt-14 .tx__tab .tx__n { height: 18px; min-width: 18px; font-size: 10.5px; }
+.sdt-14 .tx__r:checked + .tx__tab { color: #fff; }
+.sdt-14 .tx__r:checked + .tx__tab::before { background: var(--tx-gold); }
+.sdt-14 .tx__r:checked + .tx__tab::after { background: linear-gradient(160deg, var(--tx-acc), var(--tx-acc-dk) 70%, var(--tx-deep)); }
+.sdt-14 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-14 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); color: var(--tx-deep); }
+.sdt-14 .tx--n11 .tx__tab { --w: 104px; padding: 0 16px; font-size: 11px; }
+.sdt-14 .tx--n11 .tx__ic .icon { width: 16px; height: 16px; }

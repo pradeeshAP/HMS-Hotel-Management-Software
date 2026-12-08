@@ -1,0 +1,6 @@
+/* rpm-07-competitors.css: RPM-07 Competitors – Topic gaps – screen styles of the Reputation Manager (shared rules are in css/aviv/reputation.css). */
+
+/* 2026-11-24 client notes: All reviews tab and latest-reviews card */
+@media (min-width: 761px) { table[data-code="RPM-07-5"] td[data-label="Review"] { min-width: 340px; } }
+.rpm-lrev { display: grid; gap: 10px; }
+.rpm-lrev li { line-height: 1.45; }

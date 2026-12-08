@@ -1059,7 +1059,7 @@ rs-24-service-view | Reason Guest will eat out Earl | Guest will eat out / Booke
 rs-25-room-allocation | Agent / corporate | Cochin Marine Services Ltd / Malabar Spice Exports Pvt Ltd / Self booking
 rs-25-room-allocation | Reason Guest request Preferenc | Keep a group together
 rs-25-room-allocation | Reason Guest asked for another | Guest asked for another room / Re-planning allocations
-rs-25-room-allocation | Allocate in this order VIP and | VIP and Zeno Club tier first / Earliest ETA first / Longest stay first
+rs-25-room-allocation | Allocate in this order VIP and | VIP and Aviv Club tier first / Earliest ETA first / Longest stay first
 rs-26-expected-arrivals | Agent / corporate | Cochin Marine Services Ltd / Kerala Holidays & Tours / Malabar Spice Exports Pvt Ltd / Self booking
 rs-27-pick-up-performance | Pick-up since Yesterday (last  | A saved snapshot…
 rs-27-pick-up-performance | Compare with Same dates last y | Same dates last year / Saved snapshot

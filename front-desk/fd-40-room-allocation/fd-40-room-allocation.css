@@ -1,4 +1,4 @@
-/* RS-25 Room Allocation – the list uses the shared compact-list styles (.arl); this file adds the allocation bar, room tiles and the CSS-only filters. */
+/* FD-40 Room Allocation – the list uses the shared compact-list styles (.arl); this file adds the allocation bar, room tiles and the CSS-only filters. */
 
 .ra-t :is(th, td):is(.c-rem, .c-last, .c-src, .c-by) { display: none; }
 .ra-t td.arl-gn { white-space: nowrap; }
@@ -27,13 +27,13 @@ main:has(select[name="ra-ag"] option:nth-child(7):checked) .ra-t > tbody > tr:no
 main:has(select[name="ra-ag"] option:nth-child(8):checked) .ra-t > tbody > tr:not(.ag-malabar-spice-exports-pvt-ltd) { display: none; }
 main:has(select[name="ra-ag"] option:nth-child(9):checked) .ra-t > tbody > tr:not(.ag-phone) { display: none; }
 main:has(select[name="ra-ag"] option:nth-child(10):checked) .ra-t > tbody > tr:not(.ag-self-booking) { display: none; }
-main:has(select[name="ra-ag"] option:nth-child(11):checked) .ra-t > tbody > tr:not(.ag-zeno-mobile-app) { display: none; }
+main:has(select[name="ra-ag"] option:nth-child(11):checked) .ra-t > tbody > tr:not(.ag-aviv-mobile-app) { display: none; }
 main:has(select[name="ra-gc"] option:nth-child(2):checked) .ra-t > tbody > tr:not(.gc-corporate) { display: none; }
 main:has(select[name="ra-gc"] option:nth-child(3):checked) .ra-t > tbody > tr:not(.gc-regular) { display: none; }
 main:has(select[name="ra-gc"] option:nth-child(4):checked) .ra-t > tbody > tr:not(.gc-vip) { display: none; }
-main:has(select[name="ra-gc"] option:nth-child(5):checked) .ra-t > tbody > tr:not(.gc-zeno-club-gold) { display: none; }
-main:has(select[name="ra-gc"] option:nth-child(6):checked) .ra-t > tbody > tr:not(.gc-zeno-club-platinum) { display: none; }
-main:has(select[name="ra-gc"] option:nth-child(7):checked) .ra-t > tbody > tr:not(.gc-zeno-club-silver) { display: none; }
+main:has(select[name="ra-gc"] option:nth-child(5):checked) .ra-t > tbody > tr:not(.gc-aviv-club-gold) { display: none; }
+main:has(select[name="ra-gc"] option:nth-child(6):checked) .ra-t > tbody > tr:not(.gc-aviv-club-platinum) { display: none; }
+main:has(select[name="ra-gc"] option:nth-child(7):checked) .ra-t > tbody > tr:not(.gc-aviv-club-silver) { display: none; }
 main:has(select[name="ra-nt"] option:nth-child(2):checked) .ra-t > tbody > tr:not(.nt-1) { display: none; }
 main:has(select[name="ra-nt"] option:nth-child(3):checked) .ra-t > tbody > tr:not(.nt-2) { display: none; }
 main:has(select[name="ra-nt"] option:nth-child(4):checked) .ra-t > tbody > tr:not(.nt-3) { display: none; }
@@ -45,20 +45,6 @@ main:has(select[name="ra-pf"] option:nth-child(6):checked) .ra-t > tbody > tr:no
 main:has(select[name="ra-pf"] option:nth-child(7):checked) .ra-t > tbody > tr:not(.pf-quiet-room) { display: none; }
 main:has(select[name="ra-pf"] option:nth-child(8):checked) .ra-t > tbody > tr:not(.pf-near-lift) { display: none; }
 main:has(select[name="ra-pf"] option:nth-child(9):checked) .ra-t > tbody > tr:not(.pf-adjoining-rooms) { display: none; }
-
-.ra-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 0 12px;
-  padding: 10px 14px;
-  border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--br-500) 9%, var(--surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--br-500) 24%, var(--line));
-  color: var(--ink-2);
-  font-size: 13px;
-}
-.ra-note .icon { flex: none; margin-top: 2px; color: var(--br-600); }
 
 .ra-fo { font-size: 12px; font-weight: 600; }
 .ra-fo--ok { color: var(--st-ready); }
@@ -189,4 +175,148 @@ main:has(.ra-sel:checked) .ra-bar__btns .btn { opacity: 1; pointer-events: auto;
   .ra-bar { gap: 8px; padding: 10px; }
   .ra-bar__btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .ra-bar__btns .btn { flex: none; min-height: 38px; height: auto; padding: 4px; font-size: 11.5px; line-height: 1.15; white-space: normal; }
+}
+
+/* 2026-12-04 (client 276): Check-in per allocated booking, as on Arrivals */
+td[data-label="Allocation"] { white-space: nowrap; }
+.ra-ci { margin-left: 6px; vertical-align: middle; }
+.ra-ci--off { color: var(--ink-3, #6b7280); font-size: 11.5px; }
+
+/* 2026-12-05: summary cards – one deep card for the range, three light ones; each has a figure, a split meter and its key */
+.ra-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ra-stat {
+  --tone: var(--em-600);
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px 14px 11px;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--tone) 11%, transparent), transparent 58%),
+    var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(var(--deep-rgb, 14 26 43) / 0.05), 0 14px 28px -22px rgb(var(--deep-rgb, 14 26 43) / 0.35);
+}
+.ra-stat--done { --tone: var(--st-ready); }
+.ra-stat--wait { --tone: var(--st-tentative, #b7791f); }
+.ra-stat--free { --tone: var(--gold, #c8a96a); }
+.ra-stat__h { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ra-stat__ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent);
+  color: color-mix(in srgb, var(--tone) 82%, var(--ink));
+}
+.ra-stat__l {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ra-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 11%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent);
+  color: color-mix(in srgb, var(--tone) 55%, var(--ink));
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+a.ra-tag--go { text-decoration: none; transition: background-color 0.18s ease-out; }
+a.ra-tag--go:hover { background: color-mix(in srgb, var(--tone) 26%, var(--surface)); }
+a.ra-tag--go:focus-visible { outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+.ra-stat__v { display: flex; align-items: baseline; gap: 8px; margin: 0; min-width: 0; }
+.ra-stat__v b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ra-stat__v span { color: var(--ink-3); font-size: 12px; }
+.ra-meter { display: flex; gap: 3px; height: 6px; }
+.ra-meter i { flex: var(--n) 1 0; border-radius: 999px; background: var(--c); }
+.ra-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.ra-keys li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ra-keys li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.ra-keys li.k-none { color: var(--st-cancelled); font-weight: 600; }
+.ra-keys li.k-none::before { display: none; }
+.ra-keys b { color: var(--ink); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+
+.ra-stats .k-ok { --c: var(--st-ready); }
+.ra-stats .k-dirty { --c: var(--st-dirty); }
+.ra-stats .k-ooo { --c: var(--st-ooo, #718096); }
+.ra-stats .k-rest { --c: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
+.ra-stats .k-t1 { --c: var(--st-tentative, #b7791f); }
+.ra-stats .k-t2 { --c: color-mix(in srgb, var(--st-tentative, #b7791f) 62%, var(--surface)); }
+.ra-stats .k-t3 { --c: color-mix(in srgb, var(--st-tentative, #b7791f) 34%, var(--surface)); }
+.ra-stats .k-need { --c: var(--gold, #c8a96a); }
+.ra-stats .k-spare { --c: color-mix(in srgb, var(--gold, #c8a96a) 30%, var(--surface)); }
+
+/* the first card: deep surface, gold figures */
+.ra-stat--all {
+  --tone: var(--gold, #c8a96a);
+  background:
+    radial-gradient(110% 150% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.3), transparent 55%),
+    linear-gradient(135deg, var(--deep, #0e1a2b), var(--em-800, #1f3d33));
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / 0.28), 0 18px 32px -22px rgb(var(--deep-rgb, 14 26 43) / 0.75);
+}
+.ra-stat--all .ra-stat__ic,
+.ra-stat--all .ra-tag {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / 0.42);
+  color: #f1dfb4;
+}
+.ra-stat--all .ra-stat__l { color: rgb(255 255 255 / 0.86); }
+.ra-stat--all .ra-stat__v b { color: #fff; }
+.ra-stat--all .ra-stat__v span,
+.ra-stat--all .ra-keys { color: rgb(255 255 255 / 0.72); }
+.ra-stat--all .ra-keys b { color: #fff; }
+.ra-stats .ra-stat--all .k-today { --c: var(--gold, #c8a96a); }
+.ra-stats .ra-stat--all .k-next { --c: rgb(255 255 255 / 0.32); }
+
+@media (max-width: 1280px) {
+  .ra-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ra-stats { gap: 8px; margin-bottom: 12px; }
+  .ra-stat { grid-template-rows: auto auto auto 1fr; gap: 7px; padding: 11px; border-radius: 14px; }
+  .ra-stat__h { flex-wrap: wrap; gap: 6px 8px; }
+  .ra-stat__ic { width: 28px; height: 28px; border-radius: 9px; }
+  .ra-stat__l { flex-basis: calc(100% - 36px); font-size: 12px; }
+  .ra-stat__v { flex-wrap: wrap; gap: 0 6px; }
+  .ra-stat__v b { font-size: 26px; }
+  .ra-stat__h .ra-tag { order: 3; }
+  .ra-keys { gap: 2px 9px; font-size: 11px; }
 }

@@ -324,13 +324,13 @@
 
 /* live counters: weight of passed items, applicable weight, failed items */
 .w1:has(.ck__o--pass input:checked) { counter-increment: pw 1 aw 1; }
-.w2:has(.ck__o--pass input:checked) { counter-increment: pw 2 aw 2; }
-.w3:has(.ck__o--pass input:checked) { counter-increment: pw 3 aw 3; }
-.w5:has(.ck__o--pass input:checked) { counter-increment: pw 5 aw 5; }
+.w2:has(.ck__o--pass input:checked) { counter-increment: pw 1 aw 1; }
+.w3:has(.ck__o--pass input:checked) { counter-increment: pw 1 aw 1; }
+.w5:has(.ck__o--pass input:checked) { counter-increment: pw 1 aw 1; }
 .w1:has(.ck__o--fail input:checked) { counter-increment: aw 1 fc 1; }
-.w2:has(.ck__o--fail input:checked) { counter-increment: aw 2 fc 1; }
-.w3:has(.ck__o--fail input:checked) { counter-increment: aw 3 fc 1; }
-.w5:has(.ck__o--fail input:checked) { counter-increment: aw 5 fc 1; }
+.w2:has(.ck__o--fail input:checked) { counter-increment: aw 1 fc 1; }
+.w3:has(.ck__o--fail input:checked) { counter-increment: aw 1 fc 1; }
+.w5:has(.ck__o--fail input:checked) { counter-increment: aw 1 fc 1; }
 
 .ri-res {
   display: grid;

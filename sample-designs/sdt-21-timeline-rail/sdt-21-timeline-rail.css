@@ -1,0 +1,16 @@
+/* SDT-21 Timeline Rail – Side Rails (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-21 .tx__bar { gap: 2px; width: 240px; padding: 4px 0 4px 6px; }
+.sdt-21 .tx__bar::before { content: ""; position: absolute; left: 16px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: linear-gradient(var(--tx-line), #eef0f3); }
+.sdt-21 .tx__tab { align-items: center; min-height: 48px; padding: 6px 10px 6px 34px; border-radius: 12px; white-space: normal; }
+.sdt-21 .tx--n11 .tx__tab { min-height: 40px; }
+.sdt-21 .tx__ic { display: none; }
+.sdt-21 .tx__s { display: block; font-size: 11.5px; font-weight: 500; color: var(--tx-muted); }
+.sdt-21 .tx--n11 .tx__s { display: none; }
+.sdt-21 .tx__t { color: var(--tx-ink-2); }
+.sdt-21 .tx__tab::before { content: ""; position: absolute; left: 5px; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #cfd4da; transform: translateY(-50%); transition: all 200ms ease-out; }
+.sdt-21 .tx__tab .tx__n { margin-left: auto; background: var(--tx-soft); }
+.sdt-21 .tx__tab:hover { background: var(--tx-soft); }
+.sdt-21 .tx__r:checked + .tx__tab { background: linear-gradient(90deg, rgb(var(--tx-gold-rgb) / .14), rgb(var(--tx-gold-rgb) / 0)); }
+.sdt-21 .tx__r:checked + .tx__tab .tx__t { color: var(--tx-ink); }
+.sdt-21 .tx__r:checked + .tx__tab::before { background: var(--tx-gold); box-shadow: 0 0 0 4px rgb(var(--tx-gold-rgb) / .25); }
+.sdt-21 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-deep); color: #fff; }

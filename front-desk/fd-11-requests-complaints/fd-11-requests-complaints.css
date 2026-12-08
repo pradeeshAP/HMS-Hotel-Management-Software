@@ -1,5 +1,105 @@
 /* fd-11-requests-complaints.css – styles of FD-11 Requests & Complaints (laptop rules; phone rules sit in max-width media queries). */
 
+/* View filter chips (Sample Designs → Tabs, SDT-10): soft strip, selected chip ticked and ringed. */
+.rq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f6f7f9;
+}
+
+.rq-chips::before {
+  content: "Show";
+  margin: 0 4px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.rq-chips > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #dfe2e7;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+
+.rq-chips > a:hover {
+  border-color: var(--em-600);
+  color: var(--ink);
+}
+
+.rq-chips__n {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-chips__n::before {
+  content: "· ";
+}
+
+.rq:not(:has(.va:target)) .rq-chips > a:first-child,
+.rq:has(#f-all:target) .rq-chips > a[href="#f-all"],
+.rq:has(#f-req:target) .rq-chips > a[href="#f-req"],
+.rq:has(#f-cmp:target) .rq-chips > a[href="#f-cmp"],
+.rq:has(#f-open:target) .rq-chips > a[href="#f-open"],
+.rq:has(#f-over:target) .rq-chips > a[href="#f-over"] {
+  border-color: var(--em-800);
+  background: color-mix(in srgb, var(--em-600) 8%, #fff);
+  box-shadow: inset 0 0 0 1px var(--em-800);
+  color: var(--em-800);
+}
+
+.rq:not(:has(.va:target)) .rq-chips > a:first-child::before,
+.rq:has(#f-all:target) .rq-chips > a[href="#f-all"]::before,
+.rq:has(#f-req:target) .rq-chips > a[href="#f-req"]::before,
+.rq:has(#f-cmp:target) .rq-chips > a[href="#f-cmp"]::before,
+.rq:has(#f-open:target) .rq-chips > a[href="#f-open"]::before,
+.rq:has(#f-over:target) .rq-chips > a[href="#f-over"]::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  margin: -3px 2px 0 0;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.rq:not(:has(.va:target)) .rq-chips > a:first-child .rq-chips__n,
+.rq:has(#f-all:target) .rq-chips > a[href="#f-all"] .rq-chips__n,
+.rq:has(#f-req:target) .rq-chips > a[href="#f-req"] .rq-chips__n,
+.rq:has(#f-cmp:target) .rq-chips > a[href="#f-cmp"] .rq-chips__n,
+.rq:has(#f-open:target) .rq-chips > a[href="#f-open"] .rq-chips__n,
+.rq:has(#f-over:target) .rq-chips > a[href="#f-over"] .rq-chips__n {
+  color: var(--em-800);
+}
+
+@media (max-width: 760px) {
+  .rq-chips::before {
+    display: none;
+  }
+
+  .rq-chips > a {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 44px;
+    padding: 0 12px;
+  }
+}
+
 .rq:has(#f-req:target) .rq-r:not(.k-req) {
   display: none;
 }
@@ -15,3 +115,7 @@
 .rq:has(#f-over:target) .rq-r:not(.is-over) {
   display: none;
 }
+
+/* Change round 2026-11-14 B – "Other" request type with its own field */
+.rq-oth { display: none; }
+:is(form, .s-grid2, .s-grid3):has(select[name="type"] option[value^="Other"]:checked) .rq-oth { display: flex; }

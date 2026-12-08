@@ -8,7 +8,7 @@ import { emit } from "../../core/events.js";
 import { ServiceError, respond } from "./util.js";
 import { recordAudit } from "./write.js";
 
-const KEY = "zenopms.backup";
+const KEY = "avivpms.backup";
 
 /** @returns {{ at: string, businessDate: string, bytes: number, records: number } | null} */
 function info() {

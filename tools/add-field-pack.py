@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/add-field-pack.py - marks every form field with the room it needs on a phone.
 
-On a phone (<= 760 px) css/zeno/responsive.css lays the fields of a form out as a wrapping row:
+On a phone (<= 760 px) css/aviv/responsive.css lays the fields of a form out as a wrapping row:
   data-fw="x"  very short content (a number, a code, a short choice)  -> three per row
   data-fw="s"  short content (a date, a time, a choice, a phone no.)  -> two per row
   (no mark)    long content (names, notes, long choices, toggles)    -> the whole width

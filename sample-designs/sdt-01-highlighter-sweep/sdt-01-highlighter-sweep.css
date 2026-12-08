@@ -1,0 +1,14 @@
+/* SDT-01 Highlighter Sweep – Line & Ink (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-01 .tx__bar { flex-wrap: wrap; gap: 4px 34px; padding: 4px 4px 12px; border-bottom: 1px solid var(--tx-line); }
+.sdt-01 .tx__ic { display: none; }
+.sdt-01 .tx__tab { gap: 7px; height: 42px; font-family: var(--font-display); font-size: 19px; font-weight: 500; color: #8a9099; }
+.sdt-01 .tx__t { padding: 0 5px; margin: 0 -5px; border-radius: 4px 10px 5px 12px;
+  background: linear-gradient(98deg, rgb(var(--tx-gold-rgb) / .15), rgb(var(--tx-gold-rgb) / .6) 8%, rgb(var(--tx-gold-rgb) / .46) 90%, rgb(var(--tx-gold-rgb) / .1)) no-repeat 0 82% / 0% 48%;
+  transition: background-size 460ms cubic-bezier(.2, .8, .2, 1); }
+.sdt-01 .tx__tab .tx__n { align-self: flex-start; min-width: 0; height: auto; margin-top: 6px; padding: 0; background: none; font-family: var(--font-ui); font-size: 11.5px; color: var(--tx-muted); }
+.sdt-01 .tx__tab:hover .tx__t { background-size: 16% 48%; }
+.sdt-01 .tx__r:checked + .tx__tab { color: var(--tx-ink); }
+.sdt-01 .tx__r:checked + .tx__tab .tx__t { background-size: 100% 48%; }
+.sdt-01 .tx__r:checked + .tx__tab .tx__n { color: var(--tx-acc); }
+.sdt-01 .tx--n11 .tx__bar { gap: 2px 26px; }
+.sdt-01 .tx--n11 .tx__tab { font-size: 17px; }

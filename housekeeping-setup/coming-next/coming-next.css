@@ -1,5 +1,5 @@
 /* coming-next: static placeholder for screens of other modules that Housekeeping Setup links to;
-   the #CODE fragment picks the panel (design: .hk-next in css/zeno/housekeeping.css). */
+   the #CODE fragment picks the panel (design: .hk-next in css/aviv/housekeeping.css). */
 .hks-next > .hk-next {
   display: none;
 }

@@ -37,7 +37,7 @@ All 54 rows (2 – 55) are fixed on phones (≤ 760 px); the laptop view is unch
 | 25 | Back key font | "← Back" is a 14 px touch button | Completed |
 | 26 | FDS-X08 warnings table | cards | Completed |
 | 27 | Settings audit report button | document bar buttons full width | Completed |
-| 28 | Zeno Kochi title card | hotel block and title stacked, left-aligned | Completed |
+| 28 | Aviv Kochi title card | hotel block and title stacked, left-aligned | Completed |
 | 29 | FDS-02 top buttons / search | header grid | Completed |
 | 30 | FD-01 room status card | donut on top, statuses full width | Completed |
 | 31 | Form C / Form III top bar | header grid | Completed |

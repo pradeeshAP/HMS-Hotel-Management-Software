@@ -1,7 +1,7 @@
 /* Home Launcher choice (CM-07 Home Launcher Setup, user 2026-11-04).
    The choice is saved on this device until the backend is connected:
-     localStorage "zenopms.home"            { mode: "default" | "custom", kind: "design" | "wallpaper", design, fit, pos, dim }
-     localStorage "zenopms.home.wallpaper"  the uploaded picture, already reduced to a JPEG data URL
+     localStorage "avivpms.home"            { mode: "default" | "custom", kind: "design" | "wallpaper", design, fit, pos, dim }
+     localStorage "avivpms.home.wallpaper"  the uploaded picture, already reduced to a JPEG data URL
    With nothing saved, or anything invalid, the page keeps the default scene already in its HTML.
    Loaded by CM-06 (with data-apply, which shows the choice) and CM-07 (for the live preview). */
 (function () {
@@ -13,7 +13,7 @@
 
   function load() {
     var saved = null;
-    try { saved = JSON.parse(localStorage.getItem("zenopms.home") || "null"); } catch (e) { /* blocked or broken: default */ }
+    try { saved = JSON.parse(localStorage.getItem("avivpms.home") || "null"); } catch (e) { /* blocked or broken: default */ }
     saved = saved && typeof saved === "object" ? saved : {};
     return {
       mode: one(saved.mode, ["default", "custom"]),
@@ -27,7 +27,7 @@
 
   function loadWallpaper() {
     var data = null;
-    try { data = localStorage.getItem("zenopms.home.wallpaper"); } catch (e) { /* blocked: no wallpaper */ }
+    try { data = localStorage.getItem("avivpms.home.wallpaper"); } catch (e) { /* blocked: no wallpaper */ }
     return data && JPEG.test(data) ? data : null;
   }
 
@@ -65,7 +65,7 @@
     }
   }
 
-  window.zenoHome = { designs: DESIGNS, load: load, loadWallpaper: loadWallpaper, render: render, jpeg: JPEG };
+  window.avivHome = { designs: DESIGNS, load: load, loadWallpaper: loadWallpaper, render: render, jpeg: JPEG };
 
   if (!script || !script.hasAttribute("data-apply")) return;
   var choice = load();

@@ -6,3 +6,13 @@ body:has(#quotes-saved:target) #t-quotes {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+.pq5-up { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.pq5-files { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; }
+.pq5-files li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 13px; padding: 6px 10px; border: 1px solid var(--line, #e7e3da); border-radius: 10px; }
+.pq5-files li .icon { color: var(--em-600, #1f3d33); }
+.pq5-files li span { color: var(--muted, #6b7280); }
+.pq5-iw { margin: 12px 0; }
+.pq5-edit { margin-top: 8px; border: 1px solid var(--line, #e7e3da); border-radius: 12px; padding: 8px 12px; }
+.pq5-edit summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+@media (max-width: 760px) { .pq5-up { grid-template-columns: 1fr; } }

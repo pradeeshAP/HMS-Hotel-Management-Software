@@ -28,3 +28,9 @@
 #GRP-0003:target ~ .v-GRP-0003 {
   display: block;
 }
+
+/* 2026-11-24 rooming list upload (client notes 77-81) */
+.rl-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1024px) { .rl-grid { grid-template-columns: 1fr; } }
+.rl-cols { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.rl-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }

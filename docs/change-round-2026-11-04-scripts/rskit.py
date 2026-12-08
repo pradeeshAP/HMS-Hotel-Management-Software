@@ -145,7 +145,7 @@ def make_page(code, title, slug, folder, nav_code, main_inner, css_text):
     """Write reservation/<folder>/index.html + <folder>.css from the RS-24 shell."""
     src = TEMPLATE.read_text(encoding="utf-8")
     css_name = f"{folder}.css"
-    src = src.replace("<title>Service View · Zeno PMS</title>", f"<title>{title} · Zeno PMS</title>")
+    src = src.replace("<title>Service View · Aviv PMS</title>", f"<title>{title} · Aviv PMS</title>")
     src = src.replace('href="rs-24-service-view.css"', f'href="{css_name}"')
     src = src.replace('data-screen="RS-24" data-code="RS-24"', f'data-screen="{code}" data-code="{code}"')
     # move the active marker in the sidebar

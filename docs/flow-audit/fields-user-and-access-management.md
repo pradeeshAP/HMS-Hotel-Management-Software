@@ -10,7 +10,7 @@ Table columns: User User; Type Type; Roles Roles; Properties Properties; Last lo
 
 - **Status Active All statuses Locked Inactive Pending activation** [select] {Active / All statuses / Locked / Inactive / Pending activation} → NOWHERE
 - **Role All roles Reservation Agent Front Desk Agent Cashier Night Audito** [select] {All roles / Reservation Agent / Front Desk Agent / Cashier / Night Auditor / FO Manager / Room Attendant / Floor Supervisor / Executive Housekeeper / } → NOWHERE
-- **Property All properties The Zeno Kochi The Zeno Munnar The Zeno Allepp** [select] {All properties / The Zeno Kochi / The Zeno Munnar / The Zeno Alleppey Backwaters / The Zeno Coimbatore / The Zeno Thiruvananthapuram} → NOWHERE
+- **Property All properties The Aviv Kochi The Aviv Munnar The Aviv Allepp** [select] {All properties / The Aviv Kochi / The Aviv Munnar / The Aviv Alleppey Backwaters / The Aviv Coimbatore / The Aviv Thiruvananthapuram} → NOWHERE
 - **Department All departments Accounts Engineering External F&B service F** [select] {All departments / Accounts / Engineering / External / F&B service / Front office / HR / Housekeeping / IT / Interface} → NOWHERE
 - **Sort by User, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
 - **Sort by User, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
@@ -43,19 +43,19 @@ Table columns: Code; Module; Screens; Actions; Scope; Field masks; From role; Li
 - **User ID *** [text] = EMP-3014 → user-and-access-management:4, front-desk-setup:1
 - **Display name *** [text] = Arun George → NOWHERE
 - **Employee *** [text] = EMP-3014 – Arun George → hr-and-payroll:218, mis-and-budgeting:11, user-and-access-management:8, hr-and-payroll-setup:6, property-administration:6, general-ledger-setup:3
-- **Email *** [email] = arun.george@zenokochi.example → hr-and-payroll:187, purchase:39, integrations:29, lost-and-found:29, front-desk:24, reservation:16
+- **Email *** [email] = arun.george@avivkochi.example → hr-and-payroll:187, purchase:39, integrations:29, lost-and-found:29, front-desk:24, reservation:16
 - **Mobile** [tel] = +91 9023867866 → hr-and-payroll:190, front-desk:19, reservation:17, user-and-access-management:9, lost-and-found:6, setup:6
 - **Staff** [radio] = Staff → hr-and-payroll:193, general-ledger:19, housekeeping-setup:15, user-and-access-management:15, front-desk:14, housekeeping:13
 - **Owner** [radio] = Owner → user-and-access-management:46, banquets-and-events:28, integrations:21, lost-and-found:21, owner-app-and-multi-property:15, property-administration:7
 - **Auditor** [radio] = Auditor → user-and-access-management:42, front-desk:12, front-desk-setup:4, analytics-and-reports-setup:2, hr-and-payroll:2, system-and-audit:2
 - **Vendor support** [radio] = Vendor support → user-and-access-management:43
 - **Service (API)** [radio] = Service (API) → hr-and-payroll:211, engineering-and-maintenance:62, purchase:53, user-and-access-management:41, housekeeping:28, front-desk:26
-- **The Zeno Kochi** [checkbox] = The Zeno Kochi → stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27, general-ledger:24
-- **The Zeno Munnar** [checkbox] = The Zeno Munnar → owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
-- **The Zeno Alleppey Backwaters** [checkbox] = The Zeno Alleppey Backwaters → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
-- **The Zeno Coimbatore** [checkbox] = The Zeno Coimbatore → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
-- **The Zeno Thiruvananthapuram** [checkbox] = The Zeno Thiruvananthapuram → property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:3, user-and-access-management:1
-- **Default property *** [select] {The Zeno Kochi / The Zeno Munnar / The Zeno Alleppey Backwaters / The Zeno Coimbatore / The Zeno Thiruvananthapuram} → integrations:20, analytics-and-reports-setup:1
+- **The Aviv Kochi** [checkbox] = The Aviv Kochi → stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27, general-ledger:24
+- **The Aviv Munnar** [checkbox] = The Aviv Munnar → owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Aviv Alleppey Backwaters** [checkbox] = The Aviv Alleppey Backwaters → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Aviv Coimbatore** [checkbox] = The Aviv Coimbatore → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Aviv Thiruvananthapuram** [checkbox] = The Aviv Thiruvananthapuram → property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **Default property *** [select] {The Aviv Kochi / The Aviv Munnar / The Aviv Alleppey Backwaters / The Aviv Coimbatore / The Aviv Thiruvananthapuram} → integrations:20, analytics-and-reports-setup:1
 - **Department *** [select] {Accounts / Engineering / External / F&B service / Front office / HR / Housekeeping / IT / Interface / Kitchen} → hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, user-and-access-management:34, mis-and-budgeting:29, purchase:26
 - **Reservation Agent** [checkbox] = Reservation Agent → user-and-access-management:37, setup:3, common:1, reservation:1
 - **Front Desk Agent** [checkbox] = Front Desk Agent → user-and-access-management:37, front-desk:2, front-desk-setup:2, minibar:1
@@ -4780,7 +4780,7 @@ Table columns: When When; User User; Device · IP Device · IP; Result Result; B
 
 - **User All users Abdul Jacob Abdul Thomas Ajay George Ajay Mohan Akhil A** [select] {All users / Abdul Jacob / Abdul Thomas / Ajay George / Ajay Mohan / Akhil Antony / Akhil Thomas / Anand George / Anand Kumar / Ancy Joseph} → NOWHERE
 - **Period Last 7 days Today This month Last quarter** [select] {Last 7 days / Today / This month / Last quarter} → NOWHERE
-- **Property The Zeno Kochi All properties** [select] {The Zeno Kochi / All properties} → user-and-access-management:5
+- **Property The Aviv Kochi All properties** [select] {The Aviv Kochi / All properties} → user-and-access-management:5
 - **Module All modules Reservation Setup Reservations Front Desk Setup Fro** [select] {All modules / Reservation Setup / Reservations / Front Desk Setup / Front Desk / Housekeeping Setup / Housekeeping / Laundry Setup / Laundry / Minibar} → NOWHERE
 - **Login history 10** [radio] → NOWHERE
 - **Failed logins 4** [radio] → NOWHERE
@@ -4828,32 +4828,32 @@ Table columns: User; Finding; Decision; Action; Rule; Conflict; Screens
 Table columns: Role; Template; Users; High-risk
 
 - **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
-- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
 
 ## lg-r02-login-history-and-failures
 
 Table columns: When; User; Device · IP; Result
 
 - **Period** [select] {Last 7 days / This month / Last quarter} → general-ledger:17, mis-and-budgeting:12, engineering-and-maintenance:10, revenue-management:9, analytics-and-reports:8, dashboards-and-approvals:8
-- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
 
 ## lg-r03-permission-change-history
 
 Table columns: When; By; User / role; Change; Old → new; Approved by
 
 - **Period** [select] {Last 7 days / This month / Last quarter} → general-ledger:17, mis-and-budgeting:12, engineering-and-maintenance:10, revenue-management:9, analytics-and-reports:8, dashboards-and-approvals:8
-- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
 
 ## lg-r04-dormant-and-temporary-accounts
 
 Table columns: User; User ID; Type; Status; Last login; Valid; Note
 
 - **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
-- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
 
 ## lg-r05-segregation-of-duties-conflicts
 
 Table columns: Rule; User; Roles / permission; Action; Status; Conflict; Screens
 
 - **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
-- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12

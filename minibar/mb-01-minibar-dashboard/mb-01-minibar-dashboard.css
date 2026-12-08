@@ -1,5 +1,5 @@
 /* mb-01-minibar-dashboard.css: navy hero with the actions, 8 position tiles (each opens its list), departure checks,
-   grace-period list and two figure cards. Shared: css/zeno/minibar.css, laundry.css (cards, room badge), housekeeping.css (hero). */
+   grace-period list and two figure cards. Shared: css/aviv/minibar.css, laundry.css (cards, room badge), housekeeping.css (hero). */
 .mbd-hello {
   margin: 4px 0 0;
   color: #fff;

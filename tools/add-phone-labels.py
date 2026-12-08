@@ -3,7 +3,7 @@
 
 A pop-up footer with four buttons ("Guest profile | Modify | Open booking | Close") does not fit one
 line of a phone. This script wraps the words that can go in <span class="ph-x"> (hidden on phones only,
-see css/zeno/responsive.css "Phone round 3") and gives the button an aria-label with the full text:
+see css/aviv/responsive.css "Phone round 3") and gives the button an aria-label with the full text:
     Guest profile  ->  Profile        Open booking  ->  Booking        Deactivate now  ->  Deactivate
 The laptop and tablet views show every word as before.
 

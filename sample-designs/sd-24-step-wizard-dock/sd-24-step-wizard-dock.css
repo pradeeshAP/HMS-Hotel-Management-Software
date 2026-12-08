@@ -1,0 +1,44 @@
+/* SD-24 Dock – Step wizard layout (Sample Designs). Project fonts only. */
+.sd-24 { --sd-fh: 30px; --sd-fr: 0; --sd-line: transparent; --sd-field: transparent; --sd-gap: 10px; }
+.sd-24 .dk { padding: 14px; border-radius: 30px; background: linear-gradient(180deg, #eef2f0, #f7f8f7); border: 1px solid #e3e8e5; }
+.sd-24 .dk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sd-24 .dk-chip { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; color: var(--sd-muted); cursor: pointer; box-shadow: 0 0 0 1px #e3e8e5 inset; transition: all 180ms ease-out; }
+.sd-24 .dk-chip:hover { color: var(--sd-ink); }
+.sd-24 .dk-p { display: none; animation: sd24 280ms ease-out; }
+@keyframes sd24 { from { opacity: 0; transform: translateY(8px); } }
+.sd-24 .dk-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 0 4px; }
+.sd-24 .dk-ring { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: conic-gradient(var(--sd-accent) calc(var(--pct) * 1%), #dde3e0 0); }
+.sd-24 .dk-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #f3f5f4; }
+.sd-24 .dk-ring b { position: relative; font-family: var(--font-display); font-size: 18px; }
+.sd-24 .dk-hd h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.sd-24 .dk-hd p { font-size: 12.5px; color: var(--sd-muted); }
+.sd-24 .dk-body { padding: 14px; border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-24 .sd-grid { gap: 10px; }
+.sd-24 .sd-f:not(.sd-seg) { gap: 0; padding: 8px 14px 6px; border-radius: 16px; background: #f4f6f5; box-shadow: 0 0 0 1px #e9edeb inset; transition: all 160ms ease-out; }
+.sd-24 .sd-f:not(.sd-seg):hover { background: #eef2f0; }
+.sd-24 .sd-f:not(.sd-seg):focus-within { background: #fff; box-shadow: 0 0 0 2px var(--sd-accent); }
+.sd-24 .sd-l { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-24 :is(input:not(.sd-r), select, textarea) { padding: 0; font-size: 14.5px; font-weight: 600; }
+.sd-24 :is(input, select, textarea):focus { box-shadow: none; }
+.sd-24 select { padding-right: 22px; background-position: right 0 center; }
+.sd-24 textarea { min-height: 64px; padding: 4px 0; font-weight: 500; }
+.sd-24 .sd-rooms--tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sd-24 .sd-rooms--tiles .sd-room { grid-template-columns: auto 1fr; gap: 4px 10px; padding: 14px; border-radius: 18px; background: #f4f6f5; border-color: transparent; }
+.sd-24 .sd-room__left, .sd-24 .sd-room__price { grid-column: 1 / -1; } .sd-24 .sd-room__price { font-family: var(--font-display); font-size: 21px; color: var(--sd-accent-dk); }
+.sd-24 .sd-room:has(input:checked) { background: #fff; box-shadow: 0 0 0 2px var(--sd-accent); }
+.sd-24 .dk-dock { display: flex; align-items: center; gap: 22px; margin-top: 12px; padding: 10px 10px 10px 22px; border-radius: 999px; color: #fff; background: linear-gradient(120deg, var(--deep, var(--deep)), var(--em-800)); box-shadow: none; }
+.sd-24 .dk-s small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.sd-24 .dk-s b { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sd-24 .dk-s--q b { font-family: var(--font-display); font-size: 20px; color: var(--sd-gold); }
+.sd-24 .dk-sp { flex: 1; }
+.sd-24 .dk-dock .sd-ready { background: rgb(255 255 255 / .12); color: #fff; }
+.sd-24 .dk-dock .sd-btn { height: 42px; border-radius: 999px; padding: 0 20px; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); color: #fff; }
+.sd-24 .dk-dock .sd-btn--primary { background: var(--sd-gold); border-color: var(--sd-gold); color: var(--deep, var(--deep)); }
+.sd-24:has(#d24-tab1:checked) .dk-p1 { display: block; }
+.sd-24:has(#d24-tab1:checked) .dk-chip1 { background: var(--sd-ink); color: #fff; box-shadow: none; }
+.sd-24:has(#d24-tab2:checked) .dk-p2 { display: block; }
+.sd-24:has(#d24-tab2:checked) .dk-chip2 { background: var(--sd-ink); color: #fff; box-shadow: none; }
+.sd-24:has(#d24-tab3:checked) .dk-p3 { display: block; }
+.sd-24:has(#d24-tab3:checked) .dk-chip3 { background: var(--sd-ink); color: #fff; box-shadow: none; }
+.sd-24:has(#d24-tab4:checked) .dk-p4 { display: block; }
+.sd-24:has(#d24-tab4:checked) .dk-chip4 { background: var(--sd-ink); color: #fff; box-shadow: none; }

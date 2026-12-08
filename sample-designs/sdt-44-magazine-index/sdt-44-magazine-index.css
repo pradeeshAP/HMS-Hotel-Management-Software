@@ -1,0 +1,8 @@
+/* SDT-44 Magazine Index – Creative Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-44 .tx__bar { flex-wrap: wrap; gap: 8px 0; padding: 4px 0 14px; border-bottom: 1px solid var(--tx-ink); }
+.sdt-44 .tx__ic { display: none; }
+.sdt-44 .tx__tab { gap: 3px; font-family: var(--font-display); font-size: 19px; font-weight: 400; color: #9aa0a9; }
+.sdt-44 .tx--n11 .tx__tab { font-size: 17px; }
+.sdt-44 .tx__tab:not(:last-of-type)::after { content: "/"; margin: 0 16px; color: #d3d7dd; font-weight: 300; }
+.sdt-44 .tx__tab .tx__n { align-self: flex-start; min-width: 0; height: auto; padding: 0; background: none; font-family: var(--font-ui); font-size: 10.5px; color: var(--tx-gold); }
+.sdt-44 .tx__r:checked + .tx__tab .tx__t { color: var(--tx-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--tx-gold); text-decoration-thickness: 2px; text-underline-offset: 7px; }

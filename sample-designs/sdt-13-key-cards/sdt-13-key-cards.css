@@ -1,0 +1,23 @@
+/* SDT-13 Key Cards – Cards & Tiles (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-13 .tx__bar { align-items: flex-end; gap: 12px; width: fit-content; max-width: 100%; padding: 16px 14px 0; overflow: hidden; border-bottom: 12px solid var(--tx-deep); border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(180deg, #fff, var(--tx-soft)); }
+.sdt-13 .tx__tab { flex: 0 0 200px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2px; height: 108px; padding: 0 14px 22px;
+  border: 1px solid #e2ddd1; border-bottom: 0; border-radius: 12px 12px 0 0; background: linear-gradient(135deg, #fdfcf9, #efebe2); color: var(--tx-ink-2);
+  transform: translateY(16px); transition: transform 380ms cubic-bezier(.2, .9, .3, 1.2), background 240ms ease-out, color 200ms ease-out; }
+.sdt-13 .tx__tab::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 13px; background: rgb(14 18 24 / .82); }
+.sdt-13 .tx__tab::after { content: ""; position: absolute; left: 14px; top: 36px; width: 24px; height: 17px; border-radius: 4px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tx-gold) 60%, #fff), var(--tx-gold) 50%, color-mix(in srgb, var(--tx-gold) 70%, #5a3d00));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.sdt-13 .tx__ic { display: none; }
+.sdt-13 .tx__t { font-size: 13.5px; }
+.sdt-13 .tx__s { display: block; font-size: 11px; font-weight: 500; color: var(--tx-muted); overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.sdt-13 .tx__tab .tx__n { position: absolute; right: 12px; top: 35px; background: #fff; box-shadow: inset 0 0 0 1px #e2ddd1; }
+.sdt-13 .tx__tab:hover { transform: translateY(9px); }
+.sdt-13 .tx__r:checked + .tx__tab { transform: none; border-color: transparent; color: #fff; background: linear-gradient(135deg, var(--tx-acc), var(--tx-acc-dk) 60%, var(--tx-deep)); }
+.sdt-13 .tx__r:checked + .tx__tab .tx__s { color: rgb(255 255 255 / .7); }
+.sdt-13 .tx__r:checked + .tx__tab::before { background: rgb(0 0 0 / .55); }
+.sdt-13 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); box-shadow: none; color: var(--tx-deep); }
+.sdt-13 .tx--n11 .tx__bar { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.sdt-13 .tx--n11 .tx__bar::-webkit-scrollbar { display: none; }
+.sdt-13 .tx--n6 .tx__tab { flex-basis: 172px; }
+.sdt-13 .tx--n11 .tx__tab { flex: 0 0 170px; }

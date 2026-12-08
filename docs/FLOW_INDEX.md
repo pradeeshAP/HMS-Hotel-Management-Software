@@ -4,25 +4,25 @@
 > Without JavaScript a form submit goes to the *after* state of the destination page (toast `#done`, `#co-<res>`, `#ci-<res>` …); the record is chosen by the URL fragment `#<reservation no.>`.
 
 ## 1. Booked guest – reservation to check-out
-1. **RS-01** Reservation Dashboard › tile *Arrivals today* (18) → **FD-02** Arrivals (expected tab, 16 rows). Or **RS-07** Reservation Details of `FK-10216` › *Check in (Front Desk)* → **FD-03#FK-10216**.
-2. **FD-03** steps 1 → 2 → (3 only for foreign / OCI) → 4 → 5 → 6 → 7; step 4 shows the room, step 5 the deposit rule, step 6 the registration card (FD-O01), step 7 the key card (FD-P04). *Finish* → **FD-07#ci-FK-10216** (row highlighted, toast “checked in”, reservation Checked-in).
-3. **FD-07** › guest › *Folio* → **FD-08#FK-10216** › *Post charge* (FD-P09), *Payment* (FD-P14) → toast and new line.
-4. **FD-14** Departures (8 due out) › *Check-out* on `FK-10187` → **FD-15#FK-10187** steps 1 (bill review, pending minibar posting must be confirmed) → 2 (settle per window) → 3 (invoice `INV/26-27/003804`, keys, locker, luggage, open requests) → 4 (feedback) → *Complete check-out* → **FD-14-2#co-FK-10187** (toast, invoice number, Reinstate). ▶ clicked (validation at every step, console clean)
-5. **FD-16** Invoices › *Issued today* example (`#i-FK-10142-g`) › *View* → **FD-O03**. **RS-07** of an in-house guest offers *Folio / Check out (Front Desk)*.
+1. **RS-01** Reservation Dashboard › tile *Arrivals today* (18) → **FD-02** Arrivals (expected tab, 16 rows). Or **RS-07** Reservation Details of `FK10216` › *Check in (Front Desk)* → **FD-03#FK10216**.
+2. **FD-03** steps 1 → 2 → (3 only for foreign / OCI) → 4 → 5 → 6 → 7; step 4 shows the room, step 5 the deposit rule, step 6 the registration card (FD-O01), step 7 the key card (FD-P04). *Finish* → **FD-07#ci-FK10216** (row highlighted, toast “checked in”, reservation Checked-in).
+3. **FD-07** › guest › *Folio* → **FD-08#FK10216** › *Post charge* (FD-P09), *Payment* (FD-P14) → toast and new line.
+4. **FD-14** Departures (8 due out) › *Check-out* on `FK10187` → **FD-15#FK10187** steps 1 (bill review, pending minibar posting must be confirmed) → 2 (settle per window) → 3 (invoice `INV/26-27/003804`, keys, locker, luggage, open requests) → 4 (feedback) → *Complete check-out* → **FD-14-2#co-FK10187** (toast, invoice number, Reinstate). ▶ clicked (validation at every step, console clean)
+5. **FD-16** Invoices › *Issued today* example (`#i-FK10142-g`) › *View* → **FD-O03**. **RS-07** of an in-house guest offers *Folio / Check out (Front Desk)*.
 
 ## 2. Foreign / OCI guest
-1. **FD-03#FK-10067** (Mr Lukas Keller, CH) step 2 → **step 3 Form III** (passport, visa) → … → Finish.
-2. **FD-20** Form C / Form III Register: arrival report due 24 h after check-in (FK-10200 overdue shown red) › *Mark arrival submitted* (FD-P32) → **FD-20-3#arr-FK-10200** (reference saved, toast).
-3. **FD-15#FK-10108** (Ms Anna Schneider) → summary notes “Form III departure report due” → *Complete* → **FD-20-2** lists the departure report with its countdown › *Mark departure submitted* (FD-P48) → **FD-20-3#dep-FK-10108**. **FD-O08** data sheet for the portal.
+1. **FD-03#FK10067** (Mr Lukas Keller, CH) step 2 → **step 3 Form III** (passport, visa) → … → Finish.
+2. **FD-20** Form C / Form III Register: arrival report due 24 h after check-in (FK10200 overdue shown red) › *Mark arrival submitted* (FD-P32) → **FD-20-3#arr-FK10200** (reference saved, toast).
+3. **FD-15#FK10108** (Ms Anna Schneider) → summary notes “Form III departure report due” → *Complete* → **FD-20-2** lists the departure report with its countdown › *Mark departure submitted* (FD-P48) → **FD-20-3#dep-FK10108**. **FD-O08** data sheet for the portal.
 
 ## 3. Walk-in
-**FD-01** › *Walk-in* → **FD-04** (20 room variants `#r-<room>`) → **FD-04-2** guest details → **FD-03** steps 2–7 `#FK-10250` → **FD-07#ci-FK-10250** (Ms Anjali Menon, room 204). The walk-in has a folio (FD-08#FK-10250), an invoice (FD-O03#i-FK-10250-g) and can be checked out (FD-15#FK-10250).
+**FD-01** › *Walk-in* → **FD-04** (20 room variants `#r-<room>`) → **FD-04-2** guest details → **FD-03** steps 2–7 `#FK10250` → **FD-07#ci-FK10250** (Ms Anjali Menon, room 204). The walk-in has a folio (FD-08#FK10250), an invoice (FD-O03#i-FK10250-g) and can be checked out (FD-15#FK10250).
 
 ## 4. Group
 **RS-14** group list › **FD-02** group row (GRP-0003, 4 rooms) › *Group check-in* → **FD-05** (member list FD-05-1, room allocation review FD-05-2) → **FD-03#<member>** per member → group master folio **FD-08#grp-GRP-0003**.
 
 ## 5. Online check-in
-**FD-01** tile *Online check-ins* → **FD-29** (1 waiting, 1 verified) › *Verify* (FD-P50) → **FD-03#FK-10089** (room, keys) → **FD-07#ci-FK-10089**.
+**FD-01** tile *Online check-ins* → **FD-29** (1 waiting, 1 verified) › *Verify* (FD-P50) → **FD-03#FK10089** (room, keys) → **FD-07#ci-FK10089**.
 
 ## 6. Queue
 **FD-02** › *Queue* on a guest (FD-P39) → **FD-02-2#q-<res>** (waiting time) › Housekeeping → room ready (FD-X18 note) → **FD-03**. The queued guests' bags are in **FD-24** (LG-0008…0010).
@@ -31,7 +31,7 @@
 **FD-07** guest panel: move room → **FD-09** → FD-P17 → **FD-07#moved-<res>**; extend / shorten → **FD-10** (+ FD-P19 early departure) → **FD-07#ext-<res>**; rate change FD-P36 (approval CM-P04 → RS-20); request FD-P20 → **FD-11**; wake-up FD-P22 / message FD-P21 → **FD-12**; trace FD-P47 → **FD-28**; paid-out → **FD-13** (FD-P23 → voucher FD-O06); foreign exchange → **FD-19** (FD-P26 → certificate FD-O07 `#new-<res>`); transport / tour → **FD-30** (FD-P51 → slip FD-O15); loyalty → **FD-31**; visitor → **FD-26**; locker → **FD-25**; luggage → **FD-24**.
 
 ## 8. Company billing
-**FD-15#FK-10104** step 2 › *Company transfer* (FD-P28: account, credit limit / used / available, approval note) → step 3 company invoice (B2B, IRN) → **FD-14-2** → **FD-17** Company Billing (Pending: FK-10069, FK-10056 wait for approval → **RS-20**; Transferred tab) › *Open invoice* → **FD-O03**; account → **RS-19**.
+**FD-15#FK10104** step 2 › *Company transfer* (FD-P28: account, credit limit / used / available, approval note) → step 3 company invoice (B2B, IRN) → **FD-14-2** → **FD-17** Company Billing (Pending: FK10069, FK10056 wait for approval → **RS-20**; Transferred tab) › *Open invoice* → **FD-O03**; account → **RS-19**.
 
 ## 9. Bill correction
 **FD-16** › invoice row › *Credit note* (FD-P27, GST reversal, approval) → **FD-O04#new-<res>** and **FD-16-2** after row; *Re-open (same day)* (FD-P16) on an invoice issued today → **FD-07#reopened-<res>** → FD-08 → new invoice number. **FD-34** closed folios › read-only folio sheet › reprint.

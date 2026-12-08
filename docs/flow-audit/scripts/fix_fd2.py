@@ -6,11 +6,11 @@ F=FD+"fd-08-guest-folio/index.html"; s=rd(F)
 if not has(s,'fd08-meal'):
     s7=rd('reservation/rs-07-reservation-details/index.html')
     pl={}
-    for m in re.finditer(r'class="variant v-(FK-\d{5})[^"]*".*?<dt>Rate plan</dt>\s*<dd>([A-Z0-9-]+)[^<]*</dd>\s*<dt>Meal plan</dt>\s*<dd>(\w+)</dd>',s7,re.S): pl[m.group(1)]=(m.group(2),m.group(3))
+    for m in re.finditer(r'class="variant v-(FK\d{5})[^"]*".*?<dt>Rate plan</dt>\s*<dd>([A-Z0-9-]+)[^<]*</dd>\s*<dt>Meal plan</dt>\s*<dd>(\w+)</dd>',s7,re.S): pl[m.group(1)]=(m.group(2),m.group(3))
     out,pos,n=[],0,0
     for m in re.finditer(r'<div>\s*<dt>Room</dt>',s):
         head=s[m.start():m.start()+1500]
-        b=re.search(r'FK-\d{5}',s[max(0,m.start()-1500):m.start()+1500])
+        b=re.search(r'FK\d{5}',s[max(0,m.start()-1500):m.start()+1500])
         rp,mp=pl.get(b.group(0),('BAR-CP','CP')) if b else ('BAR-CP','CP')
         out.append(s[pos:m.start()]+f'<div data-flow="fd08-meal"><dt>Rate and meal plan</dt><dd>{rp} · {mp}</dd></div>'); pos=m.start(); n+=1
     s=''.join(out)+s[pos:]; wr(F,s); log['fd08']=n

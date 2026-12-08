@@ -12,7 +12,7 @@ import fs from 'node:fs';
 const [mode, base, arg3, arg4, arg5] = process.argv.slice(2); // shot mode: arg5 = output file
 const PORT = Number(process.env.AUDIT_PORT || 9341); // use another port to run two audits at the same time
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/zeno-theme-audit-' + PORT, '--no-first-run', 'about:blank'
+  '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + process.env.TEMP + '/aviv-theme-audit-' + PORT, '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ver;
@@ -26,7 +26,7 @@ ws.addEventListener('message', e => {
 });
 const send = (method, params = {}, sessionId) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
 
-const SESSION = JSON.stringify({ id: 'u-admin', name: 'Anita Mohan', role: 'Administrator', roleId: 'admin', realRoleId: 'admin', permissions: ['*'], propertyId: 'zeno-kochi', signedInAt: new Date().toISOString() });
+const SESSION = JSON.stringify({ id: 'u-admin', name: 'Anita Mohan', role: 'Administrator', roleId: 'admin', realRoleId: 'admin', permissions: ['*'], propertyId: 'aviv-kochi', signedInAt: new Date().toISOString() });
 async function open(url, [w, h]) {
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -48,7 +48,7 @@ async function open(url, [w, h]) {
     // the JavaScript screens need a signed-in session (kept in sessionStorage of the tab)
     await send('Page.navigate', { url: new URL(url).origin + '/common/cm-01-login/' }, sessionId);
     await sleep(900);
-    await send('Runtime.evaluate', { expression: `sessionStorage.setItem('zenopms.session', JSON.stringify(Object.assign(${SESSION}, { lastActive: Date.now() })))` }, sessionId);
+    await send('Runtime.evaluate', { expression: `sessionStorage.setItem('avivpms.session', JSON.stringify(Object.assign(${SESSION}, { lastActive: Date.now() })))` }, sessionId);
   }
   await send('Page.navigate', { url }, sessionId);
   await loaded; await sleep(1200);
@@ -124,7 +124,7 @@ if (mode === 'studio') {
   const T = async js => pg.ev(`(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); ${js} })()`);
   const v = k => `getComputedStyle(document.documentElement).getPropertyValue('${k}').trim()`;
   const expect = (name, cond, extra = '') => { if (!cond) bad('studio:', name, extra); else console.log('ok  ', name); };
-  await T(`localStorage.removeItem('zenopms.theme'); location.reload(); await sleep(50);`);
+  await T(`localStorage.removeItem('avivpms.theme'); location.reload(); await sleep(50);`);
   await sleep(1500);
   expect('handle exists', await T(`return !!document.querySelector('.zt-handle')`));
   await T(`document.querySelector('.zt-handle').click(); await sleep(400);`);
@@ -135,7 +135,7 @@ if (mode === 'studio') {
   const em600 = await T(`return ${v('--em-600')}`);
   expect('preset sets --em-600', /^#[0-9a-f]{6}$/.test(em600), em600);
   expect('preset sets --deep and --gold', await T(`return /^#/.test(${v('--deep')}) && /^#/.test(${v('--gold')})`));
-  expect('saved to localStorage', await T(`return JSON.parse(localStorage.getItem('zenopms.theme')).preset === 'midnight'`));
+  expect('saved to localStorage', await T(`return JSON.parse(localStorage.getItem('avivpms.theme')).preset === 'midnight'`));
   await T(`document.querySelector('[data-menu="horizontal"]').click(); await sleep(300);`);
   expect('horizontal on <html>', await T(`return document.documentElement.dataset.menu === 'horizontal'`));
   expect('horizontal bar visible', await T(`return getComputedStyle(document.querySelector('.hnroot')).display === 'block' && getComputedStyle(document.querySelector('.sidebar')).display === 'none'`));
@@ -149,7 +149,7 @@ if (mode === 'studio') {
   await T(`document.querySelector('[data-nav="light"]').click(); await sleep(100);`);
   // custom colour through the hex field
   await T(`const h = document.querySelector('.zt-hex'); h.focus(); h.value = '#b45309'; h.dispatchEvent(new Event('input', {bubbles: true})); await sleep(100);`);
-  expect('hex field sets a custom theme', await T(`return JSON.parse(localStorage.getItem('zenopms.theme')).preset === 'custom' && JSON.parse(localStorage.getItem('zenopms.theme')).primary === '#b45309'`));
+  expect('hex field sets a custom theme', await T(`return JSON.parse(localStorage.getItem('avivpms.theme')).preset === 'custom' && JSON.parse(localStorage.getItem('avivpms.theme')).primary === '#b45309'`));
   // accent tab + quick swatch
   await T(`document.querySelector('[data-target="accent"]').click(); await sleep(60); document.querySelector('.zt-sw').click(); await sleep(100);`);
   expect('accent swatch applies', await T(`return /^#[0-9a-f]{6}$/.test(${v('--br-500')})`));
@@ -219,7 +219,7 @@ if (mode === 'contrast') {
 if (mode === 'heroes') {
   // node tools/theme-audit.mjs heroes <base> <unused> <WxH>  – every setup-home hero x every preset x light / dark banners: lowest text contrast
   const homes = ['/setup/rss-01-setup-home-checklist/', '/front-desk-setup/fds-01-front-desk-setup-home/', '/housekeeping-setup/hks-01-housekeeping-setup-home/', '/laundry-setup/las-01-laundry-setup-home/', '/minibar-setup/mbs-01-minibar-setup-home/', '/linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/', '/lost-and-found-setup/lfs-01-lost-and-found-setup-home/', '/engineering-setup/mts-01-engineering-setup-home/', '/restaurant-pos-setup/rts-01-pos-setup-home/'];
-  const presets = ['zeno', 'midnight', 'petrol', 'sage', 'olive', 'slate', 'graphite', 'espresso', 'clay', 'rosewood', 'bordeaux', 'mulberry'];
+  const presets = ['aviv', 'midnight', 'petrol', 'sage', 'olive', 'slate', 'graphite', 'espresso', 'backwater', 'rosewood', 'bordeaux', 'mulberry'];
   const SCAN = fs.readFileSync(new URL('./hero-scan.js', import.meta.url), 'utf8');
   const size = sizesOf(arg4)[0];
   const jobs = [];
@@ -339,8 +339,8 @@ if (mode === 'themes') {
       const pg = await open(base + p + (p.includes('?') ? '&' : '?') + 'menu=' + menu, size);
       const res = await pg.ev(`(async () => {
         const sleep = ms => new Promise(r => setTimeout(r, ms)); const out = [];
-        const raw = JSON.parse(localStorage.getItem('zenopms.theme') || 'null');
-        const ids = ['midnight','petrol','sage','olive','slate','graphite','espresso','clay','rosewood','bordeaux','mulberry'];
+        const raw = JSON.parse(localStorage.getItem('avivpms.theme') || 'null');
+        const ids = ['midnight','petrol','sage','olive','slate','graphite','espresso','backwater','rosewood','bordeaux','mulberry'];
         document.querySelector('.zt-handle').click(); await sleep(350);
         for (const id of ids) {
           document.querySelector('[data-preset="' + id + '"]').click(); await sleep(60);
@@ -350,7 +350,7 @@ if (mode === 'themes') {
           const info = document.querySelector('[data-zt="contrast"]').textContent;
           const m = info.match(/([0-9.]+):1/); if (m && +m[1] < 4.5) out.push(id + ': button contrast ' + m[1]);
         }
-        document.querySelector('[data-preset="zeno"]').click();
+        document.querySelector('[data-preset="aviv"]').click();
         return out;
       })()`);
       (res || ['no result']).forEach(o => bad(p, menu, o));

@@ -60,7 +60,7 @@ for t, wt in zip(TYPES, w):
 t2 = table(["Room type", "Room nights to sell", "On the books", "Occupancy", "Pick-up (24 h)", "Pick-up (7 days)", "ADR", "Revenue on books", "Share of revenue"], tr,
            "Pick-up by room type", numeric=(1, 2, 4, 5, 6, 7, 8), cls="dt__table rep-table pu-t")
 
-SRC = [("Zeno website and mobile app", 118, 9, 28, 8050, 5.0), ("Booking.com", 142, 11, 31, 7700, 9.4), ("Expedia", 61, 4, 12, 7950, 7.0),
+SRC = [("Aviv website and mobile app", 118, 9, 28, 8050, 5.0), ("Booking.com", 142, 11, 31, 7700, 9.4), ("Expedia", 61, 4, 12, 7950, 7.0),
        ("MakeMyTrip / Goibibo", 96, 6, 20, 7350, 8.5), ("Agoda", 44, 3, 9, 7500, 5.2), ("Corporate accounts", 83, 2, 14, 7100, 3.0),
        ("Travel agents", 52, 3, 11, 6900, 4.1), ("Phone, e-mail and walk-in", 33, 1, 5, 8300, 2.5)]
 assert sum(s[1] for s in SRC) == 629 and sum(s[2] for s in SRC) == 39 and sum(s[3] for s in SRC) == 130

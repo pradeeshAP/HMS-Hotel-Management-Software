@@ -1,4 +1,4 @@
-"""Prepare every table for the phone card view (see "Phone: tables become cards" in css/zeno/responsive.css).
+"""Prepare every table for the phone card view (see "Phone: tables become cards" in css/aviv/responsive.css).
 
 On a phone (≤ 760 px) a table is shown as a list of cards – one card per row, every value with its
 column name above it – so nothing scrolls sideways. This script only adds attributes; the laptop view

@@ -11,7 +11,7 @@ Table columns: Device; Address; Device ID; State
 - **Test** [radio] = Test → hr-and-payroll:182, engineering-and-maintenance:32, mis-and-budgeting:25, housekeeping-setup:8, restaurant-pos:8, integrations:7
 - **Live** [radio] = Live → front-desk:102, purchase:46, front-desk-setup:36, housekeeping-setup:26, setup:26, stores-and-inventory:25
 - **Endpoint / host / port** [text] → NOWHERE
-- **Property / hotel ID at provider** [text] = Zeno Hotels Pvt Ltd → NOWHERE
+- **Property / hotel ID at provider** [text] = Aviv Hotels Pvt Ltd → NOWHERE
 - **Schedule** [text] = nightly 03:00 → engineering-and-maintenance:40, front-desk:18, receivables-payables-and-banking:15, restaurant-pos:12, laundry:10, mis-and-budgeting:9
 - **API key / client ID** [password] → NOWHERE
 - **Client secret** [password] → tax-setup:1
@@ -49,7 +49,7 @@ Table columns: Device; Address; Device ID; State
 
 Table columns: Our code; Name; Provider code; State
 
-- **Connection *** [select] {Channel manager – STAAH / Booking engine – Zeno website (Simplotel) / CRS / GDS – Sabre SynXis / Rate shopper – RateGain / Payment gateway – Razorpay } → integrations:28, front-desk-setup:3, setup:3, minibar-setup:1, restaurant-pos-setup:1, revenue-management:1
+- **Connection *** [select] {Channel manager – STAAH / Booking engine – Aviv website (Simplotel) / CRS / GDS – Sabre SynXis / Rate shopper – RateGain / Payment gateway – Razorpay } → integrations:28, front-desk-setup:3, setup:3, minibar-setup:1, restaurant-pos-setup:1, revenue-management:1
 - **Mapping type *** [select] {Room types / Rate plans / Meal plans / Payment modes / Charge codes / Tax codes / Outlets / Departments / Ledgers} → NOWHERE
 - **Room types 4** [radio] → setup:1
 - **Rate plans 1 6** [radio] → NOWHERE

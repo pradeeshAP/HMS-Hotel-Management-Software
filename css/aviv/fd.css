@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
-   ZENO · ATELIER — Front Desk module
+   AVIV · ATELIER — Front Desk module
    Shared Front Desk pieces: room chips, guest header, filter chips, arrivals
    filter bar, night-audit notes, home panels. Screens add their own file.
    ═══════════════════════════════════════════════════════════════════════════════ */
@@ -2612,48 +2612,7 @@ body[data-code^="FD-37"]) .fd-kpi--warn .fd-kpi__n {
   color: var(--em-600);
 }
 
-/* ───────── Requests & complaints: view tabs driven by :target, inside the command card ───────── */
-.arr-online--warn {
-  background: var(--warn-bg);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-tentative) 30%, transparent);
-  color: #8a5a0b;
-}
-
-.rq-tabs a .icon {
-  width: 15px;
-  height: 15px;
-}
-
-.rq:not(:has(.va:target)) .rq-tabs .ltabs__list > a:first-child,
-.rq:has(#f-req:target) .rq-tabs a[href="#f-req"],
-.rq:has(#f-cmp:target) .rq-tabs a[href="#f-cmp"],
-.rq:has(#f-open:target) .rq-tabs a[href="#f-open"],
-.rq:has(#f-over:target) .rq-tabs a[href="#f-over"],
-.rq:has(#f-all:target) .rq-tabs a[href="#f-all"] {
-  background: linear-gradient(180deg, var(--em-600), var(--em-800));
-  box-shadow: 0 10px 18px -12px var(--em-800), inset 0 1px 0 rgb(255 255 255 / 0.18);
-  color: #fff;
-}
-
-.rq:not(:has(.va:target)) .rq-tabs .ltabs__list > a:first-child::after,
-.rq:has(#f-req:target) .rq-tabs a[href="#f-req"]::after,
-.rq:has(#f-cmp:target) .rq-tabs a[href="#f-cmp"]::after,
-.rq:has(#f-open:target) .rq-tabs a[href="#f-open"]::after,
-.rq:has(#f-over:target) .rq-tabs a[href="#f-over"]::after,
-.rq:has(#f-all:target) .rq-tabs a[href="#f-all"]::after {
-  display: none;
-}
-
-.rq:not(:has(.va:target)) .rq-tabs .ltabs__list > a:first-child .ltabs__n,
-.rq:has(#f-req:target) .rq-tabs a[href="#f-req"] .ltabs__n,
-.rq:has(#f-cmp:target) .rq-tabs a[href="#f-cmp"] .ltabs__n,
-.rq:has(#f-open:target) .rq-tabs a[href="#f-open"] .ltabs__n,
-.rq:has(#f-over:target) .rq-tabs a[href="#f-over"] .ltabs__n,
-.rq:has(#f-all:target) .rq-tabs a[href="#f-all"] .ltabs__n {
-  background: var(--br-300);
-  color: var(--em-950);
-}
-
+/* ───────── Requests & complaints ───────── */
 .rq {
   display: flex;
   flex-direction: column;
@@ -6310,5 +6269,294 @@ body[data-code^="FD-20"] .dt__table .dt__td:nth-child(3) {
 
   .na-stepper .na-track li:nth-child(6)::after {
     display: none;
+  }
+}
+
+/* long room-status codes (OCC-CLN, VAC-DIR …) on the Room Board – chosen in HKS-02, js/theme/status-format.js */
+html[data-status-format="long"] .rb-c {
+  white-space: nowrap;
+}
+
+html[data-status-format="long"] .rb:not(:has(#rbv-list:checked)) .rb-r {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "n t" "c c" "g g" "d d";
+}
+
+html[data-status-format="long"] .rb:not(:has(#rbv-list:checked)) .rb-r__c {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+html[data-status-format="long"] .rb:not(:has(#rbv-list:checked)) .rb-r:has(.rb-r__c .rb-c:nth-child(2)) .rb-r__t {
+  display: inline-block;
+}
+
+/* 2026-12-06 – .ltabs--seg: a page with only two views gets a compact segmented switch sized to its
+   labels (not full-width tiles), with the .ltabs__end button at the right end of the same slim row.
+   Used by FD-23 Lost & Found and FD-26 Visitor Register. Laptop and tablet only; phones keep the tiles. */
+@media (min-width: 761px) {
+  .app__content .ltabs.ltabs--seg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__list {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 2px;
+    width: auto;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--surface-2, #f1f3f5);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__list > a {
+    flex: 0 0 auto;
+    gap: 7px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-3);
+    font-size: 13px;
+    transform: none;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__list > a:hover {
+    background: rgb(255 255 255 / .6);
+    box-shadow: none;
+    color: var(--ink);
+    transform: none;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__list > a[aria-current="page"] {
+    background: linear-gradient(180deg, var(--em-600), var(--em-800));
+    box-shadow: 0 6px 14px -10px var(--em-800), inset 0 1px 0 rgb(255 255 255 / .18);
+    color: #fff;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__list > a[aria-current="page"]::after {
+    display: none;
+  }
+  .app__content .ltabs.ltabs--seg .ltabs__n {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__end {
+    flex: none;
+  }
+  .app__content .ltabs.ltabs--seg > .ltabs__end :is(a, .btn) {
+    height: 36px;
+    min-height: 36px;
+  }
+}
+
+/* 2026-12-06 – .lfk-row / .lfk premium summary cards (FD-23 Lost & Found, FD-26 Visitor Register).
+   Each card: tinted icon tile + label, large Fraunces figure, one detail line, a slim progress bar,
+   and a footer that links on to the module screen. Tone per card via --t (status colours, literal). */
+.app__content .lfk-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+.lfk {
+  --t: var(--em-600);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-xl, 16px);
+  background:
+    radial-gradient(140% 100% at 100% 0%, color-mix(in srgb, var(--t) 9%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, var(--surface, #fff), color-mix(in srgb, var(--surface, #fff) 92%, var(--t)));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 14%, var(--line, #e7e3da)), 0 1px 2px rgb(14 26 43 / .04), 0 12px 28px -20px rgb(14 26 43 / .35);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.lfk::after {
+  content: "";
+  position: absolute;
+  top: -42px;
+  right: -42px;
+  z-index: -1;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--t) 16%, transparent);
+  box-shadow: 0 0 0 16px color-mix(in srgb, var(--t) 4%, transparent);
+  pointer-events: none;
+}
+.lfk:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 26%, var(--line, #e7e3da)), 0 2px 4px rgb(14 26 43 / .05), 0 18px 34px -20px rgb(14 26 43 / .4);
+}
+.lfk--amber { --t: #b7791f; }
+.lfk--blue  { --t: #2b6cb0; }
+.lfk--red   { --t: #c53030; }
+.lfk--gold  { --t: var(--br-600, #9a7a3c); }
+
+.lfk__top { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.lfk__ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--t) 16%, var(--surface, #fff)), color-mix(in srgb, var(--t) 6%, var(--surface, #fff)));
+  color: var(--t);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 20%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--t) 60%, transparent);
+}
+.lfk__l {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lfk__mid { display: flex; align-items: baseline; gap: 6px; margin-top: 9px; }
+.lfk__n {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.lfk__u { color: var(--ink-3); font-size: 12.5px; font-weight: 600; }
+.lfk__s {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-height: 20px;
+  margin-top: 5px;
+  color: var(--ink-2, #4b5563);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lfk__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--t); }
+.lfk__dot--b { margin-left: 6px; background: var(--br-400, #c8a96a); }
+.lfk__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--surface-2, #f1f3f5);
+  color: var(--ink-2, #4b5563);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.lfk__chip--good { background: #e6f4ec; color: #1f7a4f; }
+
+.lfk__bar {
+  display: flex;
+  gap: 3px;
+  height: 4px;
+  margin: 9px 0 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t) 10%, var(--surface-2, #f1f3f5));
+}
+.lfk__seg { width: var(--w); border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--t) 65%, #fff), var(--t)); }
+.lfk__seg--b { background: linear-gradient(90deg, rgb(var(--gold-rgb, 200 169 106) / .6), var(--br-400, #c8a96a)); }
+.lfk__seg--c { background: transparent; }
+
+.lfk__f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: auto -14px 0;
+  padding: 7px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--t) 12%, var(--line, #e7e3da));
+  background: color-mix(in srgb, var(--t) 4%, transparent);
+  color: var(--ink-2, #4b5563);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease-out, color 180ms ease-out;
+}
+a.lfk__f:hover { background: color-mix(in srgb, var(--t) 9%, transparent); color: var(--t); }
+a.lfk__f .icon { transition: transform 180ms ease-out; }
+a.lfk__f:hover .icon { transform: translateX(3px); }
+.lfk__f b { color: var(--t); font-weight: 700; }
+a.lfk__f:focus-visible { outline: 2px solid var(--br-400); outline-offset: -2px; }
+
+@media (max-width: 1180px) {
+  .app__content .lfk-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .app__content .lfk-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lfk, a.lfk__f, a.lfk__f .icon { transition: none; }
+}
+
+.lfk__ic .icon { width: 16px; height: 16px; }
+
+.lfk__chip--bad { background: #fbeaea; color: #b1342e; }
+
+/* 2026-12-08 – .stabs--seg: the radio-tab version of the compact two-view switch (.ltabs--seg above).
+   Used by FD-31 Loyalty Desk. Laptop and tablet only; phones keep the shared tiles. */
+@media (min-width: 761px) {
+  .app__content .stabs.stabs--seg > .stabs__list {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    width: auto;
+    margin: 0 0 14px;
+    padding: 3px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2, #f1f3f5);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .app__content .stabs.stabs--seg > .stabs__list label {
+    flex: 0 0 auto;
+    gap: 7px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-3);
+    font-size: 13px;
+    transform: none;
+  }
+  .app__content .stabs.stabs--seg > .stabs__list label:hover {
+    background: rgb(255 255 255 / .6);
+    box-shadow: none;
+    color: var(--ink);
+    transform: none;
+  }
+  .app__content .stabs.stabs--seg > input:nth-of-type(1):checked ~ .stabs__list label:nth-child(1),
+  .app__content .stabs.stabs--seg > input:nth-of-type(2):checked ~ .stabs__list label:nth-child(2) {
+    background: linear-gradient(180deg, var(--em-600), var(--em-800));
+    box-shadow: 0 6px 14px -10px var(--em-800), inset 0 1px 0 rgb(255 255 255 / .18);
+    color: #fff;
+  }
+  .app__content .stabs.stabs--seg > .stabs__list .stabs__n {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11px;
   }
 }

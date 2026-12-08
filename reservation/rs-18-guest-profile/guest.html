@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest Profile · Aviv PMS</title>
+<script>
+/* old address of the profiles (guest.html#GP-nnnn): every guest has his / her own page now */
+(() => { const m = /^#GP-(\d+)$/.exec(location.hash); location.replace(m ? 'gp-' + m[1] + '.html' : './'); })();
+</script>
+</head>
+<body>
+<p><a href="./">Guest List</a></p>
+</body>
+</html>

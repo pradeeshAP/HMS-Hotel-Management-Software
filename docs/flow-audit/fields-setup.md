@@ -48,13 +48,13 @@ Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role 
 - **Systems** [radio] → purchase:29, engineering-and-maintenance:16, front-desk:14, mis-and-budgeting:10, reservation:6, tax-and-compliance:4
 - **Rates & distribution** [radio] → NOWHERE
 - **Review** [radio] → user-and-access-management:191, front-desk-setup:30, front-desk:26, cost-control:22, stores-and-inventory:21, lost-and-found:20
-- **Hotel name *** [text] = The Zeno Kochi → analytics-and-reports-setup:1, restaurant-pos-setup:1, revenue-management-setup:1, user-and-access-management:1
-- **Short name *** [text] = The Zeno Kochi → NOWHERE
+- **Hotel name *** [text] = The Aviv Kochi → analytics-and-reports-setup:1, restaurant-pos-setup:1, revenue-management-setup:1, user-and-access-management:1
+- **Short name *** [text] = The Aviv Kochi → NOWHERE
 - **Property code** [text] → property-administration:8
 - **Property type** [select] {Hotel / Resort / Serviced apartments / Boutique hotel} → property-administration:2
 - **Legal entity name** [text] → property-administration:7, hr-and-payroll-setup:1, tax-setup:1
 - **Owning group** [text] → NOWHERE
-- **Brand** [select] {Zeno Hotels / Other} → lost-and-found:22, property-administration:10, revenue-management:6, stores-setup:4, cost-control:3, owner-app-and-multi-property-setup:3
+- **Brand** [select] {Aviv Hotels / Other} → lost-and-found:22, property-administration:10, revenue-management:6, stores-setup:4, cost-control:3, owner-app-and-multi-property-setup:3
 - **Other brand name** [text] → NOWHERE
 - **Brand code** [text] → NOWHERE
 - **Operating model** [select] {Select… / Owned and operated / Franchise / Management contract / Lease} → NOWHERE
@@ -96,7 +96,7 @@ Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role 
 - **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
 - **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
 - **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
-- **Website** [url] = https://zenokochi.example → reservation:11, integrations:7, property-administration:7, setup:5, dashboards-and-approvals:4, mis-and-budgeting:3
+- **Website** [url] = https://avivkochi.example → reservation:11, integrations:7, property-administration:7, setup:5, dashboards-and-approvals:4, mis-and-budgeting:3
 - **Guest-facing description** [textarea] → NOWHERE
 - **Owner name *** [text] → NOWHERE
 - **Owning company / entity** [text] → NOWHERE
@@ -107,7 +107,7 @@ Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role 
 - **Property owner entity** [text] → NOWHERE
 - **Operator entity** [text] → NOWHERE
 - **Central system property code** [text] → NOWHERE
-- **Accept Zeno Club members** [checkbox] → NOWHERE
+- **Accept Aviv Club members** [checkbox] → NOWHERE
 - **Street address *** [text] = Bristow Road, Willingdon Islan → NOWHERE
 - **City *** [text] = Kochi → receivables-payables-and-banking:28, general-ledger:26, user-and-access-management:13, front-desk:10, analytics-and-reports:6, restaurant-pos:6
 - **District** [text] = Ernakulam → NOWHERE
@@ -159,7 +159,7 @@ Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role 
 - **Sort by Hours, highest or Z first** [radio] → NOWHERE
 - **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
 - **Reservations phone *** [tel] = +91 484 000 0000 → NOWHERE
-- **Reservations email *** [email] = reservations@zenokochi.example → NOWHERE
+- **Reservations email *** [email] = reservations@avivkochi.example → NOWHERE
 - **Sort by Role, lowest or A first** [radio] → setup:3, user-and-access-management:1
 - **Sort by Role, highest or Z first** [radio] → setup:3, user-and-access-management:1
 - **Sort by Coverage, lowest or A first** [radio] → NOWHERE
@@ -288,7 +288,7 @@ Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role 
 - **Send to MakeMyTrip / Goibibo** [checkbox] → NOWHERE
 - **Send to Agoda** [checkbox] → NOWHERE
 - **Send to Cleartrip** [checkbox] → NOWHERE
-- **Send to Zeno website and mobile app** [checkbox] → NOWHERE
+- **Send to Aviv website and mobile app** [checkbox] → NOWHERE
 - **Send to Corporate booking page** [checkbox] → NOWHERE
 - **Review owner** [select] {Vikram Nathan / Meera Prem / Anita Mohan} → mis-and-budgeting-setup:1
 - **Handover notes** [textarea] → front-desk:2, reservation:1
@@ -681,8 +681,8 @@ Table columns: Code Code; Rate plan Rate plan; Type Type; Meals Meals; Price rul
 - **Other inclusions** [textarea] → NOWHERE
 - **Cancellation policy** [select] {Standard – free until 72 hours / Peak season – free until 7 days / Non-refundable / Group – staged charges} → front-desk:2, reservation:2, front-desk-setup:1, setup:1
 - **Advance / guarantee policy** [select] {Standard – one night advance / Full payment at booking / Group – 25% at confirmation / Company credit – no advance} → NOWHERE
-- **Zeno mobile app (CRS)** [checkbox] → reservation:11, front-desk:8, setup:4, analytics-and-reports:1, revenue-management:1, revenue-management-setup:1
-- **Zeno website booking engine** [checkbox] → setup:3, reservation:1
+- **Aviv mobile app (CRS)** [checkbox] → reservation:11, front-desk:8, setup:4, analytics-and-reports:1, revenue-management:1, revenue-management-setup:1
+- **Aviv website booking engine** [checkbox] → setup:3, reservation:1
 - **Booking.com** [checkbox] → reservation:13, front-desk:11, receivables-payables-and-banking:8, general-ledger:7, setup:5, mis-and-budgeting:4
 - **Agoda** [checkbox] → reservation:13, dashboards-and-approvals:5, revenue-management:5, setup:5, front-desk:3, analytics-and-reports:2
 - **Expedia** [checkbox] → reservation:13, front-desk:10, setup:5, revenue-management:4, analytics-and-reports:1, housekeeping:1
@@ -970,7 +970,7 @@ Table columns: Room type Room type; Rooms Rooms; Out of order Out of order; Sold
 - **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
 - **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
 - **Rooms *** [number] = 2 → general-ledger:96, front-desk:34, housekeeping:32, mis-and-budgeting:32, banquets-and-events:24, reservation:24
-- **Channel (for allotments)** [select] {– / Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
+- **Channel (for allotments)** [select] {– / Aviv mobile app (CRS) / Aviv website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
 - **Rooms held back from sale** [number] = 0 → NOWHERE
 - **Allotment type** [select] {Shared pool / Exclusive to a channel} → NOWHERE
 - **Overbooking cap (rooms)** [number] = 2 → NOWHERE
@@ -1030,7 +1030,7 @@ Table columns: ID ID; Decision needed Decision needed; Suggested owner Suggested
 - **Minimum guest age** [number] = 18 → NOWHERE
 - **Children stay free up to age** [number] = 11 → NOWHERE
 - **Free children per room (max)** [number] = 2 → NOWHERE
-- **Allowed (not allowed at The Zeno Kochi)** [checkbox] → user-and-access-management:34, front-desk-setup:15, front-desk:13, receivables-payables-and-banking:11, restaurant-pos:7, setup:6
+- **Allowed (not allowed at The Aviv Kochi)** [checkbox] → user-and-access-management:34, front-desk-setup:15, front-desk:13, receivables-payables-and-banking:11, restaurant-pos:7, setup:6
 - **Extra bed charge / night** [text] = 1,500 → NOWHERE
 - **Extra beds per room (max)** [number] = 1 → NOWHERE
 - **Auto release after (days)** [number] = 3 → NOWHERE
@@ -1046,7 +1046,7 @@ Table columns: ID ID; Decision needed Decision needed; Suggested owner Suggested
 - **Fri** [checkbox] → hr-and-payroll:189, front-desk:24, engineering-and-maintenance:17, reservation:16, revenue-management:11, housekeeping:6
 - **Sat** [checkbox] → user-and-access-management:216, hr-and-payroll:198, front-desk:24, lost-and-found:20, reservation:18, engineering-and-maintenance:16
 - **Weekend uplift (%)** [number] = 10 → setup:1
-- **Default booking source** [select] {Zeno mobile app / Zeno website / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com / Walk-in / Phone} → NOWHERE
+- **Default booking source** [select] {Aviv mobile app / Aviv website / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com / Walk-in / Phone} → NOWHERE
 - **Default segment** [select] {Leisure (FIT) / Corporate / Conference & events / Wedding / Travel agent / Online travel agency / Club member / Government / Long stay / Complimentary} → NOWHERE
 - **Sign out after idle (minutes)** [number] = 20 → NOWHERE
 - **Rooms are released automatically after** [select] {24 hours / 48 hours / 72 hours (3 days) – preset / 96 hours / 7 days} → NOWHERE
@@ -1169,13 +1169,13 @@ Table columns: Code Code; Source Source; Type Type; Linked channel Linked channe
 - **Bookings are ordered by** [select] {External ID and message version} → NOWHERE
 - **Commission (%)** [number] = 0 → general-ledger:12, mis-and-budgeting:11, front-desk-setup:5, receivables-payables-and-banking:5, general-ledger-setup:4, reservation:4
 - **Connection** [select] {Central reservation system (CRS) / Direct / Channel manager} → integrations:29, front-desk-setup:3, setup:2, minibar-setup:1, restaurant-pos-setup:1, revenue-management:1
-- **Contact email** [email] = app@channels.zenokochi.example → reservation:2
+- **Contact email** [email] = app@channels.avivkochi.example → reservation:2
 
 ## rss-16-channel-mapping
 
 Table columns: Channel; Rate rule; Commission; GDLX; PDLX; DLXS; PRMS; Net to hotel · GDLX; Auto-update; Last push; Channel Channel; Channel room Channel room; Channel rate code Channel rate code; Hotel room type Hotel room type; Hotel rate plan Hotel rate plan; Status; Rule; Now; After saving
 
-- **Channel All channels Zeno mobile app (CRS) Zeno website booking engine** [select] {All channels / Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → NOWHERE
+- **Channel All channels Aviv mobile app (CRS) Aviv website booking engine** [select] {All channels / Aviv mobile app (CRS) / Aviv website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → NOWHERE
 - **Status All statuses Mapped Inactive** [select] {All statuses / Mapped / Inactive} → NOWHERE
 - **Update OTAs automatically when the channel manager rate changes** [checkbox] → NOWHERE
 - **Send hotel rate changes (RSS-08) to the channel manager** [checkbox] → NOWHERE
@@ -1203,7 +1203,7 @@ Table columns: Channel; Rate rule; Commission; GDLX; PDLX; DLXS; PRMS; Net to ho
 - **8** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
 - **9** [radio] → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
 - **10** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
-- **Channel *** [select] {Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
+- **Channel *** [select] {Aviv mobile app (CRS) / Aviv website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
 - **Channel room code *** [text] = APP-DLX-GDN → reservation:1
 - **Channel room name** [text] = Deluxe Garden View → NOWHERE
 - **Channel rate code *** [text] = BAR-BF → reservation:1
@@ -1431,7 +1431,7 @@ Table columns: Code Code; Document Document; Prefix Prefix; Year in number Year 
 - **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
 - **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
 - **Document *** [text] = Booking number → hr-and-payroll:193, stores-and-inventory:90, general-ledger:88, user-and-access-management:48, front-desk-setup:30, purchase:30
-- **Prefix *** [text] = FK- → property-administration:2, engineering-setup:1, front-desk-setup:1, general-ledger-setup:1, restaurant-pos-setup:1, setup:1
+- **Prefix *** [text] = FK → property-administration:2, engineering-setup:1, front-desk-setup:1, general-ledger-setup:1, restaurant-pos-setup:1, setup:1
 - **Year in number** [select] {No year / Calendar year / Financial year} → NOWHERE
 - **Digits** [number] = 5 → hr-and-payroll:187, lost-and-found:19, front-desk-setup:7, front-desk:5, setup:2, tax-setup:2
 - **Restarts** [select] {Never / Each 1 January / Each 1 April / Every financial year (1 April) / Every calendar year} → finance-setup:1, general-ledger-setup:1, laundry:1, setup:1, stores-setup:1
@@ -1616,10 +1616,10 @@ Table columns: Name Name; Email Email; Role Role; Second step Second step; Last 
 - **Accounts: Edit setup** [checkbox] → NOWHERE
 - **Accounts: Approve** [checkbox] → user-and-access-management:10
 - **Full name *** [text] = Vikram Nathan → reservation:2, front-desk:1
-- **Work email (login) *** [email] = vikram.nathan@zenokochi.exampl → NOWHERE
+- **Work email (login) *** [email] = vikram.nathan@avivkochi.exampl → NOWHERE
 - **Phone** [tel] = +91 9847011001 → lost-and-found:34, engineering-and-maintenance:28, integrations:27, housekeeping:22, front-desk:19, housekeeping-setup:18
 - **Role** [select] {General Manager / Admin / Front Office Manager / Reservation Manager / Reservation Agent / Revenue Manager / Sales Manager / Accounts} → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
-- **Property** [select] {The Zeno Kochi} → user-and-access-management:222, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property** [select] {The Aviv Kochi} → user-and-access-management:222, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
 - **Second step at sign-in** [select] {One-time code (OTP) / PIN} → user-and-access-management:1
 - **Access to ID documents** [select] {No / View only / View and download} → NOWHERE
 - **Send a password-reset code** [radio] → NOWHERE

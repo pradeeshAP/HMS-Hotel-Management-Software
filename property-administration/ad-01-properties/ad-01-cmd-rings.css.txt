@@ -1,0 +1,86 @@
+/* AD-01 Properties – "ring cards" command bar (user 2026-11-23, fifth design).
+   Flat, no shadows, no big background. Six outlined status cards; each carries a progress ring (share of all hotels) with the
+   count inside, then name + caption. The open card takes a status-colour outline and tint. Filters are a row of soft tinted
+   chips (label · value), a white search pill, ghost Export / Reset and a solid green "All filters".
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt. Own file so edits to ad-01-properties.css do not overwrite it. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 12px 0; padding: 0 0 14px; display: block; border-radius: 0; background: none; box-shadow: none; }
+
+/* ---- ring cards ---- */
+body[data-screen="AD-01"] .ad1-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; row-gap: 10px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b); --p: 100%;
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n tx"; align-items: center; column-gap: 12px;
+  min-width: 0; height: auto; margin: 0; padding: 11px 14px 11px 12px; overflow: visible; transform: none;
+  border: 1px solid color-mix(in srgb, var(--c) 20%, var(--sa-line, #e7e3da)); border-radius: 14px; background: #fff; box-shadow: none;
+  color: var(--ink, #14201b); cursor: pointer; transition: background .18s ease-out, border-color .18s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; --p: 68%; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; --p: 16%; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; --p: 8%; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c05621; --p: 28%; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; --p: 8%; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: color-mix(in srgb, var(--c) 5%, #fff); border-color: color-mix(in srgb, var(--c) 45%, #fff); transform: none; }
+body[data-screen="AD-01"] .ad1-ic { display: none; }
+/* the count is a ring */
+body[data-screen="AD-01"] .ad1-n {
+  grid-area: n; display: grid; place-items: center; box-sizing: border-box; width: 46px; height: 46px; margin: 0; padding: 0; border-radius: 50%; box-shadow: none;
+  background:
+    radial-gradient(closest-side, var(--ring-in, #fff) 74%, transparent 77%),
+    conic-gradient(var(--c) var(--p), color-mix(in srgb, var(--c) 16%, transparent) 0);
+  font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c);
+}
+body[data-screen="AD-01"] .ad1-tx { display: grid; grid-area: tx; gap: 1px; min-width: 0; }
+body[data-screen="AD-01"] .ad1-tx b { font-size: 13.5px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; color: inherit; }
+body[data-screen="AD-01"] .ad1-tx small { display: block; font-size: 11.5px; line-height: 1.25; opacity: 1; color: var(--ink-3, #67716a); }
+body[data-screen="AD-01"] .ad1-tiles > label::before,
+body[data-screen="AD-01"] .ad1-tiles > label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { display: none; content: none; }
+/* open card */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  --ring-in: color-mix(in srgb, var(--c) 7%, #fff);
+  z-index: 0; margin: 0; border-radius: 14px; color: var(--ink, #14201b); border-color: var(--c); box-shadow: none;
+  background: color-mix(in srgb, var(--c) 7%, #fff);
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n { background: radial-gradient(closest-side, #fff 74%, transparent 77%), conic-gradient(var(--c) var(--p), color-mix(in srgb, var(--c) 22%, #fff) 0); }
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+
+/* ---- filter row ---- */
+body[data-screen="AD-01"] .ad1-fil { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; padding: 0; border-radius: 0 !important; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-fil .sa-find { flex: 2 1 300px; max-width: none; display: block; position: relative; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input { height: 38px; width: 100%; border: 1px solid var(--sa-line, #e7e3da); border-radius: 999px; background: #fff; box-shadow: none; font-size: 13px; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 2px solid rgb(var(--gold-rgb, 200 169 106) / .7); outline-offset: 0; }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0 30px 0 14px; border: 0; border-radius: 12px;
+  background: color-mix(in srgb, var(--em-600, #1f5c4b) 7%, #fff); box-shadow: none; white-space: nowrap; transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 12%, #fff); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-pill__k { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: normal; color: var(--ink-3, #67716a); }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: " ·"; }
+body[data-screen="AD-01"] .ad1-pill select { height: 100%; max-width: 150px; font-size: 13px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 10px; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  flex: none; align-self: auto; width: auto; height: 38px; min-height: 0; margin: 0; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 13px; font-weight: 650; line-height: normal; background: #fff; border: 1px solid var(--sa-line, #e7e3da); box-shadow: none; color: var(--em-700, #174a3c); transform: none;
+  transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .ad1-more:first-of-type { margin: 0; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: var(--em-50, #eef5f1); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 15px; height: 15px; margin: 0; }
+/* "All filters" is the solid one */
+body[data-screen="AD-01"] .ad1-fil label.ad1-more { background: var(--em-700, #174a3c); border-color: var(--em-700, #174a3c); color: #fff; cursor: pointer; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { background: var(--em-800, #103a2f); }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body[data-screen="AD-01"] .ad1-tx small { display: none; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 8px 0; }
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 168px; overflow-x: auto; scrollbar-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-pill { transition: none; } }

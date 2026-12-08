@@ -1,0 +1,308 @@
+/* reputation-public.css: guest-facing pages of the Reputation Manager (survey, thank-you, link expired, unsubscribe): phone first, hotel branding, no PMS menu. */
+.rpm-pub {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.rpm-pubmain {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.rpm-pub__h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--em-800);
+}
+
+.rpm-pub__h small {
+  display: block;
+  color: var(--ink-3);
+}
+
+.rpm-pub__mark {
+  width: 44px;
+  height: 44px;
+}
+
+.rpm-pub__f {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rpm-lang {
+  display: flex;
+  gap: 8px;
+}
+
+.rpm-lang label {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rpm-lang input:checked + label {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--em-600);
+}
+
+.rpm-welcome {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rpm-prog {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+
+.rpm-prog i {
+  display: block;
+  height: 100%;
+  background: var(--em-600);
+}
+
+.rpm-prog__t {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rpm-form {
+  display: grid;
+  gap: 14px;
+}
+
+.rpm-q {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.rpm-q h2 {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.rpm-q__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--em-100);
+  color: var(--em-800);
+  font-size: 12px;
+}
+
+.rpm-nps,
+.rpm-rate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rpm-n input,
+.rpm-r input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rpm-n span,
+.rpm-r span {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rpm-n input:checked + span,
+.rpm-r input:checked + span {
+  background: var(--em-600);
+  color: #fff;
+}
+
+.rpm-n input:focus-visible + span,
+.rpm-r input:focus-visible + span {
+  outline: 2px solid var(--br-400);
+}
+
+.rpm-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.rpm-extra {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rpm-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.rpm-mx {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rpm-mx th,
+.rpm-mx td {
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.rpm-mx tbody th {
+  text-align: left;
+}
+
+.rpm-l--hi {
+  display: none;
+}
+
+.rpm-lang:has(#lg-hi:checked) ~ .rpm-form .rpm-l--en,
+.rpm-lang:has(#lg-hi:checked) ~ form .rpm-l--en {
+  display: none;
+}
+
+.rpm-lang:has(#lg-hi:checked) ~ .rpm-form .rpm-l--hi,
+.rpm-lang:has(#lg-hi:checked) ~ form .rpm-l--hi {
+  display: inline;
+}
+
+.rpm-consent {
+  align-items: flex-start;
+}
+
+.rpm-err {
+  display: none;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--bad-bg);
+  color: var(--st-cancelled);
+}
+
+.rpm-err:target {
+  display: flex;
+}
+
+.rpm-sample {
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.rpm-ty {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 28px 20px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: center;
+}
+
+.rpm-ty h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.rpm-ty p {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.rpm-ty .btn {
+  width: 100%;
+}
+
+.rpm-ty__i {
+  color: var(--st-ready);
+}
+
+.rpm-st--exp .rpm-ty__i {
+  color: var(--st-tentative);
+}
+
+.rpm-st--ans {
+  display: none;
+}
+
+.rpm-st--ans:target {
+  display: grid;
+}
+
+.rpm-pubmain:has(.rpm-st--ans:target) .rpm-st--exp {
+  display: none;
+}
+
+.rpm-un .rpm-form {
+  width: 100%;
+  text-align: left;
+}
+
+.rpm-sw {
+  padding: 10px 0;
+}
+
+.rpm-saved {
+  display: none;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--ok-bg);
+  text-align: left;
+}
+
+.rpm-saved:target {
+  display: flex;
+}
+
+.rpm-n span {
+  min-width: 32px;
+  padding: 0 4px;
+}
+
+.rpm-nps {
+  justify-content: space-between;
+  gap: 4px;
+}

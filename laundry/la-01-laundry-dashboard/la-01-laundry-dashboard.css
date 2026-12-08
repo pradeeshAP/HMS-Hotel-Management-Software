@@ -1,5 +1,5 @@
 /* la-01-laundry-dashboard.css: hero with the open-orders ring, status flow tiles, attention cards,
-   house-linen table with bars, vendor / machine mini cards. Shared patterns: css/zeno/laundry.css, housekeeping.css. */
+   house-linen table with bars, vendor / machine mini cards. Shared patterns: css/aviv/laundry.css, housekeeping.css. */
 .lad-hero {
   grid-template-columns: minmax(0, 1fr) auto;
   padding: 22px 26px;
@@ -85,7 +85,7 @@
 
 .lad-flow {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 

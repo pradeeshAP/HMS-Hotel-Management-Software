@@ -41,3 +41,34 @@
   font-size: 12px;
   color: var(--text-2);
 }
+
+/* 2026-12-04 (client 288 / 293 / 305): sub-lists inside one report */
+.rep-sub { margin: 16px 0 6px; font-size: 13px; font-weight: 650; color: var(--ink); }
+.rep-sub small { margin-left: 6px; font-weight: 500; color: var(--ink-3); }
+section[data-code] > .rep-sub:first-child { margin-top: 4px; }
+
+/* 2026-12-04: long text wraps in the reworked reports (no sideways scroll) */
+.rep-paper[data-r1203] .rep-table td[data-label="Note"],
+.rep-paper[data-r1203] .rep-table td[data-label="What is credited"],
+.rep-paper[data-r1203] .rep-table td[data-label="Requests"],
+.rep-paper[data-r1203] .rep-table td[data-label="Reason"],
+.rep-paper[data-r1203] .rep-table td[data-label="Address"],
+.rep-paper[data-r1203] .rep-table td[data-label="Charge"],
+.rep-paper[data-r1203] .rep-table td[data-label="Guest name"],
+.rep-paper[data-r1203] .rep-table td[data-label="Where"],
+.rep-paper[data-r1203] .rep-table td[data-label="Remarks"],
+.rep-paper[data-r1203] .rep-table td[data-label="Vendor"],
+.rep-paper[data-r1203] .rep-table td[data-label="Account"],
+.rep-paper[data-r1203] .rep-table td[data-label="Folio name"],
+.rep-paper[data-r1203] .rep-table td[data-label="Company / agent"],
+.rep-paper[data-r1203] .rep-table td[data-label="Guest · booking"],
+.rep-paper[data-r1203] .rep-table td[data-label="Guest"],
+.rep-paper[data-r1203] .rep-table td[data-label="Member"],
+.rep-paper[data-r1203] .rep-table td[data-label="Payment status"],
+.rep-paper[data-r1203] .rep-table td[data-label="Type"],
+.rep-paper[data-r1203] .rep-table td[data-label="Rate decision"],
+.rep-paper[data-r1203] .rep-table td[data-label="Approved by"],
+.rep-paper[data-r1203] .rep-table td[data-label="Approver"],
+.rep-paper[data-r1203] .rep-table td[data-label="Approver / by"],
+.rep-paper[data-r1203] .rep-table td[data-label="Owner"] { white-space: normal; min-width: 7em; }
+.rep-paper[data-r1203] .rep-table td[data-label="Note"], .rep-paper[data-r1203] .rep-table td[data-label="What is credited"] { min-width: 14em; }

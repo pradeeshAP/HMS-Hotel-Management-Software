@@ -1,1 +1,28 @@
 /* fd-23-lost-found.css: no screen-specific rules, this screen uses the shared styles. */
+
+/* Return / ship / dispose – only the fields of the chosen action (change round 2026-11-14 B) */
+.modal :is(.lf-ship, .lf-disp) { display: none; }
+.modal form:has(input[name="act"][value="Ship"]:checked) .lf-ship,
+.modal form:has(input[name="act"][value="Dispose"]:checked) .lf-disp { display: flex; }
+.modal form:has(input[name="act"][value="Ship"]:checked, input[name="act"][value="Dispose"]:checked) .lf-ret { display: none; }
+
+/* FD-P40 entry pop-up (2026-11-16 G): Entry type and Location removed – description spans the row so no field stands alone. */
+#FD-P40 .s-grid2 > .field:has(textarea[name="desc"]) { grid-column: 1 / -1; }
+
+/* 2026-12-06 – lost reports and matches */
+.fd23-lost{margin:16px 0}
+.fd23-lost .fd-cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* 2026-12-06 – summary cards: shared .lfk-row / .lfk styles now live in css/aviv/fd.css */
+
+/* 2026-12-06 – only two views (Found items · Closed): the tabs use the shared compact switch
+   .ltabs--seg (fd.css); the deck box around them is dropped so the row stays slim. */
+@media (min-width: 761px) {
+  .app__content .arr-deck.fd23-deck {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

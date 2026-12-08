@@ -1,0 +1,12 @@
+/* SDT-16 Fanned Index Cards – Cards & Tiles (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-16 .tx__bar { align-items: flex-end; gap: 0; padding: 8px 0 0 12px; overflow-x: auto; scrollbar-width: none; }
+.sdt-16 .tx__bar::-webkit-scrollbar { display: none; }
+.sdt-16 .tx__tab { flex: none; z-index: calc(20 - var(--k)); height: 46px; margin-left: -12px; padding: 0 22px 0 24px; border: 1px solid var(--tx-line); border-bottom: 0;
+  border-radius: 14px 14px 0 0; background: linear-gradient(180deg, #f2f3f6, #e9ebef); color: var(--tx-ink-2); }
+.sdt-16 .tx--n11 .tx__tab { padding: 0 16px 0 20px; }
+.sdt-16 .tx--n11 .tx__ic { display: none; }
+.sdt-16 .tx__tab:hover { transform: translateY(-2px); }
+.sdt-16 .tx__r:checked + .tx__tab { z-index: 30; transform: translateY(-5px); height: 51px; margin-bottom: -5px; background: #fff; color: var(--tx-acc-dk); box-shadow: inset 0 2px 0 var(--tx-gold); }
+.sdt-16 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-16 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc); color: #fff; }
+.sdt-16 .tx__panels { position: relative; z-index: 25; margin-top: 0; padding: 16px; border: 1px solid var(--tx-line); border-radius: 0 14px 14px 14px; background: #fff; }

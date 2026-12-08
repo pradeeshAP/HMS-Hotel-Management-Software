@@ -1,0 +1,98 @@
+/* SA-04 Support Inbox – "light board" redesign (user 2026-11-23: "make something else, and no need this much big").
+   Loaded after sa-04-support-inbox.css and overrides its look. The six metrics become ONE white board with hairline dividers
+   (label + small icon, serif figure, caption; the four clickable ones tint when their view is open) instead of six tall cards.
+   The inbox card keeps the same pieces, much slimmer: text tabs with counts, search / sort / export on the same 34 px line,
+   a one-line queue strip and a compact ticket table. Brand colours from theme variables, status colours literal.
+   HTML + CSS only; view switching is still the radio + :has() logic of the page. */
+body[data-screen="SA-04"][data-code] {
+
+  /* ============================================================ metric board */
+  & .sa-kpis {
+    grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 12px 0 0; overflow: hidden; border: 1px solid var(--ib-line); border-radius: 20px;
+    background: radial-gradient(40% 140% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / .12), transparent 70%), linear-gradient(180deg, #fff, #fdfcf9); box-shadow: 0 16px 26px -24px rgb(14 26 43 / .45);
+  }
+  & .sa-kpis > li { min-width: 0; }
+  & .sa-kpis > li:not(.sa-kpi) { display: flex; }
+  & .sa-kpis > li + li { border-left: 1px solid var(--ib-line); }
+  & .sa-kpis .sa-kpi {
+    flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) 26px; grid-template-areas: "l ic" "v v" "s s" "bar bar"; align-content: center; align-items: center; column-gap: 8px;
+    min-width: 0; padding: 11px 16px 12px; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; transition: background .18s ease-out;
+  }
+  & .sa-kpis > li.sa-kpi { border-left: 0; }
+  & .sa-kpis > li.sa-kpi + li.sa-kpi { border-left: 1px solid var(--ib-line); }
+  & .sa-kpis label.sa-kpi:hover { transform: none; border-color: transparent; background: color-mix(in srgb, var(--c) 7%, transparent); box-shadow: none; }
+  & .sa-kpi__ic { width: 26px; height: 26px; border-radius: 50%; box-shadow: none; background: color-mix(in srgb, var(--c) 14%, #fff); }
+  & .sa-kpi__ic .icon { width: 14px; height: 14px; }
+  & .sa-kpi__l { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .sa-kpi__v { margin-top: 4px; gap: 4px; font-size: 27px; }
+  & .sa-kpi__v small { font-size: 12px; }
+  & .sa-kpi__s { margin-top: 3px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .sa-kpi__bar { height: 4px; margin-top: 7px; }
+  & .sa-kpi--em .sa-kpi__v, & .sa-kpi--info .sa-kpi__v { color: var(--ib-ink); }
+  /* the tile whose view is open: status tint instead of the gold ring */
+  & .app__content:has(#t-open:checked) label.sa-kpi[for="t-open"],
+  & .app__content:has(#t-crit:checked) label.sa-kpi[for="t-crit"],
+  & .app__content:has(#t-risk:checked) label.sa-kpi[for="t-risk"],
+  & .app__content:has(#t-wait:checked) label.sa-kpi[for="t-wait"] { border-color: transparent; background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: inset 0 -3px 0 var(--c); }
+
+  /* ============================================================ inbox card */
+  & .sa-inbox { margin-top: 12px !important; border-radius: 20px; box-shadow: 0 16px 26px -24px rgb(14 26 43 / .45); }
+  & .sa-inbox > .sa-views { margin: 8px 0 8px 12px; padding: 0; }
+  & .sa-inbox .sa-views { gap: 3px; border-radius: 0; background: none; box-shadow: none; }
+  & .sa-inbox .sa-views > label { height: 34px; padding: 0 12px; gap: 7px; border-radius: 11px; font-size: 13px; }
+  & .sa-inbox .sa-views > label:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 6%, transparent); }
+  & .sa-inbox .sa-views > label b { min-width: 20px; padding: 0 7px; font-size: 11.5px; line-height: 1.6; }
+  & .sa-inbox .sa-views > input:checked + label { color: var(--em-700, #1f5c4b); background: color-mix(in srgb, var(--em-600, #1f5c4b) 10%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600, #1f5c4b) 24%, transparent); }
+  & .sa-inbox .sa-views > input:checked + label b { color: #fff; background: var(--em-600, #1f5c4b); }
+  & .sa-inbox > .sa-tools { flex: 1 1 340px; padding: 8px 12px 8px 4px; gap: 8px; }
+  & .sa-inbox .sa-find { flex: 1 1 150px; }
+  & .sa-inbox .sa-tools select { width: 136px; max-width: 136px; white-space: nowrap; text-overflow: ellipsis; }
+  & .sa-inbox .sa-find .icon { left: 12px; }
+  & .sa-inbox .sa-find input { height: 34px; padding: 0 12px 0 34px; font-size: 12.5px; }
+  & .sa-inbox .sa-tools select { height: 34px; padding: 0 28px 0 14px; font-size: 12.5px; }
+  & .sa-inbox .sa-tools .btn { width: 34px; height: 34px; padding: 0; justify-content: center; font-size: 0; }
+  & .sa-inbox .sa-tools .btn .icon { margin: 0; }
+  & .sa-queues { gap: 6px; padding: 7px 14px; }
+  & .sa-queues__l { margin-right: 2px; font-size: 10.5px; }
+  & .sq { height: 26px; gap: 6px; padding: 0 4px 0 10px; font-size: 12px; }
+  & .sq i { width: 7px; height: 7px; }
+  & .sq--busy i { box-shadow: 0 0 0 2px color-mix(in srgb, var(--em-600, #1f5c4b) 20%, transparent); }
+  & .sq b { min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; }
+  & .sa-inbox .sa-bulk { padding: 8px 14px; }
+
+  /* ============================================================ ticket table */
+  & .sa-tktable thead th { padding: 9px 12px; font-size: 10.5px; }
+  & .sa-tktable tbody td { padding: 9px 12px; }
+  & .sa-tktable .sa-ckc { padding-left: 14px !important; }
+  & .sa-tk { gap: 2px; }
+  & .sa-tk__id { padding: 0 7px; font-size: 11px; }
+  & .sa-tk b { font-size: 13.5px; line-height: 1.3; }
+  & .sa-tk small { font-size: 11.5px; }
+  & .sa-prio { padding: 2px 9px 2px 8px; font-size: 12px; }
+  & .sa-prio::before { width: 7px; height: 7px; }
+  & .sa-av { width: 26px; height: 26px; font-size: 10.5px; box-shadow: 0 0 0 2px #fff; }
+  & .sa-person { gap: 8px; font-size: 13px; }
+  & .sa-sla { padding: 2px 9px 2px 7px; font-size: 12px; }
+}
+
+@media (max-width: 1320px) {
+  body[data-screen="SA-04"][data-code] .sa-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body[data-screen="SA-04"][data-code] .sa-kpis > li:nth-child(n+4) { border-top: 1px solid var(--ib-line); }
+  body[data-screen="SA-04"][data-code] .sa-kpis > li:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 760px) {
+  body[data-screen="SA-04"][data-code] .sa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-radius: 16px; }
+  body[data-screen="SA-04"][data-code] .sa-kpis > li { border-left: 0 !important; border-top: 1px solid var(--ib-line); }
+  body[data-screen="SA-04"][data-code] .sa-kpis > li:nth-child(-n+2) { border-top: 0; }
+  body[data-screen="SA-04"][data-code] .sa-kpis > li:nth-child(even) { border-left: 1px solid var(--ib-line) !important; }
+  body[data-screen="SA-04"][data-code] .sa-kpis .sa-kpi { grid-template-columns: minmax(0, 1fr) 24px; padding: 10px 12px; border-radius: 0; }
+  body[data-screen="SA-04"][data-code] .sa-kpi__v { font-size: 24px; margin-top: 3px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox { border-radius: 16px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox > .sa-views { margin: 8px 8px 4px; max-width: calc(100% - 16px); }
+  body[data-screen="SA-04"][data-code] .sa-inbox .sa-views > label { height: 34px; padding: 0 10px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox > .sa-tools { padding: 4px 8px 8px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox .sa-find { flex: 1 1 100%; }
+  body[data-screen="SA-04"][data-code] .sa-inbox .sa-tools select { flex: 1 1 0; width: auto; max-width: none; }
+  body[data-screen="SA-04"][data-code] .sa-queues { flex-wrap: nowrap; padding: 8px; overflow-x: auto; scrollbar-width: none; }
+  body[data-screen="SA-04"][data-code] .sq, body[data-screen="SA-04"][data-code] .sa-queues__l { flex: none; white-space: nowrap; }
+}

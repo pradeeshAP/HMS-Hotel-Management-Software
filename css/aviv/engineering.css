@@ -1,5 +1,5 @@
 /* engineering.css: rules shared by the Engineering & Maintenance (MT) screens, linked after laundry.css, linen.css and lostfound.css –
-   SLA countdown chip, guest-in-room flag, work order cards, the technician phone frame. Built only from the Zeno tokens. */
+   SLA countdown chip, guest-in-room flag, work order cards, the technician phone frame. Built only from the Aviv tokens. */
 
 /* SLA countdown: ok / soon / late (colour + icon + text) */
 .sla {

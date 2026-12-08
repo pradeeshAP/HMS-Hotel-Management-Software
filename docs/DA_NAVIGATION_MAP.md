@@ -80,14 +80,14 @@
 | (form) | submit | `/dashboards-and-approvals/da-03-approvals-inbox/` |
 | (form) | submit | `/dashboards-and-approvals/da-03-approvals-inbox/#bulk-ok` |
 
-## DA-04 – Approval – Rate override 12 % – FK-10115 (`/dashboards-and-approvals/da-04-approval-detail/`)
+## DA-04 – Approval – Rate override 12 % – FK10115 (`/dashboards-and-approvals/da-04-approval-detail/`)
 
 | Label | Type | Goes to |
 |---|---|---|
 | Home | link | `/common/cm-06-home-launcher/` |
 | Dashboards & Approvals | link | `/dashboards-and-approvals/da-01-my-dashboard/` |
 | Approvals | link | `/dashboards-and-approvals/da-03-approvals-inbox/` |
-| Reservation FK-10115 | link | `/reservation/rs-20-approvals/` |
+| Reservation FK10115 | link | `/reservation/rs-20-approvals/` |
 | Open document | button | `/reservation/rs-20-approvals/` |
 | ← Back to the inbox | button | `/dashboards-and-approvals/da-03-approvals-inbox/` |
 | Dismiss | close / back | `#main` |

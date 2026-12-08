@@ -1,0 +1,28 @@
+/* SD-26 Inline Steps – Step wizard layout (Sample Designs). Project fonts only. */
+.sd-26 { --sd-fh: 38px; --sd-fr: 10px; --sd-lw: 118px; --sd-line: #dde3e0; --sd-field: #f6f8f7; }
+.sd-26 .is { padding: 16px 20px 16px; border-radius: 24px; background: #fff; border: 1px solid #e3e8e5; }
+.sd-26 .is-top { display: flex; gap: 0; margin-bottom: 18px; border-bottom: 2px solid #eef1ef; }
+.sd-26 .is-s { display: flex; align-items: center; gap: 10px; margin-bottom: -2px; padding: 10px 22px 12px 4px; margin-right: 18px; border-bottom: 2px solid transparent; font-weight: 600; color: var(--sd-muted); cursor: pointer; transition: all 160ms; }
+.sd-26 .is-s b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eef1ef; font-size: 12.5px; }
+.sd-26 .is-p { display: none; }
+.sd-26 .is-g { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px 26px; }
+.sd-26 .sd-l { text-align: right; font-size: 12px; font-weight: 600; color: var(--sd-ink-2); }
+.sd-26 :is(input, select, textarea):focus { background-color: #fff; }
+.sd-26 .is-two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+.sd-26 .is-two .sd-f--notes { grid-template-rows: 1fr; } .sd-26 .is-two textarea { height: 100%; }
+.sd-26 .sd-room { padding: 9px 14px; }
+.sd-26 .is-nav { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #edf0ee; }
+.sd-26 .is-q { margin-left: auto; margin-right: 6px; color: var(--sd-muted); } .sd-26 .is-q b { margin-left: 6px; font-family: var(--font-display); font-size: 19px; color: var(--sd-accent-dk); }
+.sd-26 .sd-btn { border-radius: 999px; padding: 0 20px; }
+.sd-26:has(#d26-tab1:checked) .is-p1 { display: block; }
+.sd-26:has(#d26-tab1:checked) .is-s1 { color: var(--sd-ink); border-bottom-color: var(--sd-accent); }
+.sd-26:has(#d26-tab2:checked) .is-p2 { display: block; }
+.sd-26:has(#d26-tab2:checked) .is-s2 { color: var(--sd-ink); border-bottom-color: var(--sd-accent); }
+.sd-26:has(#d26-tab3:checked) .is-p3 { display: block; }
+.sd-26:has(#d26-tab3:checked) .is-s3 { color: var(--sd-ink); border-bottom-color: var(--sd-accent); }
+.sd-26:has(#d26-tab4:checked) .is-p4 { display: block; }
+.sd-26:has(#d26-tab4:checked) .is-s4 { color: var(--sd-ink); border-bottom-color: var(--sd-accent); }
+.sd-26:has(#d26-tab1:checked) .is-s1 b { background: var(--sd-accent); color: #fff; }
+.sd-26:has(#d26-tab2:checked) .is-s2 b { background: var(--sd-accent); color: #fff; }
+.sd-26:has(#d26-tab3:checked) .is-s3 b { background: var(--sd-accent); color: #fff; }
+.sd-26:has(#d26-tab4:checked) .is-s4 b { background: var(--sd-accent); color: #fff; }

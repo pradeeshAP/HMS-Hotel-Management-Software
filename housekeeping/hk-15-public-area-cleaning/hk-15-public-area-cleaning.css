@@ -463,3 +463,15 @@ body:has(#padone-PA-060:target) a[href="#pa-PA-060"] { background: #2f855a; colo
 body:has(#padone-PA-061:target) a[href="#pa-PA-061"] { background: #2f855a; color: #fff; box-shadow: 0 0 0 2px var(--em-800); }
 body:has(#pa-added:target) .pb2--new { display: flex; }
 body:has(#pa-added:target) #t-added, body:has(.pm[id^="padone-"]:target) #t-done, body:has(.pm[id^="pare-"]:target) #t-re { display: flex; animation: av-rise 320ms var(--ease); }
+
+/* 2026-11-24 Allocation view like Room Allocation (client notes 103) */
+.pa-alloc .ac { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tick no" "tick ty" "tick task" "tick meta"; gap: 2px 10px; align-items: start; padding: 8px 10px; }
+.pa-alloc .acol .ac { grid-template-areas: "no ty" "no task" "no meta"; }
+.pa-alloc .ac .ap-tick { grid-area: tick; }
+.pa-alloc .ac__no { grid-area: no; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pa-alloc .ac__ty { grid-area: ty; font-weight: 600; white-space: normal; }
+.pa-alloc .ac__task { grid-area: task; white-space: normal; background: none; padding: 0; color: inherit; }
+.pa-alloc .ac__meta { grid-area: meta; }
+.pa-alloc .ap-cols { grid-template-columns: repeat(4, minmax(220px, 1fr)); }
+/* 2026-11-24 B – Timeline view removed (user); Allocation is the whole screen. HK-04 has a right panel, this screen has none: no empty third column. */
+@media (min-width: 1025px) { .ap.pa-alloc { grid-template-columns: 236px minmax(0, 1fr); } }

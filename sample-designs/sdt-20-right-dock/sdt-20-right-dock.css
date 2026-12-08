@@ -1,0 +1,15 @@
+/* SDT-20 Right Dock – Side Rails (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-20 .tx__bar { gap: 0; width: 230px; padding: 6px 0 6px 18px; border-left: 1px solid var(--tx-line); counter-reset: tk; }
+.sdt-20 .tx__tab { counter-increment: tk; height: 38px; padding: 0 8px; border-radius: 10px; }
+.sdt-20 .tx--n11 .tx__tab { height: 33px; }
+.sdt-20 .tx__ic { display: none; }
+.sdt-20 .tx__k { display: block; width: 22px; font-size: 0; }
+.sdt-20 .tx__k::before { content: counter(tk, decimal-leading-zero); font-size: 11.5px; font-weight: 700; color: #b5bac2; font-variant-numeric: tabular-nums; }
+.sdt-20 .tx__tab .tx__k { order: -1; }
+.sdt-20 .tx__tab .tx__n { margin-left: auto; background: none; color: var(--tx-muted); }
+.sdt-20 .tx__tab::before { content: ""; position: absolute; left: -23px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--tx-line); transform: translateY(-50%) scale(.7); transition: transform 200ms ease-out, background 200ms ease-out; }
+.sdt-20 .tx__tab:hover { background: var(--tx-soft); }
+.sdt-20 .tx__r:checked + .tx__tab { color: var(--tx-acc-dk); background: color-mix(in srgb, var(--tx-acc) 7%, #fff); }
+.sdt-20 .tx__r:checked + .tx__tab .tx__k::before { color: var(--tx-gold); }
+.sdt-20 .tx__r:checked + .tx__tab::before { background: var(--tx-gold); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--tx-gold); transform: translateY(-50%) scale(1); }
+.sdt-20 .tx__r:checked + .tx__tab .tx__n { color: var(--tx-acc-dk); }

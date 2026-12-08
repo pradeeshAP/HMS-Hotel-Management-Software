@@ -41,7 +41,7 @@ import { auditStructure, auditContrast } from "./a11y.js";
  */
 
 /** Session used while the harness opens pages: a General Manager who may open everything. */
-export const TEST_SESSION = Object.freeze({ id: "u-gm", name: "Vikram Nathan", role: "General Manager", roleId: "role-gm", realRoleId: "role-gm", permissions: ["*"], propertyId: "prop-zeno-kochi", signedInAt: "2026-01-01T09:00:00+05:30", lastActive: Date.now() + 86400000 });
+export const TEST_SESSION = Object.freeze({ id: "u-gm", name: "Vikram Nathan", role: "General Manager", roleId: "role-gm", realRoleId: "role-gm", permissions: ["*"], propertyId: "prop-aviv-kochi", signedInAt: "2026-01-01T09:00:00+05:30", lastActive: Date.now() + 86400000 });
 export const useTestSession = () => setSession({ ...TEST_SESSION, lastActive: Date.now() });
 
 /** @type {Map<Element, {type: string, message: string}[]>} */

@@ -4,7 +4,7 @@
  * because they belong to the person using the screen, not to the hotel data.
  */
 
-const KEY = "zenopms.prefs";
+const KEY = "avivpms.prefs";
 
 /** @typedef {{ theme?: "light" | "dark", density?: "comfortable" | "compact", sidebarCollapsed?: boolean }} Prefs */
 
@@ -42,7 +42,7 @@ export function applyPrefs(prefs = getPrefs(), ignoreQuery = false) {
   if (density) root.setAttribute("data-density", density);
 }
 
-const UI_KEY = "zenopms.ui";
+const UI_KEY = "avivpms.ui";
 
 /**
  * Remember small UI things per viewer (table columns, saved table views, last tab…).

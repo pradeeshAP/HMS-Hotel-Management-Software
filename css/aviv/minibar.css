@@ -1,4 +1,4 @@
-/* minibar.css: shared styles of the Minibar Setup (MBS) and Minibar (MB) pages, linked after the Zeno stylesheets. */
+/* minibar.css: shared styles of the Minibar Setup (MBS) and Minibar (MB) pages, linked after the Aviv stylesheets. */
 
 /* hidden :target markers of after-states – fixed at the top so following a marker never scrolls the page */
 .hb-mks {
@@ -30,7 +30,7 @@
   padding-left: 18px;
 }
 
-/* ───────── consumption line status: colour + icon + label (uses the .pill.hk-pill look of zeno.css) ───────── */
+/* ───────── consumption line status: colour + icon + label (uses the .pill.hk-pill look of aviv.css) ───────── */
 .ml--pend { --hk: #b7791f; }
 .ml--post { --hk: #2f855a; }
 .ml--fail { --hk: #c53030; }

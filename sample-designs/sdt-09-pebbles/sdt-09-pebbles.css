@@ -1,0 +1,17 @@
+/* SDT-09 Pebbles – Pills & Segments (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-09 .tx__bar { flex-wrap: wrap; gap: 12px 10px; padding: 6px 2px; }
+.sdt-09 .tx__tab { height: 48px; padding: 0 22px; color: var(--tx-acc-dk); background: color-mix(in srgb, var(--tx-acc) 8%, #f5f3ee);
+  border-radius: 58% 42% 55% 45% / 52% 48% 52% 48%; transform: rotate(-1.2deg); transition: background 300ms ease-out, color 200ms ease-out, transform 300ms ease-out; }
+.sdt-09 .tx__bar > .tx__tab:nth-of-type(3n+2) { border-radius: 42% 58% 40% 60% / 58% 42% 58% 42%; transform: rotate(1deg); }
+.sdt-09 .tx__bar > .tx__tab:nth-of-type(3n) { border-radius: 50% 50% 62% 38% / 40% 60% 40% 60%; transform: rotate(-.4deg); }
+.sdt-09 .tx__ic { color: color-mix(in srgb, var(--tx-acc) 70%, #fff); }
+.sdt-09 .tx__tab .tx__n { border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; background: rgb(255 255 255 / .85); color: var(--tx-acc-dk); }
+.sdt-09 .tx__tab:hover { background: color-mix(in srgb, var(--tx-acc) 14%, #f5f3ee); }
+.sdt-09 .tx__bar > .tx__r:checked + .tx__tab { transform: none; color: var(--tx-deep);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tx-gold) 70%, #fff), var(--tx-gold) 55%, color-mix(in srgb, var(--tx-gold) 75%, #5a3d00));
+  animation: sdt09-morph 7s ease-in-out infinite; }
+@keyframes sdt09-morph { 0%, 100% { border-radius: 58% 42% 55% 45% / 52% 48% 52% 48%; } 33% { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+  66% { border-radius: 52% 48% 38% 62% / 45% 55% 45% 55%; } }
+.sdt-09 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-deep); }
+.sdt-09 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-deep); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .sdt-09 .tx__bar > .tx__r:checked + .tx__tab { animation: none; } }

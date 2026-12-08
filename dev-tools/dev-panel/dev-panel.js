@@ -101,11 +101,11 @@ $("#role-apply").addEventListener("click", async () => {
   }
 });
 $("#idle-short").addEventListener("click", () => {
-  sessionStorage.setItem("zenopms.idleTest", JSON.stringify({ timeoutMs: 20000, warnBeforeMs: 10000 }));
+  sessionStorage.setItem("avivpms.idleTest", JSON.stringify({ timeoutMs: 20000, warnBeforeMs: 10000 }));
   $("#role-msg").textContent = "Short timeout set for this tab: open a screen (for example the Setup Home) and wait 10 seconds.";
 });
 $("#idle-normal").addEventListener("click", () => {
-  sessionStorage.removeItem("zenopms.idleTest");
+  sessionStorage.removeItem("avivpms.idleTest");
   $("#role-msg").textContent = "Normal timeout restored.";
 });
 await showRole();

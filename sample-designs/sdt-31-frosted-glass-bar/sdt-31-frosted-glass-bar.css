@@ -1,0 +1,14 @@
+/* SDT-31 Frosted Glass Bar – Glass & Dark (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-31 .tx__body { padding: 12px; border-radius: 20px;
+  background: radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--tx-acc) 26%, #fff), transparent 60%),
+              radial-gradient(60% 120% at 100% 0%, rgb(var(--tx-gold-rgb) / .32), transparent 60%),
+              radial-gradient(80% 80% at 50% 100%, color-mix(in srgb, var(--tx-acc) 12%, #fff), transparent 70%), #f3f4f2; }
+.sdt-31 .tx__bar { flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; padding: 5px; border-radius: 16px; background: rgb(255 255 255 / .45);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .85); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.sdt-31 .tx__tab { height: 38px; padding: 0 14px; border-radius: 12px; color: var(--tx-ink-2); }
+.sdt-31 .tx__tab .tx__n { background: rgb(255 255 255 / .7); }
+.sdt-31 .tx__tab:hover { background: rgb(255 255 255 / .4); }
+.sdt-31 .tx__r:checked + .tx__tab { background: rgb(255 255 255 / .96); color: var(--tx-ink); box-shadow: inset 0 0 0 1px rgb(255 255 255), 0 0 0 1px rgb(0 0 0 / .04); }
+.sdt-31 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-acc); }
+.sdt-31 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc); color: #fff; }
+.sdt-31 .tx__panels { margin-top: 10px; padding: 14px; border-radius: 16px; background: rgb(255 255 255 / .9); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9); }

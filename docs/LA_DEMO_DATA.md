@@ -6,32 +6,32 @@ Business date **Thu 22 Oct 2026**, clock 09:42 (top bar). Laundry Manager **Ajay
 
 | Order | Room | Guest · folio | Service | Picked up | Due | Pieces | Total incl. GST | Status | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| LDY-20261022-001 | 517 PRMS | Mrs Maya Menon · FK-10142 | Express | 22 Oct 07:05 | 22 Oct 11:05 | 4 | ₹1,292.10 | In process · Ironing | Departing today 12:00 – priority |
-| LDY-20261022-002 | 107 GDLX | Mrs Jyoti Joshi · FK-10002 | Pressing only | 22 Oct 07:10 | 22 Oct 09:10 | 4 | ₹448.40 | In process · Ironing | 32 min overdue |
-| LDY-20261022-003 | 211 GDLX | Mr Marco Rossi · FK-10170 | Regular | 22 Oct 07:30 | 23 Oct 18:00 | 14 | ₹1,593.00 | Received | Received 08:05 · counted by Suma K |
-| LDY-20261022-004 | 504 PDLX | Dr Claire Dubois · FK-10027 | Same-day | 22 Oct 07:45 | 22 Oct 19:00 | 4 | ₹1,017.74 | In process · Washing | Batch WB-20261022-06 on WE-03 |
-| LDY-20261022-005 | 303 GDLX | Ms Charlotte Fraser · FK-10031 | Express | 22 Oct 08:05 | 22 Oct 12:05 | 4 | ₹1,150.50 | In process · Quality check |  |
-| LDY-20261022-006 | 113 GDLX | Mrs Isha Verma · FK-10165 | Regular | 22 Oct 08:10 | 23 Oct 18:00 | 4 | ₹967.60 | Received | Received 08:40 · counted by Bindu R |
-| LDY-20261022-007 | 208 GDLX | Ms Elsa Lindberg · FK-10033 | Pressing only | 22 Oct 08:20 | 22 Oct 10:20 | 3 | ₹377.60 | Ready | Packed 09:35 with delivery slip (LA-O04) |
-| LDY-20261022-008 | 410 PDLX | Mr Naveen Chatterjee · FK-10109 | Same-day | 22 Oct 08:30 | 22 Oct 19:00 | ≈6 | – | Picked up | On the F4 pantry trolley – collection run 10:00 |
-| LDY-20261022-009 | 101 GDLX | Mr Rohit Naidu · FK-10082 | Regular | 22 Oct 08:40 | 24 Oct 10:00 | 4 | ₹613.60 | In process · Sorting | Due = dry-clean line (48 h, vendor) |
-| LDY-20261022-010 | 402 PDLX | Mrs Kavita Singh · FK-10048 | Regular | 22 Oct 08:55 | 23 Oct 18:00 | 3 | ₹1,014.80 | On hold | Silk saree is labelled ‘dry clean only’ – guest asked by phone 09:15 whether to dry clean (₹500.00) or return it unwashed |
-| LDY-20261022-011 | 216 GDLX | Mrs Sindhu Warrier · FK-10193 | Express | 22 Oct 09:05 | 22 Oct 13:05 | 4 | ₹1,168.20 | Received | Received 09:20 · counted by Suma K |
-| LDY-20261022-012 | 506 PDLX | Dr Ayesha Chatterjee · FK-10159 | Regular | 22 Oct 09:20 | 23 Oct 18:00 | ≈5 | – | Cancelled | Guest took the bag back before processing – no charge |
-| LDY-20261022-013 | 313 PDLX | Ms Nandini Joshi · FK-10106 | Express | 22 Oct 09:38 | 22 Oct 13:38 | ≈4 | – | Picked up | Express request from the front desk (FD-11) · valet Arun V on the way |
-| LDY-20261021-005 | 304 GDLX | Mr Oliver Hughes · FK-10143 | Regular | 21 Oct 08:50 | 22 Oct 18:00 | 8 | ₹1,416.00 | Ready | Packed 09:20 – ready early |
-| LDY-20261021-007 | 409 PDLX | Mr Oliver Hughes · FK-10200 | Regular | 21 Oct 09:30 | 22 Oct 18:00 | 9 | ₹1,050.20 | Out for delivery | With valet Midhun S since 09:36 |
-| LDY-20261021-010 | 408 PDLX | Ms Lakshmi Mathew · FK-10161 | Same-day | 21 Oct 08:20 | 21 Oct 19:00 | 4 | ₹1,298.00 | Delivered | Not posted: the folio routing sends room and tax to AC-012 and did not accept the laundry line – post to the guest window |
-| LDY-20261021-012 | 515 DLXS | Mrs Rekha Kurup · FK-10029 | Pressing only | 21 Oct 19:40 | 21 Oct 21:40 | 5 | ₹0.00 | Delivered | Not posted: complimentary ₹700.00 is above the Laundry Manager limit (₹500.00) – waiting for Sunita Rao (approval AP-LA-0007) |
-| LDY-20261021-006 | 102 GDLX | Mr Ajay Reddy · FK-10047 | Express | 21 Oct 07:40 | 21 Oct 11:40 | 3 | ₹849.60 | Delivered | Guest checked out before billing – late charge (2-day window, FOM permission) |
-| LDY-20261020-014 | 411 PDLX | Mr Sanjay Joseph · FK-10018 | Dry clean | 20 Oct 09:30 | 22 Oct 09:30 | 2 | ₹1,026.60 | Ready | Guest checked out 21 Oct 10:50 – courier to the guest; late charge |
-| LDY-20261020-004 | 107 GDLX | Mrs Jyoti Joshi · FK-10002 | Regular | 20 Oct 09:00 | 21 Oct 18:00 | 8 | ₹1,557.60 | Billed | POS check 4153 · 21 Oct 15:22 · window 2 |
-| LDY-20261019-011 | 303 GDLX | Ms Charlotte Fraser · FK-10031 | Regular | 19 Oct 09:40 | 20 Oct 18:00 | 6 | ₹1,345.20 | Billed | POS check 4395 · 20 Oct 18:52 · window 2 |
-| LDY-20261018-006 | 217 GDLX | Ms Sindhu Rahman · FK-10097 | Regular | 18 Oct 08:45 | 19 Oct 18:00 | 6 | ₹1,250.80 | Billed | POS check 4844 · 19 Oct 18:01 · window 2 |
-| LDY-20261017-009 | 402 PDLX | Mrs Kavita Singh · FK-10048 | Regular | 17 Oct 09:10 | 18 Oct 18:00 | 7 | ₹1,687.40 | Billed | POS check 4462 · 18 Oct 19:12 · window 2 |
+| LDY-20261022-001 | 517 PRMS | Mrs Maya Menon · FK10142 | Express | 22 Oct 07:05 | 22 Oct 11:05 | 4 | ₹1,292.10 | In process · Ironing | Departing today 12:00 – priority |
+| LDY-20261022-002 | 107 GDLX | Mrs Jyoti Joshi · FK10002 | Pressing only | 22 Oct 07:10 | 22 Oct 09:10 | 4 | ₹448.40 | In process · Ironing | 32 min overdue |
+| LDY-20261022-003 | 211 GDLX | Mr Marco Rossi · FK10170 | Regular | 22 Oct 07:30 | 23 Oct 18:00 | 14 | ₹1,593.00 | Received | Received 08:05 · counted by Suma K |
+| LDY-20261022-004 | 504 PDLX | Dr Claire Dubois · FK10027 | Same-day | 22 Oct 07:45 | 22 Oct 19:00 | 4 | ₹1,017.74 | In process · Washing | Batch WB-20261022-06 on WE-03 |
+| LDY-20261022-005 | 303 GDLX | Ms Charlotte Fraser · FK10031 | Express | 22 Oct 08:05 | 22 Oct 12:05 | 4 | ₹1,150.50 | In process · Quality check |  |
+| LDY-20261022-006 | 113 GDLX | Mrs Isha Verma · FK10165 | Regular | 22 Oct 08:10 | 23 Oct 18:00 | 4 | ₹967.60 | Received | Received 08:40 · counted by Bindu R |
+| LDY-20261022-007 | 208 GDLX | Ms Elsa Lindberg · FK10033 | Pressing only | 22 Oct 08:20 | 22 Oct 10:20 | 3 | ₹377.60 | Ready | Packed 09:35 with delivery slip (LA-O04) |
+| LDY-20261022-008 | 410 PDLX | Mr Naveen Chatterjee · FK10109 | Same-day | 22 Oct 08:30 | 22 Oct 19:00 | ≈6 | – | Picked up | On the F4 pantry trolley – collection run 10:00 |
+| LDY-20261022-009 | 101 GDLX | Mr Rohit Naidu · FK10082 | Regular | 22 Oct 08:40 | 24 Oct 10:00 | 4 | ₹613.60 | In process · Sorting | Due = dry-clean line (48 h, vendor) |
+| LDY-20261022-010 | 402 PDLX | Mrs Kavita Singh · FK10048 | Regular | 22 Oct 08:55 | 23 Oct 18:00 | 3 | ₹1,014.80 | On hold | Silk saree is labelled ‘dry clean only’ – guest asked by phone 09:15 whether to dry clean (₹500.00) or return it unwashed |
+| LDY-20261022-011 | 216 GDLX | Mrs Sindhu Warrier · FK10193 | Express | 22 Oct 09:05 | 22 Oct 13:05 | 4 | ₹1,168.20 | Received | Received 09:20 · counted by Suma K |
+| LDY-20261022-012 | 506 PDLX | Dr Ayesha Chatterjee · FK10159 | Regular | 22 Oct 09:20 | 23 Oct 18:00 | ≈5 | – | Cancelled | Guest took the bag back before processing – no charge |
+| LDY-20261022-013 | 313 PDLX | Ms Nandini Joshi · FK10106 | Express | 22 Oct 09:38 | 22 Oct 13:38 | ≈4 | – | Picked up | Express request from the front desk (FD-11) · valet Arun V on the way |
+| LDY-20261021-005 | 304 GDLX | Mr Oliver Hughes · FK10143 | Regular | 21 Oct 08:50 | 22 Oct 18:00 | 8 | ₹1,416.00 | Ready | Packed 09:20 – ready early |
+| LDY-20261021-007 | 409 PDLX | Mr Oliver Hughes · FK10200 | Regular | 21 Oct 09:30 | 22 Oct 18:00 | 9 | ₹1,050.20 | Out for delivery | With valet Midhun S since 09:36 |
+| LDY-20261021-010 | 408 PDLX | Ms Lakshmi Mathew · FK10161 | Same-day | 21 Oct 08:20 | 21 Oct 19:00 | 4 | ₹1,298.00 | Delivered | Not posted: the folio routing sends room and tax to AC-012 and did not accept the laundry line – post to the guest window |
+| LDY-20261021-012 | 515 DLXS | Mrs Rekha Kurup · FK10029 | Pressing only | 21 Oct 19:40 | 21 Oct 21:40 | 5 | ₹0.00 | Delivered | Not posted: complimentary ₹700.00 is above the Laundry Manager limit (₹500.00) – waiting for Sunita Rao (approval AP-LA-0007) |
+| LDY-20261021-006 | 102 GDLX | Mr Ajay Reddy · FK10047 | Express | 21 Oct 07:40 | 21 Oct 11:40 | 3 | ₹849.60 | Delivered | Guest checked out before billing – late charge (2-day window, FOM permission) |
+| LDY-20261020-014 | 411 PDLX | Mr Sanjay Joseph · FK10018 | Dry clean | 20 Oct 09:30 | 22 Oct 09:30 | 2 | ₹1,026.60 | Ready | Guest checked out 21 Oct 10:50 – courier to the guest; late charge |
+| LDY-20261020-004 | 107 GDLX | Mrs Jyoti Joshi · FK10002 | Regular | 20 Oct 09:00 | 21 Oct 18:00 | 8 | ₹1,557.60 | Billed | POS check 4153 · 21 Oct 15:22 · window 2 |
+| LDY-20261019-011 | 303 GDLX | Ms Charlotte Fraser · FK10031 | Regular | 19 Oct 09:40 | 20 Oct 18:00 | 6 | ₹1,345.20 | Billed | POS check 4395 · 20 Oct 18:52 · window 2 |
+| LDY-20261018-006 | 217 GDLX | Ms Sindhu Rahman · FK10097 | Regular | 18 Oct 08:45 | 19 Oct 18:00 | 6 | ₹1,250.80 | Billed | POS check 4844 · 19 Oct 18:01 · window 2 |
+| LDY-20261017-009 | 402 PDLX | Mrs Kavita Singh · FK10048 | Regular | 17 Oct 09:10 | 18 Oct 18:00 | 7 | ₹1,687.40 | Billed | POS check 4462 · 18 Oct 19:12 · window 2 |
 
-Open orders **18** (all except Billed 4 and Cancelled 1). Billed orders are exactly the LND postings already on FD-08: FK-10002 ₹1,557.60 (POS 4153), FK-10031 ₹1,345.20 (POS 4395), FK-10097 ₹1,250.80 (POS 4844), FK-10048 ₹1,687.40 (POS 4462).
-After-states: new pickup LDY-20261022-014 room 212 Mr Ethan Anderson (FK-10162), BT-2214, Regular, ≈6 pieces (LA-P01 → LA-02 #picked-new); bag BT-2208 scanned at the laundry → LDY-20261022-008 Received (#received-008).
+Open orders **18** (all except Billed 4 and Cancelled 1). Billed orders are exactly the LND postings already on FD-08: FK10002 ₹1,557.60 (POS 4153), FK10031 ₹1,345.20 (POS 4395), FK10097 ₹1,250.80 (POS 4844), FK10048 ₹1,687.40 (POS 4462).
+After-states: new pickup LDY-20261022-014 room 212 Mr Ethan Anderson (FK10162), BT-2214, Regular, ≈6 pieces (LA-P01 → LA-02 #picked-new); bag BT-2208 scanned at the laundry → LDY-20261022-008 Received (#received-008).
 
 ## 2. Damage claims
 
@@ -96,7 +96,7 @@ Totals by item (soiled / stained-torn / clean): Bed sheet king 84 / 2 / 84 · Be
 
 ## 7. Extra records
 
-- Late charges (checked out before billing): LDY-20261021-006 room 102 Mr Ajay Reddy FK-10047 ₹849.60; LDY-20261020-014 room 411 Mr Sanjay Joseph FK-10018 ₹1,026.60 (suit + tie, back from Kochi Dry Cleaners on LCH-2026-0408).
+- Late charges (checked out before billing): LDY-20261021-006 room 102 Mr Ajay Reddy FK10047 ₹849.60; LDY-20261020-014 room 411 Mr Sanjay Joseph FK10018 ₹1,026.60 (suit + tie, back from Kochi Dry Cleaners on LCH-2026-0408).
 - Delivered, not billed: LDY-20261021-010 room 408 (routing problem) ₹1,298.00; LDY-20261021-012 room 515 complimentary ₹700.00 waiting for Sunita Rao (AP-LA-0007).
 - Production board: 11 cards – Received 011, 003, 006 · Sorting 009 · Washing 004 · Drying none · Ironing 002 (late), 001 · Quality check 005 · Packed 007, 21-005, 20-014.
 - Uniform exchanges today (LA-09): UX-20261022-01 … 12 (22 soiled in, 23 clean out – Rani V got 1 extra within her entitlement; Fathima S's extra F&B shirt held for Sunita Rao, AP-LA-0009); torn tunic (Shiny Joseph) and burnt chef coat (Anil Kumar) to the uniform room. After-state UX-20261022-13 Remya K EMP-2009: tunic, trousers (damaged), apron 1 / 1 each.

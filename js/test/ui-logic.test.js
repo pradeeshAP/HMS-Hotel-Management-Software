@@ -173,7 +173,7 @@ describe("screen registry", () => {
   });
   test("unbuilt screens open the Coming-next placeholder with the code; static pages link to their page", () => {
     expect(screenUrl("RS-05")).toBe("/reservation/rs-05-new-reservation/");
-    expect(screenUrl("RS-07", { id: "FK-10234" })).toBe("/reservation/rs-07-reservation-details/?id=FK-10234");
+    expect(screenUrl("RS-07", { id: "FK10234" })).toBe("/reservation/rs-07-reservation-details/?id=FK10234");
     expect(screenUrl("XX-99")).toBe("/common/coming-next/?code=XX-99");
   });
   test("sidebar labels are short and every nav screen belongs to a nav group", () => {
@@ -199,9 +199,9 @@ describe("command palette", () => {
     expect(commandsFor("rs05")[0].label).toContain("Reservation");
   });
   test("a booking number offers “Open booking” first", () => {
-    const [first] = commandsFor("FK-10234");
-    expect(first.label).toBe("Open booking FK-10234");
-    expect(commandsFor("10234")[0].label).toBe("Open booking FK-10234");
+    const [first] = commandsFor("FK10234");
+    expect(first.label).toBe("Open booking FK10234");
+    expect(commandsFor("10234")[0].label).toBe("Open booking FK10234");
   });
   test("any text can be searched across bookings and guests", () => {
     expect(commandsFor("Nathan").some((c) => c.id === "d-search")).toBe(true);
@@ -216,7 +216,7 @@ describe("calendar grid helpers", () => {
   });
 });
 
-/* ───────── Colour contrast (WCAG AA) read straight from css/zeno/zeno.css ───────── */
+/* ───────── Colour contrast (WCAG AA) read straight from css/aviv/aviv.css ───────── */
 /** @param {string} hex */
 const lum = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -229,9 +229,9 @@ const contrast = (a, b) => {
 };
 
 describe("accessibility – colour contrast (AA 4.5:1 for text)", () => {
-  /** The design system (css/zeno/zeno.css) has one light theme; its tokens live in the first :root block. */
+  /** The design system (css/aviv/aviv.css) has one light theme; its tokens live in the first :root block. */
   const loadTokens = async () => {
-    const css = await (await fetch("/css/zeno/zeno.css")).text();
+    const css = await (await fetch("/css/aviv/aviv.css")).text();
     const start = css.indexOf(":root {");
     const body = css.slice(start, css.indexOf("\n}", start));
     /** @type {Record<string, string>} */

@@ -36,3 +36,6 @@
 .pgw tbody > tr:not(.fd-after):not(.fd-empty-row) {
   display: table-row !important;
 }
+
+/* named page for wide sheets (see the end of refresh.css) */
+@page land { size: A4 landscape; margin: 10mm; }

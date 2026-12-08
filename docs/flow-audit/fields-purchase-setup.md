@@ -171,7 +171,7 @@ Table columns: Payment term; Days; Used by; Note; Document; Format; Next number;
 - **Rejection *** [textarea] = Goods that are short, damaged, → stores-and-inventory:3, purchase:2, cost-control:1
 - **Invoice requirements *** [textarea] = Tax invoice in the name of The → NOWHERE
 - **MSME clause *** [textarea] = Vendors registered under MSMED → NOWHERE
-- **Email subject *** [text] = RFQ {{rfq_no}} – The Zeno Koch → finance-setup:1
+- **Email subject *** [text] = RFQ {{rfq_no}} – The Aviv Koch → finance-setup:1
 - **Body *** [textarea] = Dear {{vendor_name}}, Please q → user-and-access-management:213, purchase:16, housekeeping-setup:5, linen-and-amenities:4, reservation:3, stores-setup:3
 - **Title on the PO *** [text] = Purchase Order {{po_no}} → NOWHERE
 - **Format – Purchase requisition** [text] = PR-YYYY-nnnnn → NOWHERE

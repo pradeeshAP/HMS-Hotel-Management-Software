@@ -1,0 +1,34 @@
+# Reservation dropdown choices with no place in Reservation Setup
+
+- `rs-03` **Enquiry type All types Individual Group enquiries** (1×): Group enquiries
+- `rs-05` **Package** (17×): AYUR · Ayurveda retreat (min 3 nights) / ROMANCE · Romantic escape (DLXS, PRMS, min 2 nights) / GALA · New Year's gala stay (30–31 Dec, min 2 nights)
+- `rs-05` **Kind of stay** (17×): Overnight / Day use (same day, 09:00–18:00)
+- `rs-05` **Release the rooms after** (17×): Custom date and time
+- `rs-05` **GST place of supply** (17×): Andaman & Nicobar Islands (35) – IGST / Andhra Pradesh (37) – IGST / Arunachal Pradesh (12) – IGST / Assam (18) – IGST / Bihar (10) – IGST / Chandigarh (04) – IGST / Chhattisgarh (22) – IGST / Dadra & Nagar Haveli and Daman & Diu (26) – IGST / Delhi (07) – IGST / Goa (30) – IGST / Gujarat (24) – IGST / Haryana (06) – IGST / Himachal Pradesh (02) – IGST / Jammu & Kashmir (01) – IGST / Jharkhand (20) – IGST / Karnataka (29) – IGST / Kerala (32) – CGST + SGST / Ladakh (38) – IGST / Lakshadweep (31) – IGST / Madhya Pradesh (23) – IGST / Maharashtra (27) – IGST / Manipur (14) – IGST / Meghalaya (17) – IGST / Mizoram (15) – IGST / Nagaland (13) – IGST / Odisha (21) – IGST / Puducherry (34) – IGST / Punjab (03) – IGST / Rajasthan (08) – IGST / Sikkim (11) – IGST / Tamil Nadu (33) – IGST / Telangana (36) – IGST / Tripura (16) – IGST / Uttar Pradesh (09) – IGST / Uttarakhand (05) – IGST / West Bengal (19) – IGST / Outside India – export of service
+- `rs-06` **Agent / corporate All agents and corporates Cochin** (1×): Cochin Marine Services Ltd (CMS) / Malabar Spice Exports Pvt Ltd (MSE) / Periyar Infotech Solutions (PIS)
+- `rs-08` **Reason for change** (64×): Loyal guest (discount) / Price match (discount) / Service recovery (discount) / Rate correction (rate change) / Negotiated rate (rate change)
+- `rs-08` **Extra nights billed to** (50×): Guest folio / Same as the booking
+- `rs-08` **Meal plan from tonight** (31×): CP (now)
+- `rs-08` **Add an extra to this booking** (50×): Breakfast · per person per night / Airport transfer (one way) · per item / Gala dinner · per person / Ayurveda therapy session · per person / Seafood Grill dinner · per person / Early check-in · per stay / Late check-out (until 18:00) · per stay / Celebration cake · per item
+- `rs-08` **Meal plan from tonight** (17×): EP (now)
+- `rs-08` **Meal plan from tonight** (1×): AP (now)
+- `rs-08` **Meal plan from tonight** (1×): MAP (now)
+- `rs-09` **Agent / corporate All agents & corporates Agoda Bo** (1×): Self booking
+- `rs-10` **Currency and rate** (128×): USD – ₹88.00 / EUR – ₹96.00 / GBP – ₹112.00 / AED – ₹24.00 / SGD – ₹65.00 / AUD – ₹58.00
+- `rs-14` **Applies to on Sun 22 Nov** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Mon 23 Nov** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Tue 24 Nov** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Mon 7 Dec** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Tue 8 Dec** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Thu 22 Oct** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Applies to on Fri 23 Oct** (1×): Chosen room categories / Chosen rooms
+- `rs-14` **Advance due** (1×): One night per room
+- `rs-14` **GST place of supply** (1×): Andaman & Nicobar Islands (35) – IGST / Andhra Pradesh (37) – IGST / Arunachal Pradesh (12) – IGST / Assam (18) – IGST / Bihar (10) – IGST / Chandigarh (04) – IGST / Chhattisgarh (22) – IGST / Dadra & Nagar Haveli and Daman & Diu (26) – IGST / Delhi (07) – IGST / Goa (30) – IGST / Gujarat (24) – IGST / Haryana (06) – IGST / Himachal Pradesh (02) – IGST / Jammu & Kashmir (01) – IGST / Jharkhand (20) – IGST / Karnataka (29) – IGST / Kerala (32) – CGST + SGST / Ladakh (38) – IGST / Lakshadweep (31) – IGST / Madhya Pradesh (23) – IGST / Maharashtra (27) – IGST / Manipur (14) – IGST / Meghalaya (17) – IGST / Mizoram (15) – IGST / Nagaland (13) – IGST / Odisha (21) – IGST / Puducherry (34) – IGST / Punjab (03) – IGST / Rajasthan (08) – IGST / Sikkim (11) – IGST / Tamil Nadu (33) – IGST / Telangana (36) – IGST / Tripura (16) – IGST / Uttar Pradesh (09) – IGST / Uttarakhand (05) – IGST / West Bengal (19) – IGST / Outside India – export of service
+- `rs-14` **Airport transfer** (1×): Arrival only / Departure only / Both ways
+- `rs-14` **Meeting or event space** (1×): Both halls
+- `rs-21` **Over-booking and waitlist** (1×): Hide
+- `rs-21` **State** (1×): Arrivals and in house / Arrivals only / In house only
+- `rs-24` **Service Breakfast, lunch and dinner Breakfast only** (1×): Breakfast only / Lunch only / Dinner only
+- `rs-24` **Outlet Travancore Restaurant Seafood Grill (dinner** (1×): Seafood Grill (dinner, Oct–Mar)
+- `rs-26` **Agent / corporate ALL Agoda Booking.com Cochin Mar** (1×): Self booking
+- `rs-26` **Agent / corporate All agents and corporates Agoda ** (1×): Self booking

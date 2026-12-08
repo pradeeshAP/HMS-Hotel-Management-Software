@@ -1,0 +1,16 @@
+/* SDT-41 Heat Cells – Data Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-41 .tx__bar { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--tx-soft); }
+.sdt-41 .tx__tab { --hot: clamp(0, (var(--f) - .45) * 1000, 1); flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 76px;
+  padding: 10px 12px; border-radius: 10px; white-space: normal; background: color-mix(in srgb, var(--tx-acc) calc(4% + var(--f) * 56%), #fff);
+  color: color-mix(in srgb, #fff calc(var(--hot) * 100%), var(--tx-ink)); }
+.sdt-41 .tx__ic { position: absolute; right: 10px; top: 10px; opacity: .55; }
+.sdt-41 .tx__ic .icon { width: 14px; height: 14px; }
+.sdt-41 .tx__t { font-size: 12.5px; line-height: 1.2; }
+.sdt-41 .tx__tab .tx__n { order: -1; min-width: 0; height: auto; padding: 0; background: none; color: inherit; font-size: 22px; font-weight: 700; }
+.sdt-41 .tx__tab:not(:has(.tx__n:not(:empty)))::before { content: "–"; font-size: 22px; font-weight: 700; line-height: 1.2; opacity: .35; }
+.sdt-41 .tx__tab:hover { filter: brightness(.97); }
+.sdt-41 .tx__r:checked + .tx__tab { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tx-gold); color: color-mix(in srgb, #fff calc(var(--hot) * 100%), var(--tx-ink)); }
+.sdt-41 .tx__r:checked + .tx__tab .tx__ic { opacity: 1; color: var(--tx-gold); }
+.sdt-41 .tx--n11 .tx__tab { padding: 9px 8px; }
+.sdt-41 .tx--n11 .tx__t { font-size: 11.5px; }
+.sdt-41 .tx--n11 .tx__ic { display: none; }

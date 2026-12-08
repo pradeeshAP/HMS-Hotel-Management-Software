@@ -8,22 +8,22 @@ def slug(s):
 # ---------------------------------------------------------------- data
 # (booking, guest, vip, type, room, rstat, eta, arr, nights, tariff, ad, ch, plan, meal, repeat, gclass, agent, pref, remark, alloc, last, adv, src, by)
 D = [
- ("FK-10006","Mr Ravi Kapoor",0,"PDLX","505","VI","09:15","Thu 22 Oct",4,8199,1,0,"BAR-CP","CP","Yes · 2","Zeno Club Silver","Booking.com","Non-smoking, High floor","Early arrival – room needed by 09:00","Allocated","412",43277.68,"OTA prepaid","Meera P. · 21 Oct 17:40"),
- ("FK-10015","Mr Dileep Kurian",0,"GDLX","","","13:30","Thu 22 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Booking.com","Garden view","","Not allocated","",0,"OTA","–"),
- ("FK-10022","Ms Lakshmi Mathew",0,"PDLX","","","15:00","Thu 22 Oct",5,8199,1,0,"BAR-EP","EP","Yes · 1","Zeno Club Gold","Email","Quiet room, Pool view","Celebrating anniversary – cake","Not allocated","407",41409.04,"Bank transfer","–"),
- ("FK-10034","Ms Pooja Naidu",0,"GDLX","106","VC","11:00","Thu 22 Oct",5,6820,2,0,"CORP-MAP","MAP","Yes · 4","Corporate","Cochin Marine Services Ltd","Non-smoking","","Allocated","204",0,"Company bill","Anita M. · 21 Oct 11:20"),
- ("FK-10039","Mr Dileep Panicker",0,"PDLX","","","16:45","Thu 22 Oct",1,8199,2,1,"BAR-CP","CP","No","Regular","Expedia","Twin beds","3 rooms – keep on the same floor","Not allocated","",0,"OTA","–"),
- ("FK-10067","Mr Lukas Keller",1,"PDLX","314","VI","12:30","Thu 22 Oct",5,9150,2,0,"BAR-CP","CP","Yes · 3","VIP","Self booking","High floor, Near lift","VIP welcome – fruit basket","Allocated","314",52032.10,"Card","Rahul V. · 21 Oct 18:05"),
- ("FK-10096","Mr Hans Mueller",0,"GDLX","302","VD","14:00","Thu 22 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Phone","Adjoining rooms","2 rooms (302, 111) – family","Allocated","–",41533.28,"Card","Sneha J. · 21 Oct 15:12"),
- ("FK-10121","Ms Noura Al Saud",1,"GDLX","","","18:00","Thu 22 Oct",5,6820,2,0,"BAR-MAP","MAP","Yes · 1","VIP","Zeno mobile app","Prayer mat, Non-smoking","Halal meals; late check-in","Not allocated","110",0,"Card on file","–"),
- ("FK-10146","Mr Ganesh Malhotra",0,"PDLX","","","20:00","Thu 22 Oct",3,8199,1,0,"CORP-CP","CP","Yes · 2","Corporate","Malabar Spice Exports Pvt Ltd","Quiet room","","Not allocated","505",0,"Company bill","–"),
- ("FK-10089","Dr Shruti Mehta",0,"PDLX","","","10:20","Thu 22 Oct",4,8199,1,0,"BAR-CP","CP","No","Regular","MakeMyTrip / Goibibo","Non-smoking","","Not allocated","",32666.46,"OTA prepaid","–"),
- ("FK-10201","Mr Karthik Joshi",0,"PDLX","512","VI","11:30","Thu 22 Oct",2,8199,1,0,"BAR-CP","CP","Yes · 2","Zeno Club Silver","Zeno mobile app","Pool view","","Allocated","512",21001.64,"Zeno app","Auto-allocated · 21 Oct 23:00"),
- ("FK-10216","Mrs Swathi Shah",0,"PDLX","","","14:15","Thu 22 Oct",1,8199,2,0,"BAR-CP","CP","No","Regular","Booking.com","","","Not allocated","",0,"OTA","–"),
- ("FK-10231","Mr Anil Varghese",0,"GDLX","","","13:00","Fri 23 Oct",3,6820,2,1,"ADV15","CP","Yes · 5","Zeno Club Platinum","Self booking","Ground floor, Garden view","Extra bed already booked","Not allocated","106",18420.00,"Card","–"),
- ("FK-10233","Mrs Radhika Menon",0,"GDLX","118","VC","15:00","Fri 23 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Agoda","Twin beds","","Allocated","–",0,"OTA","Sneha J. · 21 Oct 19:48"),
- ("FK-10240","Mr Vikram Rao",0,"DLXS","516","OOO","16:30","Fri 23 Oct",2,16500,2,0,"BAR-EP","EP","Yes · 1","Zeno Club Gold","Phone","Suite, Pool view","Suite 516 is out of order – move","Allocated","–",15000,"Cash","Anita M. · 20 Oct 10:30"),
- ("FK-10244","Ms Meera Nambiar",1,"PRMS","","","11:45","Fri 23 Oct",3,32000,2,0,"BAR-MAP","MAP","Yes · 6","VIP","Self booking","Premium Suite only","GM's guest – flowers on arrival","Not allocated","517",50000,"Bank transfer","–"),
+ ("FK10006","Mr Ravi Kapoor",0,"PDLX","505","VI","09:15","Thu 22 Oct",4,8199,1,0,"BAR-CP","CP","Yes · 2","Aviv Club Silver","Booking.com","Non-smoking, High floor","Early arrival – room needed by 09:00","Allocated","412",43277.68,"OTA prepaid","Meera P. · 21 Oct 17:40"),
+ ("FK10015","Mr Dileep Kurian",0,"GDLX","","","13:30","Thu 22 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Booking.com","Garden view","","Not allocated","",0,"OTA","–"),
+ ("FK10022","Ms Lakshmi Mathew",0,"PDLX","","","15:00","Thu 22 Oct",5,8199,1,0,"BAR-EP","EP","Yes · 1","Aviv Club Gold","Email","Quiet room, Pool view","Celebrating anniversary – cake","Not allocated","407",41409.04,"Bank transfer","–"),
+ ("FK10034","Ms Pooja Naidu",0,"GDLX","106","VC","11:00","Thu 22 Oct",5,6820,2,0,"CORP-MAP","MAP","Yes · 4","Corporate","Cochin Marine Services Ltd","Non-smoking","","Allocated","204",0,"Company bill","Anita M. · 21 Oct 11:20"),
+ ("FK10039","Mr Dileep Panicker",0,"PDLX","","","16:45","Thu 22 Oct",1,8199,2,1,"BAR-CP","CP","No","Regular","Expedia","Twin beds","3 rooms – keep on the same floor","Not allocated","",0,"OTA","–"),
+ ("FK10067","Mr Lukas Keller",1,"PDLX","314","VI","12:30","Thu 22 Oct",5,9150,2,0,"BAR-CP","CP","Yes · 3","VIP","Self booking","High floor, Near lift","VIP welcome – fruit basket","Allocated","314",52032.10,"Card","Rahul V. · 21 Oct 18:05"),
+ ("FK10096","Mr Hans Mueller",0,"GDLX","302","VD","14:00","Thu 22 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Phone","Adjoining rooms","2 rooms (302, 111) – family","Allocated","–",41533.28,"Card","Sneha J. · 21 Oct 15:12"),
+ ("FK10121","Ms Noura Al Saud",1,"GDLX","","","18:00","Thu 22 Oct",5,6820,2,0,"BAR-MAP","MAP","Yes · 1","VIP","Aviv mobile app","Prayer mat, Non-smoking","Halal meals; late check-in","Not allocated","110",0,"Card on file","–"),
+ ("FK10146","Mr Ganesh Malhotra",0,"PDLX","","","20:00","Thu 22 Oct",3,8199,1,0,"CORP-CP","CP","Yes · 2","Corporate","Malabar Spice Exports Pvt Ltd","Quiet room","","Not allocated","505",0,"Company bill","–"),
+ ("FK10089","Dr Shruti Mehta",0,"PDLX","","","10:20","Thu 22 Oct",4,8199,1,0,"BAR-CP","CP","No","Regular","MakeMyTrip / Goibibo","Non-smoking","","Not allocated","",32666.46,"OTA prepaid","–"),
+ ("FK10201","Mr Karthik Joshi",0,"PDLX","512","VI","11:30","Thu 22 Oct",2,8199,1,0,"BAR-CP","CP","Yes · 2","Aviv Club Silver","Aviv mobile app","Pool view","","Allocated","512",21001.64,"Aviv app","Auto-allocated · 21 Oct 23:00"),
+ ("FK10216","Mrs Swathi Shah",0,"PDLX","","","14:15","Thu 22 Oct",1,8199,2,0,"BAR-CP","CP","No","Regular","Booking.com","","","Not allocated","",0,"OTA","–"),
+ ("FK10231","Mr Anil Varghese",0,"GDLX","","","13:00","Fri 23 Oct",3,6820,2,1,"ADV15","CP","Yes · 5","Aviv Club Platinum","Self booking","Ground floor, Garden view","Extra bed already booked","Not allocated","106",18420.00,"Card","–"),
+ ("FK10233","Mrs Radhika Menon",0,"GDLX","118","VC","15:00","Fri 23 Oct",2,6820,2,0,"BAR-CP","CP","No","Regular","Agoda","Twin beds","","Allocated","–",0,"OTA","Sneha J. · 21 Oct 19:48"),
+ ("FK10240","Mr Vikram Rao",0,"DLXS","516","OOO","16:30","Fri 23 Oct",2,16500,2,0,"BAR-EP","EP","Yes · 1","Aviv Club Gold","Phone","Suite, Pool view","Suite 516 is out of order – move","Allocated","–",15000,"Cash","Anita M. · 20 Oct 10:30"),
+ ("FK10244","Ms Meera Nambiar",1,"PRMS","","","11:45","Fri 23 Oct",3,32000,2,0,"BAR-MAP","MAP","Yes · 6","VIP","Self booking","Premium Suite only","GM's guest – flowers on arrival","Not allocated","517",50000,"Bank transfer","–"),
 ]
 
 ROOM_CHIP = {"VC": ("OC","Vacant clean"), "VI": ("OC","Vacant inspected"), "VD": ("VD","Vacant dirty"), "OOO": ("OOO","Out of order")}
@@ -148,11 +148,11 @@ alloc_body = (
     '<div class="ra-pick">'
     '<div class="ra-ctx"><label class="field"><span class="field__label">Booking to allocate</span>'
     '<select class="field__input field__input--select" name="ra-book">'
-    '<option value="GDLX">FK-10015 · Mr Dileep Kurian · GDLX · Thu 22 Oct · 2 nights</option>'
-    '<option value="PDLX">FK-10022 · Ms Lakshmi Mathew · PDLX · Thu 22 Oct · 5 nights</option>'
-    '<option value="PDLX">FK-10039 · Mr Dileep Panicker · PDLX · Thu 22 Oct · 1 night</option>'
-    '<option value="GDLX">FK-10121 · Ms Noura Al Saud · GDLX · Thu 22 Oct · 5 nights</option>'
-    '<option value="PRMS">FK-10244 · Ms Meera Nambiar · PRMS · Fri 23 Oct · 3 nights</option></select></label>'
+    '<option value="GDLX">FK10015 · Mr Dileep Kurian · GDLX · Thu 22 Oct · 2 nights</option>'
+    '<option value="PDLX">FK10022 · Ms Lakshmi Mathew · PDLX · Thu 22 Oct · 5 nights</option>'
+    '<option value="PDLX">FK10039 · Mr Dileep Panicker · PDLX · Thu 22 Oct · 1 night</option>'
+    '<option value="GDLX">FK10121 · Ms Noura Al Saud · GDLX · Thu 22 Oct · 5 nights</option>'
+    '<option value="PRMS">FK10244 · Ms Meera Nambiar · PRMS · Fri 23 Oct · 3 nights</option></select></label>'
     '<p class="ra-rule">' + ic("info", 14) + 'Rooms are offered for the whole stay. Same-type rooms have no rate change; a higher type is an <b>upgrade</b> and needs approval (RS-20). Dirty rooms can be allocated but the guest is shown the room only once Housekeeping marks it ready.</p></div>'
     + grp("GDLX", "Garden Deluxe Room", [room_tile("107","First","Garden","King","VI",True), room_tile("108","First","Garden","Twin","VC"), room_tile("110","First","Garden","King","VC"),
                                           room_tile("112","First","Garden","King","VD"), room_tile("204","Second","Garden","King","VI"), room_tile("209","Second","Garden","Twin","VC")], "Same type")
@@ -165,9 +165,9 @@ alloc = modal("RS-25-alloc", "Allocate a room", "Pick a clean or inspected room 
               '<a class="btn" href="#">Cancel</a><a class="btn btn--primary" href="#">' + ic("check", 15) + 'Allocate room</a>', "lg")
 
 swap_body = ('<p class="modal__note">Swap the rooms of two bookings that have not checked in. Both guests keep their rate; the system re-checks the room type of each booking.</p>'
-             '<div class="ra-swap"><label class="field"><span class="field__label">First booking</span><select class="field__input field__input--select"><option>FK-10034 · Ms Pooja Naidu · room 106 (GDLX)</option><option>FK-10096 · Mr Hans Mueller · room 302 (GDLX)</option><option>FK-10233 · Mrs Radhika Menon · room 118 (GDLX)</option></select></label>'
+             '<div class="ra-swap"><label class="field"><span class="field__label">First booking</span><select class="field__input field__input--select"><option>FK10034 · Ms Pooja Naidu · room 106 (GDLX)</option><option>FK10096 · Mr Hans Mueller · room 302 (GDLX)</option><option>FK10233 · Mrs Radhika Menon · room 118 (GDLX)</option></select></label>'
              '<span class="ra-swap__ar">' + ic("arrow-left-right", 22) + '</span>'
-             '<label class="field"><span class="field__label">Second booking</span><select class="field__input field__input--select"><option>FK-10096 · Mr Hans Mueller · room 302 (GDLX)</option><option>FK-10034 · Ms Pooja Naidu · room 106 (GDLX)</option><option>FK-10233 · Mrs Radhika Menon · room 118 (GDLX)</option></select></label></div>'
+             '<label class="field"><span class="field__label">Second booking</span><select class="field__input field__input--select"><option>FK10096 · Mr Hans Mueller · room 302 (GDLX)</option><option>FK10034 · Ms Pooja Naidu · room 106 (GDLX)</option><option>FK10233 · Mrs Radhika Menon · room 118 (GDLX)</option></select></label></div>'
              '<label class="field"><span class="field__label">Reason</span><select class="field__input field__input--select"><option>Guest request</option><option>Preference – floor / view</option><option>Keep a group together</option><option>Room problem (maintenance)</option></select></label>'
              '<p class="ra-rule">' + ic("info", 14) + 'Different room types cannot be swapped here – use <a href="/reservation/rs-08-modify-reservation/" data-leads-to="RS-08">Modify reservation</a> for an upgrade or downgrade.</p>')
 swap = modal("RS-25-swap", "Swap rooms", "Two allocated bookings exchange rooms.", swap_body,
@@ -178,7 +178,7 @@ un = modal("RS-25-un", "Un-allocate this room?", "The booking goes back to <b>No
 auto_body = (
     '<div class="s-grid2">'
     '<label class="field"><span class="field__label">Arrival date</span><select class="field__input field__input--select"><option>Thu 22 Oct 2026 · 12 arrivals</option><option>Fri 23 Oct 2026 · 4 arrivals</option><option>Both days · 16 arrivals</option></select></label>'
-    '<label class="field"><span class="field__label">Allocate in this order</span><select class="field__input field__input--select"><option>VIP and Zeno Club tier first</option><option>Earliest ETA first</option><option>Longest stay first</option><option>Booking number</option></select></label></div>'
+    '<label class="field"><span class="field__label">Allocate in this order</span><select class="field__input field__input--select"><option>VIP and Aviv Club tier first</option><option>Earliest ETA first</option><option>Longest stay first</option><option>Booking number</option></select></label></div>'
     '<div class="ra-rules">'
     '<label class="sw"><input type="checkbox" role="switch" checked><span class="sw__track"></span>Honour guest preferences (floor, view, bed type)</label>'
     '<label class="sw"><input type="checkbox" role="switch" checked><span class="sw__track"></span>Give a repeat guest their last room when it is free</label>'

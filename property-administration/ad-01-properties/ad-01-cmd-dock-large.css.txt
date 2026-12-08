@@ -1,0 +1,111 @@
+/* AD-01 Properties – "status dock" command bar (user 2026-11-23, fourteenth design – a complete rethink, one row).
+   A floating dark pill (the dock) holds the six status views as icons with a small count; the open view expands into a status-colour
+   pill that also shows its name. Search, Group by, All filters, Export and Reset sit on the same line as round-ended white controls,
+   so the whole bar is one 48 px row (it wraps to two on narrow screens). Plan, Customer, State, Version and Health are in the header
+   Filter panel and in All filters; sorting is by clicking a column title in the table. Hover or focus a dock icon for its full name.
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt.
+   Own file so edits to ad-01-properties.css do not overwrite it. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd {
+  margin: 12px 12px 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+body[data-screen="AD-01"] .ad1-cmd::before, body[data-screen="AD-01"] .ad1-cmd::after { content: none; }
+body[data-screen="AD-01"] .ad1-cmd > .ad1-fil { display: contents; }
+
+/* ---- the dock ---- */
+body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles {
+  order: 0; flex: 0 1 auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; max-width: 100%; padding: 4px; margin: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  border: 0; border-image: none; border-radius: 999px; box-shadow: 0 14px 26px -16px rgb(14 26 43 / .6), 0 1px 0 rgb(255 255 255 / .12) inset;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--deep, #0e1a2b) 90%, #fff), var(--deep, #0e1a2b));
+}
+body[data-screen="AD-01"] .ad1-tiles > input { order: 0; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: #6fcf9f;
+  order: 0; position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; min-width: 0; margin: 0; padding: 0 9px; overflow: hidden; transform: none;
+  border: 0; border-radius: 999px; background: none; box-shadow: none; color: rgb(255 255 255 / .72); cursor: pointer; white-space: nowrap;
+  transition: background .2s ease-out, color .2s ease-out, padding .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c53030; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: rgb(255 255 255 / .1); color: #fff; transform: none; }
+body[data-screen="AD-01"] .ad1-ic { display: inline-grid; place-items: center; flex: none; width: auto; height: auto; border-radius: 0; background: none; color: inherit; }
+body[data-screen="AD-01"] .ad1-ic .icon { width: 17px; height: 17px; }
+body[data-screen="AD-01"] .ad1-tx { display: contents; }
+body[data-screen="AD-01"] .ad1-tx b { display: none; font-size: 13px; font-weight: 650; letter-spacing: -.005em; color: inherit; }
+body[data-screen="AD-01"] .ad1-tx b::before { content: none; }
+body[data-screen="AD-01"] .ad1-tx small { display: none; }
+body[data-screen="AD-01"] .ad1-n {
+  margin: 0; min-width: 0; padding: 1px 7px; border-radius: 999px; box-shadow: none; text-align: center;
+  background: rgb(255 255 255 / .12); color: inherit;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; font-style: normal; letter-spacing: 0; line-height: 1.6; font-variant-numeric: tabular-nums;
+}
+body[data-screen="AD-01"] .ad1-tiles > label::before,
+body[data-screen="AD-01"] .ad1-tiles > label::after,
+body[data-screen="AD-01"] .ad1-tiles > label + input + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { content: none; display: none; }
+/* the open view: expands, filled with its status colour */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  z-index: 0; padding: 0 13px 0 12px; border: 0; color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 85%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 75%, #0e1a2b));
+  box-shadow: 0 8px 16px -8px var(--c), 0 1px 0 rgb(255 255 255 / .3) inset;
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-tx b { display: block; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n { background: rgb(255 255 255 / .24); }
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: 1px; }
+
+/* ---- controls on the same line ---- */
+body[data-screen="AD-01"] .ad1-fil .sa-find { order: 1; flex: 1 1 190px; min-width: 170px; max-width: none; display: block; position: relative; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find .icon { color: var(--stone, #6b7280); }
+body[data-screen="AD-01"] .ad1-fil .sa-find input {
+  height: 46px; width: 100%; padding-left: 40px; border: 1px solid #fff; border-radius: 999px; background: #fff; font-size: 13.5px; color: var(--ink, #14201b);
+  box-shadow: 0 0 0 1px var(--mist, #e7e3da), 0 12px 22px -18px rgb(14 26 43 / .5); transition: box-shadow .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 0; box-shadow: 0 0 0 2px var(--gold, #c8a96a), 0 12px 22px -18px rgb(14 26 43 / .5); }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+/* only Group by stays inline (Sort = click a column title) */
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Plan"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Customer group"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="State"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Health"]),
+body[data-screen="AD-01"] .ad1-pill:has(select[aria-label="Sort"]) { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  order: 2; flex: none; position: relative; display: inline-flex; align-items: center; gap: 6px; height: 46px; margin: 0; padding: 0 30px 0 15px; box-sizing: border-box;
+  border: 1px solid #fff; border-radius: 999px; background: #fff; white-space: nowrap;
+  box-shadow: 0 0 0 1px var(--mist, #e7e3da), 0 12px 22px -18px rgb(14 26 43 / .5); transition: box-shadow .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { box-shadow: 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .9), 0 12px 22px -18px rgb(14 26 43 / .5); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { box-shadow: 0 0 0 2px var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-pill__k { position: static; display: inline; padding: 0; background: none; font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: normal; color: var(--stone, #6b7280); }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: " ·"; }
+body[data-screen="AD-01"] .ad1-pill select { width: auto; max-width: 150px; height: 100%; min-height: 0; padding: 0; font-size: 13px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 12px; color: var(--stone, #6b7280); }
+/* actions */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  order: 4; flex: none; align-self: auto; width: 46px; height: 46px; min-height: 0; margin: 0; padding: 0; border: 1px solid #fff; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0; line-height: 0; color: var(--ink, #14201b); background: #fff; cursor: pointer; transform: none;
+  box-shadow: 0 0 0 1px var(--mist, #e7e3da), 0 12px 22px -18px rgb(14 26 43 / .5); transition: transform .16s ease-out, box-shadow .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil .ad1-more:first-of-type { margin: 0; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .9), 0 14px 24px -16px rgb(14 26 43 / .5); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 18px; height: 18px; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more {
+  order: 3; width: auto; padding: 0 18px 0 15px; border-radius: 999px; gap: 8px; font-size: 13.5px; font-weight: 650; line-height: normal; color: #fff; border-color: transparent; box-shadow: 0 14px 24px -14px var(--em-600, #1f5c4b);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--em-600, #1f5c4b) 88%, #fff), var(--em-600, #1f5c4b) 55%, color-mix(in srgb, var(--em-600, #1f5c4b) 78%, #0e1a2b));
+}
+body[data-screen="AD-01"] .ad1-fil label.ad1-more .icon { color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { box-shadow: 0 18px 28px -14px var(--em-600, #1f5c4b); }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { flex: 1 1 100%; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 8px 0; gap: 8px; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; order: 1; }
+  body[data-screen="AD-01"] .ad1-pill { flex: 1 1 100%; }
+  body[data-screen="AD-01"] .ad1-fil label.ad1-more { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-fil .ad1-more, body[data-screen="AD-01"] .ad1-pill { transition: none; } }

@@ -1,0 +1,13 @@
+/* SDT-04 Bracket Focus – Line & Ink (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-04 .tx__bar { flex-wrap: wrap; gap: 6px 4px; padding-bottom: 10px; border-bottom: 1px dotted #cfd3d9; }
+.sdt-04 .tx__tab { height: 42px; padding: 0 16px; }
+.sdt-04 .tx__ic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--tx-soft); }
+.sdt-04 .tx__ic .icon { width: 14px; height: 14px; }
+.sdt-04 .tx__tab .tx__n { background: none; box-shadow: inset 0 0 0 1px #d6dae0; }
+.sdt-04 .tx__tab::before, .sdt-04 .tx__tab::after { content: ""; position: absolute; width: 12px; height: 12px; opacity: 0; transition: opacity 180ms ease-out, transform 220ms ease-out; }
+.sdt-04 .tx__tab::before { top: 0; left: 0; border-top: 2px solid var(--tx-gold); border-left: 2px solid var(--tx-gold); border-radius: 4px 0 0 0; transform: translate(4px, 4px); }
+.sdt-04 .tx__tab::after { right: 0; bottom: 0; border-right: 2px solid var(--tx-acc); border-bottom: 2px solid var(--tx-acc); border-radius: 0 0 4px 0; transform: translate(-4px, -4px); }
+.sdt-04 .tx__r:checked + .tx__tab { color: var(--tx-acc-dk); }
+.sdt-04 .tx__r:checked + .tx__tab::before, .sdt-04 .tx__r:checked + .tx__tab::after { opacity: 1; transform: none; }
+.sdt-04 .tx__r:checked + .tx__tab .tx__ic { background: var(--tx-acc); color: #fff; }
+.sdt-04 .tx__r:checked + .tx__tab .tx__n { box-shadow: inset 0 0 0 1.5px var(--tx-acc); color: var(--tx-acc-dk); }

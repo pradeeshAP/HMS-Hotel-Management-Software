@@ -1,6 +1,6 @@
 # MS build tracker – MIS & Budgeting
 
-HTML + CSS only. Kit `../live screens_ARCHIVE/ms-builders-2026-11-03/` (ms_data.py, ms_more.py, make_*_kit.py, build_mss.py, build_ms1/2/3.py). Styles `css/zeno/mis.css`.
+HTML + CSS only. Kit `../live screens_ARCHIVE/ms-builders-2026-11-03/` (ms_data.py, ms_more.py, make_*_kit.py, build_mss.py, build_ms1/2/3.py). Styles `css/aviv/mis.css`.
 
 | Code | Name | Kind | Page | Status | Evidence |
 |---|---|---|---|---|---|

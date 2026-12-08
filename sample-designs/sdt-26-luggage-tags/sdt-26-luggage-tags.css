@@ -1,0 +1,15 @@
+/* SDT-26 Luggage Tags – Shaped Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-26 .tx__bar { flex-wrap: wrap; gap: 10px 12px; }
+.sdt-26 .tx__tab { height: 46px; padding: 0 18px 0 36px; color: var(--tx-ink-2); background: color-mix(in srgb, var(--tx-gold) 13%, #fff);
+  clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px), 0 15px); }
+.sdt-26 .tx__tab::before { content: ""; position: absolute; left: 11px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tx-gold) 55%, #fff); background: #fff; }
+.sdt-26 .tx__tab::after { content: ""; position: absolute; left: 30px; top: 7px; bottom: 7px; border-left: 1px dashed color-mix(in srgb, var(--tx-gold) 45%, #fff); }
+.sdt-26 .tx__ic { color: color-mix(in srgb, var(--tx-gold) 70%, #4a3500); }
+.sdt-26 .tx__tab .tx__n { background: #fff; }
+.sdt-26 .tx__tab:hover { background: color-mix(in srgb, var(--tx-gold) 22%, #fff); }
+.sdt-26 .tx__r:checked + .tx__tab { color: var(--tx-deep); background: linear-gradient(120deg, color-mix(in srgb, var(--tx-gold) 75%, #fff), var(--tx-gold) 60%, color-mix(in srgb, var(--tx-gold) 80%, #5a3d00)); }
+.sdt-26 .tx__r:checked + .tx__tab::before { border-color: var(--tx-deep); }
+.sdt-26 .tx__r:checked + .tx__tab::after { border-color: rgb(14 26 43 / .35); }
+.sdt-26 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-deep); }
+.sdt-26 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-deep); color: #fff; }

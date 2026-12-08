@@ -1,0 +1,15 @@
+/* SDT-37 Counter Bars – Data Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-37 .tx__bar { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; border: 1px solid var(--tx-line); border-radius: 16px; overflow: hidden; }
+.sdt-37 .tx--n11 .tx__bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sdt-37 .tx__tab { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px 22px; box-shadow: 1px 0 0 var(--tx-line), 0 1px 0 var(--tx-line); }
+.sdt-37 .tx__ic { display: none; }
+.sdt-37 .tx__tab:has(.tx__n:empty) .tx__ic { display: inline-flex; height: 28px; align-items: center; color: #a3a9b2; }
+.sdt-37 .tx__tab .tx__n { order: -1; justify-items: start; height: 28px; min-width: 0; padding: 0; background: none; font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+.sdt-37 .tx__t { font-size: 12.5px; color: var(--tx-muted); }
+.sdt-37 .tx__tab::before { content: ""; position: absolute; left: 16px; right: 16px; bottom: 11px; height: 5px; border-radius: 5px; background: #eef0f3; }
+.sdt-37 .tx__tab::after { content: ""; position: absolute; left: 16px; bottom: 11px; width: calc((100% - 32px) * var(--f)); height: 5px; border-radius: 5px; background: #b9c0c9; transition: background 200ms ease-out; }
+.sdt-37 .tx__r:checked + .tx__tab { background: color-mix(in srgb, var(--tx-acc) 6%, #fff); }
+.sdt-37 .tx__r:checked + .tx__tab::after { background: linear-gradient(90deg, var(--tx-acc), var(--tx-gold)); }
+.sdt-37 .tx__r:checked + .tx__tab .tx__t { color: var(--tx-acc-dk); }
+.sdt-37 .tx__r:checked + .tx__tab .tx__n { color: var(--tx-acc-dk); }
+.sdt-37 .tx--n11 .tx__tab[data-k="1"] { grid-row: span 2; justify-content: center; }

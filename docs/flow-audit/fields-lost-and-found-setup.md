@@ -91,20 +91,20 @@ Table columns: Courier partner; Tracking URL; Status
 - **Shipped (tracking)** [radio] → lost-and-found:10, front-desk:4, analytics-and-reports:1, analytics-and-reports-setup:1, front-desk-setup:1
 - **Not found** [radio] → lost-and-found:3
 - **Item found – email *** [textarea] = Dear {guest}, our team found { → NOWHERE
-- **Item found – WhatsApp *** [textarea] = Hello {guest}, The Zeno Kochi  → NOWHERE
-- **Item found – SMS *** [textarea] = Zeno Kochi: we found {item} af → NOWHERE
+- **Item found – WhatsApp *** [textarea] = Hello {guest}, The Aviv Kochi  → NOWHERE
+- **Item found – SMS *** [textarea] = Aviv Kochi: we found {item} af → NOWHERE
 - **Ready to collect – email *** [textarea] = Dear {guest}, {item} is ready  → NOWHERE
 - **Ready to collect – WhatsApp *** [textarea] = Hello {guest}, {item} is ready → NOWHERE
-- **Ready to collect – SMS *** [textarea] = Zeno Kochi: {item} ready at th → NOWHERE
+- **Ready to collect – SMS *** [textarea] = Aviv Kochi: {item} ready at th → NOWHERE
 - **Courier options & payment link – email *** [textarea] = Dear {guest}, we can send {ite → NOWHERE
 - **Courier options & payment link – WhatsApp *** [textarea] = Hello {guest}, to courier {ite → NOWHERE
-- **Courier options & payment link – SMS *** [textarea] = Zeno Kochi: pay {link} to cour → NOWHERE
+- **Courier options & payment link – SMS *** [textarea] = Aviv Kochi: pay {link} to cour → NOWHERE
 - **Shipped (tracking) – email *** [textarea] = Dear {guest}, {item} was shipp → NOWHERE
 - **Shipped (tracking) – WhatsApp *** [textarea] = Hello {guest}, {item} left the → NOWHERE
-- **Shipped (tracking) – SMS *** [textarea] = Zeno Kochi: {item} shipped {da → NOWHERE
+- **Shipped (tracking) – SMS *** [textarea] = Aviv Kochi: {item} shipped {da → NOWHERE
 - **Not found – email *** [textarea] = Dear {guest}, we searched for  → NOWHERE
 - **Not found – WhatsApp *** [textarea] = Hello {guest}, we have not fou → NOWHERE
-- **Not found – SMS *** [textarea] = Zeno Kochi: {item} not found y → NOWHERE
+- **Not found – SMS *** [textarea] = Aviv Kochi: {item} not found y → NOWHERE
 - **Item number format *** [text] = LF-YYYY-nnnn → NOWHERE
 - **Lost report number format *** [text] = LR-YYYY-nnnn → NOWHERE
 - **Standard label – 50 × 25 mm, QR code, number, category, date found, bi** [radio] = std → NOWHERE

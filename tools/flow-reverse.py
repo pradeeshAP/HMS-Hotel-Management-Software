@@ -27,7 +27,7 @@ for p in P:
         lab = re.sub(r"\s+(All|ALL|Any)\b.*", "", f["label"])[:30]
         if SKIP.search(lab):
             continue
-        miss = [o for o in f["options"] if o and not GEN.match(o) and not re.search(r"\d{3,}|FK-|GRP-|₹", o) and (" " + n(re.split(r" [·–-] | \(", o)[0]) + " ") not in txt]
+        miss = [o for o in f["options"] if o and not GEN.match(o) and not re.search(r"\d{3,}|FK|GRP-|₹", o) and (" " + n(re.split(r" [·–-] | \(", o)[0]) + " ") not in txt]
         if miss:
             g = grp.setdefault((p["screen"], re.sub(r" (of|for|–) .*", "", lab)), collections.OrderedDict())
             for o in miss:

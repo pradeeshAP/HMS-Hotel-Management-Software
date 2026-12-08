@@ -946,3 +946,21 @@ ul.hkh__k.loc-k b {
   flex: none;
   color: var(--ink-3);
 }
+
+/* long room-status codes (VAC-DIR, OCC-CLN …) – chosen in HKS-02, applied by js/theme/status-format.js */
+html[data-status-format="long"] :is(.rt__st, .fl__c, .hk-pill, .pc > span) {
+  white-space: nowrap;
+}
+
+html[data-status-format="long"] .rt__h {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* the long code gets its own full-width line on a room tile, so every tile looks the same */
+html[data-status-format="long"] .rt__h .rt__st {
+  flex: 1 0 100%;
+  justify-content: center;
+  margin-left: 0;
+  order: 9;
+}

@@ -4,3 +4,10 @@
   justify-content: flex-end;
   margin-top: 12px;
 }
+
+.modal:has(input[name="type"][value="Delivery partner"]:checked) .lf-if--dp, .lf-card:has(input[name="type"][value="Delivery partner"]:checked) .lf-if--dp { display: flex; }
+.tw-h { display: block; margin: 2px 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-soft, #6b7280); text-transform: uppercase; letter-spacing: .04em; }
+.tw-n { color: var(--ink-soft, #6b7280); margin-left: 4px; }
+.tw-full { margin-top: 10px; }
+.tw-full > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+.tw-full > summary small { font-weight: 400; color: var(--ink-soft, #6b7280); margin-left: 6px; }

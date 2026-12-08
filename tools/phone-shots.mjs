@@ -10,7 +10,7 @@ const H = Number(hArg), Y0 = Number(y0Arg), W = Number(wArg);
 const items = fs.readFileSync(listfile, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
 fs.mkdirSync(outdir, { recursive: true });
 const PORT = 9400 + Math.floor(Math.random() * 90);
-const profile = (process.env.TEMP || '/tmp') + '/zeno-shots-profile' + PORT;
+const profile = (process.env.TEMP || '/tmp') + '/aviv-shots-profile' + PORT;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ver; for (let i = 0; i < 50; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch { await sleep(200); } }

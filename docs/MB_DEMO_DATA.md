@@ -6,30 +6,30 @@ Business date **Thu 22 Oct 2026**, clock 09:42. Minibar Manager **Rahul Varghese
 
 | Line | Room · guest · folio | Items | Counted | Status | Total | Posting / note |
 |---|---|---|---|---|---|---|
-| MBL-20261018-004 | 310 · Mr Prasad Patel · FK-10103 | Soft drink × 1, Potato chips × 1 | 18 Oct 18:39 Anoop K (Daily) | Posted | ₹318.60 | 18 Oct 19:09 · posting 4860 |
-| MBL-20261019-006 | 309 · Ms Nandini Reddy · FK-10061 | Soft drink × 1, Banana chips × 1, Chocolate × 1 | 19 Oct 18:09 Anoop K (Daily) | Posted | ₹436.60 | 19 Oct 18:39 · posting 4188 |
-| MBL-20261019-007 | 115 · Ms Isha Desai · FK-10118 | Soft drink × 2, Fruit juice × 2, Cashew nuts × 1, Water × 3 (2 complimentary) | 19 Oct 18:46 Anoop K (Daily) | Posted | ₹920.40 | 19 Oct 19:16 · posting 4191 |
-| MBL-20261020-003 | 408 · Ms Lakshmi Mathew · FK-10161 | Noodles × 1, Sparkling water × 1, Potato chips × 1, Cashew nuts × 1, Chocolate × 1 | 20 Oct 17:25 Anoop K (Daily) | Posted | ₹920.40 | 20 Oct 17:55 · posting 4302 |
-| MBL-20261020-005 | 205 · Ms Anna Schneider · FK-10108 | Sparkling water × 2, Cashew nuts × 1, Potato chips × 1, Fruit juice × 1, Water × 3 (2 complimentary) | 20 Oct 18:44 Anoop K (Daily) | Posted | ₹1,026.60 | 20 Oct 19:14 · posting 4318 |
-| MBL-20261020-006 | 208 · Ms Elsa Lindberg · FK-10033 | Soft drink × 2, Fruit juice × 2, Cashew nuts × 1 | 20 Oct 19:59 Anoop K (Daily) | Posted | ₹849.60 | 20 Oct 20:29 · posting 4331 |
-| MBL-20261021-002 | 303 · Ms Charlotte Fraser · FK-10031 | Soft drink × 1, Cashew nuts × 1, Chocolate × 1 | 21 Oct 11:37 Joby Thomas (Daily) | Posted | ₹483.80 | 21 Oct 12:07 · posting 4402 |
-| MBL-20261021-003 | 508 · Ms Sindhu Rahman · FK-10097 | Soft drink × 1, Potato chips × 1, Chocolate × 1 | 21 Oct 12:41 Joby Thomas (Daily) | Posted | ₹460.20 | 21 Oct 13:11 · posting 4122 |
-| MBL-20261021-004 | 115 · Ms Isha Desai · FK-10118 | Sparkling water × 1, Noodles × 1, Fruit juice × 1, Cashew nuts × 1, Cookies × 1, Water × 3 (2 complimentary) | 21 Oct 15:04 Anoop K (Daily) | Posted | ₹991.20 | 21 Oct 15:34 · posted by Sneha Joseph at the desk |
-| MBL-20261021-005 | 114 · Mrs Fatima Al Mansoori · FK-10050 | Sparkling water × 2, Noodles × 1, Cashew nuts × 1, Fruit juice × 1 | 21 Oct 15:40 Anoop K (Daily) | Reversed | ₹1,003.00 | 21 Oct 16:10 · voided 16:40 (FD-P11), approved by Meera Pillai Counting error – the minibar of room 113 was counted; reversal counts against Anoop K |
-| MBL-20261021-006 | 101 · Mr Rohit Naidu · FK-10082 | Soft drink × 2, Noodles × 1, Potato chips × 1, Cashew nuts × 1 | 21 Oct 18:28 Anoop K (Daily) | Posted | ₹873.20 | 21 Oct 18:58 · posting 4451 |
-| MBL-20261020-008 | 108 · Mr Ethan Anderson · FK-10001 | Soft drink × 2, Potato chips × 1 | 20 Oct 10:15 Joby Thomas (Daily) | Late charge | ₹472.00 | 20 Oct 11:00 · late charge to the card on file (FD-P09) by Sneha Joseph Guest checked out 20 Oct 09:30 – folio FL-26-10001 closed |
-| MBL-20261020-009 | 512 · Ms Divya Thomas · FK-10155 | Chocolate × 1 | 20 Oct 12:30 Joby Thomas (Daily) | Written off | ₹141.60 | Written off 20 Oct 14:00 by Meera Pillai – below the recovery limit (₹200.00) Guest checked out 20 Oct 11:10 |
-| MBL-20261021-009 | 411 · Mr Sanjay Joseph · FK-10018 | Beer × 1, Potato chips × 1 | 21 Oct 11:30 Joby Thomas (Daily) | Failed | ₹515.20 | Not posted – folio FL-26-10018 closed at check-out 21 Oct 10:50 Willingdon Logistics LLP (company billing) – late charge window ends 23 Oct |
-| MBL-20261022-001 | 104 · Mr Shibu Kurup · FK-10058 | Soft drink × 1, Chocolate × 1 | 22 Oct 07:50 Joby Thomas (Daily) | Disputed | ₹295.00 | 22 Oct 08:20 · posting 4502 (MB-X01) Disputed at the desk 09:30 – the guest says the chocolate was already open (Sneha Joseph) |
-| MBL-20261022-002 | 207 · Mr Amit Chatterjee · FK-10104 | Fruit juice × 1, Cookies × 1 | 22 Oct 08:10 Joby Thomas (Departure) | Posted | ₹306.80 | 22 Oct 08:12 · Post now – departure check asked by the front desk (FD-14) |
-| MBL-20261022-003 | 319 · Ms Remya Kurian · FK-10102 | Beer × 2, Potato chips × 1 | 22 Oct 08:40 Joby Thomas (Departure) | Posted | ₹865.20 | 22 Oct 08:41 · Post now – departure check |
-| MBL-20261022-004 | 517 · Mrs Maya Menon · FK-10142 | Soft drink × 2 (complimentary), Cashew nuts × 1 (complimentary), Spirits miniature × 1 | 22 Oct 09:05 Joby Thomas (Departure) | Posted | ₹450.00 | 22 Oct 09:06 · Post now – departure check; suite welcome (CR-02) at ₹0.00 |
-| MBL-20261022-005 | 504 · Dr Claire Dubois · FK-10027 | Sparkling water × 1, Chocolate × 1 | 22 Oct 09:20 Joby Thomas (Daily) | Pending | ₹354.00 |  |
-| MBL-20261022-006 | 313 · Ms Nandini Joshi · FK-10106 | Soft drink × 2, Water × 2 (complimentary) | 22 Oct 09:25 Joby Thomas (Daily) | Pending | ₹306.80 |  |
-| MBL-20261022-007 | 409 · Mr Oliver Hughes · FK-10200 | Beer × 1, Cashew nuts × 1 | 22 Oct 09:32 Joby Thomas (Daily) | Pending | ₹538.80 |  |
-| MBL-20261022-008 | 211 · Mr Marco Rossi · FK-10170 | Fruit juice × 1, Banana chips × 1 | 22 Oct 09:38 Joby Thomas (Daily) | Pending | ₹318.60 |  |
+| MBL-20261018-004 | 310 · Mr Prasad Patel · FK10103 | Soft drink × 1, Potato chips × 1 | 18 Oct 18:39 Anoop K (Daily) | Posted | ₹318.60 | 18 Oct 19:09 · posting 4860 |
+| MBL-20261019-006 | 309 · Ms Nandini Reddy · FK10061 | Soft drink × 1, Banana chips × 1, Chocolate × 1 | 19 Oct 18:09 Anoop K (Daily) | Posted | ₹436.60 | 19 Oct 18:39 · posting 4188 |
+| MBL-20261019-007 | 115 · Ms Isha Desai · FK10118 | Soft drink × 2, Fruit juice × 2, Cashew nuts × 1, Water × 3 (2 complimentary) | 19 Oct 18:46 Anoop K (Daily) | Posted | ₹920.40 | 19 Oct 19:16 · posting 4191 |
+| MBL-20261020-003 | 408 · Ms Lakshmi Mathew · FK10161 | Noodles × 1, Sparkling water × 1, Potato chips × 1, Cashew nuts × 1, Chocolate × 1 | 20 Oct 17:25 Anoop K (Daily) | Posted | ₹920.40 | 20 Oct 17:55 · posting 4302 |
+| MBL-20261020-005 | 205 · Ms Anna Schneider · FK10108 | Sparkling water × 2, Cashew nuts × 1, Potato chips × 1, Fruit juice × 1, Water × 3 (2 complimentary) | 20 Oct 18:44 Anoop K (Daily) | Posted | ₹1,026.60 | 20 Oct 19:14 · posting 4318 |
+| MBL-20261020-006 | 208 · Ms Elsa Lindberg · FK10033 | Soft drink × 2, Fruit juice × 2, Cashew nuts × 1 | 20 Oct 19:59 Anoop K (Daily) | Posted | ₹849.60 | 20 Oct 20:29 · posting 4331 |
+| MBL-20261021-002 | 303 · Ms Charlotte Fraser · FK10031 | Soft drink × 1, Cashew nuts × 1, Chocolate × 1 | 21 Oct 11:37 Joby Thomas (Daily) | Posted | ₹483.80 | 21 Oct 12:07 · posting 4402 |
+| MBL-20261021-003 | 508 · Ms Sindhu Rahman · FK10097 | Soft drink × 1, Potato chips × 1, Chocolate × 1 | 21 Oct 12:41 Joby Thomas (Daily) | Posted | ₹460.20 | 21 Oct 13:11 · posting 4122 |
+| MBL-20261021-004 | 115 · Ms Isha Desai · FK10118 | Sparkling water × 1, Noodles × 1, Fruit juice × 1, Cashew nuts × 1, Cookies × 1, Water × 3 (2 complimentary) | 21 Oct 15:04 Anoop K (Daily) | Posted | ₹991.20 | 21 Oct 15:34 · posted by Sneha Joseph at the desk |
+| MBL-20261021-005 | 114 · Mrs Fatima Al Mansoori · FK10050 | Sparkling water × 2, Noodles × 1, Cashew nuts × 1, Fruit juice × 1 | 21 Oct 15:40 Anoop K (Daily) | Reversed | ₹1,003.00 | 21 Oct 16:10 · voided 16:40 (FD-P11), approved by Meera Pillai Counting error – the minibar of room 113 was counted; reversal counts against Anoop K |
+| MBL-20261021-006 | 101 · Mr Rohit Naidu · FK10082 | Soft drink × 2, Noodles × 1, Potato chips × 1, Cashew nuts × 1 | 21 Oct 18:28 Anoop K (Daily) | Posted | ₹873.20 | 21 Oct 18:58 · posting 4451 |
+| MBL-20261020-008 | 108 · Mr Ethan Anderson · FK10001 | Soft drink × 2, Potato chips × 1 | 20 Oct 10:15 Joby Thomas (Daily) | Late charge | ₹472.00 | 20 Oct 11:00 · late charge to the card on file (FD-P09) by Sneha Joseph Guest checked out 20 Oct 09:30 – folio FL-26-10001 closed |
+| MBL-20261020-009 | 512 · Ms Divya Thomas · FK10155 | Chocolate × 1 | 20 Oct 12:30 Joby Thomas (Daily) | Written off | ₹141.60 | Written off 20 Oct 14:00 by Meera Pillai – below the recovery limit (₹200.00) Guest checked out 20 Oct 11:10 |
+| MBL-20261021-009 | 411 · Mr Sanjay Joseph · FK10018 | Beer × 1, Potato chips × 1 | 21 Oct 11:30 Joby Thomas (Daily) | Failed | ₹515.20 | Not posted – folio FL-26-10018 closed at check-out 21 Oct 10:50 Willingdon Logistics LLP (company billing) – late charge window ends 23 Oct |
+| MBL-20261022-001 | 104 · Mr Shibu Kurup · FK10058 | Soft drink × 1, Chocolate × 1 | 22 Oct 07:50 Joby Thomas (Daily) | Disputed | ₹295.00 | 22 Oct 08:20 · posting 4502 (MB-X01) Disputed at the desk 09:30 – the guest says the chocolate was already open (Sneha Joseph) |
+| MBL-20261022-002 | 207 · Mr Amit Chatterjee · FK10104 | Fruit juice × 1, Cookies × 1 | 22 Oct 08:10 Joby Thomas (Departure) | Posted | ₹306.80 | 22 Oct 08:12 · Post now – departure check asked by the front desk (FD-14) |
+| MBL-20261022-003 | 319 · Ms Remya Kurian · FK10102 | Beer × 2, Potato chips × 1 | 22 Oct 08:40 Joby Thomas (Departure) | Posted | ₹865.20 | 22 Oct 08:41 · Post now – departure check |
+| MBL-20261022-004 | 517 · Mrs Maya Menon · FK10142 | Soft drink × 2 (complimentary), Cashew nuts × 1 (complimentary), Spirits miniature × 1 | 22 Oct 09:05 Joby Thomas (Departure) | Posted | ₹450.00 | 22 Oct 09:06 · Post now – departure check; suite welcome (CR-02) at ₹0.00 |
+| MBL-20261022-005 | 504 · Dr Claire Dubois · FK10027 | Sparkling water × 1, Chocolate × 1 | 22 Oct 09:20 Joby Thomas (Daily) | Pending | ₹354.00 |  |
+| MBL-20261022-006 | 313 · Ms Nandini Joshi · FK10106 | Soft drink × 2, Water × 2 (complimentary) | 22 Oct 09:25 Joby Thomas (Daily) | Pending | ₹306.80 |  |
+| MBL-20261022-007 | 409 · Mr Oliver Hughes · FK10200 | Beer × 1, Cashew nuts × 1 | 22 Oct 09:32 Joby Thomas (Daily) | Pending | ₹538.80 |  |
+| MBL-20261022-008 | 211 · Mr Marco Rossi · FK10170 | Fruit juice × 1, Banana chips × 1 | 22 Oct 09:38 Joby Thomas (Daily) | Pending | ₹318.60 |  |
 
-After-states: MBL-20261022-009 room 402 Mrs Kavita Singh (FK-10048) soft drink + cashew nuts ₹342.20 Pending until 10:12 (MB-P01 Save → MB-03 #counted); MBL-20261022-010 room 205 Ms Anna Schneider (FK-10108) sparkling water + chocolate ₹354.00 posted 09:42 (Post now → #posted-now).
+After-states: MBL-20261022-009 room 402 Mrs Kavita Singh (FK10048) soft drink + cashew nuts ₹342.20 Pending until 10:12 (MB-P01 Save → MB-03 #counted); MBL-20261022-010 room 205 Ms Anna Schneider (FK10108) sparkling water + chocolate ₹354.00 posted 09:42 (Post now → #posted-now).
 
 ## 2. Rooms
 
@@ -43,7 +43,7 @@ After-states: MBL-20261022-009 room 402 Mrs Kavita Singh (FK-10048) soft drink +
 | 107 | Alcohol-free | Religious / dietary | 23 Oct 2026 | Rahul Varma 20 Oct 15:30 |
 | 113 | Alcohol-free | Minor guests | 24 Oct 2026 | Sneha Joseph 20 Oct 16:10 |
 
-Complimentary flags: 514 CR-02 Suite welcome, 515 CR-02 Suite welcome, 516 CR-02 Suite welcome, 517 CR-02 Suite welcome, 202 CR-04 Government dignitary, 306 CR-03 Owner / GM guest, 116 CR-08 Travel media, 108 CR-06 Zeno Club rate, 407 CR-06 Zeno Club rate, 416 CR-06 Zeno Club rate, 505 CR-06 Zeno Club rate; every room: water 2 per guest per day (CR-01).
+Complimentary flags: 514 CR-02 Suite welcome, 515 CR-02 Suite welcome, 516 CR-02 Suite welcome, 517 CR-02 Suite welcome, 202 CR-04 Government dignitary, 306 CR-03 Owner / GM guest, 116 CR-08 Travel media, 108 CR-06 Aviv Club rate, 407 CR-06 Aviv Club rate, 416 CR-06 Aviv Club rate, 505 CR-06 Aviv Club rate; every room: water 2 per guest per day (CR-01).
 
 ## 3. Replenishment (MB-04)
 

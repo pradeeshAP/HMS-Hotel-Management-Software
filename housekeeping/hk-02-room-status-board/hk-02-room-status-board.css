@@ -1816,3 +1816,6 @@ body:has(#u-517:target) .tt-who::after { content: "the floor supervisor and the 
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+/* 2026-11-24 DND shown on its floor (client notes 89) */
+.rt__dnd { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #9B2C2C; background: #FDECEC; box-shadow: inset 0 0 0 1px #F5C2C2; }

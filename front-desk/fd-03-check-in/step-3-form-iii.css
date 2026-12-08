@@ -1,12 +1,68 @@
 /* record variants */
-#FK-10067:target ~ .v-FK-10067 {
+#FK10067:target ~ .v-FK10067 {
   display: block;
 }
 
-#FK-10096:target ~ .v-FK-10096 {
+#FK10096:target ~ .v-FK10096 {
   display: block;
 }
 
-#FK-10121:target ~ .v-FK-10121 {
+#FK10121:target ~ .v-FK10121 {
+  display: block;
+}
+
+#FK10216:target ~ .v-FK10216 {
+  display: block;
+}
+
+#FK10006:target ~ .v-FK10006 {
+  display: block;
+}
+
+#FK10091:target ~ .v-FK10091 {
+  display: block;
+}
+
+#FK10013:target ~ .v-FK10013 {
+  display: block;
+}
+
+#FK10015:target ~ .v-FK10015 {
+  display: block;
+}
+
+#FK10022:target ~ .v-FK10022 {
+  display: block;
+}
+
+#FK10034:target ~ .v-FK10034 {
+  display: block;
+}
+
+#FK10039:target ~ .v-FK10039 {
+  display: block;
+}
+
+#FK10089:target ~ .v-FK10089 {
+  display: block;
+}
+
+#FK10146:target ~ .v-FK10146 {
+  display: block;
+}
+
+#FK10201:target ~ .v-FK10201 {
+  display: block;
+}
+
+#FK10233:target ~ .v-FK10233 {
+  display: block;
+}
+
+#FK10239:target ~ .v-FK10239 {
+  display: block;
+}
+
+#FK10250:target ~ .v-FK10250 {
   display: block;
 }

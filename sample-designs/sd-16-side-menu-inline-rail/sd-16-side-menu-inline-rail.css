@@ -1,0 +1,34 @@
+/* SD-16 Inline Rail – Side menu layout (Sample Designs). Project fonts only. */
+.sd-16 { --sd-fh: 38px; --sd-fr: 0; --sd-lw: 112px; --sd-line: #dbe3df; --sd-gap: 10px 14px; }
+.sd-16 .ir { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; }
+.sd-16 .ir-rail { display: flex; flex-direction: column; gap: 14px; padding: 12px; border-radius: 22px; background: color-mix(in srgb, var(--em-600) 9%, #fff); }
+.sd-16 .ir-rail nav { display: grid; gap: 4px; }
+.sd-16 .ir-t { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 14px; font-weight: 600; color: var(--sd-ink-2); cursor: pointer; transition: all 160ms ease-out; }
+.sd-16 .ir-t:hover { background: rgb(255 255 255 / .6); }
+.sd-16 .ir-q { margin-top: auto; padding: 12px; border-radius: 16px; background: var(--deep, var(--deep)); color: #fff; }
+.sd-16 .ir-q small { display: block; font-size: 11px; opacity: .6; } .sd-16 .ir-q b { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 21px; color: var(--sd-gold); }
+.sd-16 .ir-q .sd-ready { background: rgb(255 255 255 / .12); color: #fff; }
+.sd-16 .ir-main { padding: 18px 20px 14px; border-radius: 22px; background: #fff; border: 1px solid #e3e8e5; }
+.sd-16 .ir-p { display: none; }
+.sd-16 .ir-p h2 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.sd-16 .ir-p h2 small { font-family: var(--font-ui); font-size: 12px; font-weight: 400; color: var(--sd-muted); }
+.sd-16 .ir-g { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px 14px; }
+.sd-16 .ir .sd-f { border: 1px solid var(--sd-line); border-radius: 12px; overflow: hidden; column-gap: 0; background: #fff; }
+.sd-16 .ir .sd-f:focus-within { border-color: var(--sd-accent); box-shadow: 0 0 0 3px rgb(var(--gold-rgb, 200 169 106) / .3); }
+.sd-16 .ir .sd-f > .sd-l { align-self: stretch; display: flex; align-items: center; padding: 0 10px; background: color-mix(in srgb, var(--em-600) 7%, #fff); font-size: 11.5px; font-weight: 600; border-right: 1px solid var(--sd-line); }
+.sd-16 .ir :is(input:not(.sd-r), select, textarea) { border: 0; background-color: transparent; box-shadow: none !important; }
+.sd-16 .ir .sd-f--notes > .sd-l { padding-top: 10px; align-items: flex-start; }
+.sd-16 .ir .sd-seg { border: 0; background: transparent; } .sd-16 .ir .sd-seg > .sd-l { background: transparent; border: 0; }
+.sd-16 .sd-room { padding: 9px 14px; border-radius: 12px; }
+.sd-16 .ir-end { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf0ee; }
+.sd-16 .sd-btn { border-radius: 12px; }
+.sd-16:has(#d16-tab1:checked) .ir-p1 { display: block; }
+.sd-16:has(#d16-tab1:checked) .ir-t1 { background: #fff; color: var(--sd-accent); box-shadow: none; }
+.sd-16:has(#d16-tab2:checked) .ir-p2 { display: block; }
+.sd-16:has(#d16-tab2:checked) .ir-t2 { background: #fff; color: var(--sd-accent); box-shadow: none; }
+.sd-16:has(#d16-tab3:checked) .ir-p3 { display: block; }
+.sd-16:has(#d16-tab3:checked) .ir-t3 { background: #fff; color: var(--sd-accent); box-shadow: none; }
+.sd-16:has(#d16-tab4:checked) .ir-p4 { display: block; }
+.sd-16:has(#d16-tab4:checked) .ir-t4 { background: #fff; color: var(--sd-accent); box-shadow: none; }
+.sd-16:has(#d16-tab5:checked) .ir-p5 { display: block; }
+.sd-16:has(#d16-tab5:checked) .ir-t5 { background: #fff; color: var(--sd-accent); box-shadow: none; }

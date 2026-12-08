@@ -12,8 +12,8 @@
 | Owner App | link | `/owner-app-and-multi-property/ow-01-owner-home/` |
 | Approvals (3) | button | `/owner-app-and-multi-property/ow-05-owner-approvals/` |
 | Portfolio | button | `/owner-app-and-multi-property/ow-08-portfolio-view/` |
-| The Zeno Kochi | pop-up / tab / after-state | `#h-zkc` |
-| The Zeno Munnar | pop-up / tab / after-state | `#h-zmn` |
+| The Aviv Kochi | pop-up / tab / after-state | `#h-zkc` |
+| The Aviv Munnar | pop-up / tab / after-state | `#h-zmn` |
 | Varghese family holdings | pop-up / tab / after-state | `#h-g04` |
 | Occupancy 71.4 % −2.2 pts vs budget 65 of 91 rooms · yesterday | link | `/owner-app-and-multi-property/ow-02-revenue-and-statistics/#h-zkc` |
 | ADR ₹8,412 −0.4 % vs budget last year ₹7,988 | link | `/owner-app-and-multi-property/ow-02-revenue-and-statistics/#h-zkc` |
@@ -58,8 +58,8 @@
 | Owner App | link | `/owner-app-and-multi-property/ow-01-owner-home/` |
 | Flash report (PDF) | button | `/analytics-and-reports/an-03-flash-report/` |
 | Group flash | button | `/owner-app-and-multi-property/ow-r01-group-flash/` |
-| The Zeno Kochi | pop-up / tab / after-state | `#h-zkc` |
-| The Zeno Munnar | pop-up / tab / after-state | `#h-zmn` |
+| The Aviv Kochi | pop-up / tab / after-state | `#h-zkc` |
+| The Aviv Munnar | pop-up / tab / after-state | `#h-zmn` |
 | Varghese family holdings | pop-up / tab / after-state | `#h-g04` |
 | Dismiss | close / back | `#main` |
 
@@ -70,8 +70,8 @@
 | Home | link | `/common/cm-06-home-launcher/` |
 | Owner App | link | `/owner-app-and-multi-property/ow-01-owner-home/` |
 | Group forward business | button | `/owner-app-and-multi-property/ow-r04-group-forward-business/` |
-| The Zeno Kochi | pop-up / tab / after-state | `#h-zkc` |
-| The Zeno Munnar | pop-up / tab / after-state | `#h-zmn` |
+| The Aviv Kochi | pop-up / tab / after-state | `#h-zkc` |
+| The Aviv Munnar | pop-up / tab / after-state | `#h-zmn` |
 | Varghese family holdings | pop-up / tab / after-state | `#h-g04` |
 | Dismiss | close / back | `#main` |
 
@@ -82,8 +82,8 @@
 | Home | link | `/common/cm-06-home-launcher/` |
 | Owner App | link | `/owner-app-and-multi-property/ow-01-owner-home/` |
 | Group outstanding | button | `/owner-app-and-multi-property/ow-r03-group-outstanding/` |
-| The Zeno Kochi | pop-up / tab / after-state | `#h-zkc` |
-| The Zeno Munnar | pop-up / tab / after-state | `#h-zmn` |
+| The Aviv Kochi | pop-up / tab / after-state | `#h-zkc` |
+| The Aviv Munnar | pop-up / tab / after-state | `#h-zmn` |
 | Varghese family holdings | pop-up / tab / after-state | `#h-g04` |
 | Dismiss | close / back | `#main` |
 

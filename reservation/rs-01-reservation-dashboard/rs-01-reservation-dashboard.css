@@ -1,22 +1,7 @@
 /* rs-01-reservation-dashboard.css: screen-specific rules. */
 
-/* 2026-11-11 · "Pick-up today" tile: rooms picked up and net revenue picked up, two figures side by side.
-   Laptop view only – on tablet and phone the tile keeps its normal width. */
-.st-tile--pick .st-tile__n--rev {
-  color: var(--em-600);
-}
-
-@media (min-width: 1025px) {
-  .st-tiles[data-n="7"]:has(.st-tile--pick) {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-  .st-tiles[data-n="7"] > .st-tile--pick {
-    grid-column: span 2;
-  }
-  .st-tiles[data-n="7"] > .st-tile--pick .st-tile__v {
-    column-gap: 16px;
-  }
-}
+/* 2026-12-06 · "Today's Pickup" tile is one figure (rooms picked up) like the other six, all seven equal width.
+   Room nights, bookings and net revenue are in the tile's tooltip and on Pick-up Performance (RS-27). */
 
 /* 2026-11-11 · Shift handover card: top open notes, link to RS-28 */
 .rs01-ho { display: grid; gap: 10px; margin: 0 0 10px; padding: 0; list-style: none; }
@@ -27,4 +12,7 @@
 .rs01-ho__p--urgent { background: #fde8e8; color: #9b1c1c; }
 .rs01-ho__p--high { background: #feecdc; color: #9c4221; }
 
-.st-tile--pick .st-tile__u { white-space: normal; }
+/* 2026-12-06 · KPI ribbon and 14-day bars are back to the original design (neutral tiles, gold first bar, forest-green bars);
+   the colourful item-180 rules were removed on the user's request. */
+section[data-code="RS-01-attention"] .notif__item:nth-child(n) { border-radius: 10px; }
+section[data-code="RS-01-attention"] li:nth-child(odd) .notif__item { background: color-mix(in srgb, var(--em-600) 5%, transparent); }

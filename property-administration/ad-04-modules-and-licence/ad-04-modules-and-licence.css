@@ -3,3 +3,59 @@ body:has(#saved:target) #t-saved {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
+
+/* ── Tab index (user 2026-11-23) – used on this page only ─────────────────────────────────────────────
+   An editorial index strip instead of pills or cards: no boxes, only hairline dividers. Each section is a big serif count with its name
+   beside it and the icon as a faint watermark. The open section lights up from the baseline with a soft gold glow. */
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 100%; max-width: 100%; padding: 0; margin-bottom: 14px; overflow: visible;
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink, #14201b) 14%, #fff); border-radius: 0; background: none; box-shadow: none;
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label {
+  position: relative; isolation: isolate; overflow: visible; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; justify-content: stretch;
+  flex: none; height: auto; min-height: 54px; padding: 8px 52px 8px 22px; border-radius: 0; white-space: normal; text-align: left;
+  font-size: 15px; font-weight: 650; letter-spacing: -0.005em; line-height: 1.25; color: var(--ink-3, #67716a); cursor: pointer; background: none; box-shadow: none;
+  transition: color 0.22s ease-out, background 0.3s ease-out;
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label + label::before { content: ""; position: absolute; left: 0; top: 20%; bottom: 20%; width: 1px; background: color-mix(in srgb, var(--ink, #14201b) 12%, transparent); }
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label:hover { color: var(--em-800, #1f3d33); background: linear-gradient(0deg, color-mix(in srgb, var(--ink, #14201b) 4%, transparent), transparent 80%); }
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label .icon {
+  position: absolute; z-index: -1; right: 16px; top: 50%; width: 30px; height: 30px; margin: 0; padding: 0; transform: translateY(-50%) rotate(-8deg);
+  color: var(--ink, #14201b); opacity: 0.07; transition: opacity 0.22s ease-out, transform 0.3s ease-out, color 0.22s ease-out;
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label b {
+  grid-column: 1; grid-row: 1; min-width: 30px; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  font-family: var(--font-display, inherit); font-size: 28px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ink, #14201b) 26%, #fff); transition: color 0.22s ease-out;
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label:hover b { color: color-mix(in srgb, var(--em-700, #1f5c4b) 55%, #fff); }
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label:last-of-type { margin: 0; }
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(1):checked) > nav.sa-tabs__bar > label:nth-of-type(1),
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(2):checked) > nav.sa-tabs__bar > label:nth-of-type(2),
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(3):checked) > nav.sa-tabs__bar > label:nth-of-type(3),
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(4):checked) > nav.sa-tabs__bar > label:nth-of-type(4) {
+  color: var(--em-800, #1f3d33); box-shadow: none; border-radius: 0; transform: none;
+  background: radial-gradient(75% 90% at 50% 100%, rgb(var(--gold-rgb, 200 169 106) / 0.22), transparent 72%);
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(1):checked) > nav.sa-tabs__bar > label:nth-of-type(1) b,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(2):checked) > nav.sa-tabs__bar > label:nth-of-type(2) b,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(3):checked) > nav.sa-tabs__bar > label:nth-of-type(3) b,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(4):checked) > nav.sa-tabs__bar > label:nth-of-type(4) b {
+  color: transparent; background: linear-gradient(155deg, var(--em-700, #1f5c4b) 25%, rgb(var(--gold-rgb, 200 169 106)) 125%); -webkit-background-clip: text; background-clip: text;
+}
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(1):checked) > nav.sa-tabs__bar > label:nth-of-type(1) .icon,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(2):checked) > nav.sa-tabs__bar > label:nth-of-type(2) .icon,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(3):checked) > nav.sa-tabs__bar > label:nth-of-type(3) .icon,
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs:has(> input:nth-of-type(4):checked) > nav.sa-tabs__bar > label:nth-of-type(4) .icon { color: rgb(var(--gold-rgb, 200 169 106)); opacity: 0.32; transform: translateY(-50%) rotate(0deg) scale(1.08); }
+body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > input:focus-visible ~ nav.sa-tabs__bar { outline: 2px solid rgb(var(--gold-rgb, 200 169 106) / 0.8); outline-offset: 4px; }
+@media (max-width: 900px) {
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label { min-height: 52px; padding: 8px 40px 8px 16px; border-bottom: 1px solid color-mix(in srgb, var(--ink, #14201b) 10%, #fff); }
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label:nth-of-type(odd)::before { display: none; }
+}
+@media (max-width: 420px) {
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label { min-height: 50px; padding: 8px 10px 8px 12px; column-gap: 10px; font-size: 13.5px; }
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label b { font-size: 24px; min-width: 24px; }
+  body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label .icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label, body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label .icon, body[data-screen="AD-04"][data-code="AD-04"] .sa-tabs > nav.sa-tabs__bar > label b { transition: none; } }

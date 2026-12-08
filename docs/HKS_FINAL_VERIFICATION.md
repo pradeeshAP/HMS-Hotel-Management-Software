@@ -44,7 +44,7 @@ HK-16 Deep Cleaning, HR-02 Employee Master, Super Admin user management → stat
 * Screens were reviewed visually at 1440 px (and HKS-01 at 1024 px); at 1280 / 1024 px only overflow was measured, not every layout by eye. Phone widths are not required for HKS.
 * Lighthouse / WCAG tooling was not run; labels, headings, focus styles come from the shared design system.
 * HKS-08 is ~1 MB (154 item pop-ups) and HKS-09 ~0.4 MB; loading is fast locally.
-* Hotel naming: the GM approval PDFs say “The Fern Kochi”; the project keeps The Zeno Kochi (decision in the tracker).
+* Hotel naming: the GM approval PDFs say “The Fern Kochi”; the project keeps The Aviv Kochi (decision in the tracker).
 
 ## 7. Next
 The Housekeeping module (HK, 23 main screens) from `docs/HK_BUILD_INSTRUCTIONS.md`; it needs `docs/HK_BUILD_TRACKER.md` (from its Part J), the Housekeeping sidebar group on every page, and its demo data (`docs/HK_DEMO_DATA.md`).

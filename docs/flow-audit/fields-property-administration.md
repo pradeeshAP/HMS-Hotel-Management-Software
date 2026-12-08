@@ -28,7 +28,7 @@ Table columns: Licence; Number; Valid until; File; Status
 
 - **Property code *** [text] → property-administration:1, setup:1
 - **Property name *** [text] → NOWHERE
-- **Brand *** [text] = Zeno Hotels → lost-and-found:22, revenue-management:6, stores-setup:4, cost-control:3, owner-app-and-multi-property-setup:3, property-administration:3
+- **Brand *** [text] = Aviv Hotels → lost-and-found:22, revenue-management:6, stores-setup:4, cost-control:3, owner-app-and-multi-property-setup:3, property-administration:3
 - **Legal entity name *** [text] → hr-and-payroll-setup:1, setup:1, tax-setup:1
 - **PAN *** [text] → hr-and-payroll:201, front-desk:60, engineering-and-maintenance:25, purchase:24, reservation:21, lost-and-found:20
 - **CIN *** [text] → front-desk:13, lost-and-found:11, revenue-management-setup:7, setup:7, user-and-access-management:7, front-desk-setup:5
@@ -426,7 +426,7 @@ Table columns: Module Module; Document Document; Prefix Prefix; Reset Reset; Nex
 - **Sort by Gaps check, lowest or A first** [radio] → NOWHERE
 - **Sort by Gaps check, highest or Z first** [radio] → NOWHERE
 - **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
-- **Prefix *** [text] = FK- → setup:2, engineering-setup:1, front-desk-setup:1, general-ledger-setup:1, property-administration:1, restaurant-pos-setup:1
+- **Prefix *** [text] = FK → setup:2, engineering-setup:1, front-desk-setup:1, general-ledger-setup:1, property-administration:1, restaurant-pos-setup:1
 - **Reset *** [select] {never / financial year / calendar year / daily} → property-administration:3, setup:3, engineering-and-maintenance:2, reservation:2, user-and-access-management:2, banquets-and-events-setup:1
 - **Padding (digits) *** [number] = 5 → NOWHERE
 
@@ -450,7 +450,7 @@ Table columns: Module Module; Type Type; Template Template; Language Language; V
 - **Sort by Actions, highest or Z first** [radio] → general-ledger:2, banquets-and-events:1, integrations:1, property-administration:1, system-and-audit:1, user-and-access-management:1
 - **Content *** [textarea] = Dear {guest_name}, Thank you f → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
 - **Activate from** [datetime-local] = 2026-10-22T10:00 → NOWHERE
-- **Send a test to *** [text] = rohit.dev@zenokochi.example → setup:1
+- **Send a test to *** [text] = rohit.dev@avivkochi.example → setup:1
 
 ## ad-08-go-live-checklist
 
@@ -465,13 +465,13 @@ Table columns: Code; Setup; Status; What is open; Open; Data; Detail; Rows; Impo
 - **WhatsApp template test send** [checkbox] → property-administration:1
 - **Printers – invoice, KOT, BEO, registration card** [checkbox] → property-administration:1
 - **General Manager – Vikram Nathan *** [checkbox] → property-administration:2, owner-app-and-multi-property:1, user-and-access-management:1
-- **Project lead – Neha Krish (project lead, Zeno PMS) *** [checkbox] → property-administration:1
+- **Project lead – Neha Krish (project lead, Aviv PMS) *** [checkbox] → property-administration:1
 
 ## ad-09-data-import-centre
 
 Table columns: Import; Row; Column; Problem; How to fix; Import Import; When When; Property Property; Type Type; File File; Rows Rows; OK OK; Errors Errors; Status Status; By By; Action Action
 
-- **Property *** [select] {ZKC · The Zeno Kochi / ZMN · The Zeno Munnar / ZAL · The Zeno Alleppey Backwaters / ZCB · The Zeno Coimbatore / ZTV · The Zeno Thiruvananthapuram} → user-and-access-management:222, general-ledger:94, integrations:21, property-administration:19, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Property *** [select] {ZKC · The Aviv Kochi / ZMN · The Aviv Munnar / ZAL · The Aviv Alleppey Backwaters / ZCB · The Aviv Coimbatore / ZTV · The Aviv Thiruvananthapuram} → user-and-access-management:222, general-ledger:94, integrations:21, property-administration:19, mis-and-budgeting:15, owner-app-and-multi-property:12
 - **Import type *** [select] {Rooms / Guest profiles / Companies / agents / Future reservations / Room blocks / Items / Vendors / Employees / Opening balances / Assets} → NOWHERE
 - **File *** [file] → hr-and-payroll:217, general-ledger:111, receivables-payables-and-banking:38, cost-control:32, integrations:28, user-and-access-management:24
 - **Validate only – nothing is saved** [radio] = validate → NOWHERE

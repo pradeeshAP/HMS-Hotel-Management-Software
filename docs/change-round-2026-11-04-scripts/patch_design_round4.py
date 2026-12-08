@@ -1,5 +1,5 @@
 """Design round 4 (user's 11 screenshots, 2026-11-04).
-Phone rules go to the end of css/zeno/responsive.css, the new tab look to css/zeno/refresh.css,
+Phone rules go to the end of css/aviv/responsive.css, the new tab look to css/aviv/refresh.css,
 everything else to the screen's own files. Guard: stops when the marker is already there."""
 import re
 from pathlib import Path
@@ -24,11 +24,11 @@ def sub_block(rel, old, new):
     wr(rel, s.replace(old, new, 1))
 
 
-if MARK in rd("css/zeno/responsive.css"):
+if MARK in rd("css/aviv/responsive.css"):
     raise SystemExit("already patched")
 
 # ── Background grids ──
-sub_block("css/zeno/housekeeping.css",
+sub_block("css/aviv/housekeeping.css",
           "    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 18px 18px,\n"
           "    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 18px 18px,\n", "")
 sub_block("housekeeping/hk-02-room-status-board/hk-02-room-status-board.css",
@@ -116,7 +116,7 @@ wr(css, rd(css).rstrip() + """
 """)
 
 # ── Shared: tabs as separate tiles; the assign link ──
-wr("css/zeno/refresh.css", rd("css/zeno/refresh.css").rstrip() + """
+wr("css/aviv/refresh.css", rd("css/aviv/refresh.css").rstrip() + """
 
 /* ───────── Tabs as separate tiles (design round 2026-11-04) ─────────
    No grey track: each tab is its own white tile that shares the width, label and count centred.
@@ -239,7 +239,7 @@ wr("css/zeno/refresh.css", rd("css/zeno/refresh.css").rstrip() + """
 """)
 
 # ── Phone rules ──
-wr("css/zeno/responsive.css", rd("css/zeno/responsive.css").rstrip() + """
+wr("css/aviv/responsive.css", rd("css/aviv/responsive.css").rstrip() + """
 
 /* ───────── Phone round 4 (user's screenshots 2026-11-04) ───────── */
 @media (max-width: 760px) {

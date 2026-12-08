@@ -1,0 +1,16 @@
+/* SDT-19 Grouped Index Rail – Side Rails (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-19 .tx__body { align-items: stretch; }
+.sdt-19 .tx__bar { gap: 2px; width: 236px; padding: 8px; border-radius: 16px; background: var(--tx-soft); }
+.sdt-19 .tx__grp { padding: 12px 10px 4px; }
+.sdt-19 .tx__grp:first-child { padding-top: 4px; }
+.sdt-19 .tx__tab { height: 40px; padding: 0 10px 0 6px; border-radius: 11px; color: var(--tx-ink-2); }
+.sdt-19 .tx--n11 .tx__tab { height: 34px; }
+.sdt-19 .tx__ic { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--tx-line); color: var(--tx-acc); }
+.sdt-19 .tx--n11 .tx__ic { width: 24px; height: 24px; }
+.sdt-19 .tx__ic .icon { width: 15px; height: 15px; }
+.sdt-19 .tx__tab .tx__n { margin-left: auto; background: transparent; color: var(--tx-muted); }
+.sdt-19 .tx__tab:hover { background: rgb(255 255 255 / .7); }
+.sdt-19 .tx__r:checked + .tx__tab { background: #fff; box-shadow: inset 0 0 0 1px var(--tx-line); color: var(--tx-ink); }
+.sdt-19 .tx__r:checked + .tx__tab .tx__ic { background: var(--tx-acc); box-shadow: none; color: #fff; }
+.sdt-19 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc); color: #fff; }
+.sdt-19 .tx__panels { padding: 4px 0; }

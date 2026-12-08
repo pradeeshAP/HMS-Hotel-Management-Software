@@ -179,3 +179,5 @@ body:has(#claim-0407:target) :is(.ch-now-0407, #t-claim), body:has(#matched-0408
 body:has(#claim-0407:target) .ch-now-0407 .ch-now-t::after { content: "Debit note requested now (3 pieces)"; }
 body:has(#matched-0408:target) .ch-now-0408 .ch-now-t::after { content: "Billed now – KDC/26-27/1207 sent to Accounts"; }
 body:has(#matched-0408:target) .chw .ch-t #c-0408 { display: grid; }
+
+.lm-tabs{margin-bottom:12px}

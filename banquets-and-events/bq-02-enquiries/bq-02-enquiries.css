@@ -107,3 +107,5 @@
 #ml-f-3 { display: none; }
 .eqw:has(#ml-3:target) #ml-f-3 { display: grid; }
 .eqw:has(#ml-3:target) .ml-w--3 { display: block; }
+
+.bq-xr { display: grid; grid-template-columns: 1fr 160px; gap: 8px; margin-bottom: 6px; }

@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * GST on room tariff. Slabs and rates come from the Taxes setup (taxSlabs collection) – never hard-coded.
- * The slab is chosen by the declared room tariff per room per night (≤ ₹7,500 → 5%, above → 18% in the Zeno Kochi setup)
+ * The slab is chosen by the declared room tariff per room per night (≤ ₹7,500 → 5%, above → 18% in the Aviv Kochi setup)
  * and by the stay date (effective dates). Kerala guests / parties pay CGST + SGST; other states pay IGST.
  */
 import { percentOf } from "../core/format.js";

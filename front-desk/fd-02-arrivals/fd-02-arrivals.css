@@ -1,4 +1,4 @@
-/* FD-02 Arrivals: the list itself uses the shared compact-list styles (.arl in css/zeno/zeno.css). */
+/* FD-02 Arrivals: the list itself uses the shared compact-list styles (.arl in css/aviv/aviv.css). */
 
 /* ── generated filter rules: each filter hides the rows that do not match (no script) ── */
 main:has(select[name="af-month"] option[value="10"]:checked):has(input[name="af"][value="23"]:checked) .arl-t > tbody > :is(tr.ad-1022) {
@@ -1234,15 +1234,15 @@ main:has(select[name="agent"] option[value="sunrise-tours-india"]:checked) .arl-
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="zeno-club-gold"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-gold) {
+main:has(select[name="gclass"] option[value="aviv-club-gold"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-gold) {
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="zeno-club-member"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-member) {
+main:has(select[name="gclass"] option[value="aviv-club-member"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-member) {
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="zeno-club-silver"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-silver) {
+main:has(select[name="gclass"] option[value="aviv-club-silver"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-silver) {
   display: none;
 }
 
@@ -1342,3 +1342,263 @@ main:has(#arlc-pref:checked) .arl-t .c-pref {
 main:has(#arlc-si:checked) .arl-t .c-si {
   display: block;
 }
+
+/* ───────── Express check-in, quick room assign and guest edit (drawers) ───────── */
+.arl-go {
+  gap: 5px;
+}
+
+.modal--xp .modal__box {
+  width: min(600px, 100%);
+}
+
+.modal--xp .modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.xp-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.xp-av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--em-800);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.xp-who__t {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.xp-who__t strong {
+  font-size: 16px;
+}
+
+.xp-who__t small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.xp-ban {
+  margin: 0;
+}
+
+.xp-sec {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.xp-sec__h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.xp-sec__h > .icon {
+  color: var(--em-600);
+}
+
+.xp-sec__h > .pill {
+  margin-left: auto;
+}
+
+.xp-line {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.xp-rooms,
+.xp-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xp-room,
+.xp-mode {
+  position: relative;
+  cursor: pointer;
+}
+
+.xp-room > input,
+.xp-mode > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.xp-room__b,
+.xp-mode > span {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: box-shadow 150ms ease-out, background 150ms ease-out;
+}
+
+.xp-room__b {
+  min-width: 82px;
+  gap: 1px;
+}
+
+.xp-room__b b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-room__b small {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.xp-room:hover .xp-room__b,
+.xp-mode:hover > span {
+  box-shadow: inset 0 0 0 1px var(--em-500);
+}
+
+.xp-room > input:checked + .xp-room__b,
+.xp-mode > input:checked + span {
+  background: color-mix(in srgb, var(--st-ready) 10%, #fff);
+  box-shadow: inset 0 0 0 2px var(--st-ready);
+}
+
+.xp-room > input:focus-visible + .xp-room__b,
+.xp-mode > input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.xp-room--no {
+  cursor: not-allowed;
+}
+
+.xp-room--no .xp-room__b {
+  opacity: 0.5;
+}
+
+.xp-modes {
+  gap: 6px;
+}
+
+.xp-mode > span {
+  min-width: 0;
+  padding: 7px 12px;
+}
+
+.xp-sec .check {
+  align-items: flex-start;
+}
+
+.xp-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xp-keys .field__wrap {
+  width: 150px;
+}
+
+.xp-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 2px 0 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.xp-more .fd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xp-go {
+  min-width: 190px;
+  gap: 8px;
+}
+
+.xp-hd-edit {
+  margin: 2px 6px 0 auto;
+  gap: 5px;
+}
+
+.xp-ed {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.xp-ed__h {
+  margin: 0;
+  color: var(--em-700);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.s-grid2 > .field.xp-span {
+  grid-column: 1 / -1;
+}
+
+.modal--xp .modal__foot {
+  flex-wrap: wrap;
+}
+
+.modal--xp .modal__foot .btn .icon {
+  margin-right: 2px;
+}
+
+/* 2026-11-14: assign room inside the Room row; Print GRC in the row actions */
+.fd-rm-assign { margin-left: 6px; vertical-align: middle; }
+.arl-act .arl-grc { margin-left: 4px; }
+
+/* 2026-11-24 group filter (client notes 82) */
+main:has(select[name="group"] option[value="GRP-0001"]:checked) .arl-t > tbody > tr:not(.grp-GRP-0001) { display: none; }
+main:has(select[name="group"] option[value="GRP-0002"]:checked) .arl-t > tbody > tr:not(.grp-GRP-0002) { display: none; }
+main:has(select[name="group"] option[value="GRP-0003"]:checked) .arl-t > tbody > tr:not(.grp-GRP-0003) { display: none; }
+main:has(select[name="group"] option[value="none"]:checked) .arl-t > tbody > tr:not(.grp-none) { display: none; }

@@ -1,5 +1,5 @@
 /* lostfound.css: rules shared by the Lost & Found (LF) screens, linked after laundry.css and linen.css –
-   photo tiles, value class, item header, custody timeline, :target tabs, after-state rows and toasts. Built only from the Zeno tokens. */
+   photo tiles, value class, item header, custody timeline, :target tabs, after-state rows and toasts. Built only from the Aviv tokens. */
 
 /* photo thumbnail (a sample photo is not stored in the prototype: category icon on a tinted tile + photo count) */
 .lfp {

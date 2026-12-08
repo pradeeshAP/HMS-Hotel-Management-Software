@@ -1,0 +1,29 @@
+/* SD-45 Split Cards – Section rows layout (Sample Designs). Project fonts only. */
+.sd-45 { --sd-fh: 40px; --sd-fr: 12px; --sd-line: transparent; --sd-field: #f2f4f3; --sd-gap: 12px; }
+.sd-45 .sc { display: grid; gap: 14px; }
+.sd-45 .sc-r { display: grid; grid-template-columns: 210px minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid #e6e9e8; box-shadow: none; }
+.sd-45 .sc-l { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 150px; padding: 18px 20px; color: #fff; overflow: hidden;
+  background: linear-gradient(160deg, var(--em-600), var(--em-800)); }
+.sd-45 .sc-r--stay .sc-l { background: linear-gradient(160deg, #c9a766, color-mix(in srgb, var(--sd-gold) 55%, color-mix(in srgb, var(--deep) 98%, #fff))); }
+.sd-45 .sc-r--avail .sc-l { background: linear-gradient(160deg, color-mix(in srgb, var(--deep) 80%, #fff), var(--deep, var(--deep))); }
+.sd-45 .sc-r--follow .sc-l { background: linear-gradient(160deg, #3f7f6c, var(--em-800)); }
+.sd-45 .sc-r--notes .sc-l { background: linear-gradient(160deg, #7a6a4a, color-mix(in srgb, var(--deep) 98%, #fff)); }
+.sd-45 .sc-l::after { content: ""; position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: rgb(255 255 255 / .1); }
+.sd-45 .sc-i { position: absolute; right: 16px; top: 14px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: rgb(255 255 255 / .18); }
+.sd-45 .sc-n { font-size: 12px; font-weight: 700; letter-spacing: .14em; opacity: .7; }
+.sd-45 .sc-l h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.15; }
+.sd-45 .sc-l p { font-size: 12px; opacity: .75; }
+.sd-45 .sc-q { margin-top: 8px; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--sd-gold); font-variant-numeric: tabular-nums; }
+.sd-45 .sc-f { display: flex; flex-direction: column; justify-content: center; padding: 18px 22px; }
+.sd-45 .sd-l { font-size: 11.5px; font-weight: 600; color: var(--sd-muted); }
+.sd-45 :is(input:not(.sd-r), select, textarea):hover { background-color: #eaeeec; }
+.sd-45 :is(input, select, textarea):focus { background-color: #fff; border-color: var(--sd-accent); }
+.sd-45 .sd-rooms--tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sd-45 .sd-rooms--tiles .sd-room { grid-template-columns: auto 1fr; gap: 4px 10px; padding: 12px 14px; border-radius: 16px; background: #f2f4f3; border-color: transparent; }
+.sd-45 .sd-room__left, .sd-45 .sd-room__price { grid-column: 1 / -1; }
+.sd-45 .sd-room__price { font-family: var(--font-display); font-size: 19px; color: var(--sd-accent-dk); }
+.sd-45 .sd-room:has(input:checked) { background: #fff; border-color: var(--sd-accent); }
+.sd-45 .sd-roomtools { margin-top: 8px; }
+.sd-45 .sc-r--notes textarea { min-height: 84px; }
+.sd-45 .sc-end { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; }
+.sd-45 .sd-btn { height: 44px; border-radius: 999px; padding: 0 20px; }

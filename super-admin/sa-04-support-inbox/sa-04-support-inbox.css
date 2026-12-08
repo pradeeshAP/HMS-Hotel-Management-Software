@@ -1,0 +1,83 @@
+/* SA-04 Support Inbox – premium redesign (user 2026-11-23).
+   KPI cards with icon medallion, serif figures and a soft status glow (the four tile-tabs light up with a gold ring when their view is open);
+   one inbox card: tab rail + search / sort / export on the first row, a queue-workload strip, then the ticket table with ticket-id chips,
+   priority pills and avatars. HTML + CSS only; the view switching is the existing radio + :has() logic. Brand colours from theme variables. */
+
+body[data-screen="SA-04"][data-code] {
+  --ib-ok: #2f855a; --ib-warn: #b7791f; --ib-bad: #c53030; --ib-info: #2b6cb0;
+  --ib-line: var(--mist, #e7e3da); --ib-ink: var(--ink, #14201b); --ib-mute: var(--stone, #6b7280);
+  --ib-serif: "Fraunces Variable", Fraunces, Georgia, serif;
+
+  /* KPI tiles and view tabs: see /css/aviv/superadmin-prestige.css (user 2026-11-23) */
+  
+  /* ============================================================ inbox card */
+  & .sa-inbox {
+    display: flex; flex-wrap: wrap; align-items: center; margin-top: 20px !important; padding: 0; overflow: hidden; border: 1px solid var(--ib-line); border-radius: 28px; background: #fff; box-shadow: 0 26px 40px -32px rgb(14 26 43 / .5);
+  }
+  & .sa-inbox > * { min-width: 0; }
+  & .sa-inbox > .sa-views { order: 1; flex: 0 1 auto; }
+  & .sa-inbox > .sa-tools { order: 2; flex: 1 1 560px; padding: 18px 20px 14px 14px; border: 0; justify-content: flex-end; }
+  & .sa-inbox > .sa-queues { order: 3; flex: 0 0 100%; }
+  & .sa-inbox > .sa-bulk { order: 4; flex: 0 0 100%; }
+  & .sa-inbox > .pgw { order: 5; flex: 0 0 100%; }
+
+  /* toolbar */
+  & .sa-inbox .sa-tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: 0; }
+  & .sa-inbox .sa-find { flex: 1 1 240px; max-width: none; min-width: 150px; }
+  & .sa-inbox .sa-find .icon { left: 16px; color: var(--ib-mute); }
+  & .sa-inbox .sa-find input { height: 46px; padding: 0 16px 0 44px; border: 1px solid var(--ib-line); border-radius: 999px; background: color-mix(in srgb, var(--deep, #0e1a2b) 3%, #fff); font-size: 13.5px; transition: background .2s, box-shadow .2s, border-color .2s; }
+  & .sa-inbox .sa-find input:focus { outline: none; background: #fff; border-color: rgb(var(--gold-rgb, 200 169 106) / .7); box-shadow: 0 0 0 4px rgb(var(--gold-rgb, 200 169 106) / .2); }
+  & .sa-inbox .sa-tools__sp { display: none; }
+  & .sa-inbox .sa-tools select { flex: none; width: auto; max-width: 230px; height: 46px; padding: 0 34px 0 18px; border: 1px solid var(--ib-line); border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2, #46514b); background-color: #fff; }
+  & .sa-inbox .sa-tools .btn { flex: none; height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 650; white-space: nowrap; }
+
+  /* queue workload strip */
+  & .sa-queues { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 13px 20px; border-block: 1px solid var(--ib-line); background: linear-gradient(180deg, color-mix(in srgb, var(--deep, #0e1a2b) 2.5%, #fff), #fff); }
+  & .sa-queues__l { display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ib-mute); }
+  & .sa-queues__l .icon { color: var(--gold, #c8a96a); }
+  & .sq { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 5px 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink-2, #46514b); background: #fff; box-shadow: inset 0 0 0 1px var(--ib-line); white-space: nowrap; }
+  & .sq i { width: 8px; height: 8px; border-radius: 50%; background: #a0aec0; }
+  & .sq b { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--ib-mute); background: rgb(14 26 43 / .07); }
+  & .sq--busy { color: var(--em-800, #1f3d33); background: color-mix(in srgb, var(--em-600, #1f5c4b) 8%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600, #1f5c4b) 28%, transparent); }
+  & .sq--busy i { background: var(--em-600, #1f5c4b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--em-600, #1f5c4b) 20%, transparent); }
+  & .sq--busy b { color: #fff; background: var(--em-600, #1f5c4b); }
+
+  /* bulk bar */
+  & .sa-inbox .sa-bulk { padding: 12px 20px; border-block: 1px solid color-mix(in srgb, var(--gold, #c8a96a) 40%, transparent); background: linear-gradient(90deg, rgb(var(--gold-rgb, 200 169 106) / .16), rgb(var(--gold-rgb, 200 169 106) / .05)); color: var(--em-800, #1f3d33); }
+  & .sa-inbox .sa-bulk .btn { border-radius: 999px; }
+
+  /* ============================================================ ticket table */
+  & .sa-tktable { --srt-cols: 48px minmax(230px, 2.2fr) minmax(130px, 1.1fr) 120px minmax(140px, 1fr) minmax(160px, 1.2fr) minmax(140px, 1fr) minmax(96px, .7fr) !important; }
+  & .sa-tktable td:nth-child(2), & .sa-tktable td:nth-child(3) { min-width: 0; }
+  & .sa-tktable td.nw { white-space: normal; }
+  & .sa-tktable .sa-sla, & .sa-tktable .pill { white-space: normal; text-align: left; line-height: 1.25; }
+  & .sa-tktable thead th { padding: 15px 12px; }
+  & .sa-tktable tbody td { padding: 16px 12px; }
+  & .sa-tktable thead th { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ib-mute); background: color-mix(in srgb, var(--deep, #0e1a2b) 3.5%, #fff); border-bottom: 1px solid var(--ib-line); }
+  & .sa-tktable tbody td { border-top: 1px solid var(--ib-line); vertical-align: middle; }
+  & .sa-tktable tbody tr:first-child td { border-top: 0; }
+  & .sa-tktable tbody tr { transition: background .15s ease-out; }
+  & .sa-tktable tbody tr:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 4%, #fff); }
+  & .sa-tktable .sa-ckc { padding-left: 20px !important; }
+  & .sa-tk { gap: 3px; justify-items: start; }
+  & .sa-tk__id { display: inline-block; padding: 1px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; color: var(--em-700, #1f5c4b); background: color-mix(in srgb, var(--em-600, #1f5c4b) 9%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600, #1f5c4b) 18%, transparent); }
+  & .sa-tk b { font-size: 14px; line-height: 1.35; }
+  & .sa-tk small { font-size: 12.5px; }
+  & .sa-prio { padding: 4px 11px 4px 9px; border-radius: 999px; font-size: 12.5px; background: color-mix(in srgb, var(--c) 11%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 24%, transparent); }
+  & .sa-prio::before { width: 8px; height: 8px; border-radius: 50%; transform: none; }
+  & .sa-av { width: 30px; height: 30px; background: linear-gradient(145deg, hsl(var(--h) 46% 50%), hsl(var(--h) 46% 34%)); box-shadow: 0 0 0 2px #fff, 0 6px 10px -5px hsl(var(--h) 46% 30% / .6); }
+  & .sa-person { gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--ib-ink); }
+  & .sa-sla { padding: 4px 11px 4px 8px; font-size: 12.5px; }
+}
+
+/* ================================================================ responsive */
+@media (max-width: 760px) {
+  body[data-screen="SA-04"][data-code] .sa-inbox { border-radius: 22px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox > .sa-tools { flex: 1 1 100%; flex-wrap: wrap; padding: 8px 12px 14px; }
+  body[data-screen="SA-04"][data-code] .sa-inbox .sa-find { flex: 1 1 100%; }
+  body[data-screen="SA-04"][data-code] .sa-inbox .sa-tools select { flex: 1 1 0; max-width: none; }
+  body[data-screen="SA-04"][data-code] .sa-queues { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-screen="SA-04"][data-code] :is(.sa-tktable tbody tr) { transition: none; }
+}

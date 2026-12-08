@@ -14,14 +14,14 @@ export default async function scenario(ctx) {
   ctx.check("no query: shows the “Search for anything” hint", /Search for anything/.test($(".sr__results")?.textContent ?? ""));
 
   // a booking number
-  ctx.fill(".sr__form input", "FK-10001");
+  ctx.fill(".sr__form input", "FK10001");
   ctx.click(".sr__form button[type=submit]");
   await ctx.waitFor(() => !!$('[data-group="booking"]'), 4000);
   const first = $('[data-group="booking"] a.sr__item');
-  ctx.check("booking number: the booking comes first", /FK-10001/.test(first?.textContent ?? ""), first?.textContent ?? "none");
-  ctx.check("booking result leads to RS-07 with its id", first?.getAttribute("data-leads-to") === "RS-07" && /id=FK-10001/.test(first?.getAttribute("href") ?? ""), first?.getAttribute("href") ?? "");
+  ctx.check("booking number: the booking comes first", /FK10001/.test(first?.textContent ?? ""), first?.textContent ?? "none");
+  ctx.check("booking result leads to RS-07 with its id", first?.getAttribute("data-leads-to") === "RS-07" && /id=FK10001/.test(first?.getAttribute("href") ?? ""), first?.getAttribute("href") ?? "");
   ctx.check("the match is highlighted", !!first?.querySelector("mark"));
-  ctx.check("the URL keeps the query (deep link)", /q=FK-10001/.test(ctx.win.location.search), ctx.win.location.search);
+  ctx.check("the URL keeps the query (deep link)", /q=FK10001/.test(ctx.win.location.search), ctx.win.location.search);
 
   // a guest by name (take a real one from the data)
   const guests = await ctx.services.search.search({ q: "Nathan", perKind: 5 });
@@ -60,10 +60,10 @@ export default async function scenario(ctx) {
   /** @type {Array<[string, string, string]>} code, name, script that opens it (not awaited) */
   const POPUPS = [
     ["CM-P03", "Notifications Panel", 'import("/js/core/shell.js").then((m) => m.openNotifications())'],
-    ["CM-P04", "Request Approval", 'import("/js/components/request-approval.js").then((m) => m.requestApprovalDialog({ type: "discount", value: 12, summary: "12% discount on FK-10001", approverName: "Reservation Manager", limitText: "5%" }))'],
+    ["CM-P04", "Request Approval", 'import("/js/components/request-approval.js").then((m) => m.requestApprovalDialog({ type: "discount", value: 12, summary: "12% discount on FK10001", approverName: "Reservation Manager", limitText: "5%" }))'],
     ["CM-P05", "Unsaved Changes", 'import("/js/components/unsaved.js").then((m) => m.openUnsavedChanges())'],
     ["CM-P06", "Session Timeout Warning", 'import("/js/components/session-warning.js").then((m) => m.openSessionWarning({ remainingMs: () => 59000, onStay() {}, onSignOut() {} }))'],
-    ["CM-P07", "Confirm Action", 'import("/js/components/confirm.js").then((m) => m.confirmAction({ title: "Cancel reservation FK-10001?", message: "This releases the room.", danger: true }))'],
+    ["CM-P07", "Confirm Action", 'import("/js/components/confirm.js").then((m) => m.confirmAction({ title: "Cancel reservation FK10001?", message: "This releases the room.", danger: true }))'],
     ["CM-P08", "Export / Print Options", 'import("/js/components/export-options.js").then((m) => m.openExportOptions({ title: "Rooms", columns: [{ key: "a", label: "A" }], rows: [{ a: 1 }] }))'],
     ["CM-P09", "Property Switcher", 'import("/js/components/property-switcher.js").then((m) => m.openPropertySwitcher())'],
   ];

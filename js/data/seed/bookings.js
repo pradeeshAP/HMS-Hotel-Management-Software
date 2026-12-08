@@ -50,7 +50,7 @@ import { at, pad } from "./helpers.js";
  */
 export function buildBookings(src) {
   const { today, masters: M, aux, guests, accounts } = src;
-  const rng = createRandom("zeno-bookings-v1");
+  const rng = createRandom("aviv-bookings-v1");
   const params = M.reservationParameters[0];
   const rooms = /** @type {any[]} */ (M.rooms);
   const roomTypes = /** @type {any[]} */ (M.roomTypes);
@@ -350,7 +350,7 @@ export function buildBookings(src) {
 
   /* ───────── number the bookings in creation order ───────── */
   drafts.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  drafts.forEach((d, i) => { d.head.number = `FK-${10001 + i}`; });
+  drafts.forEach((d, i) => { d.head.number = `FK${10001 + i}`; });
   /** @type {Map<string, any>} */ const byNumber = new Map(drafts.map((d) => [d.head.number, d]));
   void byNumber;
 
@@ -509,7 +509,7 @@ export function buildBookings(src) {
       const g = guests.find((x) => x.id === h.guestId);
       const sent = stamp(rng.int(2, 40));
       const paidLink = false;
-      out.paymentLinks.push({ id: `PL-${pad(++linkSeq, 4)}`, reservationId: num, amount: advanceDue, status: paidLink ? "paid" : "sent", url: `https://pay.zenokochi.example/l/${num.toLowerCase()}`, sentTo: g.phone, channel: "whatsapp", createdAt: sent, expiresAt: ist(Date.parse(sent) + 86400000) });
+      out.paymentLinks.push({ id: `PL-${pad(++linkSeq, 4)}`, reservationId: num, amount: advanceDue, status: paidLink ? "paid" : "sent", url: `https://pay.avivkochi.example/l/${num.toLowerCase()}`, sentTo: g.phone, channel: "whatsapp", createdAt: sent, expiresAt: ist(Date.parse(sent) + 86400000) });
     }
 
     const updatedAt = status === "checked-out" ? at(d.departure, 11, 30) : status === "checked-in" ? at(d.arrival, 14, 30) : d.cancelAt ?? createdAt;

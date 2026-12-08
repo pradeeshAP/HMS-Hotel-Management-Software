@@ -3,7 +3,7 @@
 | Item | Result |
 |---|---|
 | Tracker rows (`docs/MBS_BUILD_TRACKER.md`) | **13 / 13 Done** with evidence – 7 main screens, 1 pop-up (MBS-P01, one sheet per item), 3 background processes (static equivalents + System notes), 2 outputs |
-| Pages in `minibar-setup/` | 9 folders (7 screens + 2 outputs), each `index.html` + its stylesheet; shared CSS `css/zeno/minibar.css` |
+| Pages in `minibar-setup/` | 9 folders (7 screens + 2 outputs), each `index.html` + its stylesheet; shared CSS `css/aviv/minibar.css` |
 | JavaScript | 0 pages with `<script`, `on…=` or `javascript:` |
 | Links | `python tools/check-links.py`: 319 pages, 0 broken (the checker now finds every module folder by itself); `python tools/check-anchors.py minibar-setup`: 0 missing `#ids` |
 | Workflow (Part F) | F1 – 10 / 10 click paths PASS (`docs/checks/mbs-flows.txt`), see `docs/MBS_FLOW_INDEX.md` |

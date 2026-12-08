@@ -1,5 +1,5 @@
 // @ts-check
-/** SYS-DESIGN – the component gallery: every Zeno Luxe component, usable in light/dark and both densities. */
+/** SYS-DESIGN – the component gallery: every Aviv Luxe component, usable in light/dark and both densities. */
 import { bootPage, openNotifications, openHelp, openShortcuts, setBadge } from "/js/core/shell.js";
 import { h } from "/js/core/dom.js";
 import { rupees, addDays, formatMoney } from "/js/core/format.js";
@@ -84,7 +84,7 @@ section("display", "Status, avatars and KPI tiles", card({},
 section("kv", "Key-value, timeline, money and dates", h("div", { class: "grid grid--3" },
   card({ title: "Key-value" }, keyValue([["Guest", "Priya Nathan"], ["Stay", h("span", {}, dateText(businessDate()), " → ", dateText(addDays(businessDate(), 3)))], ["Room rate", moneyText(rupees(7999), { strong: true })], ["GST (5%)", moneyText(39995)], ["Status", statusPill("guaranteed")]])),
   card({ title: "Timeline" }, timeline([{ title: "Booking created", meta: "Anita Mohan · 10:42", icon: "plus", body: "Pool Deluxe Room · CP · 3 nights" }, { title: "Advance received", meta: "UPI · 10:51", icon: "wallet", body: "₹10,000 paid" }, { title: "Confirmation sent", meta: "WhatsApp · 10:52", icon: "send" }])),
-  card({ title: "Breadcrumb" }, breadcrumb([{ label: "Reservations", href: "#kv" }, { label: "FK-10234", href: "#kv" }, { label: "Modify" }]))));
+  card({ title: "Breadcrumb" }, breadcrumb([{ label: "Reservations", href: "#kv" }, { label: "FK10234", href: "#kv" }, { label: "Modify" }]))));
 
 /* Navigation */
 const tabsC = tabs({ label: "Booking sections", tabs: [
@@ -101,14 +101,14 @@ section("nav", "Tabs, stepper and accordion", card({}, tabsC.el),
 /* Overlays */
 section("overlays", "Dialog, drawer, popover, toast and tooltip", card({}, demo(
   button({ label: "Open dialog", onclick: async () => {
-    const r = await openDialog({ code: "DEMO-DLG", title: "Cancel reservation FK-10234?", description: "This releases the room and applies the cancellation policy.",
+    const r = await openDialog({ code: "DEMO-DLG", title: "Cancel reservation FK10234?", description: "This releases the room and applies the cancellation policy.",
       body: h("p", {}, "The guest will be charged one night (₹7,999 + GST) because the booking is inside 72 hours."),
       actions: [{ label: "Keep booking", variant: "secondary", value: "keep" }, { label: "Cancel booking", variant: "danger", value: "cancel" }] }).result;
-    if (r === "cancel") toast({ message: "Reservation FK-10234 cancelled", action: { label: "Undo", onClick: () => toast({ message: "Cancellation undone", type: "info" }) } });
+    if (r === "cancel") toast({ message: "Reservation FK10234 cancelled", action: { label: "Undo", onClick: () => toast({ message: "Cancellation undone", type: "info" }) } });
   } }),
   button({ label: "Open drawer", onclick: () => void openDrawer({ code: "DEMO-DRW", title: "Guest preferences", body: h("p", {}, "A side panel keeps the page behind visible."), actions: [{ label: "Close", variant: "primary" }] }) }),
   button({ label: "Popover", onclick: (ev) => { const a = /** @type {HTMLElement} */ (ev.currentTarget); openPopover({ anchor: a, label: "Example popover", content: h("div", { class: "menu" }, h("div", { class: "menu__title" }, "Popover"), h("p", { style: "padding: 4px 12px 12px; max-width: 220px" }, "Closes with Esc or an outside click.")) }); } }),
-  button({ label: "Success toast", onclick: () => toast({ message: "Booking FK-10234 confirmed" }) }),
+  button({ label: "Success toast", onclick: () => toast({ message: "Booking FK10234 confirmed" }) }),
   button({ label: "Toast with Undo", onclick: () => toast({ message: "Rate updated for 12 dates", action: { label: "Undo", onClick: () => toast({ message: "Rate change undone", type: "info" }) } }) }),
   button({ label: "Error toast", onclick: () => toast({ message: "Could not reach the payment gateway", type: "error" }) }),
   button({ label: "Warning toast", onclick: () => toast({ message: "Only 2 rooms left on 24 Dec", type: "warning" }) }),
@@ -158,7 +158,7 @@ section("table", "DataTable", h("p", { class: "gallery__note", style: "margin-bo
 /* Calendar grid */
 const dates0 = businessDate();
 const gridRows = [];
-for (const [code, name, base] of TYPES) for (const plan of ["BAR · CP", "Zeno Club −10%"]) gridRows.push({ id: `${code}-${plan}`, label: name, sub: plan, group: name, base, derived: plan.startsWith("Zeno Club") });
+for (const [code, name, base] of TYPES) for (const plan of ["BAR · CP", "Aviv Club −10%"]) gridRows.push({ id: `${code}-${plan}`, label: name, sub: plan, group: name, base, derived: plan.startsWith("Aviv Club") });
 const price = (/** @type {typeof gridRows[number]} */ r, /** @type {string} */ d) => Math.round((r.base / 100) * (1 + (new Date(d + "T00:00:00Z").getUTCDay() % 6 === 0 ? 0.1 : 0)) * (r.derived ? 0.9 : 1));
 const level = priceLevel(gridRows.flatMap((r) => [price(r, dates0), price(r, addDays(dates0, 1))]));
 const gridOut = h("div", { class: "gallery__out" }, "Drag across cells (or Shift+arrows, then Enter) to select a block.");
@@ -167,7 +167,7 @@ const grid = calendarGrid({
   specialDates: special,
   renderCell: (row, d) => { const r = /** @type {any} */ (gridRows.find((x) => x.id === row.id)); return h("span", { class: "num" }, String(price(r, d))); },
   cellClass: (row, d) => `lvl-${level(price(/** @type {any} */ (gridRows.find((x) => x.id === row.id)), d))}`,
-  isReadOnly: (row) => row.sub?.startsWith("Zeno Club") ?? false,
+  isReadOnly: (row) => row.sub?.startsWith("Aviv Club") ?? false,
   onSelect: (s) => { gridOut.textContent = `Selected ${s.rowIds.length} row(s), ${s.from} → ${s.to}`; },
 });
 section("grid", "Calendar grid", h("p", { class: "gallery__note", style: "margin-bottom: var(--sp-3)" }, "Used for the Rate Calendar and Room Calendar. Hatched cells are derived (read-only); weekends shaded; special dates marked in the header."), grid.el, gridOut);
@@ -176,7 +176,7 @@ section("grid", "Calendar grid", h("p", { class: "gallery__note", style: "margin
 section("charts", "Charts (hand-written SVG)", h("div", { class: "grid grid--2" },
   card({ title: "Occupancy – next 7 days" }, barChart({ label: "Occupancy percent", data: ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"].map((l, i) => ({ label: l, value: [78, 86, 94, 71, 62, 58, 66][i] })), format: (n) => `${n}%` })),
   card({ title: "Pickup – last 14 days" }, lineChart({ label: "Bookings per day", labels: Array.from({ length: 14 }, (_, i) => String(i + 1)), series: [{ name: "This year", values: [4, 6, 5, 9, 12, 8, 11, 14, 10, 13, 17, 15, 18, 21] }, { name: "Last year", values: [3, 5, 6, 6, 8, 9, 8, 10, 11, 9, 12, 13, 12, 14] }] })),
-  card({ title: "Bookings by source" }, donutChart({ label: "Bookings by source", centerValue: "250", centerLabel: "bookings", slices: [{ label: "Zeno mobile app / Zeno Club", value: 80 }, { label: "OTAs", value: 70 }, { label: "Direct / phone", value: 50 }, { label: "Companies & agents", value: 35 }, { label: "Walk-in", value: 15 }] })),
+  card({ title: "Bookings by source" }, donutChart({ label: "Bookings by source", centerValue: "250", centerLabel: "bookings", slices: [{ label: "Aviv mobile app / Aviv Club", value: 80 }, { label: "OTAs", value: 70 }, { label: "Direct / phone", value: 50 }, { label: "Companies & agents", value: 35 }, { label: "Walk-in", value: 15 }] })),
   card({ title: "Sparkline" }, demo(sparkline([3, 5, 4, 8, 7, 11, 10, 14], { width: 160, height: 40, label: "Pickup" }), h("span", { class: "gallery__note" }, "Inline trend used inside KPI tiles")))));
 
 /* Form section sample + palette note */
@@ -184,7 +184,7 @@ section("form", "Page header and form section", card({}, pageHeader({ title: "Ne
   formSection({ title: "Stay details", description: "Dates follow the hotel business date." }, field({ label: "Arrival", control: datePicker({ value: businessDate() }), required: true }).el, field({ label: "Nights", control: numberStepper({ label: "Nights", value: 2, min: 1, max: 30 }) }).el)));
 
 main.append(
-  pageHeader({ title: "Component gallery", description: "Every Zeno Luxe component. Use the top bar to switch light / dark and Comfortable / Compact.", code: "dev-tools/design-gallery", actions: [button({ label: "Command palette", icon: "command", onclick: openPalette, keys: "Ctrl+K" })] }),
+  pageHeader({ title: "Component gallery", description: "Every Aviv Luxe component. Use the top bar to switch light / dark and Comfortable / Compact.", code: "dev-tools/design-gallery", actions: [button({ label: "Command palette", icon: "command", onclick: openPalette, keys: "Ctrl+K" })] }),
   h("nav", { class: "gallery__toc", attrs: { "aria-label": "Gallery sections" } }, sections.map(([id, title]) => h("a", { href: `#${id}` }, title))),
   h("div", { class: "gallery" }, sections.map(([, , el]) => el)));
 
@@ -197,7 +197,7 @@ else if (preset === "shortcuts") void openShortcuts();
 else if (preset === "dialog") main.querySelector("#overlays button")?.click();
 else if (preset === "drawer") /** @type {HTMLElement | undefined} */ ([...main.querySelectorAll("#overlays button")][1])?.click();
 else if (preset === "toasts") {
-  toast({ message: "Booking FK-10234 confirmed" });
+  toast({ message: "Booking FK10234 confirmed" });
   toast({ message: "Rate updated for 12 dates", action: { label: "Undo", onClick: () => {} } });
   toast({ message: "Could not reach the payment gateway", type: "error" });
   toast({ message: "Only 2 rooms left on 24 Dec", type: "warning" });

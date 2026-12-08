@@ -1,10 +1,10 @@
-# Zeno PMS – Reservation Setup & Reservation: Build Instructions for Claude
+# Aviv PMS – Reservation Setup & Reservation: Build Instructions for Claude
 
 > **Give this whole file to Claude Code** in an empty project folder (VS Code), with the documents listed in Part B in a `docs/` folder. Claude builds the screens **one by one**, verifies each one fully in Google Chrome, and moves on only when the current screen passes every check.
 
 ## Part A – How you must work (read first, follow exactly)
 
-You are building the **frontend UI only** of a hotel PMS for **The Zeno Kochi**, using **only HTML, CSS and JavaScript** (no frameworks, no libraries, no npm, no build step, no backend). Scope: **Reservation Setup (RSS)** and **Reservation (RS)** screens, plus the shared **Common (CM)** screens (login, search, common pop-ups). Front Desk is **not** in scope.
+You are building the **frontend UI only** of a hotel PMS for **The Aviv Kochi**, using **only HTML, CSS and JavaScript** (no frameworks, no libraries, no npm, no build step, no backend). Scope: **Reservation Setup (RSS)** and **Reservation (RS)** screens, plus the shared **Common (CM)** screens (login, search, common pop-ups). Front Desk is **not** in scope.
 
 ### A1. Start-up (do once)
 1. Save **Part B** of this file as `CLAUDE.md` in the project root (so the rules stay with you in every session) and save this whole file as `docs/BUILD_INSTRUCTIONS.md`.
@@ -43,7 +43,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done`. Use `Blo
 - [ ] Keyboard: Tab order, Enter, Esc, shortcuts and command palette entry work.
 
 **4. Data flow**
-- [ ] What the screen reads comes from the correct service and shows the seeded Zeno Kochi data correctly (counts, prices with GST, dates).
+- [ ] What the screen reads comes from the correct service and shows the seeded Aviv Kochi data correctly (counts, prices with GST, dates).
 - [ ] After every save, the change is visible: on this screen after reload, **and on every other built screen that reads it** (e.g. a rate change appears in Availability Search and New Reservation; a booking changes availability, dashboard counts and the room calendar).
 - [ ] Audit log entry (old → new) is written; events/notifications fire; inventory stays correct (never negative, never double-sold).
 - [ ] Calculations are checked by hand for at least one example and match (nights × rate, extra persons, discounts, GST slab 5% / 18% at ₹7,500).
@@ -54,7 +54,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done`. Use `Blo
 **6. Quality**
 - [ ] States: loading skeleton, empty state, error with retry, validation, success.
 - [ ] Light and dark theme, Comfortable and Compact density, widths 1280px and 1024px – nothing overlaps or is cut off.
-- [ ] Zeno Luxe design rules followed; looks premium and consistent with screens already built.
+- [ ] Aviv Luxe design rules followed; looks premium and consistent with screens already built.
 - [ ] Accessibility: labels, focus visible, contrast, keyboard only.
 - [ ] Browser console: **zero errors and zero warnings** on load and after every action.
 - [ ] `tests.html` all green; `verify.html` passes for this screen and for all earlier screens.
@@ -86,7 +86,7 @@ Only then start the next stage.
 
 ## Part B – Project rules (save as `CLAUDE.md`)
 
-Hotel Property Management System for **The Zeno Kochi** (Bristow Road, Willingdon Island, Kochi 682 003, Kerala; GSTIN 32AACCE1226H1Z9; 92 rooms).
+Hotel Property Management System for **The Aviv Kochi** (Bristow Road, Willingdon Island, Kochi 682 003, Kerala; GSTIN 32AACCE1226H1Z9; 92 rooms).
 **Current phase: Reservation Setup (RSS) and Reservation (RS) only**, plus the shared **Common (CM)** screens (login, search, pop-ups).
 Front Desk (FD) and Front Desk Setup (FDS) come in a later phase – **do not build them now**. Where a reservation screen links to a Front Desk screen (e.g. "Check in", room board), show a muted "Front Desk – coming in the next phase" placeholder. Keep the folder and page structure ready so those modules can be added later without refactoring.
 
@@ -116,7 +116,7 @@ We are building **only the frontend UI**, using **only HTML, CSS and JavaScript*
 - `dev.html` (Admin only): reset demo data, change business date, switch role, trigger simulated events.
 - `tests.html`: run all tests. `verify.html`: screen verification harness. `design.html`: component gallery.
 
-### Zeno Luxe – design rules (premium, modern, luxe, friendly)
+### Aviv Luxe – design rules (premium, modern, luxe, friendly)
 The software must feel like a five-star product: calm, elegant, fast and pleasant to use all day.
 - **Palette (CSS variables, light + dark themes):**
   - Forest Green `#1F3D33` (brand primary), Deep Ink `#0E1A2B` (sidebar, dark surfaces), Champagne Gold `#C8A96A` (accents, focus rings, highlights – use sparingly), Ivory `#F7F4EE` (light background), Pearl `#FFFFFF` (cards), Stone `#6B7280` (secondary text), Mist `#E7E3DA` (borders).
@@ -146,12 +146,12 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - Add tests to `tests.html` for every calculator and mock service with business rules; keep the browser console free of errors and warnings.
 - After finishing each prompt, update `docs/BUILD_LOG.md` with what was built, screen codes done, and anything left.
 
-### Domain quick reference (The Zeno Kochi)
+### Domain quick reference (The Aviv Kochi)
 - Room types: Garden Deluxe Room (GDR, 48, garden view), Pool Deluxe Room (PDR, 40, pool view), Deluxe Suite (DLS, 3), Premium Suite (PRS, 1). Total 92 (to be confirmed by hotel).
 - Meal plans: EP, CP (breakfast ₹799/person), MAP, AP. Extra bed ₹1,500/night. Children ≤11 free with existing beds (max 2). Airport transfer ₹1,940 one way.
 - Check-in 15:00, check-out 12:00, minimum age 18. Pets not allowed.
 - Add-ons / packages may reference outlets: Travancore Restaurant, Seafood Grill (Oct–Mar), Cochin Trade Bar, In-room Dining, Ayurvedic Centre. Halls (for groups): Periyar, Meenachil.
-- Sources include Zeno mobile app, Zeno website, OTAs (Booking.com, Agoda, Expedia, MakeMyTrip/Goibibo, EaseMyTrip, Trip.com), walk-in, phone, email, WhatsApp, travel agents, companies.
+- Sources include Aviv mobile app, Aviv website, OTAs (Booking.com, Agoda, Expedia, MakeMyTrip/Goibibo, EaseMyTrip, Trip.com), walk-in, phone, email, WhatsApp, travel agents, companies.
 - GST: room ≤ ₹7,500/night 5% (2.5% CGST + 2.5% SGST); above ₹7,500 18% (9% + 9%); IGST for other-state B2B. Configurable with effective dates.
 
 ### Verification files
@@ -165,7 +165,7 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 | Direction | What flows | When |
 |---|---|---|
 | Reservation Setup → Reservation | Room types, 92 rooms, meal plans, rate plans, prices by date, restrictions, policies, taxes, codes, templates, users, limits | Whenever setup changes; read on every search and booking |
-| Reservation ↔ Channels (Central reservation system (CRS), OTAs, Zeno website) | In: bookings, changes, cancellations. Out: availability, rates, restrictions | Real time; every change logged |
+| Reservation ↔ Channels (Central reservation system (CRS), OTAs, Aviv website) | In: bookings, changes, cancellations. Out: availability, rates, restrictions | Real time; every change logged |
 | Both modules → Guests | Confirmations, payment links, receipts, pre-arrival, welcome, invoice, thank-you messages | On events and schedules |
 
 ### C2. End-to-end reservation journey
@@ -197,7 +197,7 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 | Cancellation | RS-07 → RS-12 → penalty and refund worked out → (RS-12a waiver approval) → RS-10b refund → RS-11 cancellation note |
 | Advance payment | RS-07 → RS-10 → RS-10a payment link → gateway confirms (RS-X08) → receipt → status Confirmed – Guaranteed |
 | Group booking | RS-14 → room block grid → RS-11 group confirmation → RS-15 rooming list → member bookings → cut-off release (RS-X16) |
-| OTA / Zeno booking | Channel message (RS-X09) → booking created automatically → or RS-23 queue → RS-23a map & reprocess → RS-07 |
+| OTA / Aviv booking | Channel message (RS-X09) → booking created automatically → or RS-23 queue → RS-23a map & reprocess → RS-07 |
 | Approval | Action above limit → CM-P04 request → RS-20 approver → RS-20a decision → change applied → requester notified |
 | Night audit (reservation steps) | RS-X11 option dates → RS-X17 no-shows → RS-X16 group cut-off → waitlist closed → arrivals list for next day |
 
@@ -259,10 +259,10 @@ Create the project in **plain HTML, CSS and JavaScript only** – no frameworks 
    - `common/cm-02-search/`
    - `css/` – `tokens.css` (all colours, fonts, spacing as CSS variables, light + dark), `base.css`, `layout.css`, `components.css`, `print.css`, `pages/<code>.css` for page-specific styles
    - `js/core/` – `shell.js`, `dom.js` (small `h()` helper to create elements safely), `store.js` (localStorage database), `events.js` (event bus), `format.js` (₹ money, dates), `auth.js`, `permissions.js`, `router.js` (links and query strings)
-   - `js/components/` – reusable UI pieces written as plain ES-module functions or Web Components (`<zeno-dialog>`, `<zeno-table>`, `<zeno-date-range>` …)
+   - `js/components/` – reusable UI pieces written as plain ES-module functions or Web Components (`<aviv-dialog>`, `<aviv-table>`, `<aviv-date-range>` …)
    - `js/domain/` – pure calculators: `availability.js`, `pricing.js`, `gst.js`, `restrictions.js`, `numbering.js`, `validators.js`
    - `js/services/` – `index.js` (picks mock or http from `js/config.js`), `mock/*.js` (reservation, setup, guest, payment, channel, approval, report services), `http/` (empty, for the future backend)
-   - `js/data/seed.js` – The Zeno Kochi demo data
+   - `js/data/seed.js` – The Aviv Kochi demo data
    - `js/pages/` – one script per page
    - `assets/fonts/` – **Fraunces** and **Inter** `.woff2` files downloaded once and loaded with `@font-face`; `assets/icons/sprite.svg` – line icons (Lucide-style SVGs copied in); `assets/illustrations/` – SVG empty-state drawings
 4. Mock services act like a real API: they return Promises with 150–400 ms delay, validation errors and pagination, with the same data shapes the real API will use. Pages never read localStorage directly – only through services.
@@ -279,13 +279,13 @@ Also build the verification tools now: `docs/BUILD_TRACKER.md` (from Part G), `v
 
 ➡ **Stage gate (Part A5): verify everything in this stage before starting the next stage.**
 
-### Stage 01 – Zeno Luxe design system and app shell (CSS + JS components)
+### Stage 01 – Aviv Luxe design system and app shell (CSS + JS components)
 
 #### Goal
 Create a **premium, luxe, modern** design system and the application shell that every screen will use, in plain CSS and JavaScript. This is what makes users love the software – take great care.
 
 #### Build the CSS (`css/`)
-1. **`tokens.css`** – CSS custom properties exactly as in CLAUDE.md "Zeno Luxe": colours (light theme on `:root`, dark on `[data-theme="dark"]`), font families, type scale, spacing (8px grid), radius, shadows, motion durations/easings, z-index; density via `[data-density="compact"]`.
+1. **`tokens.css`** – CSS custom properties exactly as in CLAUDE.md "Aviv Luxe": colours (light theme on `:root`, dark on `[data-theme="dark"]`), font families, type scale, spacing (8px grid), radius, shadows, motion durations/easings, z-index; density via `[data-density="compact"]`.
 2. **`base.css`** – modern reset, `@font-face` for Fraunces and Inter, tabular numbers class, focus ring in gold, `prefers-reduced-motion` handling, nice scrollbars.
 3. **`components.css`** – BEM-style classes (`.btn`, `.btn--primary`, `.field`, `.card`, `.pill--tentative` …) for every component below. Use modern CSS: grid, flexbox, `:has()`, container queries, `backdrop-filter` for the glass top bar, `color-mix()` for tints, CSS nesting.
 
@@ -296,9 +296,9 @@ Button (primary Forest Green, secondary, ghost, gold accent, destructive; loadin
 Animations with CSS transitions/keyframes and the Web Animations API: page fade-in, list stagger, hover lift, success "gold check", number count-up; all honour reduced motion.
 
 #### Build the App Shell (`js/core/shell.js`)
-1. **Sidebar** (Deep Ink): logo "Zeno PMS", groups – Reservations, Reservation Setup, Reports (plus a muted "Front Desk – coming soon" item); icons + labels; collapsible (remembered); active item with gold indicator; badge counts (approvals, arrivals).
-2. **Top bar** (glass): "The Zeno Kochi", **business date** chip, global search (goes to CM-02), notifications bell (CM-P03 panel), "+ New" menu (booking, enquiry, group), theme switch, density switch, user menu.
-3. **Command palette (Ctrl/⌘ + K)** – a dialog with fuzzy search over every screen (by name or code) and actions ("New reservation", "Open booking FK-10234", "Rate calendar for Deluxe Suite"), recent items, arrow-key navigation.
+1. **Sidebar** (Deep Ink): logo "Aviv PMS", groups – Reservations, Reservation Setup, Reports (plus a muted "Front Desk – coming soon" item); icons + labels; collapsible (remembered); active item with gold indicator; badge counts (approvals, arrivals).
+2. **Top bar** (glass): "The Aviv Kochi", **business date** chip, global search (goes to CM-02), notifications bell (CM-P03 panel), "+ New" menu (booking, enquiry, group), theme switch, density switch, user menu.
+3. **Command palette (Ctrl/⌘ + K)** – a dialog with fuzzy search over every screen (by name or code) and actions ("New reservation", "Open booking FK10234", "Rate calendar for Deluxe Suite"), recent items, arrow-key navigation.
 4. **Keyboard shortcuts** registry with a "?" overlay listing them.
 5. **Help drawer** per screen: what the screen does, screen code, tips.
 6. **Screen registry** `js/core/screens.js`: code, title, file path, module, permission, icon – used by sidebar, palette, breadcrumbs and help.
@@ -312,10 +312,10 @@ Animations with CSS transitions/keyframes and the Web Animations API: page fade-
 
 ➡ **Stage gate (Part A5): verify everything in this stage before starting the next stage.**
 
-### Stage 02 – Data model, mock database and The Zeno Kochi demo data
+### Stage 02 – Data model, mock database and The Aviv Kochi demo data
 
 #### Goal
-Define the data model for Reservation Setup and Reservation (as JSDoc `@typedef`s with matching validator functions), a mock database inside the browser, and realistic demo data for **The Zeno Kochi**, so every later screen shows real-looking data. No backend.
+Define the data model for Reservation Setup and Reservation (as JSDoc `@typedef`s with matching validator functions), a mock database inside the browser, and realistic demo data for **The Aviv Kochi**, so every later screen shows real-looking data. No backend.
 
 #### Data model (`js/domain/models.js` JSDoc typedefs + `js/domain/validators.js`) – include at least
 - **Reservation setup:** Property, BusinessDate, Floor, Block, RoomFeature, RoomType, Room, OutOfOrderPeriod, MealPlan, TaxSlab (with effective dates), RatePlan, RateCalendarCell (room type × rate plan × date × occupancy), Season, SpecialDate, Restriction, OverbookingLimit, CancellationPolicy, DepositPolicy, ReservationParameters, Source, Segment, Channel, ChannelMapping, AddOn, Package, VipLevel, PreferenceCode, Title, Country, State, SpecialRequestCode, ReasonCode, MessageTemplate, NumberSeries, PaymentMode, Currency, ExchangeRate, PricingRule.
@@ -326,9 +326,9 @@ Define the data model for Reservation Setup and Reservation (as JSDoc `@typedef`
 Money as integer paise with a money helper – never floats. Dates as ISO strings with a hotel business-date helper.
 
 #### Mock database (`js/core/store.js` + `js/data/seed.js`)
-- Collections (arrays of plain objects keyed by id) with simple query helpers (find, filter, sort, paginate), saved to **localStorage** under one versioned key (`zenopms.v1`), with reset. Keep the seed compact (well under 5 MB); write a `migrate()` for future versions.
+- Collections (arrays of plain objects keyed by id) with simple query helpers (find, filter, sort, paginate), saved to **localStorage** under one versioned key (`avivpms.v1`), with reset. Keep the seed compact (well under 5 MB); write a `migrate()` for future versions.
 - **Seed data** (generated by our own small seeded random function so it is the same every time – no faker library):
-  - Property The Zeno Kochi; Bristow Road, Willingdon Island, Kochi 682 003; GSTIN 32AACCE1226H1Z9; financial year April–March; business date = today.
+  - Property The Aviv Kochi; Bristow Road, Willingdon Island, Kochi 682 003; GSTIN 32AACCE1226H1Z9; financial year April–March; business date = today.
   - Room types and **92 rooms**: GDR ×48 (garden view), PDR ×40 (pool view), DLS ×3, PRS ×1; king/twin mix; room numbers by floor.
   - Meal plans EP/CP/MAP/AP (breakfast ₹799); tax slabs (5% up to ₹7,500; 18% above); rate plans BAR (EP/CP/MAP/AP), Club member (−10%), Advance purchase (−15%), Corporate, Travel agent, Group, Complimentary; 365-day rate calendar (weekends +10%, Christmas–New Year +35%, monsoon −15%; sample base GDR CP ₹7,999, PDR CP ₹8,499, DLS ₹14,500, PRS ₹24,000 – to be replaced with the hotel's real rates).
   - Policies (check-in 15:00 / out 12:00, children ≤11 free, extra bed ₹1,500, cancellation free until 72 h then 1 night, no-show 1 night), sources, segments, channels with commissions, add-ons (airport transfer ₹1,940, Ayurveda, Seafood Grill dinner, gala dinner), VIP levels, preferences, request and reason codes, message templates, number series, payment modes, currencies.
@@ -349,8 +349,8 @@ Money as integer paise with a money helper – never floats. Dates as ISO string
 Secure, friendly sign-in and the shared services every module uses.
 
 #### Build
-1. **Login (CM-01)** – beautiful split layout: left a full-height photo-style gradient panel in Deep Ink with a gold zeno line illustration and "The Zeno Kochi" in Fraunces; right the sign-in card. Email + password, then **OTP / PIN (CM-P01)**; forgot password (CM-P02); remember device; friendly error messages; caps-lock warning.
-2. **Session (mock)** – login checks the mock users from the seed (password `Zeno@2026`, OTP `123456`) through `js/services/auth.js` so a real backend can replace it later; session kept in sessionStorage; every page redirects to `login.html` when not signed in; idle timeout from settings with **Session Timeout Warning (CM-P06)**.
+1. **Login (CM-01)** – beautiful split layout: left a full-height photo-style gradient panel in Deep Ink with a gold aviv line illustration and "The Aviv Kochi" in Fraunces; right the sign-in card. Email + password, then **OTP / PIN (CM-P01)**; forgot password (CM-P02); remember device; friendly error messages; caps-lock warning.
+2. **Session (mock)** – login checks the mock users from the seed (password `Aviv@2026`, OTP `123456`) through `js/services/auth.js` so a real backend can replace it later; session kept in sessionStorage; every page redirects to `login.html` when not signed in; idle timeout from settings with **Session Timeout Warning (CM-P06)**.
 3. **Roles & permissions** – permission keys per screen and action (e.g. `RS-05.create`, `RSS-08.edit`); `can(permission)` helper and a `data-permission` attribute that the shell uses to hide or disable elements; hidden or disabled UI for missing permissions with a tooltip explaining why.
 4. **Approvals engine** – service that checks a user's limit for an action (discount %, refund amount, overbooking rooms, etc. from ApprovalLimit), creates an ApprovalRequest, notifies approvers, escalates after the configured time (simulated timer in the mock layer), and on approval applies the pending change through a registered handler. UI: **Request Approval (CM-P04)** pop-up with reason.
 5. **Audit log service** – automatic old → new diff on every service write; viewer component reusable by History tabs.
@@ -406,7 +406,7 @@ Pop-up windows:
 ## Part E – Screens (one at a time, each verified before the next)
 
 Every screen below also follows the **standard quality bar**:
-- Built only with the shared Zeno Luxe CSS (`css/`) and JS components (`js/components/`) – plain HTML, CSS and JavaScript, no frameworks or libraries; looks premium in **light and dark** themes and in **Comfortable / Compact** density.
+- Built only with the shared Aviv Luxe CSS (`css/`) and JS components (`js/components/`) – plain HTML, CSS and JavaScript, no frameworks or libraries; looks premium in **light and dark** themes and in **Comfortable / Compact** density.
 - Loading skeletons, friendly empty states (illustration + one next step), inline validation messages in plain English, success toasts with **Undo** where the action is reversible.
 - Every form: keyboard friendly (Tab order, Enter to submit, Esc to close pop-ups), autosave draft for long forms, unsaved-changes guard (CM-P05).
 - Every list: search, filters, sort, column chooser, saved views, export (CM-P08), pagination or virtual scroll for large data.
@@ -451,7 +451,7 @@ Outputs produced here:
 ➡ **Run the Screen Verification Gate (Part A3) for RSS-01. Mark `Done` only when every check passes. Then continue.**
 
 ##### Screen RSS-02 – Hotel Details
-- **Purpose:** Name, address, GSTIN 32AACCE1226H1Z9, contacts, Zeno Club, financial year, audit time
+- **Purpose:** Name, address, GSTIN 32AACCE1226H1Z9, contacts, Aviv Club, financial year, audit time
 - **Opened from:** RSS-01
 - **Leads to:** RSS-01
 - **Data flow:** **Holds / writes:** Name, address, GSTIN, contacts, financial year · **Used by:** All documents, invoices, messages, tax state
@@ -540,7 +540,7 @@ Pop-up windows:
 ➡ **Run the Screen Verification Gate (Part A3) for RSS-06. Mark `Done` only when every check passes. Then continue.**
 
 ##### Screen RSS-07 – Rate Plans
-- **Purpose:** BAR, Zeno Club, advance purchase, corporate, agent, packages, group – list
+- **Purpose:** BAR, Aviv Club, advance purchase, corporate, agent, packages, group – list
 - **Opened from:** RSS-01
 - **Leads to:** RSS-07a–e
 - **Data flow:** **Holds / writes:** Plans, linked rates, prices by date · **Used by:** Search, booking, channels, rate sheet
@@ -683,7 +683,7 @@ Sub-screens (tabs, sections, steps, panels):
 |---|---|---|---|
 | RSS-15-1 | Sources tab | RSS-15 | Booking sources |
 | RSS-15-2 | Segments tab | RSS-15 | Business types |
-| RSS-15-3 | Channels tab | RSS-15 | OTAs, Zeno mobile app, website, commission |
+| RSS-15-3 | Channels tab | RSS-15 | OTAs, Aviv mobile app, website, commission |
 
 Pop-up windows:
 
@@ -899,9 +899,9 @@ Pop-up windows:
 
 | Code | Process | Runs when | What it does |
 |---|---|---|---|
-| RSS-X01 | Rate derivation engine | Base rate changed | Recalculates linked rates (Zeno Club, corporate, MAP from CP) |
+| RSS-X01 | Rate derivation engine | Base rate changed | Recalculates linked rates (Aviv Club, corporate, MAP from CP) |
 | RSS-X02 | Setup validation | Setup Home opened / nightly | Checks room counts, rates for next 90 days, taxes, policies |
-| RSS-X03 | Channel push of rates & restrictions | Rate calendar or restriction saved | Sends to Central reservation system (CRS), OTAs, Zeno website |
+| RSS-X03 | Channel push of rates & restrictions | Rate calendar or restriction saved | Sends to Central reservation system (CRS), OTAs, Aviv website |
 | RSS-X04 | Excel import processor | Room / rate import | Reads, validates and saves rows |
 | RSS-X05 | Numbering year reset | 1 Jan / 1 Apr | Starts new number series |
 | RSS-X06 | Tax effective-date switch | Effective date reached | Applies new tax slab to new bookings |
@@ -1014,7 +1014,7 @@ The most-used screen in the hotel. Make it **fast, guided and delightful**. Read
 
 #### UX direction
 - Single page with sticky section navigator on the left (A Stay · B Guest · C Rooms & rates · D Billing · E Extras · F Requests · G Communication) and a **sticky summary panel** on the right (availability status, policies in words, price summary with GST split, advance due, approval warnings, Save buttons).
-- Guest search as you type (mobile/email/name) with rich result cards (stays, Zeno Club, VIP, blacklist warning); quick create inline.
+- Guest search as you type (mobile/email/name) with rich result cards (stays, Aviv Club, VIP, blacklist warning); quick create inline.
 - Room lines as elegant cards with room type photo, occupancy steppers, meal plan segmented control (EP / CP / MAP / AP), per-night price sparkline and "Rate breakdown" drawer.
 - Smart defaults from source/company/rate plan; children ages chips; extra bed toggle; GSTIN validator with state detection (Kerala → CGST+SGST, others → IGST).
 - Saving shows a gold check animation, booking number, and next-step buttons: Collect advance, Assign room, Send confirmation.
@@ -1037,7 +1037,7 @@ Sub-screens (tabs, sections, steps, panels):
 | Code | Sub-screen | Inside | Purpose |
 |---|---|---|---|
 | RS-05-A | Section A – Stay details | RS-05 | Dates, status, guarantee, source, segment, company / agent |
-| RS-05-B | Section B – Primary guest | RS-05 | Guest details, nationality, GST no., VIP, preferences, Zeno Club no. |
+| RS-05-B | Section B – Primary guest | RS-05 | Guest details, nationality, GST no., VIP, preferences, Aviv Club no. |
 | RS-05-C | Section C – Rooms and rates | RS-05 | Room lines: room type, pax, rate plan, discount, room no. |
 | RS-05-D | Section D – Billing and payment | RS-05 | Who pays, payment mode, advance due, commission |
 | RS-05-E | Section E – Add-ons and extras | RS-05 | Extra bed, airport transfer, early check-in, packages |
@@ -1080,7 +1080,7 @@ Everything that happens to a booking after it is made. Read the spec for RS-06 t
 - **Modify (RS-08)**: same layout as RS-05 with a live **Changes panel** (old → new, price difference, penalty); Re-price pop-up with side-by-side nightly comparison.
 - **Room Assignment (RS-09)**: floor-plan style room grid by floor with status colours, preference match stars, drag a reservation onto a room; auto-assign preview.
 - **Payments (RS-10)**: elegant ledger with receipts; payment link pop-up shows a QR-style placeholder image and WhatsApp preview (real QR comes from the payment gateway later); status changes to paid when you trigger "Payment received" in the Developer panel simulator.
-- **Confirmation (RS-11)**: live A4/WhatsApp/email preview with The Zeno Kochi branding; send to multiple channels; simulated delivery status.
+- **Confirmation (RS-11)**: live A4/WhatsApp/email preview with The Aviv Kochi branding; send to multiple channels; simulated delivery status.
 - **Cancellation (RS-12)**: clear calculation card (policy applied, penalty, deposits, refund) before confirming.
 
 #### Business rules
@@ -1106,7 +1106,7 @@ Pop-up windows:
 - **Opened from:** RS-05, RS-06, RS-17, RS-20, RS-23
 - **Leads to:** RS-08 to RS-13, RS-18, FD-03 *(Front Desk screens → "coming in the next phase" placeholder)*
 - **Data flow:** **Reads:** Reservation and all linked records · **Writes:** Notes, files, status changes · **Sends to / used by:** Any action screen; FD-03 on arrival day
-- **Workflows involving this screen:** New booking, Modification, Cancellation, Advance payment, OTA / Zeno booking (see Part C)
+- **Workflows involving this screen:** New booking, Modification, Cancellation, Advance payment, OTA / Aviv booking (see Part C)
 
 Sub-screens (tabs, sections, steps, panels):
 
@@ -1380,16 +1380,16 @@ Pop-up windows:
 Read the spec for RS-18 to RS-21 and RS-23 and workflows 4.8 and 4.10.
 
 #### UX direction
-- **Guest Profile (RS-18)**: profile hero with avatar initials, Zeno Club number, VIP, lifetime stats (stays, nights, revenue), preference chips, stay timeline; merge duplicates with side-by-side field picker.
+- **Guest Profile (RS-18)**: profile hero with avatar initials, Aviv Club number, VIP, lifetime stats (stays, nights, revenue), preference chips, stay timeline; merge duplicates with side-by-side field picker.
 - **Approvals (RS-20)**: inbox like a premium mail app; each request card shows what changes, the money impact and the requester; Approve / Reject with note; works beautifully on phone browser; instant updates via the in-app event bus.
-- **Reports (RS-21)**: report gallery with cards by category; report viewer with filters, charts where useful (occupancy forecast, pickup, source mix), print-ready PDF in Zeno branding, CSV/Excel export, schedule pop-up.
+- **Reports (RS-21)**: report gallery with cards by category; report viewer with filters, charts where useful (occupancy forecast, pickup, source mix), print-ready PDF in Aviv branding, CSV/Excel export, schedule pop-up.
 - **Channel Booking Queue (RS-23)**: problems first, clear error explanations, one-click map & reprocess; sync log and rate parity tabs with colour-coded differences.
-- Channel bookings (Central reservation system (CRS), OTAs, Zeno website) are **simulated**: the Developer panel channel simulator sends test bookings, changes and failures into the queue.
+- Channel bookings (Central reservation system (CRS), OTAs, Aviv website) are **simulated**: the Developer panel channel simulator sends test bookings, changes and failures into the queue.
 
 #### Screens – build and verify one at a time, in this order
 
 ##### Screen RS-18 – Guest Profile
-- **Purpose:** Guest details, preferences, Zeno Club number, stay history, blacklist
+- **Purpose:** Guest details, preferences, Aviv Club number, stay history, blacklist
 - **Opened from:** RS-05a, RS-07, menu
 - **Leads to:** RS-05
 - **Data flow:** **Reads:** Profiles, stays, contracts · **Writes:** Profile, preferences, blacklist, contracts, credit · **Sends to / used by:** RS-05 lookups
@@ -1516,11 +1516,11 @@ Outputs produced here:
 ➡ **Run the Screen Verification Gate (Part A3) for RS-21. Mark `Done` only when every check passes. Then continue.**
 
 ##### Screen RS-23 – Channel Booking Queue
-- **Purpose:** Zeno mobile app, Zeno website and OTA bookings needing attention; sync log; rate parity
+- **Purpose:** Aviv mobile app, Aviv website and OTA bookings needing attention; sync log; rate parity
 - **Opened from:** RS-01, alerts, menu
 - **Leads to:** RS-07, RS-20
 - **Data flow:** **Reads:** Channel messages, mappings, sync log · **Writes:** Mappings, processed bookings · **Sends to / used by:** RS-07, channels
-- **Workflows involving this screen:** Price change, OTA / Zeno booking (see Part C)
+- **Workflows involving this screen:** Price change, OTA / Aviv booking (see Part C)
 
 Sub-screens (tabs, sections, steps, panels):
 
@@ -1563,7 +1563,7 @@ The real background processes and integrations will be built later by the backen
 
 #### Build
 - **Event simulator** in the mock layer: a scheduler and event bus that runs the off-screen processes listed below inside the browser for demos (option-date expiry alerts, advance reminders, pre-arrival messages, waitlist matches, approval escalations, daily inventory snapshot, etc.). Each simulated process shows its effect in the UI (notification, status change, log entry).
-- **Integration stubs** – a JS module with the same function names the real version will have, plus a mock implementation for each: messaging (WhatsApp / SMS / email – messages appear in a "Sent messages" log with a WhatsApp-style preview), payment gateway (payment link → "paid" from the simulator), channel manager / Central reservation system (CRS) / Zeno website (test bookings, changes, failures, rate & inventory push).
+- **Integration stubs** – a JS module with the same function names the real version will have, plus a mock implementation for each: messaging (WhatsApp / SMS / email – messages appear in a "Sent messages" log with a WhatsApp-style preview), payment gateway (payment link → "paid" from the simulator), channel manager / Central reservation system (CRS) / Aviv website (test bookings, changes, failures, rate & inventory push).
 - **Developer panel** (`dev.html`): trigger every simulated event and process, change business date, switch role, reset data, view the event log.
 - **`docs/API_CONTRACT.md`** – every endpoint the frontend uses (method, path, query, request body, response, errors, permission), taken from the service functions, plus the **events/webhooks** the backend must provide for each off-screen process below. Also export `docs/openapi.yaml` (OpenAPI 3.1).
 - `js/services/http/client.js` (a `fetch` wrapper with auth header and error mapping) and empty http services, so changing `DATA_MODE` to `"http"` in `js/config.js` later needs no page changes.
@@ -1593,12 +1593,12 @@ Make everyone **like** using the software and want to explore it.
 
 #### Build
 1. **Onboarding tour** per role on first login (5–7 friendly steps with spotlight), replayable from the help menu.
-2. **Personal touches**: greeting by time of day, role-based home dashboard, "Today at The Zeno Kochi" strip (weather placeholder, events, VIP arrivals), achievement toasts for milestones (e.g. "100 bookings this month").
+2. **Personal touches**: greeting by time of day, role-based home dashboard, "Today at The Aviv Kochi" strip (weather placeholder, events, VIP arrivals), achievement toasts for milestones (e.g. "100 bookings this month").
 3. **Micro-interactions** review on every main screen: hover, press, focus, success and error states; consistent motion; number count-ups; skeletons.
 4. **Empty states and errors**: every list and screen has a designed empty state and a friendly error with a retry.
 5. **Speed**: each page loads only its own scripts, `<link rel="prefetch">` for likely next pages, optimistic updates for quick actions, render only visible rows in big tables; target < 1 s page load on localhost and < 150 ms interactions (excluding simulated delay).
 6. **Accessibility pass**: keyboard-only walkthrough of the end-to-end workflow, screen-reader labels, contrast, focus order.
-7. **Consistency audit**: compare every screen with the Zeno Luxe rules and the screen inventory; produce `docs/UX_AUDIT.md` with before/after notes and fix all issues.
+7. **Consistency audit**: compare every screen with the Aviv Luxe rules and the screen inventory; produce `docs/UX_AUDIT.md` with before/after notes and fix all issues.
 8. **Settings for users**: theme, density, language placeholder (English first), notification preferences, keyboard shortcut help.
 
 #### Stage acceptance checks

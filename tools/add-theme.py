@@ -2,7 +2,7 @@
 
 Adds to each page:
   before the first stylesheet:   <script src="/js/theme/theme-boot.js"></script>              (applies the saved theme before the page paints)
-  after the responsive sheet:    <link rel="stylesheet" href="/css/zeno/theme.css">
+  after the responsive sheet:    <link rel="stylesheet" href="/css/aviv/theme.css">
                                  <script src="/js/theme/theme-studio.js" defer></script>     (Theme Studio, handle, horizontal menu)
 Run it again after adding new pages.
 
@@ -14,9 +14,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"docs", "PMS_Claude_Code_Build_Prompts", "tools", ".git", ".claude", "node_modules"}
-RESP = re.compile(r'([ \t]*)<link rel="stylesheet" href="/css/zeno/responsive.css">(\r?\n)')
+RESP = re.compile(r'([ \t]*)<link rel="stylesheet" href="/css/aviv/responsive.css">(\r?\n)')
 FIRST = re.compile(r'([ 	]*)<link rel="stylesheet" href="')
-MARK = "/css/zeno/theme.css"
+MARK = "/css/aviv/theme.css"
 
 
 def pages():
@@ -42,7 +42,7 @@ def main():
             continue
         ind, nl = m.group(1), m.group(2)
         block = (
-            ind + '<link rel="stylesheet" href="/css/zeno/theme.css">' + nl
+            ind + '<link rel="stylesheet" href="/css/aviv/theme.css">' + nl
             + ind + '<script src="/js/theme/theme-studio.js" defer></script>' + nl
         )
         text = text[: m.end()] + block + text[m.end():]

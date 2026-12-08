@@ -6,7 +6,7 @@
  * Passwords are never stored: a salted SHA-256 hash is kept in the database metadata the first time someone signs in.
  *
  * DEMO CREDENTIALS (this is a demo – there is no real security here):
- *   password  Zeno@2026     OTP  123456     PIN  2026
+ *   password  Aviv@2026     OTP  123456     PIN  2026
  */
 import * as store from "../../core/store.js";
 import { emit } from "../../core/events.js";
@@ -15,7 +15,7 @@ import { hashPassword, passwordProblems, isCodeShape } from "../../domain/passwo
 import { ServiceError, respond } from "./util.js";
 import { recordAudit, updateRecord } from "./write.js";
 
-export const DEMO_PASSWORD = "Zeno@2026";
+export const DEMO_PASSWORD = "Aviv@2026";
 export const DEMO_OTP = "123456";
 export const DEMO_PIN = "2026";
 export const MAX_PASSWORD_ATTEMPTS = 5;

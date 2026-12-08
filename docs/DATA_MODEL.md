@@ -1,4 +1,4 @@
-# Data model – Zeno PMS (Reservation Setup + Reservation)
+# Data model – Aviv PMS (Reservation Setup + Reservation)
 
 Source of truth in code: `js/domain/schemas.js` (rules), `js/domain/models.js` (editor types, generated from the schemas), `js/domain/validators.js` (field rules and booking rules), `js/domain/integrity.js` (whole-database check).
 The demo data is built by `js/data/seed.js` from `js/data/seed/*.js` with a seeded random generator – the same business date always gives exactly the same data.
@@ -7,7 +7,7 @@ The demo data is built by `js/data/seed.js` from `js/data/seed/*.js` with a seed
 ## Conventions
 - **Money** is integer paise (`799900` = ₹7,999). Never decimals. Shown with `formatMoney()` (Indian grouping).
 - **Dates** are `YYYY-MM-DD` strings in the hotel's business calendar; **date-times** are ISO strings with `+05:30`.
-- **Ids** are readable strings: `rt-wgr`, `R-101`, `FK-10234`, `GP-0001`, `AC-001`, `EQ-26-27-0001`, `GRP-0001`, `PAY-00012`, `RC-26-27-00012` …
+- **Ids** are readable strings: `rt-wgr`, `R-101`, `FK10234`, `GP-0001`, `AC-001`, `EQ-26-27-0001`, `GRP-0001`, `PAY-00012`, `RC-26-27-00012` …
 - Optional fields are left out (not `null`). Unknown fields are rejected.
 - Every collection is an array of records; pages reach them only through `js/services/`.
 
@@ -38,7 +38,7 @@ Front Desk has no screens in this phase: `rooms.status` (`ready`, `dirty`, `occu
 4. **Rates:** only the base plan (`BAR-CP`) stores prices (`rateCalendar`: `rate1` single, `rate2` double). Every other plan is **derived**: base rate ± meal-plan difference per person, then −% / +₹. A stored cell on a derived plan is a manual override. Third adults pay the plan's extra-adult charge; children up to 11 are free (max 2), older children or a third young child count as adults.
 5. **GST** on the room tariff per room per night, slab and rate from `taxSlabs` by the price actually charged (after discount) and the stay date: ≤ ₹7,500 → 5% (2.5 + 2.5), above → 18% (9 + 9). Other-state parties pay IGST. CGST is rounded to the paisa and SGST is the remainder, so CGST + SGST always equals the tax.
 6. **Booking totals:** `subtotal` = Σ nights net + add-ons; `taxTotal` = Σ nights tax + add-on tax; `total` = both; `paid` = received payments − paid refunds; `balance = total − paid`. For **cancelled / no-show** bookings `total` is the penalty charged (a negative balance means a refund is due).
-7. **Numbers:** booking numbers `FK-10001…` are in creation order; receipt numbers `RC-<financial year>-nnnnn` run without gaps in time order; `numberSeries.next` always continues after the highest number used.
+7. **Numbers:** booking numbers `FK10001…` are in creation order; receipt numbers `RC-<financial year>-nnnnn` run without gaps in time order; `numberSeries.next` always continues after the highest number used.
 8. **Audit:** every demo booking, enquiry and approval has a create entry; setup changes show old → new values.
 9. **Passwords / OTP are not stored.** The mock sign-in (Stage 03) uses fixed demo credentials.
 

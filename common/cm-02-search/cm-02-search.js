@@ -20,7 +20,7 @@ const KINDS = /** @type {const} */ ([
   ["booking", "Bookings", "file-text", "RS-07"],
   ["guest", "Guests", "user", "RS-18"],
   ["room", "Rooms", "door", "FD-07"],
-  ["account", "Companies & agents", "building", "RS-19"],
+  ["account", "Companies & agents", "building", "SL-01"],
   ["enquiry", "Enquiries", "message-square", "RS-03"],
 ]);
 
@@ -73,7 +73,7 @@ function paint() {
   resultsBox.append(h("p", { class: "visually-hidden", attrs: { role: "status" } }, `${total} result${total === 1 ? "" : "s"} for ${result.query}`), chips);
 
   if (!total) {
-    resultsBox.append(emptyState({ headingLevel: 2, kind: "search", title: `No results for “${result.query}”`, message: "Check the spelling, try a booking number (FK-10234), a guest's phone number or a room number.", action: { label: "New enquiry", href: screenUrl("RS-02") } }));
+    resultsBox.append(emptyState({ headingLevel: 2, kind: "search", title: `No results for “${result.query}”`, message: "Check the spelling, try a booking number (FK10234), a guest's phone number or a room number.", action: { label: "New enquiry", href: screenUrl("RS-02") } }));
     return;
   }
   for (const kind of KINDS) {
@@ -95,7 +95,7 @@ async function run() {
   resultsBox.append(skeleton({ lines: 5 }));
   try {
     result = await search.search({ q: query });
-    document.title = `“${query}” · Search · Zeno PMS`;
+    document.title = `“${query}” · Search · Aviv PMS`;
     paint();
   } catch (err) {
     resultsBox.textContent = "";

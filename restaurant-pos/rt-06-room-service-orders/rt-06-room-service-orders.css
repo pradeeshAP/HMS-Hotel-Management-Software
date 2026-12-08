@@ -37,3 +37,5 @@
 .irw:has(:is(#asg-4595, #dlv-4595, #tray-4595):target) #ird-4595 .ird-now { display: none; }
 .irw:has(:is(#asg-4595, #dlv-4595, #tray-4595):target) #ird-4595 .ird-new { display: inline-flex; }
 .irw:has(#asg-4595:target) #t-asg-4595, .irw:has(#dlv-4595:target) #t-dlv-4595, .irw:has(#tray-4595:target) #t-tray-4595 { display: flex; animation: av-rise 320ms var(--ease); }
+
+.btn.is-off { opacity: .45; cursor: not-allowed; pointer-events: none; }

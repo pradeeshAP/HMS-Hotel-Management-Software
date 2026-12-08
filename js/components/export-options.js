@@ -41,7 +41,7 @@ export function downloadText(name, text, type = "text/csv;charset=utf-8") {
 export function printTable(p) {
   document.getElementById("print-root")?.remove();
   const root = h("div", { id: "print-root", class: "print-only" },
-    p.header ? h("header", { class: "print-head" }, h("h1", {}, p.title), h("p", {}, `${property()?.name ?? "The Zeno Kochi"} · ${formatDate(businessDate(), "long")} · printed by ${user().name}`)) : h("h1", {}, p.title),
+    p.header ? h("header", { class: "print-head" }, h("h1", {}, p.title), h("p", {}, `${property()?.name ?? "The Aviv Kochi"} · ${formatDate(businessDate(), "long")} · printed by ${user().name}`)) : h("h1", {}, p.title),
     h("table", { class: "print-table" },
       h("thead", {}, h("tr", {}, p.columns.map((c) => h("th", {}, c.label)))),
       h("tbody", {}, p.rows.map((r) => h("tr", {}, p.columns.map((c) => h("td", { class: c.align === "right" ? "num" : "" }, cellText(c, r))))))),

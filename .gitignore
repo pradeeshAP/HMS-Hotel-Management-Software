@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Local-only: backups, personal work folder, browser profiles, large audit dumps
+*.zip
+MY WORK/
+**/.chrome-pdf/
+**/.chrome-profile*/
+docs/flow-audit/pages.json

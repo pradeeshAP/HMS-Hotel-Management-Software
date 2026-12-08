@@ -1,0 +1,431 @@
+HOTEL PMS · FOR GM APPROVAL
+
+Reputation Manager
+
+Everything the system needs before this module is used
+
+Version 1.0 · 16 November 2026 · Phase 1 of the Hotel PMS web application
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+                                                                             Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+Why you are receiving this
+
+Before the hotel can use the Reputation Manager, the system must know which review websites to
+connect, who replies to reviews and who approves, how quickly replies must go out, which
+department owns each kind of complaint, what we ask guests in surveys, who is alerted, and what we
+may and may not do with guest data. This document lists everything that will be set up, filled with our
+proposals for The Fern Kochi. Please confirm each item, or correct it.
+
+How to review
+
+· Read each section. It takes about 20 minutes.
+· Tick Approved or Change beside each item. Write any change in the space given.
+· Items marked (to confirm) depend on the hotel - please fill them in.
+· Sign the last page and return it.
+
+  Where the details come from: the hotel details already approved in earlier setup documents, the RPM-01
+  Functional Specification, published rules of the review websites (Google, Booking.com, Expedia, Tripadvisor,
+  Agoda), common practice in Indian 4-star hotels, and industry benchmarks (hotels reply to about two-thirds of
+  reviews, on average in about 3 days). Items marked (to confirm) depend on your hotel.
+
+SECTION 1
+
+Setup at a glance
+
+Setup is done in this order, because each step uses the one before it.
+
+1. Review websites                      2. Who replies                      3. Reply rules
+Which websites are connected and        Who writes replies, who approves    What counts as a bad review and how
+where we can reply from the PMS.        them, signature and languages.      fast we must reply.
+
+4. AI replies                           5. Departments & topics             6. Alerts
+Whether AI may draft replies and how    Which department owns each kind of  Who is told when something needs
+they are checked.                       comment.                            action.
+
+7. Post-stay survey                     8. In-stay survey                   9. Review invitations
+Questions sent after check-out.         Short check during the stay.        Asking every guest to review us on
+                                                                            Google / Tripadvisor.
+10. Cases & compensation                11. Competitors & reports
+Time to fix complaints; what staff may  Hotels we compare with; who gets    12. Guest data & consent
+give.                                   reports.                            What we send, to whom, and how long
+                                                                            we keep data.
+
+                                        Page 2 of 11
+                                    Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 2
+
+Review websites
+
+Websites where guests review The Fern Kochi, and how we will work with each.
+
+Website               Our proposal                                                           Your review
+
+Google                Connect through the hotel's Google Business Profile. Reviews arrive     Approved
+                      within minutes; we reply from the PMS. The listing must be verified     Change
+                      (to confirm who owns the Google login).
+
+Booking.com           Connect through Booking.com connectivity (the hotel allows our          Approved
+                      system in the Booking.com extranet). We reply from the PMS;             Change
+                      Booking.com checks each reply before it shows. Reviews with only a
+                      score cannot be replied to.
+
+Expedia / Hotels.com  Connect through Expedia Partner Central connectivity. We reply          Approved
+                      from the PMS; Expedia approves or rejects each reply.                   Change
+
+Tripadvisor           Reviews shown in the PMS; replies are written in the PMS and posted     Approved
+                      on the Tripadvisor Management Center by the user, then marked as        Change
+                      replied.
+
+Agoda                 Replies on the Agoda YCS extranet / app, tracked in the PMS;            Approved
+                      automatic import only if our channel manager supports it (to            Change
+                      confirm).
+
+MakeMyTrip / Goibibo  Replies on the InGo-MMT extranet, tracked in the PMS; automatic         Approved
+                      import only through a channel manager or Go-MMT partnership (to         Change
+                      confirm).
+
+Airbnb                Only if the hotel is listed on Airbnb (to confirm).                     Approved
+                                                                                              Change
+
+History at go-live    Import the last 12 months of reviews. Reviews older than 30 days at     Approved
+                      go-live will not be replied to.                                         Change
+
+Please send: the login owner for each website and permission to add our system as a connectivity partner on
+Booking.com and Expedia.
+
+SECTION 3
+
+Who replies and approves
+
+Who does what with reviews.
+
+What is set           Our proposal                                                           Your review
+Daily replies
+                      Guest Relations Manager (to confirm name); Front Office Manager as      Approved
+Approval before       backup                                                                  Change
+posting
+Signature             GM approves replies to reviews of 2 stars or less (below 4/10 on        Approved
+                      Booking.com); all other replies posted directly                         Change
+Reply languages
+                      "Guest Relations Manager, The Fern Kochi" in English (to confirm        Approved
+Templates             whether the GM signs replies to bad reviews)                            Change
+
+                      Reply in the language of the review where possible; English             Approved
+                      otherwise; Malayalam and Hindi templates (to confirm)                   Change
+
+                      10 starting templates: thank-you (3), mixed review (3), complaint (4)   Approved
+                      - sent to you for wording approval before go-live                       Change
+
+                                    Page 3 of 11
+                                       Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 4
+
+Reply rules and time limits
+
+How fast we reply and what a reply must never contain.
+
+What is set             Our proposal                                                         Your review
+Bad review              Score below 60 out of 100 (1-2 stars on Google / Tripadvisor; below
+                        6/10 on Booking.com)                                                  Approved
+Time to reply - bad     Within 24 hours                                                       Change
+review
+Time to reply - other   Within 72 hours (industry average is about 3 days)                    Approved
+reviews                                                                                       Change
+Which reviews we reply  Every review with text; target 90% replied each month
+to                                                                                            Approved
+Never in a reply        Guest name, phone, email or room number; discounts or offers;         Change
+                        asking the guest to change or remove the review; blaming the guest
+Complaints in a reply   Apologise, say what was done, invite the guest to contact the Guest   Approved
+                        Relations Manager directly (email)                                    Change
+
+                                                                                              Approved
+                                                                                              Change
+
+                                                                                              Approved
+                                                                                              Change
+
+SECTION 5
+
+AI replies
+
+Whether the system may draft replies.
+
+What is set             Our proposal                                                         Your review
+AI drafts
+Tone                    Allowed (to confirm). The draft appears in the reply box; a person    Approved
+Facts                   always reads, edits and clicks Post                                   Change
+Words never used
+                        Warm and professional                                                 Approved
+                                                                                              Change
+                        AI may only use facts staff type (e.g. "AC replaced on 12 Nov"); it
+                        must never promise refunds or compensation                            Approved
+                                                                                              Change
+                        Discount, refund, free night, compensation, sorry for the
+                        inconvenience caused (to add more)                                    Approved
+                                                                                              Change
+
+SECTION 6
+
+Departments and topics
+
+Which department owns each kind of comment. Cases and alerts go to the owner.
+
+Topic in reviews        Department (head)                                                    Your review
+                        Housekeeping (Executive Housekeeper)
+Room cleanliness,       Engineering (Chief Engineer)                                          Approved
+bathroom, linen, smell                                                                        Change
+                        IT (to confirm) / Engineering
+AC, plumbing, lights,                                                                         Approved
+TV, noise from                                                                                Change
+equipment
+                                                                                              Approved
+Wi-Fi                                                                                         Change
+
+Breakfast, restaurant,  F&B (F&B Manager)                                                     Approved
+bar, room service                                                                             Change
+
+                                           Page 4 of 11
+                                            Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+Topic in reviews           Department (head)                                                     Your review
+                           Front Office (Front Office Manager)
+Check-in, check-out,                                                                              Approved
+front desk staff, billing  Recreation (to confirm)                                                Change
+
+Pool, gym, spa                                                                                    Approved
+                                                                                                  Change
+Location, value for        Management (GM)
+money, general                                                                                    Approved
+                                                                                                  Change
+Alert topics (always       Safety, hygiene, pests, theft, discrimination, illness - GM and Duty
+urgent)                    Manager alerted at once                                                Approved
+                                                                                                  Change
+
+Please send the names of the department heads and their deputies.
+
+                                            Page 5 of 11
+                     Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 7
+
+Alerts
+
+Who is told when something needs action.
+
+Alert                Our proposal                                                           Your review
+New bad review       GM and Guest Relations Manager, on the app and WhatsApp (to
+                     confirm WhatsApp); department head of the topic in the app              Approved
+Reply waiting for    GM in the app; reminder after 4 hours                                   Change
+approval
+Low in-stay survey   Front Office Manager and Duty Manager, at once                          Approved
+score                                                                                        Change
+Case overdue         Department head at the due time; GM at twice the time limit
+                                                                                             Approved
+Website connection   System Administrator and GM by email                                    Change
+broken
+Quiet hours          23:00-07:00 alerts wait for the morning, except urgent topics           Approved
+                                                                                             Change
+
+                                                                                             Approved
+                                                                                             Change
+
+                                                                                             Approved
+                                                                                             Change
+
+SECTION 8
+
+Post-stay survey
+
+Sent to guests after check-out. About 2 minutes for the guest.
+
+What is set          Our proposal                                                           Your review
+When and how         24 hours after check-out, by email; WhatsApp if there is no email (to
+Q1                   confirm WhatsApp)                                                       Approved
+Q2 - Q9              How likely are you to recommend The Fern Kochi to a friend? (0-10)      Change
+Q10
+Q11                  Rate 1-5: overall stay; check-in; room cleanliness; bed and sleep       Approved
+Low score            quality; bathroom; breakfast; staff friendliness; value for money       Change
+Who does not get it  Wi-Fi (1-5, optional)
+                                                                                             Approved
+                     Anything we could do better? (comment)                                  Change
+
+                     Any answer of 1 or 2 out of 5 creates a case for the department         Approved
+                                                                                             Change
+                     Staff stays, complimentary and house-use rooms, group master
+                     bookings; guests surveyed in the last 30 days                           Approved
+                                                                                             Change
+
+                                                                                             Approved
+                                                                                             Change
+
+                                                                                             Approved
+                                                                                             Change
+
+SECTION 9
+
+In-stay survey
+
+A short check during the stay so problems are fixed before check-out.
+
+What is set          Our proposal                                                           Your review
+When and how
+                     About 20 hours after check-in (between 09:00 and 20:00), by             Approved
+                     WhatsApp or SMS (to confirm)                                            Change
+
+                                          Page 6 of 11
+             Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+What is set  Our proposal                                                        Your review
+Questions    "How is your stay so far?" (1-5) and "Anything we can do for you?"
+Who gets it  (comment)                                                            Approved
+Low score    Guests staying 2 nights or more                                      Change
+
+             Case to Front Office Manager, to be handled within 30 minutes        Approved
+                                                                                  Change
+
+                                                                                  Approved
+                                                                                  Change
+
+             Page 7 of 11
+                        Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 10
+
+Review invitations
+
+Asking guests to share their stay publicly.
+
+What is set             Our proposal                                                           Your review
+Who gets it             Every guest who agreed to receive messages - the same invitation
+                        for everyone, whatever their survey answer (Google does not allow       Approved
+When and how            asking only happy guests)                                               Change
+Websites                26 hours after check-out, by email (after the survey)
+Rewards                                                                                         Approved
+Tripadvisor Review      Google and Tripadvisor                                                  Change
+Express
+                        None. Discounts or gifts for reviews are not allowed by Google and      Approved
+                        Tripadvisor                                                             Change
+                        Use if available through our connectivity partner (to confirm)
+                                                                                                Approved
+                                                                                                Change
+
+                                                                                                Approved
+                                                                                                Change
+
+SECTION 11
+
+Cases and compensation
+
+How guest problems are fixed and what staff may give.
+
+What is set             Our proposal                                                           Your review
+Time to fix - guest in  30 minutes
+house                                                                                           Approved
+Time to fix - other     24 hours                                                                Change
+
+Escalation              Department head at the due time; GM at twice the time limit             Approved
+                                                                                                Change
+Compensation types      Fruit basket or cake, F&B credit, room discount, late check-out, room
+                        upgrade                                                                 Approved
+Limits without GM       Front Office Manager and Guest Relations Manager up to 2,500 per        Change
+approval                stay; Duty Manager up to 1,000 (to confirm)
+Folio                   Discounts and credits posted to the guest folio with a reason code      Approved
+                                                                                                Change
+
+                                                                                                Approved
+                                                                                                Change
+
+                                                                                                Approved
+                                                                                                Change
+
+SECTION 12
+
+Competitors and reports
+
+Hotels we compare with and who receives reports.
+
+What is set             Our proposal                                                           Your review
+Competitor hotels       4 to 6 hotels of similar category in Kochi (to confirm names)
+                                                                                                Approved
+Monthly reputation      GM and owner, on the 2nd of each month at 09:00 (PDF)                   Change
+report                  Each department head, every Monday at 09:00
+                                                                                                Approved
+Department scorecard                                                                            Change
+
+                                                                                                Approved
+                                                                                                Change
+
+                                             Page 8 of 11
+             Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+What is set  Our proposal                                                          Your review
+Owner pack
+             Owner / asset manager, monthly: score, rank, reply rate, NPS next to   Approved
+             ADR and RevPAR                                                         Change
+
+             Page 9 of 11
+                       Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 13
+
+Guest data and consent
+
+What we send, to whom, and how long we keep it.
+
+What is set            Our proposal                                                         Your review
+Consent                Separate yes / no for surveys, review requests and offers, taken at
+                       booking or check-in (Indian data protection rules, DPDP 2025)         Approved
+Unsubscribe            Every message has a link to stop surveys, review requests or offers   Change
+
+Messages per stay      At most 3 (in-stay survey, post-stay survey, review invitation)       Approved
+                                                                                             Change
+Keep guest contact in  12 months
+this module                                                                                  Approved
+Keep survey answers    36 months (without contact details after 12 months)                   Change
+
+Who sees guest email   GM, Guest Relations Manager, Front Office Manager only                Approved
+and phone                                                                                    Change
+
+                                                                                             Approved
+                                                                                             Change
+
+                                                                                             Approved
+                                                                                             Change
+
+SECTION 14
+
+Not part of this setup
+
+· Bookings, rooms and room types (already in Reservation Setup)
+· Check-in and check-out (Front Desk)
+· Guest master and consent capture screens (Guest Profile)
+· Housekeeping and maintenance task screens (their own setup documents)
+· Users, roles and passwords (Users & Access)
+· Email, SMS and WhatsApp accounts (Notification setup)
+
+  Also needed from you: login owner for each review website, names of the Guest Relations Manager and
+  department heads, reply signature, approval of the 10 reply templates and the survey wording, WhatsApp
+  business number (if used), competitor hotel names and report recipients.
+
+Approval
+
+I have reviewed this document. The Reputation Manager may be built as described, with the changes
+noted in this document and below.
+
+  Other comments or changes
+
+Name                               Designation
+                       Page 10 of 11
+           Reputation Manager · GM Approval · The Fern Kochi, Series by Marriott
+
+Signature  Date
+
+Please return the signed copy to the project team. Development will start after approval.
+
+           Page 11 of 11
+

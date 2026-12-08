@@ -8,85 +8,85 @@ Table columns: Code; Group; Type; Parent group; ZKC; ZMN; ZAL; ZCB; ZTV; Hotels;
 - **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, restaurant-pos-setup:5
 - **Group *** [text] = Subramaniam holdings → user-and-access-management:199, hr-and-payroll:188, front-desk:21, reservation:17, setup:15, owner-app-and-multi-property:14
 - **Type *** [select] {Brand / Region / Owner group / Cluster} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
-- **Parent group** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
-- **The Zeno Kochi** [checkbox] = The Zeno Kochi → user-and-access-management:191, stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27
-- **The Zeno Munnar** [checkbox] = The Zeno Munnar → user-and-access-management:182, owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Alleppey Backwaters** [checkbox] = The Zeno Alleppey Backwaters → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Coimbatore** [checkbox] = The Zeno Coimbatore → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Thiruvananthapuram** [checkbox] = The Zeno Thiruvananthapuram → user-and-access-management:182, property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:2
+- **Parent group** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
+- **The Aviv Kochi** [checkbox] = The Aviv Kochi → user-and-access-management:191, stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27
+- **The Aviv Munnar** [checkbox] = The Aviv Munnar → user-and-access-management:182, owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Alleppey Backwaters** [checkbox] = The Aviv Alleppey Backwaters → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Coimbatore** [checkbox] = The Aviv Coimbatore → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Thiruvananthapuram** [checkbox] = The Aviv Thiruvananthapuram → user-and-access-management:182, property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:2
 - **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
-- **Name of group G-01** [text] = Zeno Hotels → NOWHERE
-- **Type of Zeno Hotels** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Zeno Hotels** [select] {No parent / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisu} → NOWHERE
-- **Zeno Hotels includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Zeno Hotels includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Zeno Hotels includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Zeno Hotels includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Zeno Hotels includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Name of group G-01** [text] = Aviv Hotels → NOWHERE
+- **Type of Aviv Hotels** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
+- **Parent group of Aviv Hotels** [select] {No parent / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisu} → NOWHERE
+- **Aviv Hotels includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Aviv Hotels includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Aviv Hotels includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Aviv Hotels includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Aviv Hotels includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-02** [text] = Kerala region → NOWHERE
 - **Type of Kerala region** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Kerala region** [select] {No parent / G-01 Zeno Hotels / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure} → NOWHERE
-- **Kerala region includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Kerala region includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Kerala region includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Kerala region includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Kerala region includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Kerala region** [select] {No parent / G-01 Aviv Hotels / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure} → NOWHERE
+- **Kerala region includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Kerala region includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Kerala region includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Kerala region includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Kerala region includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-03** [text] = Tamil Nadu region → NOWHERE
 - **Type of Tamil Nadu region** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Tamil Nadu region** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure res} → NOWHERE
-- **Tamil Nadu region includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Tamil Nadu region includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Tamil Nadu region includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Tamil Nadu region includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Tamil Nadu region includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Tamil Nadu region** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure res} → NOWHERE
+- **Tamil Nadu region includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Tamil Nadu region includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Tamil Nadu region includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Tamil Nadu region includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Tamil Nadu region includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-04** [text] = Varghese family holdings → NOWHERE
 - **Type of Varghese family holdings** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Varghese family holdings** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure resorts / } → NOWHERE
-- **Varghese family holdings includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Varghese family holdings includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Varghese family holdings includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Varghese family holdings includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Varghese family holdings includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Varghese family holdings** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-05 Kurian leisure / G-06 City business hotels / G-07 Leisure resorts / } → NOWHERE
+- **Varghese family holdings includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Varghese family holdings includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Varghese family holdings includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Varghese family holdings includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Varghese family holdings includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-05** [text] = Kurian leisure → NOWHERE
 - **Type of Kurian leisure** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Kurian leisure** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-06 City business hotels / G-07 Leisure } → NOWHERE
-- **Kurian leisure includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Kurian leisure includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Kurian leisure includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Kurian leisure includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Kurian leisure includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Kurian leisure** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-06 City business hotels / G-07 Leisure } → NOWHERE
+- **Kurian leisure includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Kurian leisure includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Kurian leisure includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Kurian leisure includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Kurian leisure includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-06** [text] = City business hotels → NOWHERE
 - **Type of City business hotels** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of City business hotels** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-07 Leisure resort} → NOWHERE
-- **City business hotels includes The Zeno Kochi** [checkbox] → NOWHERE
-- **City business hotels includes The Zeno Munnar** [checkbox] → NOWHERE
-- **City business hotels includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **City business hotels includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **City business hotels includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of City business hotels** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-07 Leisure resort} → NOWHERE
+- **City business hotels includes The Aviv Kochi** [checkbox] → NOWHERE
+- **City business hotels includes The Aviv Munnar** [checkbox] → NOWHERE
+- **City business hotels includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **City business hotels includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **City business hotels includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-07** [text] = Leisure resorts → NOWHERE
 - **Type of Leisure resorts** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Leisure resorts** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
-- **Leisure resorts includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Leisure resorts includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Leisure resorts includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Leisure resorts includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Leisure resorts includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Leisure resorts** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
+- **Leisure resorts includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Leisure resorts includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Leisure resorts includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Leisure resorts includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Leisure resorts includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-08** [text] = Cochin city cluster → NOWHERE
 - **Type of Cochin city cluster** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Cochin city cluster** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
-- **Cochin city cluster includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Cochin city cluster includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Cochin city cluster includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Cochin city cluster includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Cochin city cluster includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Cochin city cluster** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
+- **Cochin city cluster includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Cochin city cluster includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Cochin city cluster includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Cochin city cluster includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Cochin city cluster includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 - **Name of group G-09** [text] = Subramaniam holdings → NOWHERE
 - **Type of Subramaniam holdings** [select] {Brand / Region / Owner group / Cluster} → NOWHERE
-- **Parent group of Subramaniam holdings** [select] {No parent / G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
-- **Subramaniam holdings includes The Zeno Kochi** [checkbox] → NOWHERE
-- **Subramaniam holdings includes The Zeno Munnar** [checkbox] → NOWHERE
-- **Subramaniam holdings includes The Zeno Alleppey Backwaters** [checkbox] → NOWHERE
-- **Subramaniam holdings includes The Zeno Coimbatore** [checkbox] → NOWHERE
-- **Subramaniam holdings includes The Zeno Thiruvananthapuram** [checkbox] → NOWHERE
+- **Parent group of Subramaniam holdings** [select] {No parent / G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business } → NOWHERE
+- **Subramaniam holdings includes The Aviv Kochi** [checkbox] → NOWHERE
+- **Subramaniam holdings includes The Aviv Munnar** [checkbox] → NOWHERE
+- **Subramaniam holdings includes The Aviv Alleppey Backwaters** [checkbox] → NOWHERE
+- **Subramaniam holdings includes The Aviv Coimbatore** [checkbox] → NOWHERE
+- **Subramaniam holdings includes The Aviv Thiruvananthapuram** [checkbox] → NOWHERE
 
 ## ows-02-owner-and-group-users
 
@@ -95,18 +95,18 @@ Table columns: When; Who; What; Old → new
 - **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, restaurant-pos-setup:5
 - **User *** [text] = Mr. Rohan Varghese – rohan.var → user-and-access-management:229, hr-and-payroll:219, general-ledger:140, receivables-payables-and-banking:42, cost-control:35, mis-and-budgeting:32
 - **Role *** [select] {Owner / Group Head / Group Finance} → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
-- **Zeno Hotels** [checkbox] = Zeno Hotels → owner-app-and-multi-property:8, owner-app-and-multi-property-setup:2, property-administration:2, user-and-access-management:2, common:1, integrations:1
+- **Aviv Hotels** [checkbox] = Aviv Hotels → owner-app-and-multi-property:8, owner-app-and-multi-property-setup:2, property-administration:2, user-and-access-management:2, common:1, integrations:1
 - **Kerala region** [checkbox] = Kerala region → owner-app-and-multi-property-setup:2, user-and-access-management:2
 - **Tamil Nadu region** [checkbox] = Tamil Nadu region → owner-app-and-multi-property-setup:2
 - **Varghese family holdings** [checkbox] = Varghese family holdings → owner-app-and-multi-property:5, owner-app-and-multi-property-setup:2
 - **Kurian leisure** [checkbox] = Kurian leisure → owner-app-and-multi-property-setup:2
 - **City business hotels** [checkbox] = City business hotels → owner-app-and-multi-property-setup:2
 - **Leisure resorts** [checkbox] = Leisure resorts → owner-app-and-multi-property-setup:2
-- **The Zeno Kochi** [checkbox] = The Zeno Kochi → user-and-access-management:191, stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27
-- **The Zeno Munnar** [checkbox] = The Zeno Munnar → user-and-access-management:182, owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Alleppey Backwaters** [checkbox] = The Zeno Alleppey Backwaters → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Coimbatore** [checkbox] = The Zeno Coimbatore → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
-- **The Zeno Thiruvananthapuram** [checkbox] = The Zeno Thiruvananthapuram → user-and-access-management:182, property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:2
+- **The Aviv Kochi** [checkbox] = The Aviv Kochi → user-and-access-management:191, stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27
+- **The Aviv Munnar** [checkbox] = The Aviv Munnar → user-and-access-management:182, owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Alleppey Backwaters** [checkbox] = The Aviv Alleppey Backwaters → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Coimbatore** [checkbox] = The Aviv Coimbatore → user-and-access-management:182, owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:2
+- **The Aviv Thiruvananthapuram** [checkbox] = The Aviv Thiruvananthapuram → user-and-access-management:182, property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:2
 
 ## ows-03-owner-approvals-and-alerts
 
@@ -213,7 +213,7 @@ Table columns: Order; Tile; 21 Oct (Kochi); Comes from; Shown; Item; Contents; V
 - **Order of Payroll %** [number] → mis-and-budgeting-setup:1
 - **Order of Pickup (next 30 days)** [number] → NOWHERE
 - **Visible** [checkbox] → setup:2, stores-and-inventory:2, analytics-and-reports:1, analytics-and-reports-setup:1, banquets-and-events:1, banquets-and-events-setup:1
-- **App name *** [text] = Zeno Owner → NOWHERE
+- **App name *** [text] = Aviv Owner → NOWHERE
 - **Logo** [file] → property-administration:8, purchase:4, front-desk-setup:3, analytics-and-reports-setup:1, common:1, mis-and-budgeting-setup:1
 - **Brand colour** [color] = #1F3D33 → NOWHERE
 - **Accent colour** [color] = #C8A96A → NOWHERE
@@ -225,12 +225,12 @@ Table columns: Data; Shared; Within group; Note; Code; Property; State; Rooms; S
 
 - **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, restaurant-pos-setup:5
 - **Data *** [select] {Guest profiles / Company accounts / contracts / Blacklist / Rates overview (read only)} → front-desk:102, user-and-access-management:81, front-desk-setup:36, setup:26, housekeeping-setup:25, reservation:22
-- **Within group *** [select] {G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
+- **Within group *** [select] {G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
 - **Shared** [checkbox] → property-administration:4, housekeeping:2, housekeeping-setup:2, hr-and-payroll-setup:2, setup:2, analytics-and-reports:1
-- **Share Guest profiles within** [select] {G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
-- **Share Company accounts / contracts within** [select] {G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
-- **Share Blacklist within** [select] {G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
-- **Share Rates overview (read only) within** [select] {G-01 Zeno Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
+- **Share Guest profiles within** [select] {G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
+- **Share Company accounts / contracts within** [select] {G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
+- **Share Blacklist within** [select] {G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
+- **Share Rates overview (read only) within** [select] {G-01 Aviv Hotels / G-02 Kerala region / G-03 Tamil Nadu region / G-04 Varghese family holdings / G-05 Kurian leisure / G-06 City business hotels / G-0} → NOWHERE
 - **The privacy notice and consent text are in the guest documents of ever** [checkbox] → NOWHERE
 - **Consolidation currency *** [select] {INR – Indian rupee / USD – US dollar / EUR – Euro} → owner-app-and-multi-property:2
 - **Eliminate in group totals** [checkbox] → NOWHERE

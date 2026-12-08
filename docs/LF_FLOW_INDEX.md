@@ -6,7 +6,7 @@ Checked with `python tools/flow-check.py docs/checks/lf-flows.txt` (9 click path
 |---|---|---|---|
 | F1.1 Finder records the item | LF-01 **Record found item** → LF-P01 → `#added` → tag LF-O01 `#t0113` · HK-03 *Found item* → LF-P01 · + New → Found Item | LF-2026-0113, next number of LFS-06 / FD-23 | Passed (phone HM-P05 skipped) |
 | F1.2 Valuable to the safe with a witness | LF-01 alert → LF-08 **New entry** (LF-P07) → `#added` | SL-2026-0051 stores LF-2026-0111; safe now 0049, 0100, 0107 | Passed |
-| F1.3 Guest linked, lost reports checked | LF-02 rows (linked guest, LF-X03); LF-05 suggestions (LF-X01) | Mr Sanjay Joseph FK-10018 room 411 = FD-23 | Passed |
+| F1.3 Guest linked, lost reports checked | LF-02 rows (linked guest, LF-X03); LF-05 suggestions (LF-X01) | Mr Sanjay Joseph FK10018 room 411 = FD-23 | Passed |
 | F1.4 Guest contacted within 24 h | LF-03 **Contact guest** (LF-P06) → `#contacted` | WhatsApp ‘Item found’ from LFS-06 | Passed |
 | F1.5 Owner verified and released | LF-03 **Release / ship** (LF-P03) → `#released` → slip LF-O02 `#c0107` | description + ID for valuables; EHK approval | Passed |
 | F2.1 Lost report recorded | LF-04 **New report** (LF-P02) → `#added` | LR-2026-0030, next number | Passed |

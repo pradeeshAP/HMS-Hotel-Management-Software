@@ -1,0 +1,20 @@
+/* SD-65 Folders – Section blocks layout (Sample Designs). Project fonts only. */
+.sd-65 { --sd-fh: 40px; --sd-fr: 8px; --sd-line: #d9dcd6; }
+.sd-65 .fdw { display: grid; gap: 50px; padding-top: 38px; }
+.sd-65 .fd-row { display: grid; gap: 18px; }
+.sd-65 .fd-row--2 { grid-template-columns: 1.6fr 1fr; }
+.sd-65 .bk { position: relative; padding: 22px 20px 20px; border-radius: 0 16px 16px 16px; box-shadow: none; }
+.sd-65 .fd-tab { position: absolute; left: 0; top: -32px; display: flex; align-items: center; gap: 7px; height: 33px; padding: 0 20px 0 14px; border-radius: 12px 12px 0 0; box-shadow: none; font-size: 13px; font-weight: 700; }
+.sd-65 .fd-a, .sd-65 .fd-a .fd-tab { background: #fff; }
+.sd-65 .fd-a { border: 1px solid #e6e3da; } .sd-65 .fd-a .fd-tab { border: 1px solid #e6e3da; border-bottom: 0; }
+.sd-65 .fd-b, .sd-65 .fd-b .fd-tab { background: #f6f1e6; }
+.sd-65 .fd-c, .sd-65 .fd-c .fd-tab { background: color-mix(in srgb, var(--em-600) 9%, #fff); }
+.sd-65 .fd-tab svg { color: var(--sd-accent); }
+.sd-65 .fd-d { margin-bottom: 14px; font-size: 12.5px; color: var(--sd-muted); }
+.sd-65 .sd-grid { gap: 12px; }
+.sd-65 .sd-l { font-size: 11.5px; font-weight: 600; color: var(--sd-muted); }
+.sd-65 .fd-row--2 .bk--follow .sd-grid { --cols: 2 !important; }
+.sd-65 .bk--notes textarea { min-height: 118px; }
+.sd-65 .sd-rooms { gap: 6px; }
+.sd-65 .sd-room { padding: 9px 12px; border-radius: 10px; }
+.sd-65 .fd-end { display: flex; justify-content: space-between; align-items: center; }

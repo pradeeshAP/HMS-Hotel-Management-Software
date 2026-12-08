@@ -1,17 +1,17 @@
-/* Zeno Theme Studio (user request 2026-11-03)
+/* Aviv Theme Studio (user request 2026-11-03)
    One small shared script for every screen. It gives the person at the desk
      · a colour theme – 12 ready palettes, or any brand and accent colour from a picker (the whole product follows),
      · a menu layout – the classic vertical sidebar or a horizontal mega-menu,
      · a navigation style (deep / brand / light) and the corner roundness.
-   The choice is saved on this device (localStorage "zenopms.theme") and applied by js/theme/theme-boot.js before the page paints.
+   The choice is saved on this device (localStorage "avivpms.theme") and applied by js/theme/theme-boot.js before the page paints.
    The horizontal menu is built here from the sidebar that every page already carries, so no page markup changes.
    Plain JavaScript, no library. */
 (function () {
   "use strict";
-  if (window.__zenoThemeStudio) return;
-  window.__zenoThemeStudio = true;
+  if (window.__avivThemeStudio) return;
+  window.__avivThemeStudio = true;
 
-  var KEY = "zenopms.theme";
+  var KEY = "avivpms.theme";
   var root = document.documentElement;
   var SPRITE = "/assets/icons/sprite.svg#";
 
@@ -102,7 +102,7 @@
   /* ───────── the palettes ───────── */
   var DEFAULT_PRIMARY = "#1f5c4b", DEFAULT_ACCENT = "#c8a96a";
   var PRESETS = [
-    { id: "zeno", name: "Zeno Emerald", primary: null, accent: null },
+    { id: "aviv", name: "Aviv Emerald", primary: null, accent: null },
     // 2026-11-03: only muted, deep primaries with one soft metallic / mineral accent (the Slate and Graphite look)
     { id: "midnight", name: "Midnight Navy", primary: "#243b6b", accent: "#d8b878" },
     { id: "petrol", name: "Petrol Blue", primary: "#1f5360", accent: "#d9b48a" },
@@ -111,7 +111,7 @@
     { id: "slate", name: "Slate Steel", primary: "#3f566b", accent: "#7cc4e8" },
     { id: "graphite", name: "Graphite", primary: "#3b3f46", accent: "#d4af37" },
     { id: "espresso", name: "Espresso Bronze", primary: "#5a4535", accent: "#d8b07a" },
-    { id: "clay", name: "Clay Terracotta", primary: "#9a5a40", accent: "#e6cba6" },
+    { id: "backwater", name: "Backwater Blue", primary: "#19739c", accent: "#d2a45e" },
     { id: "rosewood", name: "Rosewood Blush", primary: "#8a4f62", accent: "#e8cfa8" },
     { id: "bordeaux", name: "Bordeaux Wine", primary: "#6a2b3a", accent: "#d6bd90" },
     { id: "mulberry", name: "Mulberry Dusk", primary: "#5f4170", accent: "#a9d6cc" }
@@ -128,7 +128,7 @@
   };
 
   /* ───────── state, variables, saving ───────── */
-  var DEFAULT_STATE = { v: 1, preset: "zeno", primary: null, accent: null, menu: "vertical", nav: "deep", radius: "soft", surf: "dark", vars: {} };
+  var DEFAULT_STATE = { v: 1, preset: "aviv", primary: null, accent: null, menu: "vertical", nav: "deep", radius: "soft", surf: "dark", vars: {} };
   var state = load();
   var appliedKeys = [];
   // ?menu= / ?nav= / ?radius= in the address win for this page view only (demos, screenshots); a click in the studio drops them
@@ -145,9 +145,9 @@
     var out = Object.assign({}, DEFAULT_STATE, s);
     out.primary = s.primary || null;
     out.accent = s.accent || null;
-    // a colour theme that was withdrawn (Ocean, Indigo, Violet, Orchid, Ruby, Copper, Teal, Spruce, Plum) falls back to the Zeno default
+    // a colour theme that was withdrawn (Ocean, Indigo, Violet, Orchid, Ruby, Copper, Teal, Spruce, Plum, Clay Terracotta) falls back to the Aviv default
     if (out.preset !== "custom" && !PRESETS.some(function (p) { return p.id === out.preset; })) {
-      out.preset = "zeno"; out.primary = null; out.accent = null; out.vars = {};
+      out.preset = "aviv"; out.primary = null; out.accent = null; out.vars = {};
     }
     return out;
   }
@@ -216,7 +216,7 @@
     root.setAttribute("data-surf", eff("surf"));
     if (persist) save();
     syncUi();
-    positionInk();
+    fitBar();
   }
 
   var currentColors = function () {
@@ -232,15 +232,19 @@
 
   /* ═════════════ the horizontal mega-menu (built from the sidebar the page already has) ═════════════ */
   var CATS = [
-    { id: "res", label: "Reservations", icon: "calendar", groups: ["reservations"], blurb: "Bookings, availability, groups and guest records." },
-    { id: "fo", label: "Front Desk", icon: "door", groups: ["front-desk", "guest-services", "cashier", "night-audit", "fd-reports"], blurb: "Arrivals, in-house guests, the cashier and the night audit." },
+    { id: "res", label: "Sales & Reservation", icon: "calendar", groups: ["reservations", "sales", "rv"], blurb: "Bookings, availability, groups, guest records, sales and the Daily Sales Report, revenue management." },
+    { id: "fo", label: "Front Desk", icon: "door", groups: ["front-desk", "guest-services", "rpm", "cashier", "night-audit", "fd-reports"], blurb: "Arrivals, in-house guests, guest relations and reputation, the cashier and the night audit." },
     { id: "hk", label: "Housekeeping", icon: "broom", groups: ["housekeeping", "laundry", "linen", "minibar", "lostfound"], blurb: "Rooms, laundry, linen, minibar and lost & found." },
     { id: "eng", label: "Engineering", icon: "wrench", groups: ["engineering"], blurb: "Work orders, preventive maintenance, assets and compliance." },
-    { id: "fb", label: "F&B", icon: "utensils", groups: ["restaurant", "kitchen", "banquets"], blurb: "Restaurant POS, kitchen display and banquet events." },
-    { id: "bo", label: "Back Office", icon: "briefcase", groups: ["purchase", "stores", "cost-control", "finance", "general-ledger", "tax", "hr"], blurb: "Purchasing, stores, cost control, finance, tax and HR." },
-    { id: "mg", label: "Management", icon: "trending-up", groups: ["rv", "da", "an", "ms", "ow"], blurb: "Revenue, dashboards and approvals, analytics, MIS and budgets, owner app." },
+    { id: "fb", label: "F&B", icon: "utensils", groups: ["restaurant", "banquets", "kitchen"], blurb: "Restaurant POS, kitchen display and banquet events." },
+    { id: "mm", label: "Materials Management", icon: "package", groups: ["purchase", "stores"], blurb: "Vendors, requisitions, quotations, purchase orders, receiving and stores." },
+    { id: "fin", label: "Finance", icon: "briefcase", groups: ["finance", "general-ledger", "cost-control", "tax", "an", "ms"], blurb: "Receivables, payables, banking, the ledger, cost control, tax, analytics and MIS." },
+    { id: "hr", label: "HR", icon: "users", groups: ["hr"], blurb: "People, duty roster, attendance, leave and payroll." },
+    { id: "mg", label: "Management", icon: "trending-up", groups: ["da", "ow"], blurb: "GM Desk, dashboards and approvals, owner app." },
     { id: "setup", label: "Setup", icon: "sliders", groups: ["setup"], blurb: "Rates, rooms, taxes and the rules of the hotel." },
-    { id: "tools", label: "Admin", icon: "shield", groups: ["lg", "tools", "ad", "in", "sy"], blurb: "Users and access (Super Admin), address book, help and support." }
+    { id: "tools", label: "Admin", icon: "shield", groups: ["lg", "tools", "ad", "in", "sy"], blurb: "Users and access, parameters, masters, number series, templates, go-live, data import, integrations and system." },
+    { id: "sadmin", label: "Super Admin", icon: "globe", groups: ["so", "sa", "sb", "ss", "sn", "sr"], blurb: "The product company's console: every hotel, its plan and modules, onboarding, the support desk and releases." },
+    { id: "sd", label: "Sample Designs", icon: "sparkles", groups: ["sd-enq", "sd-tabs", "sd", "sd2"], blurb: "Design studies to compare and pick for the other screens – the Enquiry Entry form and tab bars." }
   ];
 
   var menu = null;      // { home, cats:[{…, groups:[{title, items}], count}] }
@@ -251,9 +255,17 @@
     var nav = document.querySelector(".sidebar .nav");
     if (!nav || !nav.querySelector(".nav__sub a.nav__item")) return null;
     var byId = {}, order = [];
-    nav.querySelectorAll(".nav__sub").forEach(function (sub, i) {
+    // a group may hold nested sub-sections (<details class="nav__nest">, e.g. Sample Designs → Enquiry / Tabs): each becomes its own column
+    var parts = [];
+    nav.querySelectorAll(".nav__sub").forEach(function (sub) {
+      var nests = sub.querySelectorAll(".nav__nest");
+      if (!nests.length) { parts.push({ el: sub, head: sub.querySelector(".nav__group") }); return; }
+      nests.forEach(function (n) { parts.push({ el: n, head: n.querySelector(".nav__nestsum") }); });
+    });
+    parts.forEach(function (part, i) {
+      var sub = part.el;
       var id = sub.getAttribute("data-group") || "g" + i;
-      var head = sub.querySelector(".nav__group");
+      var head = part.head;
       var items = [];
       sub.querySelectorAll("a.nav__item").forEach(function (a) {
         var use = a.querySelector("use");
@@ -273,7 +285,7 @@
       if (groups.length) cats.push(Object.assign({}, c, { groups: groups }));
     });
     var rest = order.filter(function (g) { return !used[g]; }).map(function (g) { return byId[g]; });
-    if (rest.length) cats.push({ id: "more", label: "More", icon: "more", groups: rest, blurb: "Everything else in Zeno PMS." });
+    if (rest.length) cats.push({ id: "more", label: "More", icon: "more", groups: rest, blurb: "Everything else in Aviv PMS." });
     cats.forEach(function (c) {
       c.count = c.groups.reduce(function (n, g) { return n + g.items.length; }, 0);
       c.current = c.groups.some(function (g) { return g.items.some(function (i) { return i.active; }); });
@@ -289,7 +301,7 @@
     wrap.setAttribute("data-zt-ui", "");
     var bar = el("div", "hnav");
     bar.innerHTML =
-      '<a class="hnav__brand" href="' + esc(menu.home) + '" aria-label="Zeno PMS home"><span class="hnav__mark">' + ico("leaf", 18) + '</span><span class="hnav__name">Zeno PMS</span></a>' +
+      '<a class="hnav__brand" href="' + esc(menu.home) + '" aria-label="Aviv PMS home"><span class="hnav__mark">' + ico("leaf", 18) + '</span><span class="hnav__name">Aviv PMS</span></a>' +
       '<span class="hnav__sep" aria-hidden="true"></span>' +
       '<nav class="hnav__tabs" aria-label="Main menu"></nav>' +
       '<div class="hnav__end">' +
@@ -306,7 +318,7 @@
     menu.cats.forEach(function (c) {
       var t = el("button", "hnav__tab" + (c.current ? " is-current" : ""));
       t.type = "button"; t.id = "hn-t-" + c.id; t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-controls", "hn-p-" + c.id);
-      t.setAttribute("data-cat", c.id);
+      t.setAttribute("data-cat", c.id); t.setAttribute("aria-label", c.label); t.title = c.label;
       t.innerHTML = ico(c.icon, 17) + "<span>" + esc(c.label) + "</span>" + SVG.chev;
       t.addEventListener("click", function () { openId === c.id ? closePanel() : openPanel(c.id); });
       t.addEventListener("pointerenter", function (e) { hoverId = c.id; positionInk(); if (openId && openId !== c.id && e.pointerType === "mouse") openPanel(c.id, true); });
@@ -315,7 +327,7 @@
       tabs.appendChild(t);
 
       var p = el("section", "hp"); p.id = "hn-p-" + c.id; p.hidden = true; p.setAttribute("aria-labelledby", t.id);
-      var rail = '<aside class="hp__rail"><span class="hp__ic">' + ico(c.icon, 26) + '</span><h2>' + esc(c.label) + '</h2><p>' + esc(c.blurb) + '</p><span class="hp__count">' + c.count + ' screens</span></aside>';
+      var rail = '<aside class="hp__rail"><span class="hp__ic">' + ico(c.icon, 26) + '</span><h2>' + esc(c.label) + '</h2><p>' + esc(c.blurb) + '</p>' + (c.id === "sadmin" ? tabToggleHtml("hp__tgl") : "") + '<span class="hp__count">' + c.count + ' screens</span></aside>';
       var single = c.groups.length === 1;
       var cols = single ? clamp(Math.ceil(c.count / 7), 1, 3) : clamp(c.groups.length, 2, c.count > 28 ? 4 : 3);
       var body = c.groups.map(function (g) {
@@ -339,12 +351,12 @@
     document.addEventListener("pointerdown", function (e) {
       if (openId && !wrap.contains(e.target)) closePanel();
     });
-    window.addEventListener("resize", function () { if (openId) placePanel(openId); positionInk(); });
+    window.addEventListener("resize", function () { if (openId) placePanel(openId); fitBar(); });
     // a link inside a panel is a normal navigation; close first so a back-forward cache restore starts clean
     panels.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) closePanel(true); });
     window.addEventListener("pageshow", function () { closePanel(true); });
-    positionInk();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionInk);
+    fitBar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
   }
 
   function tabKeys(e, id) {
@@ -397,6 +409,18 @@
     p.style.setProperty("--hp-arrow", clamp(tb.left + tb.width / 2 - parseFloat(p.style.left), 24, w - 24) + "px");
     if (scroll) scroll.scrollTop = 0;
   }
+  /** keep all tabs of the bar on one line: tighten step by step (is-t1 … is-t4) until there is room before the buttons */
+  function fitBar() {
+    var bar = ui.bar;
+    if (!bar || bar.getBoundingClientRect().width === 0) { positionInk(); return; }
+    var tabs = [].slice.call(ui.tabs.querySelectorAll(".hnav__tab")), end = bar.querySelector(".hnav__end");
+    if (!tabs.length || !end) { positionInk(); return; }
+    var steps = ["is-t1", "is-t2", "is-t3", "is-t4"];
+    bar.classList.remove.apply(bar.classList, steps);
+    function gap() { return end.getBoundingClientRect().left - tabs[tabs.length - 1].getBoundingClientRect().right; }
+    for (var i = 0; i < steps.length && gap() < 10; i++) bar.classList.add(steps[i]);
+    positionInk();
+  }
   /** the gold "ink" line slides under the open, hovered or current tab */
   function positionInk() {
     if (!ui.ink) return;
@@ -411,7 +435,7 @@
   function setMenu(m) {
     delete ov.menu;
     state.menu = m;
-    state.preset = state.preset || "zeno";
+    state.preset = state.preset || "aviv";
     closePanel(true);
     apply(true);
   }
@@ -530,7 +554,7 @@
       '<button type="button" role="radio" data-radius="soft" aria-checked="false"><i class="zt-rad zt-rad--soft"></i>Soft</button>' +
       '<button type="button" role="radio" data-radius="round" aria-checked="false"><i class="zt-rad zt-rad--round"></i>Round</button></div></section>' +
       "</div>" +
-      '<footer class="zt-ft"><button class="zt-btn" type="button" data-zt="reset" title="Back to the Zeno look">' + ico("refresh", 16) + "<span>Reset</span></button>" +
+      '<footer class="zt-ft"><button class="zt-btn" type="button" data-zt="reset" title="Back to the Aviv look">' + ico("refresh", 16) + "<span>Reset</span></button>" +
       '<button class="zt-btn" type="button" data-zt="random" title="A fresh harmonious palette">' + SVG.dice + "<span>Surprise me</span></button>" +
       '<button class="zt-btn zt-btn--primary" type="button" data-zt="close"><span>Done</span></button></footer>';
     document.body.appendChild(studio);
@@ -540,14 +564,6 @@
     for (var i = 0; i < 9; i++) ramp.appendChild(el("span", "zt-ramp__c"));
     renderSwatches();
     wireStudio();
-    var userPv = document.getElementById("pv-user");
-    if (userPv && !userPv.querySelector("[data-zt-open]")) {
-      var b = el("button", "pv__item", SVG.palette.replace('width="20" height="20"', 'width="16" height="16"') + "<span>Theme &amp; layout</span>");
-      b.type = "button"; b.setAttribute("data-zt-open", "");
-      b.addEventListener("click", function () { try { userPv.hidePopover(); } catch (e) { /* not a popover */ } openStudio(); });
-      var after = userPv.querySelector("a.pv__item");
-      after ? after.insertAdjacentElement("afterend", b) : userPv.appendChild(b);
-    }
     syncUi();
   }
 
@@ -711,6 +727,37 @@
     state = load(); apply(false);
   });
 
+
+  /* ═════════════ side "Theme" button: hidden until switched on from the Super Admin menu (user 2026-11-24) ═════════════ */
+  var TAB_KEY = "avivpms.themeTab";
+  function tabShown() { try { return localStorage.getItem(TAB_KEY) === "1"; } catch (e) { return false; } }
+  function setTabShown(v) {
+    try { localStorage.setItem(TAB_KEY, v ? "1" : "0"); } catch (e) { /* storage blocked: this page only */ }
+    syncTabToggles();
+    if (!v && studio && !studio.hidden) closeStudio();
+  }
+  function syncTabToggles() {
+    var on = tabShown();
+    document.documentElement.classList.toggle("zt-tab-off", !on);
+    document.querySelectorAll("[data-zt-tabtoggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var t = b.querySelector(".zt-tgl__t"); if (t) t.textContent = on ? "Theme button: shown" : "Theme button: hidden";
+    });
+  }
+  function tabToggleHtml(cls) {
+    return '<button class="' + cls + ' zt-tgl" type="button" data-zt-tabtoggle aria-pressed="false" title="Show or hide the Theme button at the right edge of every page">' +
+      '<span class="zt-tgl__sw" aria-hidden="true"><i></i></span><span class="zt-tgl__t">Theme button</span></button>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-zt-tabtoggle]");
+    if (b) { e.preventDefault(); setTabShown(!tabShown()); }
+  });
+  function addSidebarToggle() {
+    var g = document.querySelector('.sidebar .nav__sub[data-group="so"] .nav__list');
+    if (g && !g.querySelector("[data-zt-tabtoggle]")) g.insertAdjacentHTML("beforeend", tabToggleHtml("nav__item"));
+    syncTabToggles();
+  }
+
   function start() {
     // address-bar demo hooks (nothing is saved):  ?preset=midnight  ?zt=studio  ?zt=find  ?zt=panel:fo
     var q = new URLSearchParams(location.search), pre = PRESETS.filter(function (x) { return x.id === q.get("preset"); })[0], hook = q.get("zt");
@@ -721,12 +768,47 @@
       if (hook === "studio") openStudio(); else if (hook === "find") openFinder(); else if (hook.indexOf("panel:") === 0) openPanel(hook.slice(6));
     }, 500);
     buildStudio();
+    addSidebarToggle();
     var tries = 0;
     (function waitForSidebar() {
       buildMenu();
       if (!ui.root && tries++ < 40) setTimeout(waitForSidebar, 150); // the JavaScript screens build their sidebar a little later
-      else if (ui.root) apply(false);
+      else if (ui.root) { apply(false); syncTabToggles(); }
     })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  // Start as soon as the sidebar has been read (it is the source of the horizontal menu), not after the
+  // whole page: big screens are several MB and the menu bar used to stay empty until all of it had loaded.
+  // Pages load this file with "async", so it can run while the rest of the page is still arriving.
+  (function startEarly() {
+    var started = false;
+    function go() { if (!started) { started = true; start(); } }
+    function sidebarDone() { return document.body && document.querySelector(".sidebar") && document.querySelector(".sidebar ~ *, .app__body, main"); }
+    // switches further down the page ("Theme button") and the bar width (fonts, scrollbar) once the page is complete
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { syncTabToggles(); fitBar(); });
+    if (document.readyState !== "loading" || sidebarDone()) { go(); return; }
+    document.addEventListener("DOMContentLoaded", go);
+    (function poll() { if (started) return; if (sidebarDone()) go(); else setTimeout(poll, 16); })();
+  })();
+  // searchable dropdowns on every page (change round 2026-11-14 B)
+  (function () {
+    var s = document.createElement("script");
+    s.src = "/js/theme/select-search.js?v=2583bb3689";
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+  // export / print / download of every screen and report (user request 2026-11-16)
+  (function () {
+    var s = document.createElement("script");
+    s.src = "/js/theme/doc-export.js?v=6bd4c0cf8a";
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+  // room-status code format of the Housekeeping screens: short (VC) or long (VAC-CLN) – chosen in HKS-02
+  (function () {
+    if (!/^\/(housekeeping|front-desk\/fd-06-|front-desk\/fd-22-)/.test(location.pathname)) return;
+    var s = document.createElement("script");
+    s.src = "/js/theme/status-format.js?v=e51f8f7d34";
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
 })();

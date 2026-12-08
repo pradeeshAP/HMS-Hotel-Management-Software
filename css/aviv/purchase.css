@@ -37,7 +37,7 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
-/* vendor status: colour + icon + label (the .pill.hk-pill look of zeno.css) */
+/* vendor status: colour + icon + label (the .pill.hk-pill look of aviv.css) */
 .vn--pend { --hk: #b7791f; }
 .vn--ok { --hk: #2f855a; }
 .vn--hold { --hk: #718096; }
@@ -177,7 +177,7 @@ body:has(#added:target) tr.prs-new {
   display: table-row;
 }
 
-/* inside a sortable table (.srt, zeno.css) the rows are grid rows */
+/* inside a sortable table (.srt, aviv.css) the rows are grid rows */
 table.srt > tbody > tr.prs-new {
   display: none;
 }

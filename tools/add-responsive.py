@@ -1,7 +1,7 @@
 """Add the phone / tablet layer to every static page (idempotent).
 
 Adds to each page that has the static shell (aside.sidebar + header.topbar):
-  - <link rel="stylesheet" href="/css/zeno/responsive.css"> after the last screen stylesheet
+  - <link rel="stylesheet" href="/css/aviv/responsive.css"> after the last screen stylesheet
   - the menu switch: a checkbox (#nav-toggle) as the first child of .app,
     a menu button in the top bar, a close button in the sidebar brand and a backdrop after the sidebar.
 All of it is hidden above 1024px, so the laptop view does not change.
@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"docs", "PMS_Claude_Code_Build_Prompts", "tools", ".git", ".claude"}
-LINK = '<link rel="stylesheet" href="/css/zeno/responsive.css">'
+LINK = '<link rel="stylesheet" href="/css/aviv/responsive.css">'
 ICON = '<svg class="icon" width="{s}" height="{s}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#{n}"/></svg>'
 TOGGLE = '<input class="navtoggle" type="checkbox" id="nav-toggle" aria-label="Menu">'
 MENU = '<label class="topbar__menu" for="nav-toggle" title="Menu" aria-hidden="true">' + ICON.format(s=22, n="menu") + "</label>"

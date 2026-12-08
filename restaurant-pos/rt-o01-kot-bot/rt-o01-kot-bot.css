@@ -33,3 +33,5 @@
 .kw:has(#k4608:target) .kot--4608 { display: grid; }
 .kw:has(#k4609:target) .kot--4609 { display: grid; }
 .kw:has(#k4611:target) .kot--4611 { display: grid; }
+
+.kot__comp { display: block; padding: 3px 6px; border: 1px dashed currentColor; text-align: center; font-size: 11px; letter-spacing: .04em; margin: 4px 0; }

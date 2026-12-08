@@ -1,0 +1,18 @@
+/* SDT-27 Melt Notch – Shaped Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-27 .tx__bar { gap: 4px; padding: 10px 16px 0; border-radius: 18px 18px 0 0; background: linear-gradient(120deg, var(--tx-acc-dk), var(--tx-deep)); }
+.sdt-27 .tx--n11 .tx__bar { gap: 0; padding: 10px 10px 0; }
+.sdt-27 .tx--n11 .tx__ic { display: none; }
+.sdt-27 .tx__tab { height: 46px; padding: 0 16px; border-radius: 14px 14px 0 0; color: rgb(255 255 255 / .7); }
+.sdt-27 .tx--n11 .tx__tab { padding: 0 11px; font-size: 13px; }
+.sdt-27 .tx__tab:hover { color: #fff; }
+.sdt-27 .tx__tab .tx__n { background: rgb(255 255 255 / .14); color: #fff; }
+.sdt-27 .tx__r:checked + .tx__tab { background: #fff; color: var(--tx-ink); }
+.sdt-27 .tx__r:checked + .tx__tab::before, .sdt-27 .tx__r:checked + .tx__tab::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; pointer-events: none; }
+.sdt-27 .tx__r:checked + .tx__tab::before { left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, #fff 14px); }
+.sdt-27 .tx__r:checked + .tx__tab::after { right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, #fff 14px); }
+.sdt-27 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-27 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); color: var(--tx-deep); }
+.sdt-27 .tx__panels { margin-top: 0; padding: 16px; border: 1px solid var(--tx-line); border-top: 0; border-radius: 0 0 18px 18px; background: #fff; }
+.sdt-27 .tx--n11 .tx__bar { overflow-x: auto; scrollbar-width: none; }
+.sdt-27 .tx--n11 .tx__tab { flex: none; padding: 0 10px; font-size: 12.5px; }
+.sdt-27 .tx--n11 .tx__tab .tx__n { display: none; }

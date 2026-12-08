@@ -1,0 +1,11 @@
+/* SDT-15 Ticket Stubs – Cards & Tiles (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-15 .tx__bar { flex-wrap: wrap; gap: 8px; }
+.sdt-15 .tx__tab { height: 50px; padding: 0 8px 0 20px; background: #fff; border: 1px solid var(--tx-line); border-radius: 10px;
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 7px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat; }
+.sdt-15 .tx__tab:not(:has(.tx__n:not(:empty))) { padding-right: 20px; }
+.sdt-15 .tx__ic { color: var(--tx-gold); }
+.sdt-15 .tx__tab .tx__n { height: 100%; margin-left: 6px; padding: 0 14px 0 14px; border-radius: 0; background: none; border-left: 2px dotted #d3d7dd; font-size: 14px; font-family: var(--font-display); }
+.sdt-15 .tx__r:checked + .tx__tab { background: linear-gradient(120deg, rgb(var(--tx-gold-rgb) / .22), rgb(var(--tx-gold-rgb) / .08)); border-color: rgb(var(--tx-gold-rgb) / .8); color: var(--tx-deep); }
+.sdt-15 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-acc); }
+.sdt-15 .tx__r:checked + .tx__tab .tx__n { border-left-color: rgb(var(--tx-gold-rgb) / .8); color: var(--tx-acc-dk); }

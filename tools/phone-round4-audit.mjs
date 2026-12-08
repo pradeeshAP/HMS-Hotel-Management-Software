@@ -74,7 +74,7 @@ const CHECK = `(() => {
 })()`;
 
 const PORT = 9400 + Math.floor(Math.random() * 50);
-const profile = (process.env.TEMP || '/tmp') + '/zeno-round4-profile' + PORT;
+const profile = (process.env.TEMP || '/tmp') + '/aviv-round4-profile' + PORT;
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 let ws;
 for (let i = 0; i < 60 && !ws; i++) {

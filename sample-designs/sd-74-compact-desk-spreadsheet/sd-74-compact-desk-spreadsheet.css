@@ -1,0 +1,14 @@
+/* SD-74 Spreadsheet – Compact desk layout (Sample Designs). Project fonts only. */
+.sd-74 { --sd-fh: 26px; --sd-fr: 0; --sd-gap: 1px; --sd-line: transparent; --sd-field: transparent; }
+.sd-74 .xl { border: 1px solid #bcc8c3; border-radius: 12px; overflow: hidden; background: #fff; }
+.sd-74 .xl-top { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #e8efec; border-bottom: 1px solid #bcc8c3; font-size: 12.5px; color: var(--sd-muted); } .sd-74 .xl-top b:first-child { color: var(--sd-ink); } .sd-74 .xl-sp { flex: 1; } .sd-74 .xl-q { font-family: var(--font-display); font-size: 16px; color: var(--sd-accent-dk); }
+.sd-74 .xl-r { display: grid; grid-template-columns: 38px minmax(0, 1fr); border-bottom: 1px solid #bcc8c3; }
+.sd-74 .xl-h { display: grid; place-items: center; background: #e8efec; border-right: 1px solid #bcc8c3; } .sd-74 .xl-h span { writing-mode: vertical-rl; rotate: 180deg; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sd-accent-dk); padding: 8px 0; }
+.sd-74 .sd-grid { gap: 1px; background: #d3dcd8; }
+.sd-74 .sd-f { gap: 0; padding: 4px 10px 3px; background: #fff; transition: background 120ms; }
+.sd-74 .sd-f:hover { background: color-mix(in srgb, var(--br-500) 5%, #fff); } .sd-74 .sd-f:focus-within { background: #fff; outline: 2px solid var(--sd-gold); outline-offset: -2px; z-index: 1; }
+.sd-74 .sd-l { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sd-muted); }
+.sd-74 :is(input:not(.sd-r), select, textarea) { padding: 0; font-size: 13.5px; font-weight: 600; box-shadow: none !important; } .sd-74 select { padding-right: 16px; background-position: right 0 center; }
+.sd-74 .xl-c { min-width: 0; } .sd-74 .sd-f--notes { padding: 6px 10px; } .sd-74 textarea { min-height: 56px; }
+.sd-74 .sd-table th, .sd-74 .sd-table td { padding: 5px 12px; } .sd-74 .sd-roomtools { margin: 0; padding: 4px 8px; background: color-mix(in srgb, var(--br-500) 5%, #fff); }
+.sd-74 .xl-end { display: flex; justify-content: flex-end; padding: 8px 12px; background: #e8efec; } .sd-74 .sd-btn { height: 34px; border-radius: 8px; }

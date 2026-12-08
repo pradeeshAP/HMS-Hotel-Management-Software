@@ -1,0 +1,29 @@
+/* SD-222 Docs Index – Outline layout (Sample Designs). Project fonts only. */
+.sd-222 { --sd-ink: var(--deep); --sd-ink-2: var(--deep); --sd-muted: #6a7588; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-accent: color-mix(in srgb, var(--em-600) 68%, #fff); --sd-accent-dk: color-mix(in srgb, var(--em-600) 68%, #fff); --sd-bg: transparent; --sd-surface: transparent; --sd-on: #fff; --sd-field: transparent; --sd-fh: 34px; --sd-gap: 12px; --sd-fr: 12px; --pf-bg: #fff; --pf-sh: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); color: var(--deep);  }
+.sd-222 .sd-btn { border-radius: 999px; height: 42px; padding: 0 20px; background: #fff; border: 0; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); transition: transform 160ms, box-shadow 160ms; }
+.sd-222 .sd-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 8%, transparent), 0 0 0 0 transparent; }
+.sd-222 .sd-btn--primary { background: linear-gradient(135deg, color-mix(in srgb, var(--em-600) 68%, #fff), color-mix(in srgb, color-mix(in srgb, var(--em-600) 68%, #fff) 62%, var(--deep))); color: #fff; box-shadow: 0 0 0 0 transparent, inset 0 1px 0 rgb(255 255 255 / .25); }
+.sd-222 .sd-ready { background: #fff; border: 0; color: #6a7588; box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); }
+.sd-222 :is(input, select, textarea) { color: var(--deep); } 
+.sd-222 .sd-seg__opts span { height: 36px; border: 0; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-222 .sd-seg__opts input:checked + span { background: linear-gradient(135deg, color-mix(in srgb, var(--em-600) 68%, #fff), color-mix(in srgb, color-mix(in srgb, var(--em-600) 68%, #fff) 62%, var(--deep))); color: #fff; font-weight: 700; box-shadow: 0 0 0 0 transparent; }
+.sd-222 .sd-room { border: 0; border-radius: 16px; background: #fff; color: var(--deep); box-shadow: 0 0 0 1px color-mix(in srgb, var(--deep) 14%, transparent); } .sd-222 .sd-room:has(input:checked) { background: #fff; border: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--em-600) 68%, #fff); } .sd-222 .sd-room__left b { color: var(--deep); }
+.sd-222 .sd-roomtools .sd-btn { height: 34px; padding: 0 12px; color: color-mix(in srgb, var(--em-600) 68%, #fff); box-shadow: none; background: transparent; }
+.sd-222 :is(input:not(.sd-r), select, textarea) { border: 0; background-color: var(--pf-bg); border-radius: 12px; box-shadow: var(--pf-sh); height: max(var(--sd-fh), 48px); padding: 19px 12px 4px; }
+.sd-222 :is(input:not(.sd-r), select, textarea):hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sd-accent) 35%, transparent); }
+.sd-222 :is(input:not(.sd-r), select, textarea):focus { box-shadow: 0 0 0 1.5px var(--sd-accent), 0 0 0 6px rgb(var(--gold-rgb, 200 169 106) / .28); }
+.sd-222 textarea { height: auto; padding-top: 24px; }
+.sd-222 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+.sd-222 .sd-f:not(.sd-seg) > .sd-l { position: absolute; left: 13px; top: 15px; z-index: 1; font-size: 13px; font-weight: 500; color: var(--sd-muted); pointer-events: none; transition: all 160ms ease-out; }
+.sd-222 .sd-f--notes > .sd-l { top: 14px; }
+.sd-222 .sd-f:is(:focus-within, :has(select), :has(input[type=date]), :has(input[type=number]), :has(input:not(:placeholder-shown)), :has(textarea:not(:placeholder-shown))) > .sd-l { top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sd-accent); }
+
+.sd-222 .sd-room { padding: 8px 12px; gap: 10px; } .sd-222 .sd-rooms { gap: 6px; } .sd-222 h2, .sd-222 h3 { font-family: var(--font-display); font-weight: 600; }
+
+.sd-222 .a222 { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; } .sd-222 aside { position: sticky; top: 84px; align-self: start; padding-right: 20px; border-right: 1px solid var(--sd-line); } .sd-222 aside > small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--sd-muted); } .sd-222 nav { display: grid; margin: 8px 0 16px; } .sd-222 .t1 { display: flex; gap: 8px; padding: 7px 0 3px; font-weight: 700; color: inherit; text-decoration: none; } .sd-222 .t1 b { color: var(--sd-accent); } .sd-222 .t2 { padding: 3px 0 3px 22px; font-size: 13px; color: var(--sd-muted); text-decoration: none; } .sd-222 .t2:hover { color: var(--sd-accent); } .sd-222 .q b { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 28px; }
+.sd-222 .ct section { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--sd-line); } .sd-222 .ct h2 { margin-bottom: 12px; font-size: 26px; letter-spacing: -.02em; } .sd-222 .sb { margin: 0 0 16px 18px; padding-left: 18px; border-left: 1px dashed var(--sd-line); } .sd-222 h3 { margin-bottom: 10px; font-size: 15px; } .sd-222 h3 span { color: var(--sd-muted); font-weight: 400; } .sd-222 textarea { min-height: 70px; }
+/* premium layer */
+.sd-222 div.sb { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--deep) 5%, transparent); border-radius: 22px; background: #fff; box-shadow: none; }
+.sd-222 { position: relative; padding: 22px; border-radius: 34px; background: radial-gradient(900px 420px at 0% 0%, color-mix(in srgb, color-mix(in srgb, var(--em-600) 62%, #fff) 15%, transparent), transparent 62%), radial-gradient(700px 380px at 100% 20%, color-mix(in srgb, color-mix(in srgb, var(--em-600) 62%, #fff) 16%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--em-600) 3%, #fff), color-mix(in srgb, var(--em-600) 7%, #fff)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); }
+.sd-222 h1, .sd-222 h2 { letter-spacing: -.02em; }
+.sd-222 :is(input, textarea):not(:focus)::placeholder { color: transparent; }
+

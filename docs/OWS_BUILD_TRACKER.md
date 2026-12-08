@@ -1,6 +1,6 @@
 # OWS build tracker – Owner App & Multi-property Setup
 
-HTML + CSS only. Kit `../live screens_ARCHIVE/ows-builders-2026-11-03/` (ows_data.py records, ows_lib.py / ows_ui.py shell and helpers from the MSS kit, build_ows.py pages, shots.sh). Styles `css/zeno/owner.css` (shared with OW). Demo story `docs/OWS_DEMO_DATA.md`.
+HTML + CSS only. Kit `../live screens_ARCHIVE/ows-builders-2026-11-03/` (ows_data.py records, ows_lib.py / ows_ui.py shell and helpers from the MSS kit, build_ows.py pages, shots.sh). Styles `css/aviv/owner.css` (shared with OW). Demo story `docs/OWS_DEMO_DATA.md`.
 
 | Code | Name | Kind | Page / location | Status | Evidence |
 |---|---|---|---|---|---|

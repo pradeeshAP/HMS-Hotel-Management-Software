@@ -1,0 +1,13 @@
+/* SDT-03 Menu Card – Line & Ink (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-03 .tx__bar { flex-wrap: wrap; justify-content: center; gap: 2px 0; padding: 14px 22px; border: 1px solid rgb(var(--tx-gold-rgb) / .6); border-radius: 3px;
+  background: color-mix(in srgb, var(--tx-gold) 5%, #fff); outline: 1px solid rgb(var(--tx-gold-rgb) / .35); outline-offset: -6px; }
+.sdt-03 .tx__ic { display: none; }
+.sdt-03 .tx__tab { height: 44px; padding: 0 18px; font-family: var(--font-display); font-size: 17px; font-style: italic; font-weight: 400; color: #6f685c; }
+.sdt-03 .tx__bar > .tx__tab ~ .tx__tab::before { content: "\2726"; position: absolute; left: -5px; top: 50%; margin-top: -7px; font-size: 9px; font-style: normal; line-height: 14px; color: var(--tx-gold); }
+.sdt-03 .tx__t { padding: 5px 2px; border-block: 3px double transparent; transition: border-color 240ms ease-out; }
+.sdt-03 .tx__tab .tx__n { min-width: 0; height: auto; padding: 0; background: none; font-family: var(--font-display); font-size: 14px; font-style: normal; font-weight: 500;
+  color: color-mix(in srgb, var(--tx-gold) 80%, #4a3500); }
+.sdt-03 .tx__tab:hover { color: var(--tx-ink); }
+.sdt-03 .tx__r:checked + .tx__tab { color: var(--tx-acc-dk); }
+.sdt-03 .tx__r:checked + .tx__tab .tx__t { border-color: var(--tx-gold); }
+.sdt-03 .tx--n11 .tx__tab { padding: 0 14px; font-size: 16px; }

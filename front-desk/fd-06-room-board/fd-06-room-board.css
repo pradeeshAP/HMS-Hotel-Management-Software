@@ -241,3 +241,179 @@
 .rb:has(#f-type-PRMS:target) .rb-floor[data-floor="4"] {
   display: none;
 }
+
+/* ── 2026-11-14: smaller room tiles, filled in the status colour ── */
+main .rbf-rows { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
+main .rb-r {
+  row-gap: 1px;
+  column-gap: 6px;
+  padding: 6px 8px 6px;
+  border-radius: 8px;
+  background: var(--hk, var(--k));
+  box-shadow: none;
+  color: #fff;
+}
+main .rb-r:hover { translate: 0 -1px; box-shadow: 0 6px 14px -8px var(--hk, var(--k)); }
+main .rb-r .rb-r__n { font-size: 15px; color: #fff; }
+main .rb-r .rb-r__t { padding: 0 4px; background: rgb(255 255 255 / .22); box-shadow: none; color: #fff; font-size: 9px; }
+main .rb-r .rb-r__g { margin-top: 2px; }
+main .rb-r .rb-r__gn { font-size: 12px; color: #fff; }
+main .rb-r .rb-r__d { margin-top: 1px; }
+main .rb-r .rb-r__dl { font-size: 10px; color: rgb(255 255 255 / .9); }
+main .rb-r .rb-r__dl em, main .rb-r .rb-r__dl .icon { color: rgb(255 255 255 / .9); }
+main .rb-r .rb-r__bar { height: 2px; background: rgb(255 255 255 / .3); }
+main .rb-r .rb-r__bar::after { background: #fff; }
+main .rb-r .rb-r__c .rb-c { height: 16px; padding: 0 4px; background: rgb(255 255 255 / .2); box-shadow: none; color: #fff; font-size: 9px; }
+main .rb-r .rb-r__c .rb-c > .icon { box-shadow: none; background: rgb(255 255 255 / .25); }
+main .rb-r:focus-visible { box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px #fff; }
+main .rbf-rows { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+main .rb-r:has(.rb-r__c .rb-c:nth-child(2)) .rb-r__t { display: none; }
+main .rb-r .rb-r__dl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 2026-12-04 (client 277): Guest and booking pop-up, same as the room calendar (FD-41) */
+/* guest details pop-up */
+.gd {
+  display: grid;
+  gap: 14px;
+}
+
+.gd__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gd__av {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--em-800);
+  color: var(--br-300);
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.gd__who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gd__who b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.gd__tags {
+  display: flex;
+  gap: 6px;
+}
+
+.gd__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.gd__contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gd__contact .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--br-600);
+}
+
+.gd__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+}
+
+.gd__grid dt {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gd__grid dd {
+  margin-top: 1px;
+  font-weight: 550;
+}
+.gd__grid dd { margin-left: 0; }
+
+/* ── 2026-12-05 (user): status tabs in the "Bracket Focus" design (Sample Designs, SDT-04 Line & Ink) ── */
+main .rb .rb-row--status { gap: 6px 4px; padding-bottom: 10px; border-bottom: 1px dotted #cfd3d9; }
+main .rb .rb-row--status > a.rb-chip { position: relative; border-radius: 0; background: none; box-shadow: none; color: #6b7280; }
+main .rb .rb-row--status > a.rb-chip:hover { box-shadow: none; color: var(--ink); }
+main .rb .rb-row--status > a.rb-chip:focus-visible { border-radius: 8px; outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+main .rb .rb-row--status > a.rb-chip::before,
+main .rb .rb-row--status > a.rb-chip::after { content: ""; position: absolute; width: 12px; height: 12px; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 220ms ease-out; }
+main .rb .rb-row--status > a.rb-chip::before { top: 0; left: 0; border-top: 2px solid var(--gold, #c8a96a); border-left: 2px solid var(--gold, #c8a96a); border-radius: 4px 0 0 0; transform: translate(4px, 4px); }
+main .rb .rb-row--status > a.rb-chip::after { right: 0; bottom: 0; border-right: 2px solid var(--em-600); border-bottom: 2px solid var(--em-600); border-radius: 0 0 4px 0; transform: translate(-4px, -4px); }
+main .rb .rb-row--status .rb-chip__ic { display: none; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f6f7f9; color: var(--chip); }
+main .rb .rb-row--status .rb-chip__ic .icon { width: 14px; height: 14px; }
+main .rb .rb-row--status > a.rb-chip .ltabs__n { background: none; box-shadow: inset 0 0 0 1px #d6dae0; color: var(--ink-2); }
+
+main .rb:has(#f-all:target) .rb-row--status > a.rb-chip.rb-chip--f-all,
+main .rb:has(#f-ready:target) .rb-row--status > a.rb-chip.rb-chip--f-ready,
+main .rb:has(#f-dirty:target) .rb-row--status > a.rb-chip.rb-chip--f-dirty,
+main .rb:has(#f-occupied:target) .rb-row--status > a.rb-chip.rb-chip--f-occupied,
+main .rb:has(#f-dot:target) .rb-row--status > a.rb-chip.rb-chip--f-dot,
+main .rb:has(#f-arr:target) .rb-row--status > a.rb-chip.rb-chip--f-arr,
+main .rb:has(#f-ooo:target) .rb-row--status > a.rb-chip.rb-chip--f-ooo,
+main .rb:not(:has(.va:target)) .rb-row--status > a.rb-chip.rb-chip--f-all {
+  background: none;
+  box-shadow: none;
+  color: var(--em-800);
+
+  &::before, &::after { opacity: 1; transform: none; }
+  & .rb-chip__ic { background: var(--em-600); color: #fff; }
+  & .ltabs__n { background: none; box-shadow: inset 0 0 0 1.5px var(--em-600); color: var(--em-800); }
+}
+
+@media (min-width: 761px) {
+  main .rb .rb-row--status > a.rb-chip { flex: 1 1 22%; justify-content: center; gap: 7px; height: 44px; padding: 0 12px; font-size: 13px; }
+  main .rb .rb-row--status .rb-chip__ic { display: inline-grid; }
+  main .rb .rb-row--status .rb-chip__l::before { display: none; }
+  main .rb .rb-row--status > a.rb-chip .ltabs__n { flex: none; }
+}
+
+/* all seven tabs on one line; the brackets hug each tab, a long label may take two lines on a narrower window */
+@media (min-width: 1200px) {
+  main .rb .rb-row--status { flex-wrap: nowrap; justify-content: space-between; }
+  main .rb .rb-row--status > a.rb-chip { flex: 0 1 auto; min-width: auto; gap: 5px; padding: 0 5px; font-size: 12.5px; }
+  main .rb .rb-row--status .rb-chip__l { min-width: min-content; line-height: 1.2; white-space: normal; }
+  main .rb .rb-row--status .rb-chip__ic { width: 22px; height: 22px; }
+}
+
+@media (min-width: 1640px) {
+  main .rb .rb-row--status > a.rb-chip { gap: 8px; padding: 0 14px; font-size: 13.5px; }
+  main .rb .rb-row--status .rb-chip__ic { width: 26px; height: 26px; }
+}
+
+@media (max-width: 760px) {
+  main .rb .rb-row--status > a.rb-chip { gap: 3px; padding: 0 3px; }
+  main .rb .rb-row--status > a.rb-chip .ltabs__n { flex: none; min-width: 20px; padding: 0 5px; }
+  main .rb .rb-row--status .rb-chip__l { flex: none; }
+  main .rb .rb-row--status .rb-chip__l::before { flex: none; }
+  main .rb .rb-row--status > a.rb-chip::before,
+  main .rb .rb-row--status > a.rb-chip::after { width: 9px; height: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .rb .rb-row--status > a.rb-chip::before,
+  main .rb .rb-row--status > a.rb-chip::after { transition: none; }
+}

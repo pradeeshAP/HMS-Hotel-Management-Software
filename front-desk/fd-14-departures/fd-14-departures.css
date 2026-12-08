@@ -1,4 +1,4 @@
-/* FD-14 Departures: the list uses the shared compact-list styles (.arl in css/zeno/zeno.css). */
+/* FD-14 Departures: the list uses the shared compact-list styles (.arl in css/aviv/aviv.css). */
 
 /* ── generated filter rules: each filter hides the rows that do not match (no script) ── */
 
@@ -744,4 +744,156 @@ main:has(select[name="agent"] option[value="willingdon-logistics-llp"]:checked) 
 main:has(#dlc-mob:checked) .arl-t .c-mob,
 main:has(#dlc-trv:checked) .arl-t .c-trv {
   display: block;
+}
+
+/* Change round 2026-11-14 B – express check-out only with a ₹0 balance */
+.dp-xblock { display: none; align-self: center; font-size: 12px; color: #C05621; font-weight: 600; }
+main:has(tr[data-due] .fd-sel:checked) .dp-xbtn { pointer-events: none; opacity: .45; filter: grayscale(1); }
+main:has(tr[data-due] .fd-sel:checked) .dp-xblock { display: inline; }
+
+/* 2026-12-04 (client 275): guests not out after 12:00 */
+.fd14-late__a { display: inline-flex; gap: 6px; white-space: nowrap; }
+#FD-14-late .dt__td { white-space: nowrap; }
+#FD-14-late .modal__box { width: min(1080px, 96vw); max-width: none; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-05 (user): figures rebuilt as a premium card board, section tabs in
+   the "Bracket Focus" design (Sample Designs, SDT-04 Line & Ink).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── figure board: lead card · three guest cards · money card ── */
+.dpx { container: dpx / inline-size; margin-bottom: 16px; }
+.dpx-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.72fr); gap: 12px; }
+
+main .dpx .dpx-card {
+  --tone: var(--ink-2);
+  --tone-bg: var(--surface-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 15px 11px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0, color-mix(in srgb, var(--tone) 9%, transparent), transparent 62%),
+    var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(16 24 40 / .04), 0 16px 32px -26px rgb(16 24 40 / .45);
+  color: var(--ink);
+  text-decoration: none;
+}
+main .dpx a.dpx-card { transition: translate 180ms ease-out, box-shadow 180ms ease-out; }
+main .dpx a.dpx-card:hover { translate: 0 -2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 45%, var(--line)), 0 22px 36px -24px color-mix(in srgb, var(--tone) 55%, transparent); }
+main .dpx a.dpx-card:focus-visible { outline: 2px solid var(--br-400); outline-offset: 2px; }
+
+main .dpx .dpx-card--bad { --tone: var(--st-cancelled); --tone-bg: var(--bad-bg); }
+main .dpx .dpx-card--good { --tone: var(--st-ready); --tone-bg: var(--ok-bg); }
+main .dpx .dpx-card--warn { --tone: var(--st-dirty); --tone-bg: var(--warn-bg); }
+main .dpx .dpx-card--money { --tone: var(--em-600); --tone-bg: var(--em-50); }
+
+main .dpx .dpx-card--hero {
+  --tone: var(--br-300);
+  --tone-bg: rgb(255 255 255 / .1);
+  background:
+    radial-gradient(130% 110% at 100% 0, rgb(var(--gold-rgb, 200 169 106) / .34), transparent 58%),
+    linear-gradient(150deg, var(--em-800), var(--em-950) 78%);
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb, 200 169 106) / .28), 0 18px 32px -22px rgb(var(--em-950-rgb, 6 28 22) / .75);
+  color: #fff;
+}
+/* two fine rings, bottom right of the lead card */
+.dpx-card--hero::after { content: ""; position: absolute; z-index: -1; right: -46px; bottom: -64px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgb(var(--gold-rgb, 200 169 106) / .28); box-shadow: 0 0 0 20px rgb(var(--gold-rgb, 200 169 106) / .06); }
+
+.dpx-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dpx-label { min-width: 0; color: var(--ink-3); font-size: 10.5px; font-weight: 700; line-height: 1.35; letter-spacing: .09em; text-transform: uppercase; }
+.dpx-label em { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--tone-bg); color: var(--em-800); font-size: 11px; font-style: normal; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
+.dpx-ic { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tone-bg); color: var(--tone); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 24%, transparent), 0 0 0 4px color-mix(in srgb, var(--tone) 6%, transparent); }
+.dpx-ic .icon { width: 16px; height: 16px; }
+
+.dpx-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: -2px; }
+.dpx-fig b { color: var(--ink); font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.dpx-fig small { color: var(--ink-3); font-size: 12px; font-weight: 550; }
+
+.dpx-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin-top: auto; }
+.dpx-seg i { height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--tone) 14%, var(--surface-2)); }
+.dpx-seg i.is-on { background: var(--tone); }
+
+.dpx-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.dpx-note { min-width: 0; color: var(--ink-3); font-size: 11.5px; line-height: 1.35; }
+.dpx-go { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 3px 9px 3px 11px; border-radius: 99px; background: var(--tone-bg); color: var(--tone); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.dpx-go .icon { transition: translate 180ms ease-out; }
+a.dpx-card:hover .dpx-go .icon { translate: 2px 0; }
+
+main .dpx .dpx-card--hero .dpx-label { color: var(--br-300); }
+main .dpx .dpx-card--hero .dpx-fig b { color: #fff; }
+main .dpx .dpx-card--hero :is(.dpx-fig small, .dpx-note) { color: rgb(255 255 255 / .72); }
+main .dpx .dpx-card--hero .dpx-ic { color: var(--br-300); }
+main .dpx .dpx-card--hero .dpx-seg i { background: rgb(255 255 255 / .18); }
+
+.dpx-sums { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: -2px; }
+.dpx-sum { display: grid; gap: 3px; min-width: 0; }
+.dpx-sum + .dpx-sum { padding-left: 14px; border-left: 1px solid var(--line); }
+.dpx-sum b { color: var(--ink); font-family: var(--font-display); font-size: clamp(18px, 1.9cqi, 27px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.dpx-sum small { display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 11.5px; font-weight: 550; }
+.dpx-key { flex: none; width: 8px; height: 8px; border-radius: 3px; background: var(--em-600); }
+.dpx-key--co { background: var(--br-400); }
+.dpx-split { display: flex; gap: 3px; margin-top: auto; }
+.dpx-split i { flex: var(--w) 1 0; min-width: 6px; height: 5px; border-radius: 99px; background: var(--em-600); }
+.dpx-split i + i { background: var(--br-400); }
+
+@container dpx (max-width: 1039px) {
+  .dpx-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  main .dpx .dpx-card { grid-column: span 2; }
+  main .dpx .dpx-card--money { grid-column: span 4; }
+  .dpx-sum b { font-size: clamp(18px, 3cqi, 26px); }
+}
+
+/* ── section tabs: Bracket Focus ── */
+main .dp-deck > .dpt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; padding: 12px 18px; }
+main .dp-deck > .dpt:not(:last-child) { border-bottom: 1px dotted var(--line-strong); }
+main .dp-deck .dpt__tab { position: relative; display: inline-flex; justify-self: center; align-items: center; justify-content: center; gap: 10px; max-width: 100%; min-height: 46px; padding: 0 24px; color: var(--ink-3); font-size: 13.5px; font-weight: 650; text-decoration: none; transition: color 180ms ease-out; }
+main .dp-deck .dpt__tab:hover { color: var(--ink); }
+main .dp-deck .dpt__tab:focus-visible { border-radius: 8px; outline: 2px solid var(--br-400); outline-offset: 2px; }
+.dpt__tab::before, .dpt__tab::after { content: ""; position: absolute; width: 13px; height: 13px; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 220ms ease-out; }
+.dpt__tab::before { top: 0; left: 0; border-top: 2px solid var(--br-400); border-left: 2px solid var(--br-400); border-radius: 5px 0 0 0; transform: translate(5px, 5px); }
+.dpt__tab::after { right: 0; bottom: 0; border-right: 2px solid var(--em-600); border-bottom: 2px solid var(--em-600); border-radius: 0 0 5px 0; transform: translate(-5px, -5px); }
+.dpt__tab:hover::before, .dpt__tab:hover::after { opacity: .45; }
+.dpt__ic { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); }
+.dpt__ic .icon { width: 15px; height: 15px; }
+.dpt__l { min-width: 0; line-height: 1.25; }
+.dpt__n { display: grid; flex: none; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; color: var(--ink-2); font-size: 11px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--line-strong); font-variant-numeric: tabular-nums; }
+main .dp-deck .dpt__tab[aria-current="page"] { color: var(--em-800); }
+main .dp-deck .dpt__tab[aria-current="page"]::before,
+main .dp-deck .dpt__tab[aria-current="page"]::after { opacity: 1; transform: none; }
+.dpt__tab[aria-current="page"] .dpt__ic { background: var(--em-600); color: #fff; }
+.dpt__tab[aria-current="page"] .dpt__n { color: var(--em-800); box-shadow: inset 0 0 0 1.5px var(--em-600); }
+
+@media (max-width: 760px) {
+  .dpx-grid { gap: 8px; }
+  main .dpx .dpx-card { gap: 8px; padding: 11px 10px; border-radius: 14px; align-items: center; text-align: center; }
+  main .dpx .dpx-card--hero,
+  main .dpx .dpx-card--money { grid-column: 1 / -1; }
+  .dpx-top { flex-direction: column-reverse; gap: 7px; }
+  .dpx-fig { flex-direction: column; align-items: center; gap: 3px; }
+  /* the two wide cards: icon beside the label, so they stay short */
+  :is(.dpx-card--hero, .dpx-card--money) .dpx-top { flex-direction: row-reverse; justify-content: center; }
+  .dpx-card--hero .dpx-fig { flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; }
+  .dpx-fig b { font-size: 28px; }
+  .dpx-seg, .dpx-split { align-self: stretch; }
+  .dpx-foot { flex-direction: column; justify-content: center; }
+  main .dpx :is(.dpx-card--bad, .dpx-card--good, .dpx-card--warn) .dpx-note { display: none; }
+  .dpx-sums { align-self: stretch; gap: 8px; }
+  .dpx-sum { justify-items: center; }
+  .dpx-sum + .dpx-sum { padding-left: 8px; }
+  .dpx-sum b { font-size: 18px; }
+
+  main .dp-deck > .dpt { gap: 6px; padding: 8px; }
+  main .dp-deck .dpt__tab { flex-direction: column; justify-self: stretch; gap: 5px; min-height: 78px; padding: 9px 4px; font-size: 11.5px; text-align: center; }
+  .dpt__tab::before, .dpt__tab::after { width: 10px; height: 10px; }
+  .dpt__n { position: absolute; top: 7px; right: 7px; min-width: 19px; height: 19px; padding: 0 5px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .dpx a.dpx-card, .dpx-go .icon, .dpt__tab::before, .dpt__tab::after { transition: none; }
 }

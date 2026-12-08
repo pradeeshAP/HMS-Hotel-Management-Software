@@ -1,0 +1,24 @@
+/* SD-61 Bento – Section blocks layout (Sample Designs). Project fonts only. */
+.sd-61 { --sd-fh: 42px; --sd-fr: 12px; --sd-line: color-mix(in srgb, var(--deep) 8%, transparent); --sd-field: rgb(255 255 255 / .85); }
+.sd-61 .bt { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.sd-61 .bk { padding: 20px 22px; border-radius: 26px; }
+.sd-61 .bk--guest { grid-column: span 9; background: color-mix(in srgb, var(--em-600) 8%, #fff); }
+.sd-61 .bk--quote { grid-column: span 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #fff; background: radial-gradient(120% 90% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / .55), transparent 60%), var(--deep, var(--deep)); }
+.sd-61 .bk--quote small { font-size: 12px; opacity: .7; }
+.sd-61 .bk--quote b { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sd-61 .bk--quote span { font-size: 12.5px; opacity: .7; margin-bottom: 10px; }
+.sd-61 .bk--quote .sd-ready { align-self: flex-start; }
+.sd-61 .bk--stay { grid-column: span 12; background: rgb(var(--gold-rgb, 200 169 106) / .12); }
+.sd-61 .bk--avail { grid-column: span 6; background: color-mix(in srgb, var(--em-600) 7%, #fff); }
+.sd-61 .bk--follow { grid-column: span 3; background: #fff; border: 1px solid #e8ebee; }
+.sd-61 .bk--notes { grid-column: span 3; background: #fff; border: 1px solid #e8ebee; }
+.sd-61 .bk--notes textarea { min-height: 176px; }
+.sd-61 .bk-h { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.sd-61 .bk-i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #fff; color: var(--sd-accent); box-shadow: none; }
+.sd-61 .bk-h h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.sd-61 .bk-h p { font-size: 12px; color: var(--sd-muted); }
+.sd-61 .sd-grid { gap: 12px; }
+.sd-61 .sd-l { font-size: 11.5px; color: var(--sd-muted); }
+.sd-61 .sd-room { border-radius: 14px; padding: 10px 14px; background: #fff; border-color: transparent; }
+.sd-61 .bt-end { grid-column: span 12; display: flex; justify-content: flex-end; }
+.sd-61 .sd-btn { height: 46px; border-radius: 14px; }

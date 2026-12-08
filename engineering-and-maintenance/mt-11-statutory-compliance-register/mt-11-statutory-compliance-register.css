@@ -59,3 +59,19 @@
 .crw:has(#up-cmp-11:target) #cr-cmp-11 .cr-up { display: block; }
 .crw:has(#renewed-cmp-11:target) #t-rn-cmp-11,
 .crw:has(#up-cmp-11:target) #t-up-cmp-11 { display: flex; animation: av-rise 320ms var(--ease); }
+
+/* item 76: MC licences */
+.crw:has(#renewed-cmp-12:target) #cr-cmp-12 .cr-now { display: none; }
+.crw:has(#renewed-cmp-12:target) #cr-cmp-12 .cr-new,
+.crw:has(#up-cmp-12:target) #cr-cmp-12 .cr-up { display: block; }
+.crw:has(#renewed-cmp-12:target) #t-rn-cmp-12,
+.crw:has(#up-cmp-12:target) #t-up-cmp-12 { display: flex; animation: av-rise 320ms var(--ease); }
+.crw:has(#renewed-cmp-13:target) #cr-cmp-13 .cr-now { display: none; }
+.crw:has(#renewed-cmp-13:target) #cr-cmp-13 .cr-new,
+.crw:has(#up-cmp-13:target) #cr-cmp-13 .cr-up { display: block; }
+.crw:has(#renewed-cmp-13:target) #t-rn-cmp-13,
+.crw:has(#up-cmp-13:target) #t-up-cmp-13 { display: flex; animation: av-rise 320ms var(--ease); }
+#t-mt11-added { display: none; }
+#t-mt11-added:target { display: flex; animation: av-rise 320ms var(--ease); }
+
+@media (min-width: 1025px) { .crw td[data-label="Authority · contractor"] { min-width: 200px; } .crw table td.dt__td.nw[data-label="Item"], .crw table td[data-label="Item"] * { white-space: normal !important; } .crw table td[data-label="Item"] { min-width: 200px; max-width: 250px; } }

@@ -1,6 +1,6 @@
 # DA build tracker – Dashboards & Approvals Module
 
-HTML + CSS only. Kit: `../live screens_ARCHIVE/da-builders-2026-11-03/` (da_data.py, make_module_kit.py → da_lib / da_ui, build_da1.py DA-01 … 09, build_da2.py outputs and reports, add_group.py, add_next.py). Styles `css/zeno/approvals.css` (+ hr.css, revenue.css).
+HTML + CSS only. Kit: `../live screens_ARCHIVE/da-builders-2026-11-03/` (da_data.py, make_module_kit.py → da_lib / da_ui, build_da1.py DA-01 … 09, build_da2.py outputs and reports, add_group.py, add_next.py). Styles `css/aviv/approvals.css` (+ hr.css, revenue.css).
 
 | Code | Name | Kind | Page | Status | Evidence |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ HTML + CSS only. Kit: `../live screens_ARCHIVE/da-builders-2026-11-03/` (da_data
 | DA-R04 | Alerts summary | Report | dashboards-and-approvals/da-r04-alerts-summary/ | Done | by type and resolution time. 2026-11-03 built; links 0 broken, anchors 0 bad, flows 13 / 13 PASS (docs/checks/da-flows.txt), overflow audit 360 – 1920 px 0 problems, theme audit 0 problems |
 
 ## Open links
-Module buttons that should create approval requests (RS-20, PR-04, FN-06 …) keep their own screens; their requests appear in the inbox by description. RS-20 and PR-04 data are the same requests (FK-10115, FK-10062, FK-10015, PR-2026-00412, PR-2026-00416).
+Module buttons that should create approval requests (RS-20, PR-04, FN-06 …) keep their own screens; their requests appear in the inbox by description. RS-20 and PR-04 data are the same requests (FK10115, FK10062, FK10015, PR-2026-00412, PR-2026-00416).
 
 ## Decisions
 - The signed-in user of the prototype is Anita Menon (Front Office Manager): the inbox shows her waiting (5), escalated (1), delegated (2) and decided (5) requests; the GM dashboard counts all 14 pending requests by module.

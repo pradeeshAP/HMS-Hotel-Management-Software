@@ -67,7 +67,7 @@ export function commandsFor(query) {
   const dynamic = [];
   const booking = /^(?:fk)?[-\s]?(\d{3,7})$/i.exec(q);
   if (booking) {
-    const num = `FK-${booking[1]}`;
+    const num = `FK${booking[1]}`;
     dynamic.push({ id: "d-booking", label: `Open booking ${num}`, hint: "RS-07", icon: "file-text", section: "Go to", run: go(screenUrl("RS-07", { id: num })) });
   }
   dynamic.push({ id: "d-search", label: `Search bookings, guests and rooms for “${q}”`, hint: "CM-02", icon: "search", section: "Go to", run: go(screenUrl("CM-02", { q })) });

@@ -56,3 +56,6 @@
 .chr-t.chr-t.chr-t th {
   white-space: nowrap;
 }
+
+/* 2026-11-16 D: the three switches share one row (no switch left alone on a second row) */
+.chr-sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 18px; align-items: start; }

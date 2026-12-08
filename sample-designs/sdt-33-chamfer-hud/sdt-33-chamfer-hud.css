@@ -1,0 +1,14 @@
+/* SDT-33 Chamfer HUD – Glass & Dark (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-33 .tx__bar { flex-wrap: wrap; gap: 6px; padding: 12px; background: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px) 0 0 / 100% 6px, var(--tx-deep);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+.sdt-33 .tx__ic { display: none; }
+.sdt-33 .tx__tab { --c: 9px; gap: 10px; height: 42px; padding: 0 16px 0 12px; background: rgb(255 255 255 / .05); color: rgb(255 255 255 / .62); font-size: 12px; letter-spacing: .14em;
+  text-transform: uppercase; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.sdt-33 .tx__k { display: inline; order: -1; color: rgb(var(--tx-gold-rgb) / .75); font-size: 10.5px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.sdt-33 .tx__bar > .tx__tab:nth-of-type(-n+9) .tx__k::before { content: "0"; }
+.sdt-33 .tx__tab .tx__n { border-radius: 3px; background: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); color: #fff; letter-spacing: 0; }
+.sdt-33 .tx__tab:hover { background: rgb(255 255 255 / .09); color: #fff; }
+.sdt-33 .tx__r:checked + .tx__tab { color: #fff; background: linear-gradient(90deg, rgb(var(--tx-gold-rgb) / .3), rgb(var(--tx-gold-rgb) / .07)); }
+.sdt-33 .tx__r:checked + .tx__tab::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--tx-gold); }
+.sdt-33 .tx__r:checked + .tx__tab .tx__k { color: var(--tx-gold); }
+.sdt-33 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); box-shadow: none; color: var(--tx-deep); }

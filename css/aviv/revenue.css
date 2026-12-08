@@ -387,3 +387,22 @@ a.rv-hc:hover {
 td .field__wrap {
   min-width: 124px;
 }
+
+/* 2026-12-03 (client 242 / 247): occupied green, not occupied red – the same scale everywhere */
+.rv-oc--h0, .rv-hc--h0 { background: #f6c9c3; color: #8a1f17; }
+.rv-oc--h1, .rv-hc--h1 { background: #f9ddc4; color: #8a3d12; }
+.rv-oc--h2, .rv-hc--h2 { background: #f6ecc4; color: #6e5410; }
+.rv-oc--h3, .rv-hc--h3 { background: #d6ecd9; color: #1f5a33; }
+.rv-oc--h4, .rv-hc--h4 { background: #a9d8b5; color: #154a28; }
+.rv-oc--h5, .rv-hc--h5 { background: #6fbf86; color: #0b3318; }
+.rv-cd--low { background: #fbe6e2; }
+.rv-cd--medium { background: #f8f0d2; }
+.rv-cd--high { background: #dff0e2; }
+.rv-cd--veryhigh { background: #bfe3c8; }
+
+/* 2026-12-03 (client 246): up / down figures on every revenue screen */
+.fd-sub.rv-up, .rv-up { color: #2F855A; }
+.fd-sub.rv-dn, .rv-dn { color: #C05621; }
+
+/* 2026-12-03: sub-headings inside revenue sections and reports (was RV-06 only) */
+.rv-h3 { margin: 16px 0 8px; font-size: 15px; }

@@ -1,4 +1,4 @@
-# BUILD TRACKER – Zeno PMS (Reservation Setup + Reservation + Common)
+# BUILD TRACKER – Aviv PMS (Reservation Setup + Reservation + Common)
 
 Single source of truth for progress. Status: `Not started` → `Building` → `Verifying` → `Done` (`Blocked` with reason). Never mark Done without browser/harness evidence.
 
@@ -296,12 +296,12 @@ Total items: **278** – main screens 50, sub-screens 82, pop-ups 73, processes 
 ## Stage 00 – Foundation checklist
 (Stage 00-02 have no codes in the table above; tracked here.)
 - [x] Stage 00 – Project setup — **Done 2026-10-22** (evidence below)
-- [x] Stage 01 – Zeno Luxe design system and shell — **Done 2026-10-22** (evidence below; Lighthouse not run, see note)
+- [x] Stage 01 – Aviv Luxe design system and shell — **Done 2026-10-22** (evidence below; Lighthouse not run, see note)
 - [x] Stage 02 – Data model, mock DB, seed — **Done 2026-10-22** (evidence below)
 
 ### Stage 00 evidence (2026-10-22, Chrome pane + headless Chrome, server on http://localhost:5500)
-- [x] `/` opens with Fraunces headings and Inter text (computed font-family checked; `document.fonts` shows both loaded incl. latin-ext for ₹), Forest Green / Champagne Gold palette, light/dark toggle works and is remembered (`zenopms.prefs`); both themes screenshotted and checked.
-- [x] Data changed on the welcome page survives reload (clicked “Add one” twice → reload → counter 2; stored in `zenopms.v1`); “Reset demo data” restores seed (counter 0). Business date set to 2026-12-25 on `dev.html`, event log showed `system.businessDateChanged`, reset restored 2026-10-22.
+- [x] `/` opens with Fraunces headings and Inter text (computed font-family checked; `document.fonts` shows both loaded incl. latin-ext for ₹), Forest Green / Champagne Gold palette, light/dark toggle works and is remembered (`avivpms.prefs`); both themes screenshotted and checked.
+- [x] Data changed on the welcome page survives reload (clicked “Add one” twice → reload → counter 2; stored in `avivpms.v1`); “Reset demo data” restores seed (counter 0). Business date set to 2026-12-25 on `dev.html`, event log showed `system.businessDateChanged`, reset restored 2026-10-22.
 - [x] No external CDN links (grep: only the SVG xmlns namespace string); fonts served from `assets/fonts/`.
 - [x] Console clean (`window.__consoleIssues` empty) on `/`, `tests.html`, `verify.html`, `dev.html`.
 - [x] `tests.html`: 34/34 pass (money Indian grouping, paise rounding, ISO dates, `h()` XSS safety, event bus, store CRUD/query/persistence/reset/migrate, system service).
@@ -323,7 +323,7 @@ Total items: **278** – main screens 50, sub-screens 82, pop-ups 73, processes 
 ### Stage 02 evidence (2026-10-22; Chrome pane with the real browser storage + headless Chrome)
 - [x] **Data model:** 70 collections as runtime schemas (`js/domain/schemas.js`) and generated editor types (`js/domain/models.js`), covering every entity in the Stage 02 list (setup, people, reservation, common). Documented in `docs/DATA_MODEL.md` (conventions, inventory formula, GST and rate rules, numbering).
 - [x] **Validators:** schema engine with plain-English messages (`schema.js`), field rules (`fieldrules.js`: GSTIN with real check-digit, PAN, email, phone, PIN, code, room number, minimum age, stay dates, child-age classification) and `validateEntity` / `validateStay` (`validators.js`). Every rule has tests, including negative cases.
-- [x] **Engines (pure, hand-checked):** GST by slab and effective date with CGST + SGST = total (`gst.js`), rate derivation with meal-plan differences and manual overrides (`rates.js`), nightly price with extra person / extra bed / discount / IGST (`pricing.js`), inventory per room type per night (`inventory.js`). Hand calculations in the tests: ₹7,999 → GST ₹1,439.82 (719.91 + 719.91); ₹6,401 → ₹320.05; ₹7,500 → 5% but ₹7,501 → 18%; EP / MAP / AP = −2×799 / +2×1,399 / +2×2,598; Zeno Club ₹7,199, advance ₹6,799, corporate ₹7,039, agent ₹6,559, group ₹6,399; Christmas Eve ₹11,899, monsoon ₹6,799, Friday ₹8,799; 10% discount moves ₹7,999 into the 5% slab (₹359.96).
+- [x] **Engines (pure, hand-checked):** GST by slab and effective date with CGST + SGST = total (`gst.js`), rate derivation with meal-plan differences and manual overrides (`rates.js`), nightly price with extra person / extra bed / discount / IGST (`pricing.js`), inventory per room type per night (`inventory.js`). Hand calculations in the tests: ₹7,999 → GST ₹1,439.82 (719.91 + 719.91); ₹6,401 → ₹320.05; ₹7,500 → 5% but ₹7,501 → 18%; EP / MAP / AP = −2×799 / +2×1,399 / +2×2,598; Aviv Club ₹7,199, advance ₹6,799, corporate ₹7,039, agent ₹6,559, group ₹6,399; Christmas Eve ₹11,899, monsoon ₹6,799, Friday ₹8,799; 10% discount moves ₹7,999 into the 5% slab (₹359.96).
 - [x] **Demo data (seeded random, identical every time):** 92 rooms (48 / 40 / 3 / 1 on 5 floors), 11 rate plans, 4 meal plans, GST slabs, policies, 14 sources, 8 channels, add-ons (airport transfer ₹1,940, extra bed ₹1,500, breakfast ₹799), 400 guests, 30 companies / agents, 245 bookings in all 7 statuses, 18 arrivals today, 60 rooms occupied, 10 departures, 2 groups (wedding, conference in Periyar Hall), sold-out suites with a waitlist, 26 enquiries, 8 approval requests, 105 channel messages (2 failed), 10 users in 8 roles with approval limits, 14 templates, 443 audit entries.
 - [x] **Inventory matches the bookings for every night** (1,644 night rows recomputed and compared) and is never negative; rooms are never double-assigned; totals, GST, payments, receipts, numbering all add up – `checkIntegrity` reports **0 problems in 7,584 records** for business dates 22 Oct 2026, 5 Mar 2027 and 15 Jun 2026 (different seasons).
 - [x] **Speed and size:** first load of the full demo data in real Chrome 131 ms (limit 1 s), reset ≈ 100 ms, 1,540 KB in localStorage (limit ≈ 5 MB).

@@ -62,7 +62,7 @@ card_grid = (
 
 CH = [("Booking.com", "BAR-CP", "+0 %", "15 %", "08:15", "ready", "check-circle", "In sync"), ("Expedia", "BAR-CP", "+0 %", "18 %", "08:15", "ready", "check-circle", "In sync"),
       ("MakeMyTrip / Goibibo", "BAR-CP", "−2 %", "17 %", "08:10", "ready", "check-circle", "In sync"), ("Agoda", "BAR-CP", "+0 %", "16 %", "08:15", "tentative", "clock", "Parity check"),
-      ("Cleartrip", "BAR-EP", "+0 %", "15 %", "07:45", "ready", "check-circle", "In sync"), ("Zeno website and mobile app", "Member rate", "−5 %", "–", "08:15", "ready", "check-circle", "In sync"),
+      ("Cleartrip", "BAR-EP", "+0 %", "15 %", "07:45", "ready", "check-circle", "In sync"), ("Aviv website and mobile app", "Member rate", "−5 %", "–", "08:15", "ready", "check-circle", "In sync"),
       ("Corporate booking page", "Company rate grids", "per account", "–", "08:00", "ready", "check-circle", "In sync")]
 ch_rows = "".join(
     f'<tr><td class="dt__td" data-label="Send" data-sel><input type="checkbox" checked aria-label="Send to {n}"></td><td class="dt__td nw" data-label="Channel" data-w2 data-t><b>{n}</b></td>'

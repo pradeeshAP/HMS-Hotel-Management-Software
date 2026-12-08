@@ -24,7 +24,7 @@ function pages(dir, rel = '') {
 const paths = pages(ROOT).filter(p => p !== '/');
 
 const PORT = 9336;
-const profile = (process.env.TEMP || '/tmp') + '/zeno-contrast-audit-profile';
+const profile = (process.env.TEMP || '/tmp') + '/aviv-contrast-audit-profile';
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, '--user-data-dir=' + profile, '--no-first-run', 'about:blank'
 ], { stdio: 'ignore' });

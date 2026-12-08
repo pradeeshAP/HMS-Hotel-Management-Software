@@ -392,7 +392,7 @@ hk-17-housekeeping-requests | Assign to * (1×) | HKS-03 Section code · name | 
 hk-20-attendant-productivity | Section (1×) | HKS-03 Section code · name | LACKS  | EXTRA Public areas
 hk-20-attendant-productivity | Shift (1×) | HRS-05 Code · name | LACKS G · General, K · Kitchen early, S · Split – F&B service, OFF · Day off, LV · Leave, B · Banquet late | EXTRA 
 hk-21-housekeeping-reports | Status (1×) | FDS-02 Code · name | LACKS DND · Do Not Disturb Optional badge, SO · Sleep-out Optional badge, SR · Service Refused Optional badge, SKIP · Skipper Optional badge, LOCK · Lockout Optional badge | EXTRA OI, PU
-hk-23-vip-and-special-preparat | VIP level (1×) | RSS-18 Code | LACKS  | EXTRA VIP, Zeno Club
+hk-23-vip-and-special-preparat | VIP level (1×) | RSS-18 Code | LACKS  | EXTRA VIP, Aviv Club
 hk-r02-attendant-productivity | Section (1×) | HKS-03 Section code · name | LACKS  | EXTRA Public areas
 hk-r02-attendant-productivity | Shift (1×) | HRS-05 Code · name | LACKS G · General, K · Kitchen early, S · Split – F&B service, OFF · Day off, LV · Leave, B · Banquet late | EXTRA 
 hk-r05-ooo-oos-history | Type (1×) | FDS-19 Code | LACKS GUESTREQ, NOISE, MAINT, VIEWREQ, Upgrade, VIPUPG, NOROOM, Early departure, EMERG, CHGPLAN, Late check-out waiver, LOYALTY, LATEFLT, Early check-in waiver, ROOMRDY, LOYAL2 | EXTRA 
@@ -580,20 +580,20 @@ rts-03-menu-and-items | Category / sub-category * (37×) | BQS-03 Course | LACKS
 rts-03-menu-and-items | Station * (37×) | RTS-07 Outlet · station | LACKS  | EXTRA Kitchen station for the KOT
 rts-03-menu-and-items | To outlet * (1×) | RTS-10 Outlet | LACKS Travancore Restaurant, Pool Café | EXTRA 
 rv-03-pickup-and-pace | Stay months Next 3 months October 2026 N (1×) | ACS-04 Period | LACKS April 2026, May 2026, June 2026, July 2026, August 2026, September 2026, February 2027, March 2027 | EXTRA Next 3 months
-rv-07-restrictions-and-overboo | Stop-sell Thu 22 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Fri 23 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Sat 24 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Sun 25 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Mon 26 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Tue 27 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Wed 28 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Thu 29 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Fri 30 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Sat 31 Oct (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Sun 1 Nov (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Mon 2 Nov (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Tue 3 Nov (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
-rv-07-restrictions-and-overboo | Stop-sell Wed 4 Nov (1×) | RSS-16 Channel | LACKS Zeno mobile app (CRS), Zeno website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Thu 22 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Fri 23 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Sat 24 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Sun 25 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Mon 26 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Tue 27 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Wed 28 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Thu 29 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Fri 30 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Sat 31 Oct (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Sun 1 Nov (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Mon 2 Nov (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Tue 3 Nov (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
+rv-07-restrictions-and-overboo | Stop-sell Wed 4 Nov (1×) | RSS-16 Channel | LACKS Aviv mobile app (CRS), Aviv website booking engine, EaseMyTrip, Trip.com | EXTRA OTA only
 rvs-04-bar-floors-and-ceilings | Season * (1×) | RSS-02 Season | LACKS  | EXTRA Festival dates
 rss-02-hotel-details | Review owner (1×) | RSS-24 Name | LACKS Rahul Vijay, Sneha Joseph, Thomas Kurian, Arjun Dev, Farah Khan, George Mathew, System Admin | EXTRA 
 rss-04-rooms | Bed type (1×) | RSS-18 Code | LACKS HIGHFLOOR, QUIET, NOSMOKE, PILLOWS, COT, VEG, JAIN, NUTALLERGY, EARLYCI, LATECO, ACCESSIBLE | EXTRA 

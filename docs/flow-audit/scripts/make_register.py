@@ -16,7 +16,7 @@ for r in rows:
 rev = [l for l in (A / "reverse.txt").read_text(encoding="utf-8").splitlines() if not re.search(r"^hr-05|^(la-03|ln-06|mb-08|st-0[357]|tx-05|rv-07|rs-14).*(for|on|–|Stop-sell|Action) ", l)]
 after = (A / "reverse-after.txt").read_text(encoding="utf-8").splitlines()
 
-md = f"""# Dead-end register, Zeno PMS (audit of 2026-11-05)
+md = f"""# Dead-end register, Aviv PMS (audit of 2026-11-05)
 
 **Result:** {len(rows)} setup-to-screen dead ends were found and fixed; the recheck of 1,612 field-to-screen checks shows 0 open. Reverse gaps, duplicated settings, stale links, unreachable pop-ups and dead buttons are listed below with what was done.
 

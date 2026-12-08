@@ -1,6 +1,6 @@
-# Zeno PMS – Reservation, Front Desk and Setup (frontend)
+# Aviv PMS – Reservation, Front Desk and Setup (frontend)
 
-Hotel Property Management System for **The Zeno Kochi** (Bristow Road, Willingdon Island, Kochi).
+Hotel Property Management System for **The Aviv Kochi** (Bristow Road, Willingdon Island, Kochi).
 Plain HTML, CSS and JavaScript – no frameworks, no npm, no build step, no backend.
 Every screen is a static page with sample data written into it; a handful of older screens (login, search,
 setup home) run on a mock service layer that keeps its data in the browser.
@@ -22,7 +22,7 @@ setup/                     Reservation Setup (RSS-01 … RSS-26)
 front-desk/                Front Desk (FD-01 … FD-38, printable outputs FD-O01 …)
 front-desk-setup/          Front Desk Setup (FDS-01 … FDS-29, outputs FDS-O01 …)
 dev-tools/                 developer pages: panel, component gallery, tests, verification, site map
-css/zeno/                  the Zeno One design system – styles shared by all screens
+css/aviv/                  the Aviv One design system – styles shared by all screens
 js/                        scripts of the mock-service screens (core, components, domain, services, tests)
 assets/                    fonts, icon sprite, illustrations
 docs/                      specifications, trackers, API contract, design notes
@@ -44,7 +44,7 @@ front-desk/fd-03-check-in/
 
 * The folder URL is the screen URL: `/front-desk/fd-03-check-in/`. Tabs and steps are files inside the folder:
   `/front-desk/fd-03-check-in/step-2-id-documents.html`.
-* Styles shared by every screen live in `css/zeno/` (`zeno.css` plus one file per module: `reservation.css`,
+* Styles shared by every screen live in `css/aviv/` (`aviv.css` plus one file per module: `reservation.css`,
   `setup.css`, `fd.css`, `fds.css`, and `print.css`). A screen's own stylesheet is linked **after** them, so it can refine them.
 * Screens that run JavaScript keep their script next to the page (`cm-02-search.js`, `rss-01-setup-home-checklist.js` …).
 

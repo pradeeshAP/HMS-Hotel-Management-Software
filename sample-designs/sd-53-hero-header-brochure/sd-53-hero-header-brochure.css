@@ -1,0 +1,36 @@
+/* SD-53 Brochure – Hero header layout (Sample Designs). Project fonts only. */
+.sd-53 { --sd-fh: 42px; --sd-line: #e2ddd2; --sd-fr: 6px; --sd-field: color-mix(in srgb, var(--br-500) 2%, #fff); }
+.sd-53 .br-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 130px; border-radius: 6px; overflow: hidden; background: #f6f1e7; }
+.sd-53 .br-copy { display: flex; flex-direction: column; justify-content: center; padding: 16px 28px; }
+.sd-53 .br-copy small { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in srgb, var(--sd-gold) 65%, var(--deep)); }
+.sd-53 .br-copy h2 { margin: 4px 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.15; color: var(--sd-accent-dk); }
+.sd-53 .br-copy p { color: var(--sd-muted); max-width: 50ch; font-size: 12.5px; }
+.sd-53 .br-art { position: relative; overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--br-600) 29%, #fff) 0%, color-mix(in srgb, var(--br-600) 18%, #fff) 45%, color-mix(in srgb, var(--em-600) 10%, #fff) 46%); }
+.sd-53 .br-sun { position: absolute; left: 55%; top: 14%; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--br-600) 13%, #fff), var(--sd-gold)); box-shadow: none; }
+.sd-53 .br-hill { position: absolute; bottom: 44%; border-radius: 50% 50% 0 0; }
+.sd-53 .br-hill1 { left: -10%; width: 70%; height: 36px; background: color-mix(in srgb, var(--em-600) 70%, #fff); }
+.sd-53 .br-hill2 { right: -15%; width: 75%; height: 50px; background: var(--em-800); }
+.sd-53 .br-sea { position: absolute; inset: 56% 0 0; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--em-600) 30%, color-mix(in srgb, var(--em-600) 20%, #fff)) 0 6px, color-mix(in srgb, var(--em-600) 16%, #fff) 6px 14px); }
+.sd-53 .br-boat { position: absolute; left: 30%; top: 62%; width: 34px; height: 8px; border-radius: 0 0 30px 30px; background: var(--deep, var(--deep)); animation: sd53 6s ease-in-out infinite alternate; }
+.sd-53 .br-boat::before { content: ""; position: absolute; left: 14px; bottom: 8px; border: 0 solid transparent; border-left-width: 1px; border-right: 10px solid transparent; border-bottom: 20px solid #fff; }
+@keyframes sd53 { to { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) { .sd-53 .br-boat { animation: none; } }
+.sd-53 .br-body { max-width: 1180px; margin: 0 auto; padding: 16px 20px 10px; }
+.sd-53 .br-s { padding: 20px 0 6px; }
+.sd-53 .br-s h3 { display: flex; align-items: center; gap: 14px; margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--sd-accent-dk); }
+.sd-53 .br-s h3::before, .sd-53 .br-s h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d9cfbb); }
+.sd-53 .br-s h3::after { background: linear-gradient(90deg, #d9cfbb, transparent); }
+.sd-53 .br-d { text-align: center; margin: 2px 0 14px; font-size: 13px; color: var(--sd-muted); }
+.sd-53 .sd-grid { gap: 14px 18px; }
+.sd-53 .sd-l { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--sd-muted); }
+.sd-53 .sd-rooms--tiles { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sd-53 .sd-rooms--tiles .sd-room { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 3px; padding: 14px 12px; border-radius: 6px; background: color-mix(in srgb, var(--br-500) 2%, #fff); border-color: #ebe4d6; }
+.sd-53 .sd-room__dot { order: 9; }
+.sd-53 .sd-room__meta { display: block; }
+.sd-53 .sd-room__price { font-family: var(--font-display); font-size: 21px; color: var(--sd-accent-dk); }
+.sd-53 .sd-room:has(input:checked) { background: #fff; border-color: var(--sd-gold); box-shadow: 0 0 0 1px var(--sd-gold) inset; }
+.sd-53 .sd-room:has(input:checked) .sd-room__dot { border-color: var(--sd-gold); } .sd-53 .sd-room:has(input:checked) .sd-room__dot::after { background: var(--sd-gold); }
+.sd-53 .sd-roomtools { justify-content: center; }
+.sd-53 .br-end { display: flex; justify-content: space-between; align-items: center; padding: 30px 0 10px; margin-top: 20px; border-top: 1px solid #ece5d6; }
+.sd-53 .sd-btn { border-radius: 6px; height: 48px; padding: 0 26px; }
+.sd-53 .sd-btn--primary { background: var(--sd-accent-dk); }

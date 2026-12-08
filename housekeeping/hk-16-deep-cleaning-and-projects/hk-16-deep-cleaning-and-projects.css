@@ -1,6 +1,6 @@
 /* hk-16-deep-cleaning-and-projects.css: Deep Cleaning & Projects – hero with a 7-day occupancy forecast strip,
    status views, jobs table (overdue in red), room projects with progress, selection bar, HK-P14 date cards, mark-done
-   pop-up. Shared patterns (.hkh, .hv, .pm, .pr) are in css/zeno/housekeeping.css. */
+   pop-up. Shared patterns (.hkh, .hv, .pm, .pr) are in css/aviv/housekeeping.css. */
 .dw {
   display: grid;
   gap: 16px;

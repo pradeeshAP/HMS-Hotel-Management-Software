@@ -7,7 +7,7 @@ import { searchAll } from "../../domain/search.js";
 import { ServiceError, respond } from "./util.js";
 
 /** Which screen a kind of result opens, and the permission needed to see it. */
-export const KIND_SCREEN = /** @type {const} */ ({ booking: "RS-07", guest: "RS-18", room: "FD-07", account: "RS-19", enquiry: "RS-03" });
+export const KIND_SCREEN = /** @type {const} */ ({ booking: "RS-07", guest: "RS-18", room: "FD-07", account: "SL-01", enquiry: "RS-03" });
 
 /**
  * @param {{ q: string, perKind?: number }} o

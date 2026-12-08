@@ -1,513 +1,513 @@
 /* Show / hide logic: tabs, record switching, filters. Display toggles only, no design. */
-#FK-10006:target ~ .v-FK-10006 {
+#FK10006:target ~ .v-FK10006 {
   display: block;
 }
 
-#FK-10013:target ~ .v-FK-10013 {
+#FK10013:target ~ .v-FK10013 {
   display: block;
 }
 
-#FK-10015:target ~ .v-FK-10015 {
+#FK10015:target ~ .v-FK10015 {
   display: block;
 }
 
-#FK-10022:target ~ .v-FK-10022 {
+#FK10022:target ~ .v-FK10022 {
   display: block;
 }
 
-#FK-10034:target ~ .v-FK-10034 {
+#FK10034:target ~ .v-FK10034 {
   display: block;
 }
 
-#FK-10039:target ~ .v-FK-10039 {
+#FK10039:target ~ .v-FK10039 {
   display: block;
 }
 
-#FK-10067:target ~ .v-FK-10067 {
+#FK10067:target ~ .v-FK10067 {
   display: block;
 }
 
-#FK-10074:target ~ .v-FK-10074 {
+#FK10074:target ~ .v-FK10074 {
   display: block;
 }
 
-#FK-10089:target ~ .v-FK-10089 {
+#FK10089:target ~ .v-FK10089 {
   display: block;
 }
 
-#FK-10091:target ~ .v-FK-10091 {
+#FK10091:target ~ .v-FK10091 {
   display: block;
 }
 
-#FK-10096:target ~ .v-FK-10096 {
+#FK10096:target ~ .v-FK10096 {
   display: block;
 }
 
-#FK-10121:target ~ .v-FK-10121 {
+#FK10121:target ~ .v-FK10121 {
   display: block;
 }
 
-#FK-10146:target ~ .v-FK-10146 {
+#FK10146:target ~ .v-FK10146 {
   display: block;
 }
 
-#FK-10197:target ~ .v-FK-10197 {
+#FK10197:target ~ .v-FK10197 {
   display: block;
 }
 
-#FK-10201:target ~ .v-FK-10201 {
+#FK10201:target ~ .v-FK10201 {
   display: block;
 }
 
-#FK-10216:target ~ .v-FK-10216 {
+#FK10216:target ~ .v-FK10216 {
   display: block;
 }
 
-#FK-10233:target ~ .v-FK-10233 {
+#FK10233:target ~ .v-FK10233 {
   display: block;
 }
 
-#FK-10239:target ~ .v-FK-10239 {
+#FK10239:target ~ .v-FK10239 {
   display: block;
 }
 
-#FK-10102:target ~ .v-FK-10102 {
+#FK10102:target ~ .v-FK10102 {
   display: block;
 }
 
-#FK-10104:target ~ .v-FK-10104 {
+#FK10104:target ~ .v-FK10104 {
   display: block;
 }
 
-#FK-10108:target ~ .v-FK-10108 {
+#FK10108:target ~ .v-FK10108 {
   display: block;
 }
 
-#FK-10123:target ~ .v-FK-10123 {
+#FK10123:target ~ .v-FK10123 {
   display: block;
 }
 
-#FK-10142:target ~ .v-FK-10142 {
+#FK10142:target ~ .v-FK10142 {
   display: block;
 }
 
-#FK-10172:target ~ .v-FK-10172 {
+#FK10172:target ~ .v-FK10172 {
   display: block;
 }
 
-#FK-10187:target ~ .v-FK-10187 {
+#FK10187:target ~ .v-FK10187 {
   display: block;
 }
 
-#FK-10193:target ~ .v-FK-10193 {
+#FK10193:target ~ .v-FK10193 {
   display: block;
 }
 
-#FK-10002:target ~ .v-FK-10002 {
+#FK10002:target ~ .v-FK10002 {
   display: block;
 }
 
-#FK-10008:target ~ .v-FK-10008 {
+#FK10008:target ~ .v-FK10008 {
   display: block;
 }
 
-#FK-10010:target ~ .v-FK-10010 {
+#FK10010:target ~ .v-FK10010 {
   display: block;
 }
 
-#FK-10011:target ~ .v-FK-10011 {
+#FK10011:target ~ .v-FK10011 {
   display: block;
 }
 
-#FK-10027:target ~ .v-FK-10027 {
+#FK10027:target ~ .v-FK10027 {
   display: block;
 }
 
-#FK-10029:target ~ .v-FK-10029 {
+#FK10029:target ~ .v-FK10029 {
   display: block;
 }
 
-#FK-10031:target ~ .v-FK-10031 {
+#FK10031:target ~ .v-FK10031 {
   display: block;
 }
 
-#FK-10033:target ~ .v-FK-10033 {
+#FK10033:target ~ .v-FK10033 {
   display: block;
 }
 
-#FK-10035:target ~ .v-FK-10035 {
+#FK10035:target ~ .v-FK10035 {
   display: block;
 }
 
-#FK-10042:target ~ .v-FK-10042 {
+#FK10042:target ~ .v-FK10042 {
   display: block;
 }
 
-#FK-10048:target ~ .v-FK-10048 {
+#FK10048:target ~ .v-FK10048 {
   display: block;
 }
 
-#FK-10050:target ~ .v-FK-10050 {
+#FK10050:target ~ .v-FK10050 {
   display: block;
 }
 
-#FK-10056:target ~ .v-FK-10056 {
+#FK10056:target ~ .v-FK10056 {
   display: block;
 }
 
-#FK-10058:target ~ .v-FK-10058 {
+#FK10058:target ~ .v-FK10058 {
   display: block;
 }
 
-#FK-10061:target ~ .v-FK-10061 {
+#FK10061:target ~ .v-FK10061 {
   display: block;
 }
 
-#FK-10069:target ~ .v-FK-10069 {
+#FK10069:target ~ .v-FK10069 {
   display: block;
 }
 
-#FK-10082:target ~ .v-FK-10082 {
+#FK10082:target ~ .v-FK10082 {
   display: block;
 }
 
-#FK-10084:target ~ .v-FK-10084 {
+#FK10084:target ~ .v-FK10084 {
   display: block;
 }
 
-#FK-10097:target ~ .v-FK-10097 {
+#FK10097:target ~ .v-FK10097 {
   display: block;
 }
 
-#FK-10101:target ~ .v-FK-10101 {
+#FK10101:target ~ .v-FK10101 {
   display: block;
 }
 
-#FK-10103:target ~ .v-FK-10103 {
+#FK10103:target ~ .v-FK10103 {
   display: block;
 }
 
-#FK-10105:target ~ .v-FK-10105 {
+#FK10105:target ~ .v-FK10105 {
   display: block;
 }
 
-#FK-10106:target ~ .v-FK-10106 {
+#FK10106:target ~ .v-FK10106 {
   display: block;
 }
 
-#FK-10109:target ~ .v-FK-10109 {
+#FK10109:target ~ .v-FK10109 {
   display: block;
 }
 
-#FK-10118:target ~ .v-FK-10118 {
+#FK10118:target ~ .v-FK10118 {
   display: block;
 }
 
-#FK-10120:target ~ .v-FK-10120 {
+#FK10120:target ~ .v-FK10120 {
   display: block;
 }
 
-#FK-10140:target ~ .v-FK-10140 {
+#FK10140:target ~ .v-FK10140 {
   display: block;
 }
 
-#FK-10143:target ~ .v-FK-10143 {
+#FK10143:target ~ .v-FK10143 {
   display: block;
 }
 
-#FK-10145:target ~ .v-FK-10145 {
+#FK10145:target ~ .v-FK10145 {
   display: block;
 }
 
-#FK-10159:target ~ .v-FK-10159 {
+#FK10159:target ~ .v-FK10159 {
   display: block;
 }
 
-#FK-10161:target ~ .v-FK-10161 {
+#FK10161:target ~ .v-FK10161 {
   display: block;
 }
 
-#FK-10162:target ~ .v-FK-10162 {
+#FK10162:target ~ .v-FK10162 {
   display: block;
 }
 
-#FK-10165:target ~ .v-FK-10165 {
+#FK10165:target ~ .v-FK10165 {
   display: block;
 }
 
-#FK-10170:target ~ .v-FK-10170 {
+#FK10170:target ~ .v-FK10170 {
   display: block;
 }
 
-#FK-10178:target ~ .v-FK-10178 {
+#FK10178:target ~ .v-FK10178 {
   display: block;
 }
 
-#FK-10180:target ~ .v-FK-10180 {
+#FK10180:target ~ .v-FK10180 {
   display: block;
 }
 
-#FK-10200:target ~ .v-FK-10200 {
+#FK10200:target ~ .v-FK10200 {
   display: block;
 }
 
-#FK-10203:target ~ .v-FK-10203 {
+#FK10203:target ~ .v-FK10203 {
   display: block;
 }
 
-#FK-10205:target ~ .v-FK-10205 {
+#FK10205:target ~ .v-FK10205 {
   display: block;
 }
 
-#FK-10232:target ~ .v-FK-10232 {
+#FK10232:target ~ .v-FK10232 {
   display: block;
 }
 
-#FK-10227:target ~ .v-FK-10227 {
+#FK10227:target ~ .v-FK10227 {
   display: block;
 }
 
-#FK-10133:target ~ .v-FK-10133 {
+#FK10133:target ~ .v-FK10133 {
   display: block;
 }
 
-#FK-10139:target ~ .v-FK-10139 {
+#FK10139:target ~ .v-FK10139 {
   display: block;
 }
 
-#FK-10017:target ~ .v-FK-10017 {
+#FK10017:target ~ .v-FK10017 {
   display: block;
 }
 
-#FK-10049:target ~ .v-FK-10049 {
+#FK10049:target ~ .v-FK10049 {
   display: block;
 }
 
-#FK-10062:target ~ .v-FK-10062 {
+#FK10062:target ~ .v-FK10062 {
   display: block;
 }
 
-#FK-10087:target ~ .v-FK-10087 {
+#FK10087:target ~ .v-FK10087 {
   display: block;
 }
 
-#FK-10113:target ~ .v-FK-10113 {
+#FK10113:target ~ .v-FK10113 {
   display: block;
 }
 
-#FK-10003:target ~ .v-FK-10003 {
+#FK10003:target ~ .v-FK10003 {
   display: block;
 }
 
-#FK-10041:target ~ .v-FK-10041 {
+#FK10041:target ~ .v-FK10041 {
   display: block;
 }
 
-#FK-10064:target ~ .v-FK-10064 {
+#FK10064:target ~ .v-FK10064 {
   display: block;
 }
 
-#FK-10095:target ~ .v-FK-10095 {
+#FK10095:target ~ .v-FK10095 {
   display: block;
 }
 
-#FK-10014:target ~ .v-FK-10014 {
+#FK10014:target ~ .v-FK10014 {
   display: block;
 }
 
-#FK-10030:target ~ .v-FK-10030 {
+#FK10030:target ~ .v-FK10030 {
   display: block;
 }
 
-#FK-10040:target ~ .v-FK-10040 {
+#FK10040:target ~ .v-FK10040 {
   display: block;
 }
 
-#FK-10060:target ~ .v-FK-10060 {
+#FK10060:target ~ .v-FK10060 {
   display: block;
 }
 
-#FK-10080:target ~ .v-FK-10080 {
+#FK10080:target ~ .v-FK10080 {
   display: block;
 }
 
-#FK-10093:target ~ .v-FK-10093 {
+#FK10093:target ~ .v-FK10093 {
   display: block;
 }
 
-#FK-10112:target ~ .v-FK-10112 {
+#FK10112:target ~ .v-FK10112 {
   display: block;
 }
 
-#FK-10116:target ~ .v-FK-10116 {
+#FK10116:target ~ .v-FK10116 {
   display: block;
 }
 
-#FK-10117:target ~ .v-FK-10117 {
+#FK10117:target ~ .v-FK10117 {
   display: block;
 }
 
-#FK-10144:target ~ .v-FK-10144 {
+#FK10144:target ~ .v-FK10144 {
   display: block;
 }
 
-#FK-10153:target ~ .v-FK-10153 {
+#FK10153:target ~ .v-FK10153 {
   display: block;
 }
 
-#FK-10157:target ~ .v-FK-10157 {
+#FK10157:target ~ .v-FK10157 {
   display: block;
 }
 
-#FK-10166:target ~ .v-FK-10166 {
+#FK10166:target ~ .v-FK10166 {
   display: block;
 }
 
-#FK-10167:target ~ .v-FK-10167 {
+#FK10167:target ~ .v-FK10167 {
   display: block;
 }
 
-#FK-10168:target ~ .v-FK-10168 {
+#FK10168:target ~ .v-FK10168 {
   display: block;
 }
 
-#FK-10182:target ~ .v-FK-10182 {
+#FK10182:target ~ .v-FK10182 {
   display: block;
 }
 
-#FK-10184:target ~ .v-FK-10184 {
+#FK10184:target ~ .v-FK10184 {
   display: block;
 }
 
-#FK-10185:target ~ .v-FK-10185 {
+#FK10185:target ~ .v-FK10185 {
   display: block;
 }
 
-#FK-10189:target ~ .v-FK-10189 {
+#FK10189:target ~ .v-FK10189 {
   display: block;
 }
 
-#FK-10190:target ~ .v-FK-10190 {
+#FK10190:target ~ .v-FK10190 {
   display: block;
 }
 
-#FK-10198:target ~ .v-FK-10198 {
+#FK10198:target ~ .v-FK10198 {
   display: block;
 }
 
-#FK-10204:target ~ .v-FK-10204 {
+#FK10204:target ~ .v-FK10204 {
   display: block;
 }
 
-#FK-10209:target ~ .v-FK-10209 {
+#FK10209:target ~ .v-FK10209 {
   display: block;
 }
 
-#FK-10213:target ~ .v-FK-10213 {
+#FK10213:target ~ .v-FK10213 {
   display: block;
 }
 
-#FK-10222:target ~ .v-FK-10222 {
+#FK10222:target ~ .v-FK10222 {
   display: block;
 }
 
-#FK-10223:target ~ .v-FK-10223 {
+#FK10223:target ~ .v-FK10223 {
   display: block;
 }
 
-#FK-10226:target ~ .v-FK-10226 {
+#FK10226:target ~ .v-FK10226 {
   display: block;
 }
 
-#FK-10234:target ~ .v-FK-10234 {
+#FK10234:target ~ .v-FK10234 {
   display: block;
 }
 
-#FK-10238:target ~ .v-FK-10238 {
+#FK10238:target ~ .v-FK10238 {
   display: block;
 }
 
-#FK-10243:target ~ .v-FK-10243 {
+#FK10243:target ~ .v-FK10243 {
   display: block;
 }
 
-#FK-10098:target ~ .v-FK-10098 {
+#FK10098:target ~ .v-FK10098 {
   display: block;
 }
 
-#FK-10114:target ~ .v-FK-10114 {
+#FK10114:target ~ .v-FK10114 {
   display: block;
 }
 
-#FK-10194:target ~ .v-FK-10194 {
+#FK10194:target ~ .v-FK10194 {
   display: block;
 }
 
-#FK-10212:target ~ .v-FK-10212 {
+#FK10212:target ~ .v-FK10212 {
   display: block;
 }
 
-#FK-10211:target ~ .v-FK-10211 {
+#FK10211:target ~ .v-FK10211 {
   display: block;
 }
 
-#FK-10115:target ~ .v-FK-10115 {
+#FK10115:target ~ .v-FK10115 {
   display: block;
 }
 
-#FK-10131:target ~ .v-FK-10131 {
+#FK10131:target ~ .v-FK10131 {
   display: block;
 }
 
-#FK-10188:target ~ .v-FK-10188 {
+#FK10188:target ~ .v-FK10188 {
   display: block;
 }
 
-#FK-10221:target ~ .v-FK-10221 {
+#FK10221:target ~ .v-FK10221 {
   display: block;
 }
 
-#FK-10155:target ~ .v-FK-10155 {
+#FK10155:target ~ .v-FK10155 {
   display: block;
 }
 
-#FK-10246:target ~ .v-FK-10246 {
+#FK10246:target ~ .v-FK10246 {
   display: block;
 }
 
-#FK-10245:target ~ .v-FK-10245 {
+#FK10245:target ~ .v-FK10245 {
   display: block;
 }
 
-#FK-10241:target ~ .v-FK-10241 {
+#FK10241:target ~ .v-FK10241 {
   display: block;
 }
 
-#FK-10240:target ~ .v-FK-10240 {
+#FK10240:target ~ .v-FK10240 {
   display: block;
 }
 
-#FK-10236:target ~ .v-FK-10236 {
+#FK10236:target ~ .v-FK10236 {
   display: block;
 }
 
-#FK-10235:target ~ .v-FK-10235 {
+#FK10235:target ~ .v-FK10235 {
   display: block;
 }
 
-#FK-10126:target ~ .v-FK-10126 {
+#FK10126:target ~ .v-FK10126 {
   display: block;
 }
 
-#FK-10230:target ~ .v-FK-10230 {
+#FK10230:target ~ .v-FK10230 {
   display: block;
 }
 
-#FK-10228:target ~ .v-FK-10228 {
+#FK10228:target ~ .v-FK10228 {
   display: block;
 }
 
-#FK-10224:target ~ .v-FK-10224 {
+#FK10224:target ~ .v-FK10224 {
   display: block;
 }
 
@@ -520,3 +520,375 @@
 .rs11-nights .dt__td { padding-inline: 10px; }
 .rs11-nights .dt__td:first-child { white-space: normal; }
 .rs11-nights .dt__td--right .rs11-sub { text-align: right; }
+
+/* ═════════════ Premium layout (user round 2026-11-30) ═════════════
+   Full-width workspace: [documents list] [document paper] [send panel]. Markup is unchanged apart from the
+   booking header (.rs11-hero); every rule is scoped to this screen. */
+.app__content[data-code="RS-11"] { max-width: none; }
+
+/* ── Booking header: one dark band with avatar, booking, guest, status and stay chips ── */
+.app__content[data-code="RS-11"] .rs11-hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  padding: 10px 16px; border-radius: 14px; box-shadow: 0 18px 36px -26px rgb(6 28 22 / 0.7);
+  background: radial-gradient(120% 220% at 0% 0%, var(--em-700) 0%, var(--em-900) 60%, var(--em-950) 100%);
+  color: #f6f3ea;
+}
+.app__content[data-code="RS-11"] .rs11-hero__av {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--br-200), var(--br-500)); color: var(--em-950);
+  font: 700 13px/1 var(--font-display); letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.12);
+}
+.app__content[data-code="RS-11"] .rs11-hero__id { display: grid; gap: 3px; min-width: 0; }
+.app__content[data-code="RS-11"] .rs11-hero__lbl {
+  color: rgb(246 243 234 / 0.62); font-size: 9.5px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.app__content[data-code="RS-11"] .rs11-hero__no { font: 600 16px/1.1 var(--font-display); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.app__content[data-code="RS-11"] .rs11-hero__guest { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.app__content[data-code="RS-11"] .rs11-hero__guest a { color: #fff; text-decoration: none; }
+.app__content[data-code="RS-11"] .rs11-hero__guest a:hover { color: var(--br-200); text-decoration: underline; text-underline-offset: 3px; }
+.app__content[data-code="RS-11"] .rs11-hero__guest strong { font-weight: 600; }
+.app__content[data-code="RS-11"] .rs11-hero .pill { height: 24px; padding: 0 10px 0 8px; font-size: 11.5px; }
+.app__content[data-code="RS-11"] .rs11-hero__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.app__content[data-code="RS-11"] .rs11-hero__chips li {
+  padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); color: rgb(246 243 234 / 0.92);
+  font-size: 11.5px; font-weight: 550; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.app__content[data-code="RS-11"] .rs11-hero .btn {
+  height: 30px; padding-inline: 12px; border-radius: 10px; font-size: 12px; background: rgb(255 255 255 / 0.1); color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+}
+.app__content[data-code="RS-11"] .rs11-hero .btn:hover { background: rgb(255 255 255 / 0.2); }
+
+/* ── Workspace: documents list + paper on the left, send panel on the right ── */
+.app__content[data-code="RS-11"] .s-split { grid-template-columns: minmax(0, 1fr) clamp(280px, 20vw, 340px); gap: 16px; margin-top: 12px; }
+.app__content[data-code="RS-11"] .s-split > .card:first-child { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.app__content[data-code="RS-11"] .stabs { display: grid; grid-template-columns: clamp(170px, 11vw, 200px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.app__content[data-code="RS-11"] .stabs__list {
+  grid-column: 1; display: flex; flex-direction: column; flex-wrap: nowrap; width: auto; gap: 2px; padding: 10px 8px 8px;
+  border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 30px -28px rgb(14 26 43 / 0.45);
+  position: sticky; top: calc(var(--topbar-h) + 16px);
+}
+.app__content[data-code="RS-11"] .stabs__list::before {
+  content: "Documents"; padding: 2px 10px 6px; color: var(--ink-3); font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.app__content[data-code="RS-11"] .stabs.stabs > .stabs__list label {
+  flex: none; justify-content: flex-start; gap: 9px; height: 34px; min-height: 34px; padding: 0 10px; border-radius: 10px;
+  background: transparent; box-shadow: none; font-size: 12.5px; transform: none;
+}
+.app__content[data-code="RS-11"] .stabs__list label::before {
+  content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong);
+  transition: background var(--t-fast), box-shadow var(--t-fast);
+}
+.app__content[data-code="RS-11"] .stabs.stabs > .stabs__list label:hover { background: var(--surface-2); box-shadow: none; transform: none; }
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(1):checked ~ .stabs__list label:nth-child(1)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(2):checked ~ .stabs__list label:nth-child(2)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(3):checked ~ .stabs__list label:nth-child(3)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(4):checked ~ .stabs__list label:nth-child(4)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(5):checked ~ .stabs__list label:nth-child(5)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(6):checked ~ .stabs__list label:nth-child(6)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(7):checked ~ .stabs__list label:nth-child(7)::before,
+.app__content[data-code="RS-11"] .stabs > input:nth-of-type(8):checked ~ .stabs__list label:nth-child(8)::before { background: var(--br-300); box-shadow: 0 0 0 3px rgb(255 255 255 / 0.18); }
+.app__content[data-code="RS-11"] .stabs__list::after {
+  content: "Choose a document, tick who gets it on the right, then press Send now."; margin: 8px 2px 0; padding: 10px 8px 2px;
+  border-top: 1px solid var(--line-2); color: var(--ink-3); font-size: 11px; line-height: 1.5;
+}
+.app__content[data-code="RS-11"] .stabs__panels { grid-column: 2; margin-top: 0; min-width: 0; }
+
+/* ── The document: a paper with a green letterhead ── */
+.app__content[data-code="RS-11"] .doc {
+  padding: 0; overflow: hidden; border-radius: 16px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 28px 56px -36px rgb(14 26 43 / 0.5);
+}
+.app__content[data-code="RS-11"] .doc > :not(.doc__head) { margin-inline: 24px; }
+.app__content[data-code="RS-11"] .doc > :last-child { margin-bottom: 22px; }
+.app__content[data-code="RS-11"] .doc__head {
+  display: grid; gap: 2px; margin: 0; padding: 16px 24px; border: 0;
+  background: radial-gradient(130% 260% at 0% 0%, var(--em-700), var(--em-900) 70%);
+}
+.app__content[data-code="RS-11"] .doc__head strong { color: #fff; font: 600 17px/1.15 var(--font-display); letter-spacing: 0.01em; }
+.app__content[data-code="RS-11"] .doc__head br { display: none; }
+.app__content[data-code="RS-11"] .doc__head .field__hint { color: rgb(246 243 234 / 0.72); font-size: 11px; }
+.app__content[data-code="RS-11"] .doc > .s-card-title { margin-top: 18px; margin-bottom: 2px; font: 600 20px/1.15 var(--font-display); letter-spacing: -0.01em; }
+.app__content[data-code="RS-11"] .doc > .s-card-title + * { margin-top: 12px; }
+.app__content[data-code="RS-11"] .doc > [data-flow="rs11-subject"] {
+  width: fit-content; max-width: 100%; margin-top: 6px; margin-bottom: 2px; padding: 4px 10px; border-radius: 999px;
+  background: var(--sunken); color: var(--ink-2); font-size: 11px;
+}
+.app__content[data-code="RS-11"] .doc > [data-flow="rs11-subject"] + * { margin-top: 14px; }
+
+/* key facts: four tiles, then rows */
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; font-size: 13px;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt {
+  grid-column: 1 / span 2; padding: 8px 4px 8px 2px; border-bottom: 1px solid var(--line-2);
+  color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd {
+  grid-column: 3 / -1; margin: 0; padding: 7px 4px 7px 0; border-bottom: 1px solid var(--line-2);
+  color: var(--ink); font-size: 13px; font-weight: 550; line-height: 1.45;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(-n+4) {
+  background: var(--surface-2); border-bottom: 0; padding-inline: 14px;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(-n+4) { grid-row: 1; padding-top: 12px; padding-bottom: 1px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(-n+4) {
+  grid-row: 2; padding-top: 0; padding-bottom: 12px; font: 600 13.5px/1.35 var(--font-display); letter-spacing: 0.005em;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(1) { grid-column: 1 / span 3; border-top-left-radius: 12px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(1) { grid-column: 1 / span 3; border-bottom-left-radius: 12px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(2) { grid-column: 4 / span 3; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(3) { grid-column: 7 / span 3; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(4) { grid-column: 10 / span 3; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(4) { border-top-right-radius: 12px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(4) { border-bottom-right-radius: 12px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) { box-shadow: -1px 0 0 var(--line); }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(5) { margin-top: 10px; border-top: 0; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(5) { margin-top: 10px; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):last-of-type { border-bottom: 0; }
+
+/* money: three figure tiles, the last one (balance / total) in green */
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) {
+  display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: 0 10px; margin-top: 12px;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt {
+  padding: 11px 14px 0; border-radius: 12px 12px 0 0; background: var(--surface-2); color: var(--ink-3);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: inset 0 1px 0 var(--line), inset 1px 0 0 var(--line), inset -1px 0 0 var(--line);
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd {
+  margin: 0; padding: 2px 14px 11px; border-radius: 0 0 12px 12px; background: var(--surface-2);
+  font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap;
+  box-shadow: inset 0 -1px 0 var(--line), inset 1px 0 0 var(--line), inset -1px 0 0 var(--line);
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt:last-of-type { background: var(--em-800); color: rgb(246 243 234 / 0.7); box-shadow: none; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd:last-of-type { background: var(--em-800); color: #fff; box-shadow: none; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd strong { font-weight: 600; }
+
+/* confirmation number, chat link, bank details: one brass-tinted panel */
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] {
+  display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr) minmax(0, 1.7fr);
+  gap: 3px 0; margin-top: 12px; padding: 12px 0; border-radius: 12px; background: var(--br-50); box-shadow: inset 0 0 0 1px var(--br-200);
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > dt {
+  padding: 0 14px; color: var(--br-700); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > dd { margin: 0; padding: 0 14px; color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > dd b { font: 600 15px/1.2 var(--font-display); letter-spacing: 0.02em; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > :is(dt, dd):nth-of-type(n+2) { box-shadow: -1px 0 0 var(--br-200); }
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] .field__hint { color: var(--ink-3); }
+
+/* cancellation policy line */
+.app__content[data-code="RS-11"] .doc > p.field__hint:not([data-flow]) {
+  margin-top: 10px; padding: 9px 14px; border-radius: 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2); font-size: 11.5px; line-height: 1.5;
+}
+
+/* hotel information: three columns of two notes */
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-info"] {
+  display: grid; grid-auto-flow: column; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto);
+  gap: 0 24px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-info"] > dt {
+  padding: 0 0 3px; color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-info"] > dd { margin: 0 0 11px; color: var(--ink-2); font-size: 12px; font-weight: 450; line-height: 1.5; }
+
+/* day-wise rates */
+.app__content[data-code="RS-11"] .rs11-nights { margin-top: 14px; margin-bottom: 0; }
+.app__content[data-code="RS-11"] .rs11-nights__t { margin-bottom: 6px; font: 600 13px/1.2 var(--font-display); }
+.app__content[data-code="RS-11"] .rs11-nights .s-scroll { border-radius: 12px; box-shadow: 0 0 0 1px var(--line); overflow-x: auto; }
+.app__content[data-code="RS-11"] .doc table.dt__table, .app__content[data-code="RS-11"] .doc table.dt--hug { width: 100%; }
+.app__content[data-code="RS-11"] .doc .s-scroll { border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+.app__content[data-code="RS-11"] .doc > .s-scroll { margin-top: 12px; }
+.app__content[data-code="RS-11"] .rs11-tot > td { background: var(--em-50); color: var(--em-800); }
+.app__content[data-code="RS-11"] .doc > .s-note { margin-top: 12px; }
+
+/* message previews (tentative notice, reminders, pre-arrival) */
+.app__content[data-code="RS-11"] .doc > .bubble {
+  width: min(560px, 100%); margin: 18px auto 28px; padding: 14px 18px; border-radius: 16px 16px 16px 4px;
+  background: var(--em-50); box-shadow: 0 0 0 1px var(--em-100), 0 18px 32px -26px rgb(6 28 22 / 0.5); font-size: 13px; line-height: 1.55;
+}
+.app__content[data-code="RS-11"] .doc > .bubble .bubble__t { color: var(--ink-3); font-size: 11.5px; }
+
+/* documents that do not apply to this booking */
+.app__content[data-code="RS-11"] .stabs__panel > .s-empty {
+  min-height: 220px; align-content: center; gap: 10px; border-radius: 16px; border: 1px dashed var(--line-strong);
+  background: var(--surface); color: var(--ink-3); font-size: 13px;
+}
+.app__content[data-code="RS-11"] .stabs__panel > .s-empty::before {
+  content: ""; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(var(--ink-4), var(--ink-4)) center / 18px 2px no-repeat, var(--sunken); box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ── Send panel ── */
+.app__content[data-code="RS-11"] .s-split > aside.stack { position: sticky; top: calc(var(--topbar-h) + 16px); gap: 12px; }
+.app__content[data-code="RS-11"] .s-split > aside .card { padding: 16px; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 18px 30px -28px rgb(14 26 43 / 0.45); }
+.app__content[data-code="RS-11"] .s-split > aside .s-card-title { margin-bottom: 10px !important; font: 600 15px/1.2 var(--font-display); }
+.app__content[data-code="RS-11"] .s-split > aside .card > .row { display: grid; gap: 6px; }
+.app__content[data-code="RS-11"] .s-split > aside .check {
+  display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; line-height: 1.35;
+}
+.app__content[data-code="RS-11"] .s-split > aside .check:has(.check__input:checked) { background: var(--em-50); box-shadow: inset 0 0 0 1px var(--em-200); }
+.app__content[data-code="RS-11"] .s-split > aside .field { margin-top: 8px; }
+.app__content[data-code="RS-11"] .s-split > aside .field:first-child { margin-top: 0; }
+.app__content[data-code="RS-11"] .s-split > aside .s-note { margin-top: 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; }
+.app__content[data-code="RS-11"] .s-split > aside .stack > .btn { height: 36px; justify-content: center; border-radius: 10px; font-size: 13px; }
+.app__content[data-code="RS-11"] .s-split > aside .stack { gap: 10px; }
+.app__content[data-code="RS-11"] .s-split > aside .s-empty { min-height: 0; padding: 16px 12px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--surface-2); }
+.app__content[data-code="RS-11"] .s-split > aside .card .field__hint { margin-top: 8px; font-size: 11px; line-height: 1.5; }
+
+/* ── Narrower screens: the layout answers to the width it is given (container queries), not the window ── */
+.app__content[data-code="RS-11"] .s-split > .card:first-child { container: rs11doc / inline-size; }
+.app__content[data-code="RS-11"] .stabs__panels { container: rs11paper / inline-size; }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd { font-size: clamp(14px, 2.4cqw, 18px); padding-inline: clamp(10px, 1.8cqw, 14px); }
+.app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt { padding-inline: clamp(10px, 1.8cqw, 14px); }
+@media (max-width: 1280px) {
+  .app__content[data-code="RS-11"] .s-split { grid-template-columns: minmax(0, 1fr); }
+  .app__content[data-code="RS-11"] .s-split > aside.stack { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@container rs11doc (max-width: 980px) {
+  .app__content[data-code="RS-11"] .stabs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .app__content[data-code="RS-11"] .stabs__list { grid-column: 1; position: static; flex-direction: row; flex-wrap: wrap; padding: 8px; }
+  .app__content[data-code="RS-11"] .stabs__list::before, .app__content[data-code="RS-11"] .stabs__list::after { display: none; }
+  .app__content[data-code="RS-11"] .stabs.stabs > .stabs__list label { height: 40px; min-height: 40px; }
+  .app__content[data-code="RS-11"] .stabs__panels { grid-column: 1; }
+}
+@container rs11paper (max-width: 780px) {
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(1),
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(3) { grid-column: 1 / span 6; border-radius: 0; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(2),
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(4) { grid-column: 7 / span 6; border-radius: 0; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(1) { border-top-left-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(2) { border-top-right-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(3) { border-bottom-left-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(4) { border-bottom-right-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(3),
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(4) { grid-row: 3; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(3),
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(4) { grid-row: 4; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(n+3):nth-of-type(-n+4) { padding-top: 14px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > :is(dt, dd):nth-of-type(n+5) { grid-column: 1 / -1; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dt:nth-of-type(n+5) { padding-bottom: 0; border-bottom: 0; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):has(> dt:nth-of-type(4)) > dd:nth-of-type(n+5) { padding-top: 2px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 0; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > :is(dt, dd) { box-shadow: none !important; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-bank"] > dd { margin-bottom: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-info"] { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container rs11paper (max-width: 480px) {
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr auto; gap: 0; margin-top: 14px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt { display: flex; align-items: center; align-self: stretch; padding: 14px 16px; border-radius: 0; box-shadow: none; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd { padding: 14px 16px; border-radius: 0; box-shadow: none; text-align: right; font-size: 18px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt:first-of-type { border-top-left-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd:first-of-type { border-top-right-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dt:last-of-type { border-bottom-left-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv:not([data-flow]):not(:has(> dt:nth-of-type(4))) > dd:last-of-type { border-bottom-right-radius: 12px; }
+  .app__content[data-code="RS-11"] .doc > dl.s-kv[data-flow="rs11-info"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .app__content[data-code="RS-11"] .s-split > aside.stack { grid-template-columns: minmax(0, 1fr); }
+  .app__content[data-code="RS-11"] .doc > :not(.doc__head) { margin-inline: 18px; }
+  .app__content[data-code="RS-11"] .doc__head { padding: 20px 18px; }
+  .app__content[data-code="RS-11"] .rs11-hero { padding: 14px; gap: 10px 14px; }
+  .app__content[data-code="RS-11"] .rs11-hero .btn { margin-left: auto; }
+}
+.app__content[data-code="RS-11"] .s-split > aside .field__input { height: 34px; min-height: 34px; font-size: 12px; border-radius: 9px; }
+.app__content[data-code="RS-11"] .s-split > aside .field__label { font-size: 11.5px; }
+@container rs11doc (max-width: 980px) {
+  .app__content[data-code="RS-11"] .stabs.stabs > .stabs__list label { height: 34px; min-height: 34px; padding: 0 12px; }
+}
+/* ═════ Send preview (generated) ═════ */
+.rs11pv .pv-t, .rs11pv .pv-s, .rs11pv .pv-wa, .rs11pv .pv-nm, .rs11pv .pv-at, .rs11pv .pv-lg, .rs11pv .pv-to { display: none; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1)):checked) .rs11pv .pv-t1 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1)):checked) .rs11pv .pv-nm1 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(2)):checked) .rs11pv .pv-t2 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(2)):checked) .rs11pv .pv-nm2 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(3)):checked) .rs11pv .pv-t3 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(3)):checked) .rs11pv .pv-nm3 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(4)):checked) .rs11pv .pv-t4 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(4)):checked) .rs11pv .pv-nm4 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(5)):checked) .rs11pv .pv-t5 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(5)):checked) .rs11pv .pv-nm5 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(6)):checked) .rs11pv .pv-t6 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(6)):checked) .rs11pv .pv-nm6 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(7)):checked) .rs11pv .pv-t7 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(7)):checked) .rs11pv .pv-nm7 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(8)):checked) .rs11pv .pv-t8 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(8)):checked) .rs11pv .pv-nm8 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(9)):checked) .rs11pv .pv-t9 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(9)):checked) .rs11pv .pv-nm9 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(10)):checked) .rs11pv .pv-t10 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(10)):checked) .rs11pv .pv-nm10 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(11)):checked) .rs11pv .pv-t11 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(11)):checked) .rs11pv .pv-nm11 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(12)):checked) .rs11pv .pv-t12 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(12)):checked) .rs11pv .pv-nm12 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(13)):checked) .rs11pv .pv-t13 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(13)):checked) .rs11pv .pv-nm13 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(14)):checked) .rs11pv .pv-t14 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(14)):checked) .rs11pv .pv-nm14 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-wa { display: flex; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-wh { display: flex; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-em { display: none; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-sign.pv-wa { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(2),option:nth-child(3),option:nth-child(4),option:nth-child(5),option:nth-child(6),option:nth-child(7),option:nth-child(11),option:nth-child(12),option:nth-child(13),option:nth-child(14)):checked) .rs11pv .pv-s-stay { display: grid; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(2),option:nth-child(3),option:nth-child(4),option:nth-child(5),option:nth-child(6),option:nth-child(8),option:nth-child(9),option:nth-child(10),option:nth-child(13),option:nth-child(14)):checked) .rs11pv .pv-s-money { display: grid; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(2),option:nth-child(3),option:nth-child(5),option:nth-child(10),option:nth-child(13),option:nth-child(14)):checked) .rs11pv .pv-s-bank { display: grid; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(3),option:nth-child(11),option:nth-child(14)):checked) .rs11pv .pv-s-info { display: grid; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(2),option:nth-child(3),option:nth-child(4),option:nth-child(5),option:nth-child(6),option:nth-child(7),option:nth-child(14)):checked) .rs11pv .pv-s-pol { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(2)):checked) .rs11pv .pv-at2 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(3)):checked) .rs11pv .pv-at3 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(5)):checked) .rs11pv .pv-at5 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(6)):checked) .rs11pv .pv-at6 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(7)):checked) .rs11pv .pv-at7 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(8)):checked) .rs11pv .pv-at8 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(13)):checked) .rs11pv .pv-at13 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(14)):checked) .rs11pv .pv-at14 { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(9),option:nth-child(10)):checked) .rs11pv .pv-atl { display: inline; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-at0 { display: inline; }
+.variants > .variant:has(aside .field[data-fw="s"] select :is(option:nth-child(1)):checked) .rs11pv .pv-lg1 { display: inline; }
+.variants > .variant:has(aside .field[data-fw="s"] select :is(option:nth-child(2)):checked) .rs11pv .pv-lg2 { display: inline; }
+.variants > .variant:has(aside .field[data-fw="s"] select :is(option:nth-child(3)):checked) .rs11pv .pv-lg3 { display: inline; }
+.variants > .variant:has(.card[data-code="RS-11-send"] .row .check:nth-child(1) input:checked) .rs11pv .pv-to1 { display: block; }
+.variants > .variant:has(.card[data-code="RS-11-send"] .row .check:nth-child(2) input:checked) .rs11pv .pv-to2 { display: block; }
+.variants > .variant:has(.card[data-code="RS-11-send"] .row .check:nth-child(3) input:checked) .rs11pv .pv-to3 { display: block; }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-card { background: var(--em-50); }
+.variants > .variant:has(aside .field:not([data-fw]) select :is(option:nth-child(1),option:nth-child(4),option:nth-child(9),option:nth-child(10),option:nth-child(11),option:nth-child(12)):checked) .rs11pv .pv-msg { margin: 12px 16px 16px; padding: 10px 14px; max-width: 480px; border-radius: 12px 12px 12px 3px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.rs11pv .modal__box { width: min(1040px, 100%); border-radius: 18px; }
+.rs11pv .modal__head { padding: 16px 22px 10px; }
+.rs11pv .modal__title { font: 600 18px/1.2 var(--font-display); }
+.rs11pv .modal__desc { margin: 4px 0 0; color: var(--ink-3); font-size: 12.5px; }
+.rs11pv .modal__body { padding: 4px 22px 18px; }
+.rs11pv .pv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+.rs11pv .pv-card { overflow: hidden; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 16px 30px -24px rgb(14 26 43 / 0.5); }
+.rs11pv .pv-lh { display: grid; gap: 2px; padding: 14px 22px; background: radial-gradient(130% 260% at 0% 0%, var(--em-700), var(--em-900) 70%); }
+.rs11pv .pv-lh strong { color: #fff; font: 600 16px/1.2 var(--font-display); }
+.rs11pv .pv-lh span { color: rgb(246 243 234 / 0.72); font-size: 11px; }
+.rs11pv .pv-wh { align-items: center; gap: 10px; padding: 10px 16px; background: var(--em-800); color: #fff; }
+.rs11pv .pv-wh i { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(145deg, var(--br-200), var(--br-500)); }
+.rs11pv .pv-wh strong { font-size: 13px; }
+.rs11pv .pv-wh span { color: rgb(246 243 234 / 0.7); font-size: 11px; }
+.rs11pv .pv-msg { padding: 16px 22px 18px; }
+.rs11pv .pv-subj { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; padding: 7px 12px; border-radius: 10px; background: var(--sunken); font-size: 12px; }
+.rs11pv .pv-subj span { color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rs11pv .pv-t p { margin: 0 0 6px; color: var(--ink); font-size: 13px; line-height: 1.55; }
+.rs11pv .pv-s-stay, .rs11pv .pv-s-money, .rs11pv .pv-s-bank, .rs11pv .pv-s-info { grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; }
+.rs11pv .pv-s dt { color: var(--ink-3); }
+.rs11pv .pv-s dd { margin: 0; color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
+.rs11pv .pv-s-bank { background: var(--br-50); box-shadow: inset 0 0 0 1px var(--br-200); }
+.rs11pv .pv-s-pol { margin: 10px 0 0; color: var(--ink-2); font-size: 11.5px; line-height: 1.5; }
+.rs11pv .pv-sign { margin: 14px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.55; }
+.rs11pv .pv-sign.pv-wa { justify-content: flex-end; color: var(--ink-3); font-size: 10.5px; text-align: right; }
+.rs11pv .pv-side { display: grid; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.rs11pv .pv-side h3 { margin: 0; font: 600 14px/1.2 var(--font-display); }
+.rs11pv .pv-row { display: grid; gap: 3px; font-size: 12px; }
+.rs11pv .pv-row > span { color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rs11pv .pv-row b { font-weight: 600; line-height: 1.4; }
+.rs11pv .pv-row ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rs11pv .pv-to { padding: 7px 10px; border-radius: 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+.rs11pv .pv-to small { display: block; color: var(--ink-3); font-size: 11px; font-weight: 450; overflow-wrap: anywhere; }
+.rs11pv .pv-note { margin: 0; color: var(--ink-3); font-size: 11px; line-height: 1.5; }
+@media (max-width: 860px) { .rs11pv .pv-grid { grid-template-columns: minmax(0, 1fr); } .rs11pv { padding: 12px; } .rs11pv .pv-msg { padding: 14px; } }

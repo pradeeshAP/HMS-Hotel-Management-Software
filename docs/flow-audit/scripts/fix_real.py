@@ -215,7 +215,7 @@ if "owner-ob" not in s:
 c = list((ROOT / "property-administration/ad-02-property-form").glob("p-z*k*.html"))
 for f in c:
     r = f.relative_to(ROOT).as_posix()
-    note(r, "own-ad02", 'The Zeno Kochi: this form creates the property. Afterwards its name, address and contacts are kept on Hotel Details (<a href="/setup/rss-02-hotel-details/" data-leads-to="RSS-02">RSS-02</a>).', "s-note")
+    note(r, "own-ad02", 'The Aviv Kochi: this form creates the property. Afterwards its name, address and contacts are kept on Hotel Details (<a href="/setup/rss-02-hotel-details/" data-leads-to="RSS-02">RSS-02</a>).', "s-note")
 # role name in access management: one name for one role
 for f in (ROOT / "user-and-access-management").rglob("*.html"):
     t = f.read_text(encoding="utf-8")

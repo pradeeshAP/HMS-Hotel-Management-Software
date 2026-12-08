@@ -1,0 +1,44 @@
+/* SD-22 Timeline – Step wizard layout (Sample Designs). Project fonts only. */
+.sd-22 { --sd-fh: 44px; --sd-line: #dde1e6; --sd-fr: 10px; }
+.sd-22 .tl { display: grid; grid-template-columns: 320px 1fr; border-radius: 22px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--em-600) 11%, #fff); background: #fff; min-height: 600px; }
+.sd-22 .tl-rail { position: relative; padding: 28px 24px; background: color-mix(in srgb, var(--em-600) 6%, #fff); border-right: 1px solid color-mix(in srgb, var(--em-600) 11%, #fff); }
+.sd-22 .tl-h { margin-bottom: 22px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.sd-22 .tl-s { position: relative; display: flex; gap: 16px; padding-bottom: 30px; cursor: pointer; }
+.sd-22 .tl-s:not(:last-of-type)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 4px; width: 2px; background: repeating-linear-gradient(#cfd5dc 0 4px, transparent 4px 8px); }
+.sd-22 .tl-n { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #fff; border: 1px solid #dde1e6; font-weight: 700; color: var(--sd-muted); transition: all 220ms ease-out; }
+.sd-22 .tl-t b { display: block; font-size: 14.5px; }
+.sd-22 .tl-t small { font-size: 12px; color: var(--sd-muted); }
+.sd-22 .tl-help { display: flex; gap: 10px; padding: 14px; border-radius: 14px; background: #fff; font-size: 12px; color: var(--sd-muted); }
+.sd-22 .tl-help svg { flex: none; color: var(--sd-accent); }
+.sd-22 .tl-main { padding: 34px 40px; }
+.sd-22 .tl-p { display: none; animation: sd22 300ms ease-out; }
+@keyframes sd22 { from { opacity: 0; transform: translateX(16px); } }
+.sd-22 .tl-p header { margin-bottom: 26px; }
+.sd-22 .tl-p header span { font-size: 12px; font-weight: 700; color: var(--sd-accent); }
+.sd-22 .tl-p h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+.sd-22 .tl-p header p { color: var(--sd-muted); }
+.sd-22 .tl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.sd-22 .tl-cols > div { display: grid; gap: 18px; align-content: start; }
+.sd-22 .tl-cols > div + div { padding-left: 40px; border-left: 1px solid color-mix(in srgb, var(--em-600) 7%, #fff); }
+.sd-22 .tl-cols > div { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+.sd-22 .tl-pair { display: contents; }
+.sd-22 .sd-f--notes { grid-column: 1 / -1; }
+.sd-22 .sd-f--notes textarea { min-height: 220px; }
+.sd-22 .sd-l { font-size: 13px; font-weight: 600; color: var(--sd-ink-2); }
+.sd-22 .tl-line { margin-bottom: 12px; color: var(--sd-muted); }
+.sd-22 .sd-table { border: 1px solid color-mix(in srgb, var(--em-600) 11%, #fff); border-radius: 14px; overflow: hidden; }
+.sd-22 .sd-table th { background: color-mix(in srgb, var(--em-600) 4%, #fff); }
+.sd-22 .sd-table tr:last-child td { border-bottom: 0; }
+.sd-22 .tl-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--em-600) 7%, #fff); }
+.sd-22:has(#d22-tab1:checked) .tl-p1 { display: block; }
+.sd-22:has(#d22-tab1:checked) .tl-s1 .tl-n { background: var(--sd-accent); border-color: var(--sd-accent); color: #fff; box-shadow: none; }
+.sd-22:has(#d22-tab2:checked) .tl-p2 { display: block; }
+.sd-22:has(#d22-tab2:checked) .tl-s2 .tl-n { background: var(--sd-accent); border-color: var(--sd-accent); color: #fff; box-shadow: none; }
+.sd-22:has(#d22-tab3:checked) .tl-p3 { display: block; }
+.sd-22:has(#d22-tab3:checked) .tl-s3 .tl-n { background: var(--sd-accent); border-color: var(--sd-accent); color: #fff; box-shadow: none; }
+.sd-22:has(#d22-tab4:checked) .tl-p4 { display: block; }
+.sd-22:has(#d22-tab4:checked) .tl-s4 .tl-n { background: var(--sd-accent); border-color: var(--sd-accent); color: #fff; box-shadow: none; }
+.sd-22:has(#d22-tab1:checked) .tl-s1 .tl-t b { color: var(--sd-accent); }
+.sd-22:has(#d22-tab2:checked) .tl-s2 .tl-t b { color: var(--sd-accent); }
+.sd-22:has(#d22-tab3:checked) .tl-s3 .tl-t b { color: var(--sd-accent); }
+.sd-22:has(#d22-tab4:checked) .tl-s4 .tl-t b { color: var(--sd-accent); }

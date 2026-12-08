@@ -82,3 +82,7 @@
 .dpl:has(#recorded-0063:target) #dp-0063 > td { background: var(--ok-bg); }
 .dpl:has(#recorded-0063:target) #dp-0063 .mr-acts { visibility: hidden; }
 .dpl:has(#recorded-0063:target) #t-rec-0063 { display: flex; animation: av-rise 320ms var(--ease); }
+
+/* 2026-12-06 – finder only for Give to finder */
+.lf-finder{display:none}
+form:has(#p04-m option[value="Give to finder"]:checked) .lf-finder{display:grid}

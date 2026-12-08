@@ -1,6 +1,6 @@
 # RV build tracker – Revenue Management Module
 
-HTML + CSS only. Kit: `../live screens_ARCHIVE/rv-builders-2026-11-03/` (rv_data.py computes every figure from the HK-18 / FD-R12 / RSS / RVS data; rv_lib.py / rv_ui.py shell and helpers; build_rv1.py RV-01 … 06, build_rv2.py RV-07 … 12, build_rv3.py outputs and reports; add_group.py = generic sidebar group script; add_next.py = coming-next section; write_docs.py). Styles `css/zeno/revenue.css`.
+HTML + CSS only. Kit: `../live screens_ARCHIVE/rv-builders-2026-11-03/` (rv_data.py computes every figure from the HK-18 / FD-R12 / RSS / RVS data; rv_lib.py / rv_ui.py shell and helpers; build_rv1.py RV-01 … 06, build_rv2.py RV-07 … 12, build_rv3.py outputs and reports; add_group.py = generic sidebar group script; add_next.py = coming-next section; write_docs.py). Styles `css/aviv/revenue.css`.
 
 | Code | Name | Kind | Page | Status | Evidence |
 |---|---|---|---|---|---|

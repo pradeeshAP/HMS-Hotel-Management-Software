@@ -10,7 +10,7 @@ Table columns: Registration; Number; Authority; Status; When; Who; What; Old →
 - **Number *** [text] → user-and-access-management:193, hr-and-payroll:190, purchase:37, front-desk:33, receivables-payables-and-banking:24, lost-and-found:22
 - **Authority** [text] → engineering-and-maintenance:2, front-desk:2, reservation:2, setup:2, engineering-setup:1, front-desk-setup:1
 - **Valid until** [date] → property-administration:3, banquets-and-events:2, engineering-and-maintenance:2, reservation:2, system-and-audit:2, banquets-and-events-setup:1
-- **Legal entity** [text] = The Zeno Kochi (legal entity n → property-administration:8, setup:1, tax-setup:1
+- **Legal entity** [text] = The Aviv Kochi (legal entity n → property-administration:8, setup:1, tax-setup:1
 - **PAN** [text] = AACCE1226H → hr-and-payroll:201, front-desk:60, engineering-and-maintenance:25, purchase:24, reservation:21, lost-and-found:20
 - **TAN** [text] = CHNZ01422E → user-and-access-management:222, hr-and-payroll:201, purchase:24, front-desk:19, housekeeping-setup:17, housekeeping:16
 - **PF establishment code** [text] = KRKCH0084521000 → NOWHERE

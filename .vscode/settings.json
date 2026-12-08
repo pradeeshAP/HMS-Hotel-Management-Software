@@ -1,0 +1,62 @@
+{
+  // Speed settings (2026-12-06). This folder is about 1.5 GB, but the app itself is only the screen folders,
+  // css/, js/ and assets/. Live Server and VS Code used to watch all of it (MY WORK, docs, zips, .git),
+  // which made "Go Live" and the editor slow.
+
+  // Live Server: do not watch the folders that are not part of the app
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    ".git/**",
+    "MY WORK/**",
+    "docs/**",
+    "tools/**",
+    "PMS_Claude_Code_Build_Prompts/**",
+    "**/node_modules/**",
+    "**/__pycache__/**",
+    "**/*.zip",
+    "**/*.pdf",
+    "**/*.docx",
+    "**/*.xlsx",
+    "**/*.md",
+    "**/*.py",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts"
+  ],
+  // the pages use /css/... paths, so the server root must be this folder
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5500,
+  // reload once after a burst of saves, not once per file
+  "liveServer.settings.wait": 400,
+  "liveServer.settings.donotShowInfoMsg": true,
+
+  // VS Code's own file watcher and search
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/MY WORK/**": true,
+    "**/docs/**": true,
+    "**/node_modules/**": true,
+    "**/__pycache__/**": true,
+    "**/*.zip": true
+  },
+  "search.exclude": {
+    "**/MY WORK": true,
+    "**/*.zip": true,
+    "**/node_modules": true
+  },
+
+  // Azure App Service extension ("Deploy to Web App"): upload only the app, not the 1.5 GB of working files
+  "appService.zipIgnorePattern": [
+    ".git{,/**}",
+    ".vscode{,/**}",
+    ".claude{,/**}",
+    "MY WORK{,/**}",
+    "docs{,/**}",
+    "tools{,/**}",
+    "PMS_Claude_Code_Build_Prompts{,/**}",
+    "**/__pycache__{,/**}",
+    "*.zip",
+    "*.md"
+  ]
+}

@@ -1,0 +1,16 @@
+/* SDT-40 Split-Flap Board – Data Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-40 .tx__bar { flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 14px; background: #111315; }
+.sdt-40 .tx__bar::before { content: attr(data-title); padding: 0 8px 0 2px; color: var(--tx-gold); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.sdt-40 .tx__ic { display: none; }
+.sdt-40 .tx__tab { gap: 3px; perspective: 300px; color: #8d8a83; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; }
+.sdt-40 .tx__t, .sdt-40 .tx__tab .tx__n { display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 5px;
+  background: linear-gradient(180deg, #2b2e32 0 49%, #08090a 49% 51%, #212428 51%); }
+.sdt-40 .tx__tab .tx__n { justify-content: center; min-width: 34px; font-size: 15px; letter-spacing: 0; color: #f2eee5; }
+.sdt-40 .tx__tab .tx__n:empty { display: none; }
+.sdt-40 .tx__tab:hover { color: #e9e4d8; }
+.sdt-40 .tx__r:checked + .tx__tab { color: var(--tx-gold); }
+.sdt-40 .tx__r:checked + .tx__tab .tx__n { color: var(--tx-gold); }
+.sdt-40 .tx__r:checked + .tx__tab .tx__t, .sdt-40 .tx__r:checked + .tx__tab .tx__n { animation: sdt40-flip 560ms ease-out; }
+.sdt-40 .tx__r:checked + .tx__tab::before { content: ""; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--tx-gold); }
+@keyframes sdt40-flip { 0% { transform: rotateX(0); } 45% { transform: rotateX(-90deg); } 46% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .sdt-40 .tx__r:checked + .tx__tab :is(.tx__t, .tx__n) { animation: none; } }

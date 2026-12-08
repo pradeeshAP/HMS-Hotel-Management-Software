@@ -1,0 +1,27 @@
+/* SDT-17 Page Thumbnails – Cards & Tiles (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-17 .tx__bar { gap: 10px; }
+.sdt-17 .tx__tab { --sk1: #cfd3d9; --sk2: #e3e6ea; --skb: #f5f6f8; flex: 1 1 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 8px; padding: 8px 10px 10px 8px; border: 1px solid var(--tx-line); border-radius: 14px; background: #fff; }
+.sdt-17 .tx__tab::before { content: ""; grid-column: 1 / -1; height: 70px; border-radius: 8px; transition: background-color 220ms ease-out;
+  background: linear-gradient(var(--sk1), var(--sk1)) 10px 10px / 38% 6px no-repeat, linear-gradient(var(--sk2), var(--sk2)) 10px 22px / 62% 4px no-repeat,
+              repeating-linear-gradient(180deg, var(--sk2) 0 5px, transparent 5px 11px) 10px 34px / calc(100% - 20px) 28px no-repeat, var(--skb); }
+.sdt-17 .tx__bar > .tx__tab:nth-of-type(3n+2)::before {
+  background: linear-gradient(var(--sk1), var(--sk1)) 10px 10px / 30% 6px no-repeat, linear-gradient(var(--sk2), var(--sk2)) 10px 24px / 34% 36px no-repeat,
+              repeating-linear-gradient(180deg, var(--sk2) 0 4px, transparent 4px 9px) calc(34% + 18px) 24px / calc(66% - 28px) 36px no-repeat, var(--skb); }
+.sdt-17 .tx__bar > .tx__tab:nth-of-type(3n)::before {
+  background: repeating-linear-gradient(90deg, var(--sk2) 0 calc(25% - 6px), transparent calc(25% - 6px) 25%) 10px 10px / calc(100% - 14px) 16px no-repeat,
+              linear-gradient(0deg, var(--sk1) 0 40%, transparent 40%) 10px 34px / 8% 28px no-repeat, linear-gradient(0deg, var(--sk1) 0 70%, transparent 70%) calc(10px + 12%) 34px / 8% 28px no-repeat,
+              linear-gradient(0deg, var(--sk1) 0 55%, transparent 55%) calc(10px + 24%) 34px / 8% 28px no-repeat, linear-gradient(var(--sk2), var(--sk2)) right 10px top 38px / 46% 4px no-repeat,
+              linear-gradient(var(--sk2), var(--sk2)) right 10px top 48px / 46% 4px no-repeat, var(--skb); }
+.sdt-17 .tx__ic { color: #9aa1ab; }
+.sdt-17 .tx__t { font-size: 13px; }
+.sdt-17 .tx__tab:hover { border-color: #cfd3d9; }
+.sdt-17 .tx__r:checked + .tx__tab { --sk1: var(--tx-gold); --sk2: color-mix(in srgb, var(--tx-acc) 26%, #fff); --skb: color-mix(in srgb, var(--tx-acc) 7%, #fff);
+  border-color: var(--tx-acc); box-shadow: inset 0 0 0 1px var(--tx-acc); }
+.sdt-17 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-acc); }
+.sdt-17 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-acc); color: #fff; }
+.sdt-17 .tx--n11 .tx__bar { overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); }
+.sdt-17 .tx--n11 .tx__bar::-webkit-scrollbar { display: none; }
+.sdt-17 .tx--n11 .tx__tab { flex: 0 0 196px; }
+.sdt-17 .tx--n11 .tx__tab::before { height: 58px; }

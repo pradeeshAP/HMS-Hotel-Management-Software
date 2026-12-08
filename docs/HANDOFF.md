@@ -2,11 +2,11 @@
 
 > **2026-11-04 – change round finished (read `CHANGE_ROUND_2026-11-04.md`):** new RS-25, RS-26, RS-27, in-house extension on RS-08, day-wise rates on RS-11.
 
-> **2026-10-28 – project restructured (read `CODE_AUDIT.md`).** Every screen now has its own folder (`reservation/rs-05-new-reservation/index.html` + `rs-05-new-reservation.css`), shared styles are only in `css/zeno/`, and the pages are edited by hand. The Python generators, the Node stamper, `static-src/` and the screenshot folder were retired to `../live screens_ARCHIVE/`. Anywhere below that mentions `docs/tools/…`, `rebuild-*.sh`, `stamp-static-pages.mjs`, `css/pages/…`, `css/zeno/screens/…` or flat file names such as `reservation/rs-05-new-reservation.html` describes the **old** workflow – use the folder layout in `README.md` instead.
+> **2026-10-28 – project restructured (read `CODE_AUDIT.md`).** Every screen now has its own folder (`reservation/rs-05-new-reservation/index.html` + `rs-05-new-reservation.css`), shared styles are only in `css/aviv/`, and the pages are edited by hand. The Python generators, the Node stamper, `static-src/` and the screenshot folder were retired to `../live screens_ARCHIVE/`. Anywhere below that mentions `docs/tools/…`, `rebuild-*.sh`, `stamp-static-pages.mjs`, `css/pages/…`, `css/aviv/screens/…` or flat file names such as `reservation/rs-05-new-reservation.html` describes the **old** workflow – use the folder layout in `README.md` instead.
 
 > **2026-10-26 – the Front Desk build has started.** For Front Desk Setup (FDS), Front Desk (FD) and CM-03…06 read **`docs/FD_HANDOFF.md`** first (it has its own tracker `docs/FD_BUILD_TRACKER.md`). This file still describes the Reservation / Reservation Setup build and the shared tooling.
 
-You are continuing a **frontend-only hotel PMS** for **The Zeno Kochi** (plain HTML / CSS / JavaScript, mock data in the browser, no frameworks, no npm, no backend). Another Claude session built everything so far. This file tells you exactly where things stand and how to carry on **without missing anything**.
+You are continuing a **frontend-only hotel PMS** for **The Aviv Kochi** (plain HTML / CSS / JavaScript, mock data in the browser, no frameworks, no npm, no backend). Another Claude session built everything so far. This file tells you exactly where things stand and how to carry on **without missing anything**.
 
 > **Last updated:** 2026-10-22 · **Status line (keep this one line current):**
 > `Stages 00–03 DONE (JavaScript) · RSS-01 DONE (JS) · EVERY other screen RSS-02 … RSS-26 and RS-01 … RS-23 (with all sub-screens, pop-ups, outputs) DONE as STATIC HTML+CSS · processes (…-X…) Deferred – needs backend · RS-09 redesigned 2026-10-26 (docs/RS09_ROOM_ASSIGNMENT_REVIEW.md) · NEXT: review pass with the user, then Stage 11/12 closing documents (see §9)`
@@ -33,13 +33,13 @@ You are continuing a **frontend-only hotel PMS** for **The Zeno Kochi** (plain H
 - **Tests:** `/dev-tools/tests/` (in-browser runner; results also in `<pre id="results">`). Headless:
   `chrome --headless=new --disable-gpu --virtual-time-budget=120000 --dump-dom http://localhost:5500/tests.html` → read `<pre id="results">`. Add `--force-prefers-reduced-motion` for the reduced-motion test. Current: **272 tests, all passing** (headless); `data-running` on `<body>` shows which test a hung run stopped at.
 - **Screen verification harness:** `/dev-tools/verify/?all=1` (or `?screen=RS-05`, `?stage=04`). It opens each *built* screen in an iframe, checks `data-code` of every sub-screen / pop-up / output, `data-opens` triggers, `data-leads-to` links, runs the screen's scenario, checks accessibility (names, labels, landmarks, heading order, **contrast of rendered text**) and demands a clean console. Results JSON in `<pre id="results">`.
-- **Screenshots:** headless `--screenshot=<absolute path> --window-size=1280,860` (the in-app browser pane is tiny). Crop tall pages with Pillow. Pages need a session: use a temporary `_shot.html` that writes `sessionStorage["zenopms.session"]` and redirects (**delete it afterwards**).
+- **Screenshots:** headless `--screenshot=<absolute path> --window-size=1280,860` (the in-app browser pane is tiny). Crop tall pages with Pillow. Pages need a session: use a temporary `_shot.html` that writes `sessionStorage["avivpms.session"]` and redirects (**delete it afterwards**).
 - **Real key presses** are possible in the browser pane (`computer` key / type). Always pass `tabId` and make sure the localhost tab is fronted (`tabs_select`) – a hook may open extra `file://` tabs that steal focus and slow timers.
 - Page URL switches (not saved): `?theme=dark|light`, `?density=compact`, `?mockDelay=0` (no simulated latency – automated checks use it).
 - Lighthouse is not available; accessibility is covered by `js/verify/a11y.js`. The user should still run Lighthouse once on key pages.
 
 ## 3. Demo sign-in (demo only – no real security)
-Password **`Zeno@2026`**, one-time code **`123456`**, PIN **`2026`** (PIN users: Rahul Varma, Thomas Kurian). Users (all `@zenokochi.example`): Vikram Nair (General Manager), Meera Pillai (Front Office Manager), **Anita Menon (Reservation Manager – default demo user)**, Rahul Varma / Sneha Joseph / Thomas Kurian (Reservation Agents), Arjun Das (Revenue Manager), Farah Khan (Sales Manager), George Mathew (Accounts), System Admin (Admin). Login page: `/common/cm-01-login/`. Developer panel `/dev-tools/dev-panel/` (Admin / GM only): reset or rebuild demo data, business date, **try other roles**, short idle timeout, backup / restore, escalate approvals, run simulated processes, event log, *Check data*.
+Password **`Aviv@2026`**, one-time code **`123456`**, PIN **`2026`** (PIN users: Rahul Varma, Thomas Kurian). Users (all `@avivkochi.example`): Vikram Nair (General Manager), Meera Pillai (Front Office Manager), **Anita Menon (Reservation Manager – default demo user)**, Rahul Varma / Sneha Joseph / Thomas Kurian (Reservation Agents), Arjun Das (Revenue Manager), Farah Khan (Sales Manager), George Mathew (Accounts), System Admin (Admin). Login page: `/common/cm-01-login/`. Developer panel `/dev-tools/dev-panel/` (Admin / GM only): reset or rebuild demo data, business date, **try other roles**, short idle timeout, backup / restore, escalate approvals, run simulated processes, event log, *Check data*.
 
 ## 4. What exists (map of the code)
 ```
@@ -62,7 +62,7 @@ assets/         fonts (Fraunces, Inter .woff2) icons/sprite.svg illustrations/
 | Stage | Content | Status |
 |---|---|---|
 | 00 | Project setup, tests, verify harness, dev panel | Done |
-| 01 | Zeno Luxe design system, ~40 components, app shell, command palette, design.html | Done (Lighthouse not run) |
+| 01 | Aviv Luxe design system, ~40 components, app shell, command palette, design.html | Done (Lighthouse not run) |
 | 02 | Data model (70 collections), validators, GST / rate / price / inventory engines, full demo data (245 bookings, 92 rooms …), integrity checker | Done |
 | 03 | Login CM-01 (+CM-P01, CM-P02), Global Search CM-02, shared pop-ups CM-P03–P09, processes CM-X01–X03, roles & permissions, approvals engine, audit service, notifications, idle timeout, backup | **Done** (tracker, API contract and log tidy-up finished) |
 | 04 | Reservation Setup (RSS-01 … RSS-26) | **In progress** – RSS-01 done (JS); RSS-02 done (static HTML/CSS); **next RSS-03, all static** |
@@ -87,7 +87,7 @@ assets/         fonts (Fraunces, Inter .woff2) icons/sprite.svg illustrations/
 - Seed is deterministic; hand-checked numbers in tests use business date **2026-10-22**. After seed changes run the integrity check (`dev.html → Check data`, or tests) – it must report 0 problems.
 - `button()` ignores clicks while its async handler is running (double-click protection): tests must `await wait(10)` between two clicks on the same button.
 - In `openDialog`, an action with `value: null` really resolves `null` (use `Object.hasOwn`); actions without `value` resolve their label.
-- Page tests / verification need a signed-in session: use `useTestSession()` (`js/verify/harness.js`) or `setSession({...})`; never write to the real database from tests – use `store._useKeyForTests("zenopms.testN")` + `_dropForTests()` (see `isolated()` in `stage03.test.js`).
+- Page tests / verification need a signed-in session: use `useTestSession()` (`js/verify/harness.js`) or `setSession({...})`; never write to the real database from tests – use `store._useKeyForTests("avivpms.testN")` + `_dropForTests()` (see `isolated()` in `stage03.test.js`).
 - Weekend nights for pricing are **Friday + Saturday** (`reservationParameters.weekendDays`); calendar widgets highlight Saturday + Sunday (visual only).
 - GST slab is chosen by the price actually charged per room per night (≤ ₹7,500 → 5 %, above → 18 %).
 

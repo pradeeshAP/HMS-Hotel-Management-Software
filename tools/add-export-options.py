@@ -25,7 +25,7 @@ def date(label, value):
 
 FORMAT = sel("Format", ["Excel (.xlsx)", "CSV", "PDF"])
 AGENTS = ["All agents and corporates", "Cochin Marine Services Ltd (CMS)", "Malabar Spice Exports Pvt Ltd (MSE)", "Periyar Infotech Solutions (PIS)", "Kerala Holidays & Tours", "Backwater Trails DMC"]
-SOURCES = ["All sources and channels", "Zeno mobile app", "Zeno website", "Booking.com", "Expedia", "MakeMyTrip / Goibibo", "Agoda", "Phone", "E-mail", "Walk-in", "Travel agent", "Corporate"]
+SOURCES = ["All sources and channels", "Aviv mobile app", "Aviv website", "Booking.com", "Expedia", "MakeMyTrip / Goibibo", "Agoda", "Phone", "E-mail", "Walk-in", "Travel agent", "Corporate"]
 ROOMTYPES = ["All room types", "GDLX · Garden Deluxe Room", "PDLX · Pool Deluxe Room", "DLXS · Deluxe Suite", "PRMS · Premium Suite"]
 
 CONFIG = {

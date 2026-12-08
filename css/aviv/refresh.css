@@ -392,7 +392,7 @@
   gap: 6px;
   height: 30px;
   min-width: 64px;
-  padding: 0 10px 0 5px;
+  padding: 0 10px 0 7px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 700;
@@ -1100,3 +1100,313 @@ form.la-card > * {
   .rpb .field { flex: 1 1 calc(50% - 8px); }
   .rpb .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
 }
+
+/* ── 2026-11-14 (user): lower table rows everywhere – more rows on screen, still easy to read ── */
+.dt__table th { padding-block: 7px; }
+.dt__td { padding-block: 6px; line-height: 1.35; }
+.dt__td .fd-sub { margin-top: 1px; line-height: 1.3; }
+.dt__td .btn { height: 26px; }
+.dt__td .btn--xs { height: 24px; }
+.dt__table .dt__td:has(> .field__input, > .field__wrap, > input) { padding-block: 5px; }
+.dt__td .field__input { min-height: 32px; height: 32px; }
+
+/* ── Change round 2026-11-14 B: split bill (FD-08 pop-up, FD-15 settlement) and bill settlement B2C / B2B ── */
+.sb-top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.sb-total { display: grid; padding: 12px 18px; border-radius: 12px; background: color-mix(in srgb, var(--em-600) 7%, transparent); border: 1px solid var(--mist, #E7E3DA); }
+.sb-total span { font-size: 12px; color: var(--stone, #6B7280); }
+.sb-total b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.sb-total small { font-size: 11px; color: var(--stone, #6B7280); }
+.sb-ways { border: 0; padding: 0; margin: 0; }
+.sb-ns { display: flex; gap: 6px; }
+.sb-n input { position: absolute; opacity: 0; pointer-events: none; }
+.sb-n span { display: grid; place-items: center; width: 40px; height: 36px; border: 1px solid var(--mist, #E7E3DA); border-radius: 10px; cursor: pointer; font-weight: 600; }
+.sb-n:has(input:checked) span { background: var(--em-600); color: #fff; border-color: var(--em-600); }
+.sb-n:has(input:focus-visible) span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sb-eqs { margin: 12px 0 8px; font-size: 13px; }
+.sb-eq { display: none; }
+.sb-rows { display: grid; gap: 8px; }
+.sb-row { display: grid; grid-template-columns: 28px 2fr 1.2fr 1fr; gap: 10px; align-items: end; padding: 8px 10px; border: 1px solid var(--mist, #E7E3DA); border-radius: 10px; }
+.sb-no { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--em-600) 10%, transparent); font-weight: 600; font-size: 12px; margin-bottom: 6px; }
+.sb:has(input[name="ways"][value="2"]:checked) :is(.sb-row--3, .sb-row--4, .sb-row--5, .sb-row--6),
+.sb:has(input[name="ways"][value="3"]:checked) :is(.sb-row--4, .sb-row--5, .sb-row--6),
+.sb:has(input[name="ways"][value="4"]:checked) :is(.sb-row--5, .sb-row--6),
+.sb:has(input[name="ways"][value="5"]:checked) .sb-row--6 { display: none; }
+.sb:has(input[name="ways"][value="2"]:checked) .sb-eq--2,
+.sb:has(input[name="ways"][value="3"]:checked) .sb-eq--3,
+.sb:has(input[name="ways"][value="4"]:checked) .sb-eq--4,
+.sb:has(input[name="ways"][value="5"]:checked) .sb-eq--5,
+.sb:has(input[name="ways"][value="6"]:checked) .sb-eq--6 { display: inline; }
+.bs-top { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: stretch; margin-bottom: 14px; }
+.bs-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; padding: 0; margin: 0; }
+.bs-type > legend { margin-bottom: 6px; }
+.bs-opt { display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--mist, #E7E3DA); cursor: pointer; }
+.bs-opt:has(input:checked) { background: color-mix(in srgb, var(--em-600) 8%, transparent); box-shadow: inset 0 0 0 1.5px var(--em-600); }
+.bs-opt input { margin-top: 3px; accent-color: var(--em-600); }
+.bs-opt span { display: grid; gap: 2px; font-size: 13px; }
+.bs-opt small { color: var(--stone, #6B7280); font-size: 11.5px; }
+.bs-b2c, .bs-b2b, .bs-split { display: none; }
+.bs:has(input[name="billto"][value="B2C"]:checked) .bs-b2c,
+.bs:has(input[name="billto"][value="B2B"]:checked) .bs-b2b,
+.bs:has(input[name="billto"][value="Split"]:checked) .bs-split { display: block; }
+@media (max-width: 760px) {
+  .sb-top, .bs-top, .bs-type { grid-template-columns: 1fr; }
+  .sb-row { grid-template-columns: 28px 1fr; }
+  .sb-row .field { grid-column: 2; }
+}
+
+/* Change round 2026-11-14 B – every guest in the room, only the primary guest mandatory */
+.ci-opt { margin: 0 0 8px; }
+.ci-basic { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--mist, #E7E3DA); }
+.ci-more { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.ci-more > p { margin: 0; }
+.ci-add { position: absolute; opacity: 0; pointer-events: none; }
+.ci-xg { display: none; width: 100%; padding: 12px 14px; border: 1px solid var(--mist, #E7E3DA); border-radius: 12px; }
+.ci-add:checked + .ci-add-l { display: none; }
+.ci-add:checked + .ci-add-l + .ci-xg { display: block; }
+.ci-add-l { display: none; }
+.ci-more > .ci-add-l:first-of-type,
+.ci-add:checked + .ci-add-l + .ci-xg + .ci-add + .ci-add-l { display: inline-flex; }
+.ci-add:checked + .ci-add-l + .ci-xg + .ci-add:checked + .ci-add-l { display: none; }
+
+/* Shift handover – one note, many work items (change round 2026-11-14 B) */
+.hw { display: grid; gap: 8px; }
+.hw-hint { margin: 0; }
+.hw-row { display: grid; grid-template-columns: 26px repeat(6, minmax(0, 1fr)); gap: 6px 10px; align-items: end; padding: 10px; border: 1px solid var(--mist, #E7E3DA); border-radius: 12px; }
+.hw-row > .field:nth-of-type(1) { grid-column: 2 / span 3; }
+.hw-row > .field:nth-of-type(2) { grid-column: span 2; }
+.hw-row > .hw-note { grid-column: span 3 !important; }
+.hw-no { grid-row: span 2; align-self: start; margin-top: 24px; }
+.modal.modal--lg:has(.hw) .modal__box { width: min(1080px, 96vw); max-width: min(1080px, 96vw); }
+.hw-no { display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border-radius: 50%; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--em-600) 10%, transparent); }
+.hw-add { position: absolute; opacity: 0; pointer-events: none; }
+.hw-add-l { display: none; justify-self: start; }
+.hw-add + .hw-add-l + .hw-row { display: none; }
+.hw-add:checked + .hw-add-l { display: none; }
+.hw-add:checked + .hw-add-l + .hw-row { display: grid; }
+.hw > .hw-add:first-of-type + .hw-add-l,
+.hw-add:checked + .hw-add-l + .hw-row + .hw-add + .hw-add-l { display: inline-flex; }
+.hw-add:checked + .hw-add-l + .hw-row + .hw-add:checked + .hw-add-l,
+.hw > .hw-add:first-of-type:checked + .hw-add-l { display: none; }
+@media (max-width: 1024px) { .hw-row { grid-template-columns: 26px 1fr 1fr; } .hw-row > .field:nth-of-type(n) { grid-column: auto; } .hw-row > .field:nth-of-type(1), .hw-row > .hw-note { grid-column: 2 / -1 !important; } }
+@media (max-width: 760px) { .hw-row { grid-template-columns: 1fr; } .hw-row > .field:nth-of-type(1), .hw-row > .hw-note { grid-column: auto !important; } .hw-no { grid-row: auto; margin-top: 0; } }
+
+/* Report pages – one compact row per report, name only (change round 2026-11-14 B; same look as RS-21 on every module) */
+.rep-tabs { margin-top: 12px; }
+.rep-list { display: grid; gap: 6px; }
+.rep-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 5px 12px; min-height: 40px; border-radius: 10px; background: var(--surface, #fff); box-shadow: 0 0 0 1px var(--line, #E7E3DA); }
+.rep-row:hover { box-shadow: 0 0 0 1px var(--br-300, #C8A96A), 0 6px 14px -10px rgb(14 26 43 / .3); }
+.rep-row__icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--em-50, #EEF4F1); color: var(--em-600); }
+.rep-row__icon .icon { width: 14px; height: 14px; }
+.rep-row__main { min-width: 0; }
+.rep-row__name { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.rep-row__blurb, .rep-row__fig { display: none; }
+.rep-row__act { display: flex; gap: 6px; }
+.rep-row__act .btn { min-height: 28px; padding-block: 2px; }
+@media (max-width: 760px) { .rep-row { grid-template-columns: 26px minmax(0, 1fr); } .rep-row .code-chip { display: none; } .rep-row__act { grid-column: 1 / -1; } }
+
+/* ── 2026-11-14 C (user): every module report opens like RS-21 – filter sheet first (#rep-filters),
+   then the A4 page with one bar: back · Change filters · period · PDF / Word / Excel / Print ── */
+#rep-filters .rep-f2 { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+#rep-filters .rep-f2 > .field { flex: 1 1 130px; min-width: 0; max-width: none; margin: 0; }  /* up to 5 filters on one row */
+#rep-filters .rep-f2 .field__input { width: 100%; }
+.paper-bar.rep-bar { gap: 6px; flex-wrap: nowrap; }
+.paper-bar.rep-bar > .btn { min-height: 32px; padding-inline: 10px; white-space: nowrap; }
+.rep-bar__p { color: var(--ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rep-bar .field__hint { margin: 0 2px 0 0; white-space: nowrap; }
+/* the old period form, where one is still used outside the paper pages */
+:where(.pq-rep) { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; }
+@media (max-width: 760px) {
+  #rep-filters .rep-f2 > .field { flex-basis: calc(50% - 6px); }
+  .paper-bar.rep-bar { flex-wrap: wrap; }
+  .paper-bar.rep-bar > :is(.field__hint, .s-spacer) { display: none; }
+}
+
+/* 2026-11-14 C (user): full-screen pop-up headers were too tall – one slim line on every screen
+   (title and its note side by side, smaller type, less padding) */
+.modal--full .modal__head { align-items: center; padding: 7px var(--gutter) 7px; }
+.modal--full .modal__head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 0; }
+.modal--full .modal__title { font-size: 16px; line-height: 1.25; }
+.modal--full .modal__head .modal__desc { margin: 0; font-size: 12px; line-height: 1.3; }
+.modal--full .modal__close { width: 30px; height: 30px; }
+.modal--full .modal__body { padding-top: 12px; }
+.modal--full .modal__foot { padding-block: 8px; }
+
+/* report pages: the bar above the report keeps back · Change filters · period;
+   Download as PDF / Word / Excel / Print sits below the report */
+.paper-bar.rep-top { gap: 8px; margin-bottom: 12px; }
+.paper-bar.rep-dl { justify-content: flex-end; gap: 6px; margin: 14px auto 0; flex-wrap: wrap; }
+.paper-bar.rep-dl > .btn { min-height: 32px; padding-inline: 10px; white-space: nowrap; }
+.paper-bar.rep-dl > .field__hint { margin: 0 4px 0 0; }
+.rep-pv__bar.rep-top { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .paper-bar.rep-dl { justify-content: stretch; }
+  .paper-bar.rep-dl > .btn { flex: 1 1 calc(50% - 6px); justify-content: center; }
+  .paper-bar.rep-dl > .field__hint { flex-basis: 100%; }
+}
+
+/* ── 2026-11-16 (user): a printed sheet turns to LANDSCAPE when its table is wide ──
+   A sheet with 8 or more columns (or class paper--land) is a wide A4-landscape sheet: it takes the full width of the pane,
+   header words wrap between words (never letter by letter), the type steps down as columns grow, and a table that is
+   still wider than the pane scrolls sideways inside the sheet instead of running out of it. Narrow sheets stay portrait. */
+@media screen and (min-width: 761px) {
+  .paper:is(.paper--land, :has(tr > :nth-child(8))):not(:is(.card, .fd-stack) .paper) {
+    max-width: 1320px;
+    min-width: 0;
+    padding: 28px 32px 26px;
+    overflow-x: auto;
+  }
+  .paper:is(.paper--land, :has(tr > :nth-child(14))):not(:is(.card, .fd-stack) .paper) { max-width: 1560px; }
+  .paper-bar:has(~ .paper:is(.paper--land, :has(tr > :nth-child(8)))) { max-width: 1320px; }
+  .paper-bar:has(~ .paper:is(.paper--land, :has(tr > :nth-child(14)))) { max-width: 1560px; }
+
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) .s-scroll { overflow: visible; max-height: none; }
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) table { width: 100%; table-layout: auto; }
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) table :is(th, td) {
+    padding-inline: 8px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+  }
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) table :is(th, td):is(.dt__td--right, .num, .pq-r, .rep-up, .rep-dn),
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) table .pill { white-space: nowrap; }
+  /* a date and time may break once ("21 Oct 2026 / 11:05"), never into single words */
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) table td { min-width: 10ch; }
+  .paper:has(tr > :nth-child(14)) table td { min-width: 5ch; }
+  .paper:has(tr > :nth-child(12)) table { font-size: 11px; }
+  .paper:has(tr > :nth-child(12)) table :is(th, td) { padding-inline: 6px; }
+  .paper:has(tr > :nth-child(13)) table { font-size: 10.5px; }
+  .paper:has(tr > :nth-child(16)) table { font-size: 10px; }
+  .paper:has(tr > :nth-child(22)) table { font-size: 9px; }
+  .paper:has(tr > :nth-child(16)) table :is(th, td) { padding-inline: 4px; }
+}
+
+/* print: the same sheets print on A4 landscape, the others stay portrait */
+@media print {
+  .paper:is(.paper--land, :has(tr > :nth-child(8))) { page: land; overflow: visible; }
+}
+
+/* 2026-11-16 D (user): a row of fields never ends with a blank gap – report period bars, the stay search and report filters share the row */
+@media (min-width: 1025px) {
+  :is(.rpb, form.pq-rep, .avf) > .field { flex: 1 1 170px; width: auto; max-width: none; }
+  .paper-bar > form.pq-rep { flex: 1 1 auto; }
+}
+
+/* 2026-11-16 G (user): no list scrolls sideways on a laptop. A list that is wider than its box lets its text wrap,
+   so the columns can shrink; pills, buttons, figures and dates stay on one line. Matrices (data-mc="grid", set by tools/add-mobile-cards.py,
+   e.g. day grids and room boards) keep their own scroll. */
+@media (min-width: 761px) {
+  .s-scroll > table.dt__table:not([data-mc="grid"], [data-nowrap]) :is(td, th) {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .s-scroll > table.dt__table:not([data-mc="grid"], [data-nowrap]) :is(td, th):is(.num, .nw, :has(> .btn, > .pill, > .fd-row-acts, > .row-acts)),
+  .s-scroll > table.dt__table:not([data-mc="grid"], [data-nowrap]) :is(.pill, .btn) {
+    white-space: nowrap;
+  }
+}
+
+/* 2026-11-16 G: journal lists drop their fixed minimum width on a laptop; lists of 10 or more columns (budget / actual
+   comparisons) use tighter cells so they fit without a sideways scroll */
+@media (min-width: 761px) {
+  .s-scroll > table.dt__table.gl-tbl {
+    min-width: 0;
+  }
+
+  .s-scroll > table.dt__table:has(> thead > tr > th:nth-child(10)) :is(th, td) {
+    padding-inline: 7px;
+    font-size: 12.5px;
+  }
+}
+
+/* Checkbox column: room before the box (never touching the table edge), and the header band follows the table's rounded corners */
+@media (min-width: 761px) {
+  .s-scroll > table.dt__table > tbody > tr > td:first-child:has(> input[type="checkbox"]:only-child),
+  .s-scroll > table.dt__table > thead > tr > th:first-child:empty {
+    padding-inline-start: 16px;
+  }
+  .s-scroll > table.dt__table > thead > tr:first-child > th:first-child { border-top-left-radius: var(--r-lg, 14px); }
+  .s-scroll > table.dt__table > thead > tr:first-child > th:last-child { border-top-right-radius: var(--r-lg, 14px); }
+}
+
+/* A table that fills a rounded, outlined panel gets no outline of its own (that made two outlines 0-1 px apart with different corners): a hairline above the header, and the panel's rounding at the bottom */
+:is(.cc-log, .lg-mod, .sh-tbl, .fd-sec, .sa-card__b--flush) > :is(.s-scroll, .pgw > .s-scroll),
+.sh-tbl > .pgw > .s-scroll,
+.lg-mod > .pgw > .s-scroll {
+  box-shadow: none;
+  border-top: 1px solid var(--line, #e3e8e5);
+  border-radius: 0;
+}
+:is(.cc-log, .lg-mod, .sh-tbl) > :is(.s-scroll, .pgw):last-child,
+:is(.cc-log, .lg-mod, .sh-tbl) > :is(.s-scroll, .pgw):last-child > .s-scroll,
+:is(.fd-sec, .sa-card__b--flush) > .s-scroll:last-child,
+.sa-card__b--flush > .pgw:last-child > .s-scroll { border-radius: 0 0 13px 13px; }
+.sa-card__b--flush > .s-scroll:last-child,
+.sa-card__b--flush > .pgw:last-child > .s-scroll { border-radius: 0 0 15px 15px; }
+.fd-sec > .s-scroll:last-child { border-radius: 0 0 15px 15px; }
+
+/* Room before the first column and after the last one in every list (the 10-column tables use tighter cells and had the text touching the edge) */
+@media (min-width: 761px) {
+  .s-scroll > table.dt__table.dt__table > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child:not(:has(> input[type="checkbox"]:only-child), :empty) {
+    padding-inline-start: 18px;
+  }
+  .s-scroll > table.dt__table.dt__table > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child {
+    padding-inline-end: 18px;
+  }
+}
+.sa-card__b--flush > .pgw > .s-scroll,
+.sa-card > .pgw > .s-scroll {
+  box-shadow: none;
+  border-top: 1px solid var(--line, #e3e8e5);
+}
+
+/* 2026-11-24 reservation chats (client notes 25-26) */
+.rc-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1024px) { .rc-grid { grid-template-columns: 1fr; } }
+.rc-conv { border: 1px solid var(--mist, #E7E3DA); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.rc-conv__h { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.rc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rc-msg { max-width: 88%; padding: 8px 12px; border-radius: 12px; background: #f3f4f6; }
+.rc-msg p { margin: 2px 0 0; }
+.rc-msg__t { font-size: 12px; color: #6B7280; }
+.rc-msg--staff { justify-self: end; background: rgb(var(--gold-rgb, 200 169 106) / .16); }
+.rc-reply { display: grid; gap: 8px; }
+.rc-reply__b { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+/* 2026-12-01 number format builder: "Customise format" link under a read-only format and its pop-up (module setup screens) */
+.nfmt-edit { display: inline-flex; align-items: center; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--em-600); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.nfmt-edit:hover { color: var(--deep, var(--em-600)); }
+input[readonly].field__input[id]:has(+ .nfmt-edit) { background: var(--stone-50, #f6f5f1); cursor: default; }
+
+/* Check-in round 2026-12-02 – deposit fields in one row, payment buttons on the section heading row, "Add guest" button on the "Other guests" heading row */
+.ci-sechead { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.ci-sechead > .fd-sec__t { margin: 0; }
+.ci-sechead__tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.ci-sechead__tools > .ci-sechead__btn { margin: 0; }
+.fd-grid1.ci-dep { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 12px 14px; }
+.fd-grid1.ci-dep > .field { flex: 1 1 130px; min-width: 110px; margin: 0; }
+.fd-grid1.ci-dep > .fd-fieldset { flex: 4 1 280px; min-width: 260px; }
+.fd-grid1.ci-dep .field__hint { display: none; }
+.fd-grid1.ci-dep .fd-multi { flex-wrap: wrap; gap: 8px; }
+.fd-grid1.ci-dep .fd-multi > .check { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+.fd-grid1.ci-dep .fd-display { min-height: 40px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.fd-sec.ci-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; }
+.fd-sec.ci-more > * { margin-top: 0; }
+.fd-sec.ci-more > .fd-sec__t { grid-column: 1; grid-row: 1; }
+.fd-sec.ci-more > .ci-add-l { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; }
+.fd-sec.ci-more > p, .fd-sec.ci-more > .ci-xg { grid-column: 1 / -1; }
+
+/* 2026-12-03 · client notes 26-28 Nov: every report preview prints the filters it was run with (RS-21 and others),
+   negative figures in red with a minus sign (no "+" in tables). */
+.rep-filt { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; padding: 6px 10px; border-radius: 8px;
+  background: var(--sunken, #f4f5f7); color: var(--ink-2); font-size: 11.5px; line-height: 1.4; }
+.rep-filt > span b { color: var(--ink-3); font-weight: 600; margin-right: 3px; }
+.rep-filt .rep-filt__h { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; }
+.rep-note { margin: 8px 0 0; color: var(--ink-3); font-size: 11.5px; }
+.neg, td.neg, .num.neg { color: #c53030; font-weight: 600; }
+@media print { .rep-filt { background: none; padding: 0 0 4px; border-bottom: 1px solid #ddd; border-radius: 0; } }
+
+/* 2026-12-03 (client 214): quote terms from RSS-21 QUOTE-DOC */
+.rs-qterms { list-style: decimal; margin: 4px 0 6px 18px; padding: 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.rs-qterms-b { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }

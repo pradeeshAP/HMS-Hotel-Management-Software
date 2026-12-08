@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Request Approval (CM-P04). When an action is above the person's limit the screen calls guardLimit():
- *   const r = await guardLimit({ type: "discount", value: 12, reservationId: "FK-10234", summary: "12% discount on FK-10234" });
+ *   const r = await guardLimit({ type: "discount", value: 12, reservationId: "FK10234", summary: "12% discount on FK10234" });
  *   if (r.allowed) applyNow();          // inside the limit
  *   else if (r.request) …               // a request was sent; the change waits for the approver
  *   else …                               // the person cancelled

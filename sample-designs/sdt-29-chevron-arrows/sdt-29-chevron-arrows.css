@@ -1,0 +1,14 @@
+/* SDT-29 Chevron Arrows – Shaped Tabs (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-29 .tx__bar { gap: 0; overflow-x: auto; scrollbar-width: none; }
+.sdt-29 .tx__bar::-webkit-scrollbar { display: none; }
+.sdt-29 .tx--n11 .tx__bar { mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); }
+.sdt-29 .tx__tab { flex: none; height: 46px; margin-left: -10px; padding: 0 26px 0 30px; background: #eceef2; color: var(--tx-ink-2);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+.sdt-29 .tx__tab:first-of-type { margin-left: 0; padding-left: 18px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); border-radius: 12px 0 0 12px; }
+.sdt-29 .tx__tab:nth-of-type(even) { background: #e4e7eb; }
+.sdt-29 .tx__ic { color: var(--tx-acc); }
+.sdt-29 .tx__tab .tx__n { background: rgb(255 255 255 / .75); }
+.sdt-29 .tx__tab:hover { background: #dde1e6; }
+.sdt-29 .tx__r:checked + .tx__tab { background: linear-gradient(90deg, var(--tx-acc-dk), var(--tx-acc)); color: #fff; }
+.sdt-29 .tx__r:checked + .tx__tab .tx__ic { color: var(--tx-gold); }
+.sdt-29 .tx__r:checked + .tx__tab .tx__n { background: var(--tx-gold); color: var(--tx-deep); }

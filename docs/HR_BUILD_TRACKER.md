@@ -1,6 +1,6 @@
 # HR build tracker – HR & Payroll Module
 
-HTML + CSS only. Kit: `../live screens_ARCHIVE/hr-builders-2026-11-03/` (hr_data.py = 186 employees and the September payroll tied to the GL; hr_more.py = pay, roster, attendance, overtime, advances, F&F, journal; hr_lib.py / hr_ui.py = page shell and helpers; build_hr1.py HR-01 … 05, build_hr1b.py HR-06 … 12, build_hr2.py outputs and reports; add_group_hr.py; write_docs.py). Shared styles `css/zeno/hr.css`.
+HTML + CSS only. Kit: `../live screens_ARCHIVE/hr-builders-2026-11-03/` (hr_data.py = 186 employees and the September payroll tied to the GL; hr_more.py = pay, roster, attendance, overtime, advances, F&F, journal; hr_lib.py / hr_ui.py = page shell and helpers; build_hr1.py HR-01 … 05, build_hr1b.py HR-06 … 12, build_hr2.py outputs and reports; add_group_hr.py; write_docs.py). Shared styles `css/aviv/hr.css`.
 
 | Code | Name | Kind | Page | Status | Evidence |
 |---|---|---|---|---|---|

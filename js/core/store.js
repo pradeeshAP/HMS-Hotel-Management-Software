@@ -59,7 +59,7 @@ function renameSurnames(data) {
 
 /**
  * Upgrade data saved by an older version of the app.
- *  - Versions before 3 only held a counter and a few notifications, so they are replaced by the full Zeno Kochi demo data
+ *  - Versions before 3 only held a counter and a few notifications, so they are replaced by the full Aviv Kochi demo data
  *    (around the business date that was saved).
  *  - Later versions keep everything the person already has and add any collection / meta key the new seed has.
  *  - Versions before 4 also get the new demo surnames.
@@ -294,7 +294,7 @@ export const snapshot = () => JSON.stringify(load());
  */
 export function restore(json) {
   const data = JSON.parse(json);
-  if (!data || typeof data.version !== "number" || !data.collections) throw new Error("That is not a Zeno PMS backup.");
+  if (!data || typeof data.version !== "number" || !data.collections) throw new Error("That is not a Aviv PMS backup.");
   db = data.version === SCHEMA_VERSION ? data : migrate(data);
   persist();
 }

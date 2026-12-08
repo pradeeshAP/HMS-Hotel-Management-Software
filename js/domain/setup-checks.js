@@ -139,7 +139,7 @@ export function evaluateSetup(data, today) {
     const mealIds = new Set(rows("mealPlans").map((m) => m.id));
     for (const p of ratePlans) if (!mealIds.has(p.mealPlanId)) warnings.push(`${p.name} points to a meal plan that does not exist.`);
     steps.push(step({
-      code: "RSS-07", title: "Rate plans", group: "Rates & availability", why: "A room can only be sold on a rate plan: BAR, Zeno Club, corporate, packages and so on.",
+      code: "RSS-07", title: "Rate plans", group: "Rates & availability", why: "A room can only be sold on a rate plan: BAR, Aviv Club, corporate, packages and so on.",
       status: statusOf(ratePlans.length, warnings), summary: ratePlans.length ? plural(ratePlans.length, "rate plan") : "No rate plans yet", warnings,
     }));
   }

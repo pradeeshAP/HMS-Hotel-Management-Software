@@ -102,7 +102,7 @@ page = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build progress · Zeno PMS</title>
+<title>Build progress · Aviv PMS</title>
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <style>
   body {{ margin: 0; font: 14px/1.5 Inter, system-ui, sans-serif; color: #0E1A2B; background: #F7F4EE; }}
@@ -136,7 +136,7 @@ page = f"""<!doctype html>
 <main class="bp">
   <section class="bp-hero">
     <div>
-      <span class="bp-kick">Zeno PMS · build tracker</span>
+      <span class="bp-kick">Aviv PMS · build tracker</span>
       <h1>Build progress</h1>
       <p><b>{mods_done}</b> of {len(modules)} prompts finished · <b>{total_done}</b> of {total} screens built{(" · now building <b>" + e(nxt[0]) + " " + e(nxt[1]) + "</b>") if nxt else ""}</p>
     </div>

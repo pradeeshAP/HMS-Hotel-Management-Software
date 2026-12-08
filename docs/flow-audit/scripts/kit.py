@@ -49,18 +49,18 @@ TYPES = {
     "DLXS": dict(name="Deluxe Suite", base=2, maxo=4, ad=3, ch=2, bed="King", view="Pool view", area=55, feat="Wi-Fi, air conditioning, work desk, lounge, bathtub", rate=15999),
     "PRMS": dict(name="Premium Suite", base=2, maxo=5, ad=4, ch=2, bed="King", view="Pool view", area=75, feat="Wi-Fi, air conditioning, work desk, lounge, dining nook, bathtub", rate=26399),
 }
-CH_ALL = "Zeno app and website, Booking.com, Agoda, Expedia, MakeMyTrip / Goibibo, EaseMyTrip, Trip.com"
+CH_ALL = "Aviv app and website, Booking.com, Agoda, Expedia, MakeMyTrip / Goibibo, EaseMyTrip, Trip.com"
 PLANS = {
     "BAR-CP": dict(name="Best available rate – with breakfast", type="Best available", meal="CP", inc="Breakfast, Wi-Fi", vis="Everyone", rule="Stored prices (base)", ch=CH_ALL),
     "BAR-EP": dict(name="Best available rate – room only", type="Best available", meal="EP", inc="Wi-Fi", vis="Everyone", rule="Same as BAR-CP", ch=CH_ALL),
     "BAR-MAP": dict(name="Best available rate – breakfast and dinner", type="Best available", meal="MAP", inc="Breakfast, dinner, Wi-Fi", vis="Everyone", rule="Same as BAR-CP", ch=CH_ALL),
     "BAR-AP": dict(name="Best available rate – all meals", type="Best available", meal="AP", inc="Breakfast, lunch, dinner, Wi-Fi", vis="Everyone", rule="Same as BAR-CP", ch=CH_ALL),
-    "CLUB": dict(name="Member rate", type="Member", meal="CP", inc="Breakfast, Wi-Fi, late check-out on request", vis="Zeno Club members", rule="BAR-CP −10%", ch="Zeno app and website"),
+    "CLUB": dict(name="Member rate", type="Member", meal="CP", inc="Breakfast, Wi-Fi, late check-out on request", vis="Aviv Club members", rule="BAR-CP −10%", ch="Aviv app and website"),
     "ADV15": dict(name="Advance purchase – 15% off", type="Advance purchase", meal="CP", inc="Breakfast, Wi-Fi", vis="Everyone", rule="BAR-CP −15%", cancel="Non-refundable", adv="Full payment at booking", ahead=14, ch=CH_ALL),
     "CORP": dict(name="Corporate rate", type="Corporate", meal="CP", inc="Breakfast, Wi-Fi", vis="Corporate accounts", rule="BAR-CP −12%", adv="Company credit – no advance", ch="Direct only"),
     "AGENT": dict(name="Travel agent net rate", type="Travel agent", meal="CP", inc="Breakfast, Wi-Fi", vis="Travel agents", rule="BAR-CP −18%", adv="Company credit – no advance", ch="Direct only"),
     "GROUP": dict(name="Group rate", type="Group", meal="CP", inc="Breakfast, Wi-Fi", vis="Staff only", rule="BAR-CP −20%", cancel="Group – staged charges", adv="Group – 25% at confirmation", ch="Direct only"),
-    "PKG-AYUR": dict(name="Ayurveda retreat package", type="Package", meal="MAP", inc="Breakfast, dinner, Wi-Fi, daily Ayurveda therapy", vis="Everyone", rule="BAR-CP + ₹3,800", minst=3, ch="Zeno app and website"),
+    "PKG-AYUR": dict(name="Ayurveda retreat package", type="Package", meal="MAP", inc="Breakfast, dinner, Wi-Fi, daily Ayurveda therapy", vis="Everyone", rule="BAR-CP + ₹3,800", minst=3, ch="Aviv app and website"),
     "COMP": dict(name="Complimentary", type="Complimentary", meal="CP", inc="Room only for the guest named, no charge", vis="Staff only", rule="BAR-CP −100%", adv="Company credit – no advance", ch="Direct only"),
 }
 for p in PLANS.values():

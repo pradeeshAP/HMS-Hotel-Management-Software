@@ -4,7 +4,7 @@
   if (/[?&]thumb/.test(location.search)) document.documentElement.classList.add("thumb"); // small preview on CM-07
   var timer = 0;
   addEventListener("storage", function (e) {
-    if (e.key !== "zenopms.theme") return;
+    if (e.key !== "avivpms.theme") return;
     clearTimeout(timer);
     timer = setTimeout(function () { location.reload(); }, 250);
   });

@@ -21,18 +21,46 @@ main:has(select[name="ea-ag"] option:nth-child(8):checked) .arl-t > tbody > tr:n
 main:has(select[name="ea-ag"] option:nth-child(9):checked) .arl-t > tbody > tr:not(.ag-malabar-spice-exports-pvt-ltd) { display: none; }
 main:has(select[name="ea-ag"] option:nth-child(10):checked) .arl-t > tbody > tr:not(.ag-phone) { display: none; }
 main:has(select[name="ea-ag"] option:nth-child(11):checked) .arl-t > tbody > tr:not(.ag-self-booking) { display: none; }
-main:has(select[name="ea-ag"] option:nth-child(12):checked) .arl-t > tbody > tr:not(.ag-zeno-mobile-app) { display: none; }
-main:has(select[name="ea-ag"] option:nth-child(13):checked) .arl-t > tbody > tr:not(.ag-zeno-website) { display: none; }
+main:has(select[name="ea-ag"] option:nth-child(12):checked) .arl-t > tbody > tr:not(.ag-aviv-mobile-app) { display: none; }
+main:has(select[name="ea-ag"] option:nth-child(13):checked) .arl-t > tbody > tr:not(.ag-aviv-website) { display: none; }
 main:has(select[name="ea-gc"] option:nth-child(2):checked) .arl-t > tbody > tr:not(.gc-corporate) { display: none; }
 main:has(select[name="ea-gc"] option:nth-child(3):checked) .arl-t > tbody > tr:not(.gc-regular) { display: none; }
 main:has(select[name="ea-gc"] option:nth-child(4):checked) .arl-t > tbody > tr:not(.gc-vip) { display: none; }
-main:has(select[name="ea-gc"] option:nth-child(5):checked) .arl-t > tbody > tr:not(.gc-zeno-club-gold) { display: none; }
-main:has(select[name="ea-gc"] option:nth-child(6):checked) .arl-t > tbody > tr:not(.gc-zeno-club-platinum) { display: none; }
-main:has(select[name="ea-gc"] option:nth-child(7):checked) .arl-t > tbody > tr:not(.gc-zeno-club-silver) { display: none; }
-main:has(select[name="ea-al"] option:nth-child(2):checked) .arl-t > tbody > tr:not(.al-yes) { display: none; }
-main:has(select[name="ea-al"] option:nth-child(3):checked) .arl-t > tbody > tr:not(.al-no) { display: none; }
+main:has(select[name="ea-gc"] option:nth-child(5):checked) .arl-t > tbody > tr:not(.gc-aviv-club-gold) { display: none; }
+main:has(select[name="ea-gc"] option:nth-child(6):checked) .arl-t > tbody > tr:not(.gc-aviv-club-platinum) { display: none; }
+main:has(select[name="ea-gc"] option:nth-child(7):checked) .arl-t > tbody > tr:not(.gc-aviv-club-silver) { display: none; }
 
 .arl-t td.arl-gn { white-space: nowrap; }
 .ea-summary { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; margin-top: 14px; }
 @media (max-width: 1024px) { .ea-summary { grid-template-columns: 1fr; } }
 
+
+/* 2026-11-14: tick several guests and print their GRCs together (form posts the booking numbers to FD-O01) */
+.arl-t td.arl-bk { white-space: nowrap; }
+.ea-sel { width: 15px; height: 15px; margin: 0 8px 0 0; vertical-align: -3px; accent-color: var(--em-600); cursor: pointer; }
+.arl-t > tbody > tr:has(.ea-sel:checked) > td { background: color-mix(in srgb, var(--em-600) 7%, var(--surface, #fff)); }
+.arl-wrap { counter-reset: arl easel; }
+.ea-sel:checked { counter-increment: easel; }
+.ea-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+.ea-bulk__c::before { content: counter(easel); font-variant-numeric: tabular-nums; }
+.ea-bulk__n { font-weight: 600; color: var(--ink); }
+.ea-bulk__h { flex: 1 1 260px; color: var(--ink-3); font-size: 12px; }
+.ea-bulk__acts { display: flex; gap: 6px; margin-left: auto; }
+.arl-wrap:has(.ea-sel:checked) .ea-bulk { background: color-mix(in srgb, var(--em-600) 8%, var(--surface, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600) 40%, transparent); }
+.arl-wrap:has(.ea-sel:checked) .ea-bulk__h { display: none; }
+.arl-wrap:not(:has(.ea-sel:checked)) .ea-bulk__n,
+.arl-wrap:not(:has(.ea-sel:checked)) .ea-bulk button[type="submit"],
+.arl-wrap:not(:has(.ea-sel:checked)) .ea-bulk button[type="reset"] { display: none; }
+@media (max-width: 760px) { .ea-bulk__acts { margin-left: 0; width: 100%; } .ea-bulk__acts > * { flex: 1; } }
+
+/* 2026-11-24 group filter (client notes 82) */
+main:has(select[name="group"] option[value="GRP-0001"]:checked) main table > tbody > tr:not(.grp-GRP-0001) { display: none; }
+main:has(select[name="group"] option[value="GRP-0002"]:checked) main table > tbody > tr:not(.grp-GRP-0002) { display: none; }
+main:has(select[name="group"] option[value="GRP-0003"]:checked) main table > tbody > tr:not(.grp-GRP-0003) { display: none; }
+main:has(select[name="group"] option[value="none"]:checked) main table > tbody > tr:not(.grp-none) { display: none; }
+
+/* 2026-12-03 (client 200): Print GRCs – one tile per arrival date */
+.ea-grcdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ea-grcday { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
+.ea-grcday:hover { border-color: var(--em-600); box-shadow: 0 0 0 3px rgb(var(--gold-rgb, 200 169 106) / .25); }
+.ea-grcday span { color: var(--ink-3); font-size: 12px; }

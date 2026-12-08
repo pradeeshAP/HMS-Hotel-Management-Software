@@ -57,7 +57,7 @@ After-state: **{NEW_VERSION}** (copy of MPV-2026-02, valid from 01 Feb 2027) sen
 | CR-03 | Owner / General Manager guest | VIP level: Owner / General Manager guest | Soft drink can 330 ml × 3 per stay; Fruit juice 200 ml × 3 per stay; Potato chips 52 g × 2 per stay; Chocolate bar 40 g × 2 per stay; Cookies 75 g × 2 per stay | Always | Active |
 | CR-04 | Government dignitary | VIP level: Government dignitary | Soft drink can 330 ml × 2 per stay; Fruit juice 200 ml × 2 per stay; Cookies 75 g × 1 per stay | Always | Active |
 | CR-05 | Repeat guest welcome | VIP level: Repeat guest (5+ stays) | Banana chips 100 g × 1 per stay; Cookies 75 g × 1 per stay | Always | Active |
-| CR-06 | Zeno Club rate | Rate plan CLUB | Soft drink can 330 ml × 2 per day; Chocolate bar 40 g × 1 per stay | Always | Active |
+| CR-06 | Aviv Club rate | Rate plan CLUB | Soft drink can 330 ml × 2 per day; Chocolate bar 40 g × 1 per stay | Always | Active |
 | CR-07 | Ayurveda package | Package PKG-AYUR | Fruit juice 200 ml × 2 per day; Sparkling water 330 ml × 1 per day | Always | Active |
 | CR-08 | Travel media / influencer | VIP level: Travel media / influencer | Potato chips 52 g × 1 per stay; Banana chips 100 g × 1 per stay; Chocolate bar 40 g × 1 per stay | until 31 Dec 2026 | Active |
 | CR-09 | Romance package | Package ROMANCE | Sparkling water 330 ml × 2 per stay; Chocolate bar 40 g × 2 per stay | 01 Nov 2026 – 28 Feb 2027 | Pending approval |

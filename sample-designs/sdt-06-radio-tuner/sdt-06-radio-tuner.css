@@ -1,0 +1,20 @@
+/* SDT-06 Radio Tuner – Line & Ink (Sample Designs → Tabs). HTML + CSS only, theme tokens only, no shadows. */
+.sdt-06 .tx__bar { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; padding: 12px 0 26px; overflow: hidden; border: 1px solid #e3ded2; border-radius: 16px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 45%),
+              repeating-linear-gradient(90deg, #bdb6a6 0 1px, transparent 1px 10px) 0 calc(100% - 8px) / 100% 7px no-repeat,
+              linear-gradient(180deg, color-mix(in srgb, var(--tx-gold) 6%, #fff), color-mix(in srgb, var(--tx-gold) 14%, #fff)); }
+.sdt-06 .tx__ic { display: none; }
+.sdt-06 .tx__tab { flex-direction: column; justify-content: center; gap: 3px; height: 56px; padding: 0 6px; text-align: center; color: #7c7568; }
+.sdt-06 .tx__tab::after { content: ""; position: absolute; left: 50%; bottom: -18px; width: 1px; height: 15px; background: #8f887a; }
+.sdt-06 .tx__t { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.sdt-06 .tx__tab .tx__n { order: -1; min-width: 0; height: auto; padding: 0; background: none; font-size: 21px; font-weight: 600; color: #b1a893; }
+.sdt-06 .tx__tab:hover { color: var(--tx-ink); }
+.sdt-06 .tx__r:checked + .tx__tab { color: var(--tx-ink); }
+.sdt-06 .tx__r:checked + .tx__tab .tx__n { color: var(--tx-acc-dk); }
+.sdt-06 .tx__bar::after { content: ""; position: absolute; bottom: 3px; height: 26px; left: calc((var(--i) + .5) * 100% / var(--n)); width: 2px; margin-left: -1px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--tx-gold), var(--tx-acc)); transition: left 460ms cubic-bezier(.3, 1.3, .5, 1); }
+.sdt-06 .tx__bar::before { content: ""; position: absolute; z-index: 2; bottom: 24px; left: calc((var(--i) + .5) * 100% / var(--n)); width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, var(--tx-gold) 60%); transition: left 460ms cubic-bezier(.3, 1.3, .5, 1); }
+.sdt-06 .tx__tab:not(:has(.tx__n:not(:empty)))::before { content: "3"; font-size: 21px; font-weight: 600; line-height: 1.2; color: #cfc8b8; }
+.sdt-06 .tx--n11 .tx__t { font-size: 9.5px; letter-spacing: .06em; white-space: normal; }
+.sdt-06 .tx--n11 .tx__tab { padding: 0 3px; }

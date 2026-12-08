@@ -564,7 +564,7 @@
   }
 }
 
-/* zeno.css lets .nw cells wrap in tables of 8+ columns; ledger tables keep codes, dates and amounts on one line */
+/* aviv.css lets .nw cells wrap in tables of 8+ columns; ledger tables keep codes, dates and amounts on one line */
 #main .gl-tbl .dt__td.nw,
 #main .gl-ltab .dt__td.nw {
   white-space: nowrap;

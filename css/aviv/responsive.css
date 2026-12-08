@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Zeno PMS – phone and tablet layer (2026-11-02)
+   Aviv PMS – phone and tablet layer (2026-11-02)
    Linked last (after the screen stylesheet) on every page by tools/add-responsive.py.
    Every layout rule sits inside a max-width media query, so the laptop view
    (1025px and wider) is exactly as before. Breakpoints:
@@ -1730,24 +1730,32 @@
 }
 
 /* ───────── Phone: guest list of RS-18 (a grid of links, not a table) ─────────
-   Each guest is a card: avatar and name on top, the club badge beside them,
-   mobile and email underneath, stays · nights · last stay as three small figures. */
+   Each guest is a card: avatar, name and blacklist flag on top, the club badge,
+   mobile and email, then location · stays · revenue · last stay · next stay as small labelled figures. */
 @media (max-width: 760px) {
-  .gp-list {
+  .app__content .gp-seg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .app__content .gp-seg__t:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .app__content .gp-list {
     gap: 10px;
     background: none;
     box-shadow: none;
     overflow: visible;
   }
 
-  .gp-row--head {
+  .app__content .gp-list .gp-row--head {
     display: none;
   }
 
-  .gp-row,
-  a.gp-row {
-    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px 10px;
+  .app__content .gp-list a.gp-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
@@ -1755,50 +1763,24 @@
     box-shadow: var(--sh-1);
   }
 
-  .gp-row > :nth-child(n) {
-    display: block;
+  .app__content .gp-list a.gp-row > .gp-c {
+    display: flex;
     min-width: 0;
   }
 
-  .gp-row > .gp-av {
-    display: grid;
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .gp-row > .gp-row__name {
-    display: flex;
-    grid-row: 1;
-    grid-column: 2 / -1;
-    font-size: 14.5px;
-  }
-
-  .gp-row > .gp-row__tags {
-    display: flex;
+  .app__content .gp-list a.gp-row > .gp-c--guest,
+  .app__content .gp-list a.gp-row > .gp-c--contact,
+  .app__content .gp-list a.gp-row > .gp-c--club {
     grid-column: 1 / -1;
   }
 
-  .gp-row > :nth-child(4) {
-    grid-column: 1 / 3;
+  .app__content .gp-list a.gp-row > .gp-c--club small,
+  .app__content .gp-list a.gp-row > .gp-c--club.gp-c--none {
+    display: none;
   }
 
-  .gp-row > :nth-child(5) {
-    grid-column: 3 / -1;
-  }
-
-  .gp-row > :nth-child(6),
-  .gp-row > :nth-child(7),
-  .gp-row > :nth-child(8) {
-    text-align: left;
-    white-space: nowrap;
-  }
-
-  .gp-row > :nth-child(6) {
-    grid-column: 1 / 3;
-  }
-
-  .gp-row > :is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8))::before {
-    display: block;
+  .app__content .gp-list a.gp-row > .gp-c:not(.gp-c--guest, .gp-c--contact, .gp-c--club)::before {
+    content: attr(data-l);
     color: var(--ink-3);
     font-size: 10.5px;
     font-weight: 650;
@@ -1806,17 +1788,13 @@
     text-transform: uppercase;
   }
 
-  .gp-row > :nth-child(4)::before { content: "Mobile"; }
-  .gp-row > :nth-child(5)::before { content: "Email"; }
-  .gp-row > :nth-child(6)::before { content: "Stays"; }
-  .gp-row > :nth-child(7)::before { content: "Nights"; }
-  .gp-row > :nth-child(8)::before { content: "Last stay"; }
-
-  .gp-row > .gp-row__go {
-    display: none;
+  .app__content .gp-list a.gp-row > .gp-c:not(.gp-c--guest, .gp-c--contact, .gp-c--club) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
   }
 
-  .gp-row__tags:empty {
+  .app__content .gp-list a.gp-row > .gp-row__go {
     display: none;
   }
 }
@@ -2556,10 +2534,6 @@
     grid-column: 1 / -1;
   }
 
-  /* guest list rows with nothing to show in the tags place */
-  .gp-row__tags:has(> .gp-none:only-child) {
-    display: none;
-  }
 
   /* laundry documents: hotel block and title one under the other, both on the left */
   .la-doc__head {
@@ -4106,4 +4080,78 @@
 @media (max-width: 760px) {
   .st-views .hv__g { min-width: 0; max-width: 100%; flex-wrap: wrap; }
   .st-views .hv__v { min-width: 0; max-width: 100%; white-space: normal; }
+}
+
+/* 2026-12-06 – text must never run past the card / pill / tile it sits in (phone only; laptop view unchanged) */
+@media (max-width: 760px) {
+  /* cell content with a laptop-sized minimum width inside a half-width card cell */
+  table.dt__table td > :is(span, div, small, b, a, p) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .da-chain,
+  .da-esc {
+    min-width: 0;
+  }
+
+  /* tag pills wrap their text instead of running past the pill */
+  .mt-tag {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* week calendar of PM jobs: seven columns do not fit a phone – two per row */
+  .pmc-w {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pmc-d {
+    min-height: 0;
+  }
+
+  /* status pills inside a half-width card cell wrap their words instead of running out of the cell */
+  table.dt__table td .pill {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  /* sub-lines under a row name (vendors, unit lists …) wrap inside the card */
+  table.dt__table td :is(.fd-sub, .it-vendor) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* "Coming next" placeholder: Screen / Used by stack instead of squeezing into two columns */
+  .hk-next__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hk-next__facts > div {
+    min-width: 0;
+  }
+
+  /* Super Admin ranking: the sub-line wraps under the figure */
+  body .sx-easy .sx-rank__v small {
+    white-space: normal;
+  }
+
+  /* a button inside a KPI tile wraps its label */
+  .cc-kpi .btn {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+    height: auto;
+  }
+}
+
+/* 2026-12-06 – Super Admin card titles may wrap on tablets instead of running out of the card */
+@media (max-width: 1100px) {
+  body .sa-card__h .sa-card__t {
+    min-width: 0;
+    white-space: normal;
+  }
 }

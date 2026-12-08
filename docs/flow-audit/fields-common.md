@@ -95,7 +95,7 @@ Table columns: Name Name; Type Type; Company Company; Phone Phone; Email Email; 
 
 - **Photo** [file] → hr-and-payroll:188, lost-and-found:28, cost-control:21, purchase:16, engineering-and-maintenance:14, front-desk:9
 - **Mobile *** [tel] = +91 9847011003 → hr-and-payroll:190, user-and-access-management:190, front-desk:19, reservation:17, lost-and-found:6, setup:6
-- **Email *** [email] = anita.mohan@zenokochi.example → hr-and-payroll:187, user-and-access-management:183, purchase:39, integrations:29, lost-and-found:29, front-desk:24
+- **Email *** [email] = anita.mohan@avivkochi.example → hr-and-payroll:187, user-and-access-management:183, purchase:39, integrations:29, lost-and-found:29, front-desk:24
 - **Signature for documents** [file] → NOWHERE
 - **Language** [select] {English / Malayalam / Hindi} → user-and-access-management:181, property-administration:13, housekeeping-setup:4, housekeeping:3, setup:2, front-desk:1
 - **Light** [radio] = Light → purchase:22, front-desk:11, housekeeping-setup:10, housekeeping:9, engineering-and-maintenance:8, reservation:8
@@ -115,7 +115,7 @@ Table columns: Name Name; Type Type; Company Company; Phone Phone; Email Email; 
 
 ## cm-07-home-launcher-setup
 
-- **Default Backwaters at Blue Hour, the standard Zeno scene with the hote** [radio] = default → NOWHERE
+- **Default Backwaters at Blue Hour, the standard Aviv scene with the hote** [radio] = default → NOWHERE
 - **Customise Pick another design, or upload a wallpaper of your own hotel** [radio] = custom → NOWHERE
 - **Choose a design** [radio] = design → NOWHERE
 - **Upload wallpaper** [radio] = wallpaper → NOWHERE

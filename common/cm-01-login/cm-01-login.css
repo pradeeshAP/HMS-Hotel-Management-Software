@@ -1,4 +1,4 @@
-/* CM-01 Sign in — brand panel on the left, a calm card on the right */
+/* CM-01 Demo entry — brand panel on the left, a calm card with a role picker on the right */
 body[data-screen="CM-01"] {
   background: var(--bg);
 }
@@ -23,7 +23,7 @@ body[data-screen="CM-01"] {
   height: 100vh;
 }
 
-.login__zeno {
+.login__aviv {
   position: absolute;
   right: -40px;
   top: 8%;
@@ -108,9 +108,9 @@ body[data-screen="CM-01"] {
 
 .login__title {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.005em;
 }
 
@@ -120,7 +120,15 @@ body[data-screen="CM-01"] {
   font-size: 13.5px;
 }
 
-.login form .stack {
+.login__intro {
+  margin-bottom: 18px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.login form {
+  display: grid;
   gap: 16px;
 }
 
@@ -132,116 +140,10 @@ body[data-screen="CM-01"] {
   font-size: 13px;
 }
 
-.login__caps {
-  margin-top: 6px;
-  color: var(--st-tentative);
-  font-size: 12px;
-}
-
 .login__submit {
   width: 100%;
   height: 42px;
   font-size: 14px;
-}
-
-.login__link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--em-600);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.login__link:hover {
-  color: var(--em-800);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.login__signedin {
-  margin-bottom: 18px;
-  padding: 14px;
-  border-radius: var(--r-md);
-  background: var(--em-50);
-}
-
-.login__demo {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-2);
-  font-size: 13px;
-}
-
-.login__demo > summary {
-  cursor: pointer;
-  color: var(--ink-2);
-  font-weight: 600;
-}
-
-.login__demo-note {
-  margin-top: 8px;
-  color: var(--ink-3);
-}
-
-.login__demo-list {
-  display: grid;
-  gap: 4px;
-  max-height: 260px;
-  margin-top: 12px;
-  padding-right: 4px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-.login__demo-list button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 40px;
-  padding: 7px 10px 7px 12px;
-  border: 0;
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink);
-  font: inherit;
-  font-size: 12.5px;
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--t-fast), box-shadow var(--t-fast);
-}
-
-.login__demo-list button:hover {
-  background: var(--em-50);
-  box-shadow: inset 0 0 0 1px var(--em-200, var(--line));
-}
-
-.login__demo-list button:focus-visible {
-  outline: 2px solid var(--br-400);
-  outline-offset: 2px;
-}
-
-.login__demo-list button > span:first-child {
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.login__demo-list button > span:last-child {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink-3);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
 }
 
 .login__foot {

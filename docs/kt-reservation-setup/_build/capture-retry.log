@@ -1,0 +1,51 @@
+49 jobs to do
+   3 ok   rss-02-006--fd-o03 record:i-FK10024
+   4 ok   rss-02-026--fd-o03 record:i-FK10104-c
+   5 ok   rss-02-015--fd-o01 record:FK10067
+   6 ok   rss-02-011--fd-31 record:FK10074
+   7 MISS rss-02-036--cm-06 
+   8 MISS rss-02-028--rs-05 
+   9 MISS rss-02-036--cm-07 
+  10 ok   rss-02-037--sl-01 record:AC-001 > tab:Rates & discounts > tab:Shoulder
+  11 ok   rss-03-045--rs-08 record:FK10074
+  12 ok   rss-03-043--rs-07 record:FK10005
+  13 ok   rss-03-043--rs-14 record:GRP-0001 > tab:Room block
+  14 ok   rss-03-047--fd-03 record:FK10121
+  15 ok   rss-05-063--rs-14 record:GRP-0001 > tab:Rates & meals
+  16 ok   rss-03-048--rs-08 record:FK10074
+  17 ok   rss-05-063--rs-11 record:FK10013
+  18 MISS rss-05-067--rs-08 
+  19 MISS rss-05-067--fd-03 
+  20 MISS rss-05-067--rs-05 
+  21 ok   rss-07-075--rs-11 record:FK10013
+  22 MISS rss-07-077--rs-05 
+  23 ok   rss-07-077--rs-08 record:FK10074
+  24 MISS rss-06-073--rs-04 
+  25 ok   rss-09-090--sl-01 record:AC-001 > tab:Rates & discounts > tab:Shoulder
+  26 ok   rss-07-079--rs-12 record:FK10227
+  27 ok   rss-09-090--rs-08 record:FK10074
+  28 ok   rss-14-117--rs-14 record:GRP-0001
+  29 ok   rss-14-119--rs-08 record:FK10074
+  30 ok   rss-14-121--rs-07 record:FK10013
+  31 ok   rss-14-124--rs-08 record:FK10074
+  32 MISS rss-07-078--rs-05 timeout Runtime.evaluate
+  33 ok   rss-10-094--rs-08 record:FK10074
+  34 ok   rss-15-137--sl-01 record:AC-001
+  35 ok   rss-17-145--rs-08 record:FK10074 > option:
+  36 ok   rss-17-145--rs-14 record:GRP-0001
+  37 ok   rss-18-154--rs-07 record:FK10216
+  38 ok   rss-15-139--sl-01 record:AC-001
+  39 ok   rss-18-159--sl-01 record:AC-001
+  40 MISS rss-19-162--hk-23 
+  41 ok   rss-22-193--rs-12 record:FK10017
+  42 ok   rss-14-126--rs-08 record:FK10102
+  43 ok   rss-22-194--rs-10 record:FK10062
+  44 MISS rss-24-201--lg-04 
+  45 ok   rss-22-195--rs-10 record:FK10015
+  46 ok   rss-25-205--rs-08 record:FK10074
+  47 MISS rss-25-209--da-03 
+  48 MISS rss-03-214--src 
+  49 MISS rss-05-215--src 
+  49 MISS rss-23-221--src 
+  49 MISS rss-22-189--fd-07 
+done: 834 ok, 16 missed

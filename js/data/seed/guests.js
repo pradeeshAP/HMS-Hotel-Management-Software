@@ -31,7 +31,7 @@ const CITIES = [
  * @param {string} today
  */
 export function buildGuests(today) {
-  const rng = createRandom("zeno-guests-v1");
+  const rng = createRandom("aviv-guests-v1");
   /** @type {import("../../domain/models.js").GuestProfile[]} */
   const guests = [];
   const FOREIGN_CITY = /** @type {Record<string, string>} */ ({ US: "New York", GB: "London", DE: "Berlin", FR: "Paris", AU: "Sydney", AE: "Dubai", SG: "Singapore", CA: "Toronto", NL: "Amsterdam", IT: "Milan", SE: "Stockholm", CH: "Zurich", JP: "Tokyo", LK: "Colombo", QA: "Doha", SA: "Riyadh", RU: "Moscow" });
@@ -119,7 +119,7 @@ const ACCOUNT_SPECS = [
  * @returns {{ accounts: import("../../domain/models.js").Account[], contracts: import("../../domain/models.js").Contract[] }}
  */
 export function buildAccounts(today) {
-  const rng = createRandom("zeno-accounts-v1");
+  const rng = createRandom("aviv-accounts-v1");
   const typeLetter = "CPHFATBLJG";
   /** @type {import("../../domain/models.js").Account[]} */
   const accounts = ACCOUNT_SPECS.map(([name, type, stateCode, city, state, pin], i) => {

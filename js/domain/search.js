@@ -84,7 +84,7 @@ export function searchAll(data, query, opts = {}) {
     const g = guestById.get(r.guestId);
     const acc = r.accountId ? accountById.get(r.accountId) : undefined;
     let score = scoreRecord(tokens, [[r.number, 100], [r.externalRef, 90], [g ? `${g.firstName} ${g.lastName}` : "", 60], [g?.phone, 50], [g?.email, 30], [acc?.name, 40], [r.status, 5]]);
-    if (asNumber && r.number === `FK-${asNumber[1]}`) score += 1000;
+    if (asNumber && r.number === `FK${asNumber[1]}`) score += 1000;
     if (!score) continue;
     out.booking.push({
       kind: "booking", id: r.id, title: `${r.number} · ${fullName(g)}`, status: r.status, score,

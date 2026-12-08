@@ -1,0 +1,111 @@
+/* AD-01 Properties – "luxe ledger" command bar (user 2026-11-23, seventh design).
+   Editorial and quiet: no boxes, no shadows. Six status columns read like a ledger – small-caps name with a status diamond,
+   the count in the Fraunces serif, a caption; gold hairlines divide them and the open column turns its count to the status
+   colour, fills its diamond with champagne gold and gets a gold underline. Filters are two-line fields (small caps label over
+   value) divided by gold hairlines; "All filters" is a champagne-gold pill, Export and Reset are plain text actions.
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt. Own file so edits to ad-01-properties.css do not overwrite it. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 12px 0; padding: 0 0 16px; display: block; border-radius: 0; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-cmd::before, body[data-screen="AD-01"] .ad1-cmd::after { content: none; }
+body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles { display: grid; }
+body[data-screen="AD-01"] .ad1-cmd > .ad1-fil { display: flex; }
+
+/* ---- ledger columns ---- */
+body[data-screen="AD-01"] .ad1-tiles {
+  grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; row-gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, rgb(var(--gold-rgb, 200 169 106) / .1), rgb(var(--gold-rgb, 200 169 106) / .75) 50%, rgb(var(--gold-rgb, 200 169 106) / .1)) 1;
+}
+body[data-screen="AD-01"] .ad1-tiles > input { order: 0; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b);
+  order: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "b" "n" "s"; row-gap: 2px; align-content: center; justify-items: start;
+  min-width: 0; height: auto; margin: 0; padding: 16px 22px 18px; overflow: visible; transform: none; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ink, #14201b); cursor: pointer; transition: background .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c05621; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: linear-gradient(180deg, transparent, rgb(var(--gold-rgb, 200 169 106) / .1)); transform: none; }
+/* gold hairline divider between columns */
+body[data-screen="AD-01"] .ad1-tiles > label + input + label::before {
+  content: ""; display: block; position: absolute; left: 0; top: 16%; bottom: 16%; width: 1px; height: auto; border-radius: 0; background: linear-gradient(180deg, transparent, rgb(var(--gold-rgb, 200 169 106) / .55), transparent);
+}
+body[data-screen="AD-01"] .ad1-ic { display: none; }
+body[data-screen="AD-01"] .ad1-tx { display: contents; }
+/* name: small caps with a diamond */
+body[data-screen="AD-01"] .ad1-tx b {
+  grid-area: b; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3, #67716a);
+}
+body[data-screen="AD-01"] .ad1-tx b::before { content: ""; flex: none; width: 7px; height: 7px; transform: rotate(45deg); border: 1.5px solid var(--c); background: transparent; transition: background .2s ease-out; }
+/* count: serif numeral */
+body[data-screen="AD-01"] .ad1-n {
+  grid-area: n; margin: 0; padding: 0; min-width: 0; border-radius: 0; background: none; box-shadow: none; text-align: left;
+  font-family: "Fraunces Variable", Fraunces, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; color: var(--ink, #14201b);
+  transition: color .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tx small { grid-area: s; display: block; font-size: 12px; line-height: 1.3; opacity: 1; color: var(--ink-3, #67716a); }
+body[data-screen="AD-01"] .ad1-tiles > label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { content: none; display: none; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label + input + label::before { display: block; }
+/* open column */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label {
+  z-index: 0; margin: 0; border-radius: 0; box-shadow: none; color: var(--ink, #14201b);
+  background: linear-gradient(180deg, transparent 20%, rgb(var(--gold-rgb, 200 169 106) / .13));
+}
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n { color: var(--c); }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-tx b { color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-tx b::before { background: var(--gold, #c8a96a); border-color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after {
+  content: ""; display: block; position: absolute; left: 22px; right: 22px; bottom: -1px; top: auto; width: auto; height: 2px; border-radius: 2px; background: var(--gold, #c8a96a); pointer-events: none;
+}
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: -2px; }
+
+/* ---- filter row ---- */
+body[data-screen="AD-01"] .ad1-fil { flex-wrap: wrap; align-items: center; gap: 0; margin: 14px 0 0; padding: 0; border-radius: 0 !important; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-fil .sa-find { order: 0; flex: 2 1 300px; max-width: none; display: block; position: relative; margin: 0 18px 0 0; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input {
+  height: 42px; width: 100%; border: 0; border-bottom: 1px solid rgb(var(--gold-rgb, 200 169 106) / .7); border-radius: 0; background: none; box-shadow: none; font-size: 13.5px;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 0; background: rgb(var(--gold-rgb, 200 169 106) / .08); border-bottom-color: var(--gold, #c8a96a); }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  order: 0; flex: 1 1 auto; display: grid; align-content: center; align-items: center; row-gap: 1px; height: 46px; margin: 0; padding: 0 32px 0 18px; box-sizing: border-box;
+  border: 0; border-left: 1px solid rgb(var(--gold-rgb, 200 169 106) / .45); border-radius: 0; background: none; box-shadow: none; white-space: nowrap; transition: background .2s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:hover { background: rgb(var(--gold-rgb, 200 169 106) / .1); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { background: rgb(var(--gold-rgb, 200 169 106) / .14); }
+body[data-screen="AD-01"] .ad1-pill__k { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; color: #8a6d2c; }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: none; }
+body[data-screen="AD-01"] .ad1-pill select { height: auto; max-width: 160px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 12px; color: #8a6d2c; }
+/* actions */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  order: 0; flex: none; align-self: auto; width: auto; height: 40px; min-height: 0; margin: 0 0 0 4px; padding: 0 14px; border: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 13px; font-weight: 650; line-height: normal; background: none; box-shadow: none; color: var(--ink-2, #46514b); transform: none; cursor: pointer; transition: background .18s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil a.ad1-more[data-doc] { margin-left: 14px; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: rgb(var(--gold-rgb, 200 169 106) / .14); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 15px; height: 15px; margin: 0; color: #8a6d2c; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more {
+  padding: 0 18px; color: #5e4818; border: 1px solid rgb(var(--gold-rgb, 200 169 106) / .9);
+  background: linear-gradient(180deg, #f6e9c6, #e8d199);
+}
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { background: linear-gradient(180deg, #f9eed0, #edd9a6); }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more .icon { color: #5e4818; }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 0; border-image: none; }
+  body[data-screen="AD-01"] .ad1-tiles > label { border-bottom: 1px solid rgb(var(--gold-rgb, 200 169 106) / .35); }
+  body[data-screen="AD-01"] .ad1-tx small { display: none; }
+  body[data-screen="AD-01"] .ad1-n { font-size: 34px; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; margin: 0 0 8px; }
+  body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after { bottom: 0; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 8px 8px 0; }
+  body[data-screen="AD-01"] .ad1-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scrollbar-width: none; }
+  body[data-screen="AD-01"] .ad1-fil a.ad1-more[data-doc] { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-pill, body[data-screen="AD-01"] .ad1-n { transition: none; } }

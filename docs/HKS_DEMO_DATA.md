@@ -5,7 +5,7 @@
 ## 1. Fixed facts (reused)
 | Item | Value |
 |---|---|
-| Hotel | The Zeno Kochi · 92 rooms: GDR 48, PDR 40, DLS 3, PRS 1 |
+| Hotel | The Aviv Kochi · 92 rooms: GDR 48, PDR 40, DLS 3, PRS 1 |
 | Floors (FDS-03) | F1 101–119 (19) · F2 201–219 (19) · F3 301–319 (19) · F4 401–418 (18) · F5 501–517 (17) – block MAIN |
 | Business date | **Thu 22 Oct 2026**, clock 09:42 |
 | Shell user | Anita Menon (shown in the top bar). Setup owner in the HKS story: **Executive Housekeeper Sunita Rao**; approver Rooms Division Manager **Meera Pillai**; GM **Vikram Nair** |

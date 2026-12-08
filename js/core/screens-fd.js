@@ -374,7 +374,7 @@ export const FD_SCREENS = [
   "parent": "",
   "purpose": "Today's expected guests, queue, pre-registration, room-ready filter; start check-in",
   "openedFrom": "FD-01, sidebar",
-  "leadsTo": "FD-03, FD-05, FD-04, RS-07, RS-09"
+  "leadsTo": "FD-03, FD-05, FD-04, RS-07"
  },
  {
   "code": "FD-03",
@@ -432,13 +432,13 @@ export const FD_SCREENS = [
   "kind": "main",
   "tab": "",
   "parent": "",
-  "purpose": "All rooms: grid by floor (front view) and timeline (registration board); click a room to act",
+  "purpose": "All rooms in a grid by floor; click a room to act",
   "openedFrom": "FD-01, sidebar",
   "leadsTo": "FD-03, FD-04, FD-07, FD-09, FD-P33"
  },
  {
   "code": "FD-32",
-  "title": "House Status (Live)",
+  "title": "House Status",
   "file": "/front-desk/fd-32-house-status-live/",
   "module": "fd",
   "kind": "main",
@@ -533,20 +533,8 @@ export const FD_SCREENS = [
   "leadsTo": "FD-P21, FD-P22"
  },
  {
-  "code": "FD-28",
-  "title": "Traces",
-  "file": "/front-desk/fd-28-traces/",
-  "module": "fd",
-  "kind": "main",
-  "tab": "",
-  "parent": "",
-  "purpose": "Dated reminders on a booking or room for a department (e.g. deliver cake at 7 pm)",
-  "openedFrom": "Sidebar, FD-07, FD-01",
-  "leadsTo": "FD-P47"
- },
- {
   "code": "FD-30",
-  "title": "Concierge & Services",
+  "title": "Travel Desk",
   "file": "/front-desk/fd-30-concierge-services/",
   "module": "fd",
   "kind": "main",
@@ -618,7 +606,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-17",
-  "title": "Company Billing (City Ledger Transfer)",
+  "title": "Company Billing",
   "file": "/front-desk/fd-17-company-billing-city-ledger-transfer/",
   "module": "fd",
   "kind": "main",
@@ -626,7 +614,7 @@ export const FD_SCREENS = [
   "parent": "",
   "purpose": "Bills moved to company / agent accounts; pending transfers and credit checks",
   "openedFrom": "FD-15, sidebar",
-  "leadsTo": "FD-P28, RS-19"
+  "leadsTo": "FD-P28, SL-01"
  },
  {
   "code": "FD-34",
@@ -654,7 +642,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-33",
-  "title": "Paymaster (House Accounts)",
+  "title": "Paymaster",
   "file": "/front-desk/fd-33-paymaster-house-accounts/",
   "module": "fd",
   "kind": "main",
@@ -726,7 +714,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-37",
-  "title": "Account Posting",
+  "title": "Business Report",
   "file": "/front-desk/fd-37-account-posting/",
   "module": "fd",
   "kind": "main",
@@ -771,18 +759,6 @@ export const FD_SCREENS = [
   "purpose": "Luggage stored for guests with tag numbers; release",
   "openedFrom": "Sidebar, FD-14, FD-07",
   "leadsTo": "FD-P42, FD-P43"
- },
- {
-  "code": "FD-25",
-  "title": "Safe Deposit Lockers",
-  "file": "/front-desk/fd-25-safe-deposit-lockers/",
-  "module": "fd",
-  "kind": "main",
-  "tab": "",
-  "parent": "",
-  "purpose": "Assign lockers, record access, release at check-out",
-  "openedFrom": "Sidebar, FD-07, FD-15 (check)",
-  "leadsTo": "FD-P44"
  },
  {
   "code": "FD-26",
@@ -890,7 +866,7 @@ export const FD_SCREENS = [
   "parent": "FD-02",
   "purpose": "Today's expected guests, queue, pre-registration, room-ready filter; start check-in",
   "openedFrom": "FD-01, sidebar",
-  "leadsTo": "FD-03, FD-05, FD-04, RS-07, RS-09"
+  "leadsTo": "FD-03, FD-05, FD-04, RS-07"
  },
  {
   "code": "FD-02-3",
@@ -902,7 +878,7 @@ export const FD_SCREENS = [
   "parent": "FD-02",
   "purpose": "Today's expected guests, queue, pre-registration, room-ready filter; start check-in",
   "openedFrom": "FD-01, sidebar",
-  "leadsTo": "FD-03, FD-05, FD-04, RS-07, RS-09"
+  "leadsTo": "FD-03, FD-05, FD-04, RS-07"
  },
  {
   "code": "FD-03-2",
@@ -1001,18 +977,6 @@ export const FD_SCREENS = [
   "leadsTo": "FD-03 (per member), FD-07"
  },
  {
-  "code": "FD-06-2",
-  "title": "Room Board",
-  "file": "/front-desk/fd-06-room-board/registration-timeline.html",
-  "module": "fd",
-  "kind": "tab",
-  "tab": "Registration board (timeline)",
-  "parent": "FD-06",
-  "purpose": "All rooms: grid by floor (front view) and timeline (registration board); click a room to act",
-  "openedFrom": "FD-01, sidebar",
-  "leadsTo": "FD-03, FD-04, FD-07, FD-09, FD-P33"
- },
- {
   "code": "FD-14-2",
   "title": "Departures",
   "file": "/front-desk/fd-14-departures/checked-out.html",
@@ -1098,7 +1062,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-17-2",
-  "title": "Company Billing (City Ledger Transfer)",
+  "title": "Company Billing",
   "file": "/front-desk/fd-17-company-billing-city-ledger-transfer/transferred.html",
   "module": "fd",
   "kind": "tab",
@@ -1106,7 +1070,7 @@ export const FD_SCREENS = [
   "parent": "FD-17",
   "purpose": "Bills moved to company / agent accounts; pending transfers and credit checks",
   "openedFrom": "FD-15, sidebar",
-  "leadsTo": "FD-P28, RS-19"
+  "leadsTo": "FD-P28, SL-01"
  },
  {
   "code": "FD-34-2",
@@ -1194,7 +1158,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-37-2",
-  "title": "Account Posting",
+  "title": "Business Report",
   "file": "/front-desk/fd-37-account-posting/errors.html",
   "module": "fd",
   "kind": "tab",
@@ -1206,7 +1170,7 @@ export const FD_SCREENS = [
  },
  {
   "code": "FD-37-3",
-  "title": "Account Posting",
+  "title": "Business Report",
   "file": "/front-desk/fd-37-account-posting/history.html",
   "module": "fd",
   "kind": "tab",
@@ -1215,18 +1179,6 @@ export const FD_SCREENS = [
   "purpose": "Preview and post daily revenue, taxes, collections and advances to finance; error list",
   "openedFrom": "Sidebar, FD-21 (finish)",
   "leadsTo": "FDS-29 (fix mapping)"
- },
- {
-  "code": "FD-23-2",
-  "title": "Lost & Found",
-  "file": "/front-desk/fd-23-lost-found/reported-lost.html",
-  "module": "fd",
-  "kind": "tab",
-  "tab": "Reported lost",
-  "parent": "FD-23",
-  "purpose": "Found items and guest-reported lost items; claim, return, dispose",
-  "openedFrom": "Sidebar, FD-07",
-  "leadsTo": "FD-P40, FD-P41"
  },
  {
   "code": "FD-23-3",
@@ -1251,18 +1203,6 @@ export const FD_SCREENS = [
   "purpose": "Luggage stored for guests with tag numbers; release",
   "openedFrom": "Sidebar, FD-14, FD-07",
   "leadsTo": "FD-P42, FD-P43"
- },
- {
-  "code": "FD-25-2",
-  "title": "Safe Deposit Lockers",
-  "file": "/front-desk/fd-25-safe-deposit-lockers/access-log.html",
-  "module": "fd",
-  "kind": "tab",
-  "tab": "Access log",
-  "parent": "FD-25",
-  "purpose": "Assign lockers, record access, release at check-out",
-  "openedFrom": "Sidebar, FD-07, FD-15 (check)",
-  "leadsTo": "FD-P44"
  },
  {
   "code": "FD-26-2",
@@ -1649,18 +1589,6 @@ export const FD_SCREENS = [
   "leadsTo": ""
  },
  {
-  "code": "FD-O13",
-  "title": "Locker agreement / receipt",
-  "file": "/front-desk/fd-o13-locker-agreement/",
-  "module": "fd",
-  "kind": "output",
-  "tab": "",
-  "parent": "",
-  "purpose": "",
-  "openedFrom": "",
-  "leadsTo": ""
- },
- {
   "code": "FD-O14",
   "title": "Visitor pass",
   "file": "/front-desk/fd-o14-visitor-pass/",
@@ -1723,7 +1651,7 @@ export const FD_SCREENS = [
  {
   "code": "FD-22-1",
   "title": "Front Desk Reports",
-  "file": "/front-desk/fd-22-front-desk-reports/report-viewer.html",
+  "file": "/front-desk/fd-22-front-desk-reports/",
   "module": "fd",
   "kind": "tab",
   "tab": "Report viewer",
@@ -1734,4 +1662,4 @@ export const FD_SCREENS = [
  }
 ];
 /** Codes whose page body exists (the page is built). */
-export const FD_BUILT = ["CM-03", "CM-04", "CM-05", "CM-06", "FD-01", "FD-02", "FD-02-2", "FD-02-3", "FD-03", "FD-03-2", "FD-03-3", "FD-03-4", "FD-03-5", "FD-03-6", "FD-03-7", "FD-04", "FD-04-2", "FD-05", "FD-05-2", "FD-06", "FD-06-2", "FD-07", "FD-08", "FD-09", "FD-10", "FD-11", "FD-12", "FD-13", "FD-14", "FD-14-2", "FD-14-3", "FD-15", "FD-15-2", "FD-15-3", "FD-15-4", "FD-16", "FD-16-2", "FD-16-3", "FD-17", "FD-17-2", "FD-18", "FD-18-2", "FD-18-3", "FD-18-4", "FD-19", "FD-20", "FD-20-2", "FD-20-3", "FD-21", "FD-21-10", "FD-21-11", "FD-21-12", "FD-21-2", "FD-21-3", "FD-21-4", "FD-21-5", "FD-21-6", "FD-21-7", "FD-21-8", "FD-21-9", "FD-22", "FD-22-1", "FD-23", "FD-23-2", "FD-23-3", "FD-24", "FD-24-2", "FD-25", "FD-25-2", "FD-26", "FD-26-2", "FD-27", "FD-27-2", "FD-28", "FD-29", "FD-30", "FD-31", "FD-32", "FD-33", "FD-34", "FD-34-2", "FD-35", "FD-35-2", "FD-36", "FD-37", "FD-37-2", "FD-37-3", "FD-38", "FD-39", "FD-O01", "FD-O02", "FD-O03", "FD-O04", "FD-O05", "FD-O06", "FD-O07", "FD-O08", "FD-O09", "FD-O10", "FD-O11", "FD-O12", "FD-O13", "FD-O14", "FD-O15", "FD-O16", "FD-O17", "FD-O18", "FDS-01", "FDS-02", "FDS-03", "FDS-04", "FDS-05", "FDS-06", "FDS-07", "FDS-08", "FDS-09", "FDS-10", "FDS-11", "FDS-12", "FDS-13", "FDS-14", "FDS-15", "FDS-16", "FDS-17", "FDS-18", "FDS-19", "FDS-20", "FDS-21", "FDS-22", "FDS-23", "FDS-24", "FDS-25", "FDS-26", "FDS-27", "FDS-28", "FDS-29", "FDS-O01", "FDS-O02", "FDS-O03", "FDS-O04", "FDS-O05", "FDS-O06", "FDS-O07"];
+export const FD_BUILT = ["CM-03", "CM-04", "CM-05", "CM-06", "FD-01", "FD-02", "FD-02-2", "FD-02-3", "FD-03", "FD-03-2", "FD-03-3", "FD-03-4", "FD-03-5", "FD-03-6", "FD-03-7", "FD-04", "FD-04-2", "FD-05", "FD-05-2", "FD-06", "FD-07", "FD-08", "FD-09", "FD-10", "FD-11", "FD-12", "FD-13", "FD-14", "FD-14-2", "FD-14-3", "FD-15", "FD-15-2", "FD-15-3", "FD-15-4", "FD-16", "FD-16-2", "FD-16-3", "FD-17", "FD-17-2", "FD-18", "FD-18-2", "FD-18-3", "FD-18-4", "FD-19", "FD-20", "FD-20-2", "FD-20-3", "FD-21", "FD-21-10", "FD-21-11", "FD-21-12", "FD-21-2", "FD-21-3", "FD-21-4", "FD-21-5", "FD-21-6", "FD-21-7", "FD-21-8", "FD-21-9", "FD-22", "FD-22-1", "FD-23", "FD-23-2", "FD-23-3", "FD-24", "FD-24-2", "FD-25", "FD-25-2", "FD-26", "FD-26-2", "FD-27", "FD-27-2", "FD-28", "FD-29", "FD-30", "FD-31", "FD-32", "FD-33", "FD-34", "FD-34-2", "FD-35", "FD-35-2", "FD-36", "FD-37", "FD-37-2", "FD-37-3", "FD-38", "FD-39", "FD-O01", "FD-O02", "FD-O03", "FD-O04", "FD-O05", "FD-O06", "FD-O07", "FD-O08", "FD-O09", "FD-O10", "FD-O11", "FD-O12", "FD-O13", "FD-O14", "FD-O15", "FD-O16", "FD-O17", "FD-O18", "FDS-01", "FDS-02", "FDS-03", "FDS-04", "FDS-05", "FDS-06", "FDS-07", "FDS-08", "FDS-09", "FDS-10", "FDS-11", "FDS-12", "FDS-13", "FDS-14", "FDS-15", "FDS-16", "FDS-17", "FDS-18", "FDS-19", "FDS-20", "FDS-21", "FDS-22", "FDS-23", "FDS-24", "FDS-25", "FDS-26", "FDS-27", "FDS-28", "FDS-29", "FDS-O01", "FDS-O02", "FDS-O03", "FDS-O04", "FDS-O05", "FDS-O06", "FDS-O07"];

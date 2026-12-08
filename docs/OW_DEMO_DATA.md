@@ -2,7 +2,7 @@
 
 Business date Thu 22 Oct 2026; "yesterday" = Wed 21 Oct (last night audit, aggregated 22-10 03:42). Signed-in owner **Mr. T. K. Varghese** (OWS-02 – Varghese family holdings G-04 = Kochi + Munnar). GM Vikram Nair, FC Lakshmi Iyer. Every figure comes from `../live screens_ARCHIVE/ow-builders-2026-11-03/ow_data.py`.
 
-## The Zeno Kochi – read from the other modules
+## The Aviv Kochi – read from the other modules
 - Yesterday: 65 of 91 rooms (71.4 %), ADR ₹8,412, RevPAR ₹6,009, total ₹16,73,066 (AN-03).
 - Month to date 1 – 21 Oct: 1,461 of 1,922 (76.0 %), total ₹3,13,06,225, budget ₹3,08,52,843 (AN-03 / RV).
 - Year to date = April – September (MS statements) + October to date: ₹15,47,57,025.

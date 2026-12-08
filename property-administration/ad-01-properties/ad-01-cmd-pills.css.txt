@@ -1,0 +1,91 @@
+/* AD-01 Properties – "pill tabs + joined filter bar" command bar (user 2026-11-23, sixth design).
+   Flat: no shadows, no big background. Row one: six compact status pills (icon, name, count; the open one is solid in its
+   status colour) with Export / All filters / Reset pushed to the right end of the same row. Row two: search and the six
+   filters joined into one rounded input group with shared hairlines.
+   Earlier designs are kept, unlinked, in ad-01-cmd-*.css.txt. Own file so edits to ad-01-properties.css do not overwrite it. */
+body[data-screen="AD-01"] .sa-dir > .ad1-cmd {
+  margin: 12px 12px 0; padding: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; border-radius: 0; background: none; box-shadow: none;
+}
+/* the two blocks dissolve so their children can be placed on the two rows */
+body[data-screen="AD-01"] .ad1-cmd > .ad1-tiles,
+body[data-screen="AD-01"] .ad1-cmd > .ad1-fil { display: contents; }
+body[data-screen="AD-01"] .ad1-cmd::before { content: ""; order: 2; flex: 0 0 100%; height: 0; margin: 0; }
+body[data-screen="AD-01"] .ad1-cmd::after { content: none; }
+
+/* ---- row one: status pills ---- */
+body[data-screen="AD-01"] .ad1-tiles > input { order: 0; }
+body[data-screen="AD-01"] .ad1-tiles > label {
+  --c: var(--em-600, #1f5c4b);
+  order: 0; position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px; min-width: 0; height: 38px; margin: 0; padding: 0 8px 0 12px; overflow: visible; transform: none;
+  border: 1px solid color-mix(in srgb, var(--c) 28%, var(--sa-line, #e7e3da)); border-radius: 999px; background: #fff; box-shadow: none;
+  color: var(--ink, #14201b); cursor: pointer; transition: background .16s ease-out, border-color .16s ease-out, color .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(2) { --c: #2f855a; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(3) { --c: #2b6cb0; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(4) { --c: #b7791f; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(5) { --c: #c05621; }
+body[data-screen="AD-01"] .ad1-tiles > label:nth-of-type(6) { --c: #718096; }
+body[data-screen="AD-01"] .ad1-tiles > label:hover { background: color-mix(in srgb, var(--c) 8%, #fff); transform: none; }
+body[data-screen="AD-01"] .ad1-ic { display: inline-grid; flex: none; width: 16px; height: 16px; border-radius: 0; background: none; box-shadow: none; color: var(--c); }
+body[data-screen="AD-01"] .ad1-ic .icon { width: 16px; height: 16px; }
+body[data-screen="AD-01"] .ad1-tx { display: block; flex: 0 1 auto; min-width: 0; }
+body[data-screen="AD-01"] .ad1-tx b { font-size: 13px; font-weight: 650; letter-spacing: -.005em; color: inherit; }
+body[data-screen="AD-01"] .ad1-tx small { display: none; }
+body[data-screen="AD-01"] .ad1-n {
+  flex: none; margin: 0; min-width: 24px; padding: 3px 8px; border-radius: 999px; text-align: center; box-shadow: none;
+  font-size: 12px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c);
+}
+body[data-screen="AD-01"] .ad1-tiles > label::before,
+body[data-screen="AD-01"] .ad1-tiles > label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::before,
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label::after,
+body[data-screen="AD-01"] .ad1-tiles > input:first-child:checked + label::before { display: none; content: none; }
+/* open pill: solid status colour */
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label { z-index: 0; margin: 0; border-radius: 999px; border-color: var(--c); background: var(--c); color: #fff; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-ic { color: #fff; background: none; box-shadow: none; }
+body[data-screen="AD-01"] .ad1-tiles > input:checked + label .ad1-n { background: rgb(255 255 255 / .22); color: #fff; }
+body[data-screen="AD-01"] .ad1-tiles > input:focus-visible + label { outline: 2px solid var(--gold, #c8a96a); outline-offset: 2px; }
+
+/* actions at the right end of row one */
+body[data-screen="AD-01"] .ad1-fil .ad1-more {
+  order: 1; flex: none; align-self: auto; width: auto; height: 38px; min-height: 0; margin: 0; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 13px; font-weight: 650; line-height: normal; background: #fff; border: 1px solid var(--sa-line, #e7e3da); box-shadow: none; color: var(--em-700, #174a3c); transform: none; cursor: pointer;
+  transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-fil a.ad1-more[data-doc] { margin-left: auto; }
+body[data-screen="AD-01"] .ad1-fil .ad1-more:hover { background: var(--em-50, #eef5f1); }
+body[data-screen="AD-01"] .ad1-fil .ad1-more .icon { width: 15px; height: 15px; margin: 0; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more { background: var(--em-700, #174a3c); border-color: var(--em-700, #174a3c); color: #fff; }
+body[data-screen="AD-01"] .ad1-fil label.ad1-more:hover { background: var(--em-800, #103a2f); }
+
+/* ---- row two: joined input group ---- */
+body[data-screen="AD-01"] .ad1-fil .sa-find {
+  order: 3; flex: 2 1 300px; max-width: none; display: block; position: relative; margin: 0; height: 40px;
+  border: 1px solid var(--sa-line, #dcdfdb); border-radius: 12px 0 0 12px; background: #fff;
+}
+body[data-screen="AD-01"] .ad1-fil .sa-find input { height: 100%; width: 100%; border: 0; border-radius: 12px 0 0 12px; background: transparent; box-shadow: none; font-size: 13px; }
+body[data-screen="AD-01"] .ad1-fil .sa-find input:focus { outline: 2px solid rgb(var(--gold-rgb, 200 169 106) / .7); outline-offset: -2px; }
+body[data-screen="AD-01"] .ad1-sp { display: none; }
+body[data-screen="AD-01"] .ad1-pill {
+  order: 3; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 40px; margin-left: -9px; padding: 0 30px 0 14px; box-sizing: border-box;
+  border: 1px solid var(--sa-line, #dcdfdb); border-radius: 0; background: #fff; box-shadow: none; white-space: nowrap; transition: background .16s ease-out;
+}
+body[data-screen="AD-01"] .ad1-pill:nth-last-child(5) { border-radius: 0 12px 12px 0; }
+body[data-screen="AD-01"] .ad1-pill:hover { background: color-mix(in srgb, var(--em-600, #1f5c4b) 5%, #fff); }
+body[data-screen="AD-01"] .ad1-pill:focus-within { background: #fff; outline: 2px solid var(--gold, #c8a96a); outline-offset: -2px; }
+body[data-screen="AD-01"] .ad1-pill__k { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: normal; color: var(--ink-3, #67716a); }
+body[data-screen="AD-01"] .ad1-pill__k::after { content: " ·"; }
+body[data-screen="AD-01"] .ad1-pill select { height: 100%; max-width: 150px; font-size: 13px; font-weight: 650; line-height: normal; color: var(--ink, #14201b); }
+body[data-screen="AD-01"] .ad1-pill > .icon { right: 10px; }
+
+@media (max-width: 1280px) {
+  body[data-screen="AD-01"] .ad1-fil .sa-find { flex-basis: 100%; border-radius: 12px; }
+  body[data-screen="AD-01"] .ad1-fil .sa-find input { border-radius: 12px; }
+  body[data-screen="AD-01"] .ad1-pill { margin-left: 0; border-radius: 12px; }
+  body[data-screen="AD-01"] .ad1-pill:nth-last-child(5) { border-radius: 12px; }
+}
+@media (max-width: 760px) {
+  body[data-screen="AD-01"] .sa-dir > .ad1-cmd { margin: 10px 8px 0; }
+  body[data-screen="AD-01"] .ad1-fil a.ad1-more[data-doc] { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="AD-01"] .ad1-tiles > label, body[data-screen="AD-01"] .ad1-pill { transition: none; } }

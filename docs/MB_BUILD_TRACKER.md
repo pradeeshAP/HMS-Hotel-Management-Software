@@ -65,8 +65,8 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 ## Decisions
 
 - 2026-10-31 Folder layout per CLAUDE.md (one folder per screen); outputs / reports in `minibar/mb-oNN-…/`, `minibar/mb-rNN-…/` instead of `minibar/print/`.
-- 2026-10-31 Consumption lines are numbered `MBL-YYYYMMDD-nnn` (not in the spec). The ten minibar postings already on FD-08 are the Posted lines (same folio, time and amount); the voided FD-08 line of FK-10050 is the Reversed line (counting error).
-- 2026-10-31 MB pages link `css/zeno/laundry.css` for the shared list / card / document patterns of the housekeeping family (room badge, cards, help panel, A4 documents) and `css/zeno/minibar.css` for the minibar status colours (`ml--*`).
+- 2026-10-31 Consumption lines are numbered `MBL-YYYYMMDD-nnn` (not in the spec). The ten minibar postings already on FD-08 are the Posted lines (same folio, time and amount); the voided FD-08 line of FK10050 is the Reversed line (counting error).
+- 2026-10-31 MB pages link `css/aviv/laundry.css` for the shared list / card / document patterns of the housekeeping family (room badge, cards, help panel, A4 documents) and `css/aviv/minibar.css` for the minibar status colours (`ml--*`).
 - 2026-10-31 One modal per pop-up with a hidden marker per room / line / batch inside it (`#p01-<room>`, `#mb-p02-<line>`, `#p06-ex-…`); the count grid shown is the room’s layout (Standard, Suite, Alcohol-free).
 - 2026-10-31 After-states use demo records: Save of a count shows the new pending line of room 402 (MBL-20261022-009); Post now shows the departure check of room 205 (MBL-20261022-010).
 - 2026-10-31 Front desk limit for reversals ₹500.00, write-off ₹200.00 without approval, FOM up to ₹1,000.00 then GM (GM approval section 6 and MBS-04).

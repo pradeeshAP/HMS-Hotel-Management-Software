@@ -11,7 +11,7 @@ const { main } = await bootPage();
 const screen = screenByCode(code);
 const frontDesk = /^FDS?-/.test(code);
 
-document.title = `${screen?.title ?? "Coming next"} · Zeno PMS`;
+document.title = `${screen?.title ?? "Coming next"} · Aviv PMS`;
 main.append(
   pageHeader({
     title: screen?.title ?? (frontDesk ? "Front Desk" : "Coming next"),
@@ -23,7 +23,7 @@ main.append(
     headingLevel: 2,
     title: frontDesk ? "Front Desk – coming in the next phase" : "Coming next",
     message: frontDesk
-      ? "Check-in, the room board and the folio belong to the next phase of Zeno PMS. Reservations already produce the data they will need."
+      ? "Check-in, the room board and the folio belong to the next phase of Aviv PMS. Reservations already produce the data they will need."
       : "This screen is planned for an upcoming build step. Everything it links to is already wired, so it will open here as soon as it is ready.",
     action: { label: "Back to the start", href: "/" },
   }));
